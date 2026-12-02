@@ -1,5 +1,6 @@
-import * as NodePath from "node:path";
-
-export function defaultInstallHome(homeDirectory: string, joinPath = NodePath.join) {
+export function defaultInstallHome(
+  homeDirectory: string,
+  joinPath: (...parts: string[]) => string,
+) {
   return joinPath(homeDirectory, ".fieldpane");
 }
