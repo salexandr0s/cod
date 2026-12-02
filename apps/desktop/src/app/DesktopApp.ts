@@ -407,7 +407,9 @@ const startup = Effect.gen(function* () {
     });
   }
 
-  yield* appIdentity.configure;
+  if (environment.platform !== "darwin" || !environment.isPackaged) {
+    yield* appIdentity.configure;
+  }
   yield* lifecycle.register;
   yield* clerk.configure;
 

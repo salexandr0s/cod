@@ -12,6 +12,8 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 // @effect-diagnostics-next-line nodeBuiltinImport:off - Version output must flush before Electron exits, without acquiring the runtime.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
+// @effect-diagnostics-next-line nodeBuiltinImport:off -- Electron selects its macOS Keychain service synchronously before the runtime starts.
+import * as NodePath from "node:path";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -91,6 +93,15 @@ if (process.argv.includes("--version")) {
     if (!(error instanceof Error) || !("code" in error) || error.code !== "EPIPE") throw error;
   }
   Electron.app.exit(0);
+}
+
+// Electron fixes its macOS Keychain service before ready. Migrated profiles keep their original key.
+if (Electron.app.isPackaged && Effect.runSync(HostProcess.Platform) === "darwin") {
+  const profile =
+    userDataPathOverride ?? NodePath.join(Electron.app.getPath("appData"), "fieldpane-v2");
+  if (NodeFS.existsSync(NodePath.join(profile, "use-previous-fieldpane-keychain"))) {
+    Electron.app.setName("cod3");
+  }
 }
 
 const layerDesktopEnvironment = Layer.unwrap(
