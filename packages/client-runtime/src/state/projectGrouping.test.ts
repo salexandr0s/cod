@@ -356,8 +356,8 @@ describe("buildProjectGroups", () => {
 
     const label = (projects: ReadonlyArray<EnvironmentProject>) =>
       buildProjectGroups({ projects, settings: settings("repository") })[0]?.label;
-    expect(label(folderTitles)).toBe("fieldpane");
-    expect(label(renamed)).toBe("fieldpane");
+    expect(label(folderTitles)).toBe(repositoryIdentity.displayName);
+    expect(label(renamed)).toBe("Fieldpane");
   });
 
   it("labels a group by its repository when clones disagree on its casing", () => {
@@ -380,7 +380,7 @@ describe("buildProjectGroups", () => {
       preferredEnvironmentId: environmentId,
     });
     expect(groups).toHaveLength(1);
-    expect(groups[0]?.label).toBe("fieldpane");
+    expect(groups[0]?.label).toBe(repositoryIdentity.displayName);
 
     // A subfolder group in repository_path mode keeps its own title.
     const localIdentity = { ...repositoryIdentity, rootPath: "/work/fieldpane" };
