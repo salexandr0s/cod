@@ -4,8 +4,6 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import * as NodeUtil from "node:util";
 
-import { applyLegacyEnvironment } from "@fieldpane/shared/brandEnvironment";
-
 export interface FieldpanePublicConfig {
   readonly clerkPublishableKey: string | undefined;
   readonly clerkJwtTemplate: string | undefined;
@@ -32,14 +30,12 @@ export function loadRepoEnv({
 } = {}): Record<string, string | undefined> {
   const rootEnv = readEnvFile(NodePath.join(repoRoot, ".env"));
   const localEnv = readEnvFile(NodePath.join(repoRoot, ".env.local"));
-  const shellEnv = { ...baseEnv };
-  for (const env of [shellEnv, localEnv, rootEnv]) applyLegacyEnvironment(env);
-  const config = resolvePublicConfig(shellEnv, localEnv, rootEnv);
+  const config = resolvePublicConfig(baseEnv, localEnv, rootEnv);
 
   return {
     ...rootEnv,
     ...localEnv,
-    ...shellEnv,
+    ...baseEnv,
     ...(config.clerkPublishableKey
       ? {
           FIELDPANE_CLERK_PUBLISHABLE_KEY: config.clerkPublishableKey,

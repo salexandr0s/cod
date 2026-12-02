@@ -6,7 +6,6 @@ import { ProjectScriptIcon } from "./project.ts";
 import type { ProjectScopedServerSettingKey, ServerSettings } from "./settings.ts";
 
 export const FIELDPANE_PROJECT_FILE_NAME = "fieldpane.json";
-export const LEGACY_PROJECT_FILE_NAME = "cod3.json";
 
 export const FIELDPANE_PROJECT_FILE_SCHEMA_URL = "https://t3.codes/schema/t3.json";
 

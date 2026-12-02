@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { Platform, Pressable, View } from "react-native";
+import { Platform, View } from "react-native";
 
+import { IconPressable } from "./IconPressable";
 import { cn } from "../../lib/cn";
 import { SymbolView, type AppSymbolName } from "./AppSymbol";
 import { AppText as Text } from "./AppText";
@@ -46,7 +47,7 @@ export function SelectionRow(props: {
         onPress={props.onPress}
       />
     ) : (
-      <Pressable
+      <IconPressable
         accessibilityLabel={[props.title, props.subtitle].filter(Boolean).join(", ")}
         accessibilityRole={role}
         accessibilityState={{ checked: props.selected }}
@@ -57,17 +58,19 @@ export function SelectionRow(props: {
         disabled={props.disabled}
         onPress={props.onPress}
         style={{ opacity: props.disabled ? 0.45 : 1 }}
+        icon={
+          props.icon ? (
+            <SymbolView
+              name={props.icon}
+              size={17}
+              tintColorClassName="accent-icon-muted"
+              type="monochrome"
+            />
+          ) : (
+            (props.leading ?? null)
+          )
+        }
       >
-        {props.icon ? (
-          <SymbolView
-            name={props.icon}
-            size={17}
-            tintColorClassName="accent-icon-muted"
-            type="monochrome"
-          />
-        ) : (
-          (props.leading ?? null)
-        )}
         <View className="min-w-0 flex-1 gap-0.5">
           <Text className="text-base font-fieldpane-medium text-foreground" numberOfLines={1}>
             {props.title}
@@ -87,7 +90,7 @@ export function SelectionRow(props: {
             weight="semibold"
           />
         ) : null}
-      </Pressable>
+      </IconPressable>
     );
   if (!props.isFirst && !props.isLast) return row;
   return (

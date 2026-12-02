@@ -953,9 +953,9 @@ describe("terminalLinkAtPositionWithRange", () => {
       cells: [
         { ...cell("🙂"), wide: 1 },
         { ...cell(""), wide: 2 },
-        ...Array.from("https://cod3.code", (character) => cell(character)),
+        ...Array.from("https://fieldpane.code", (character) => cell(character)),
       ],
-      text: "🙂 https://cod3.code",
+      text: "🙂 https://fieldpane.code",
       isWrapContinuation: false,
       wrapsToNext: true,
     };

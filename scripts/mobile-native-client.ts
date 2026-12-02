@@ -135,7 +135,7 @@ export const hashBundle = Effect.fn("hashBundle")(function* (root: string) {
 });
 type FileSystemError = import("effect/PlatformError").PlatformError;
 
-const bundleId = "io.github.salexandr0s.cod3.dev";
+const bundleId = "io.github.salexandr0s.fieldpane.dev";
 const roots = Effect.gen(function* () {
   const path = yield* Path.Path;
   const repo = yield* path.fromFileUrl(new URL("../", import.meta.url));
@@ -472,7 +472,7 @@ const remoteCache = Effect.fn("nativeClient.remoteCache")(
       yield* fs.readFileString(path.join((yield* roots).repo, ".task-cache.json")),
     );
     const credentials = yield* decodeCredentials(
-      yield* fs.readFileString(path.join(home, ".config/cod3-task-cache/credentials.json")),
+      yield* fs.readFileString(path.join(home, ".config/fieldpane-task-cache/credentials.json")),
     );
     const login = credentials[endpoint];
     if (!login) return null;
@@ -504,7 +504,7 @@ const sharedSource = Effect.fn("nativeClient.sharedSource")(
       remote.name === "ci-reader"
         ? remote
         : yield* fs
-            .readFileString(path.join(home, ".config/cod3-task-cache/ci-reader.json"))
+            .readFileString(path.join(home, ".config/fieldpane-task-cache/ci-reader.json"))
             .pipe(Effect.flatMap(Schema.decodeUnknownEffect(ReaderLogin)));
     const basic = Buffer.from(`${reader.name}:${reader.token}`).toString("base64");
     return { url: `${remote.url}/${key}`, header: `authorization:Basic ${basic}` };
@@ -548,7 +548,7 @@ const download = Effect.fn("nativeClient.download")(function* (
   );
   if (response.status === 404) return false;
   yield* HttpClientResponse.filterStatusOk(response);
-  const expected = response.headers["x-cod3-digest"] ?? "";
+  const expected = response.headers["x-fieldpane-digest"] ?? "";
   if (!/^[a-f0-9]{64}$/.test(expected))
     return yield* new NativeClientError({ message: "Cached native client has no digest." });
   yield* Console.error(`Downloading native client ${key} from the shared cache...`);
@@ -570,7 +570,7 @@ const download = Effect.fn("nativeClient.download")(function* (
     if ((yield* hashBundle(staging)) !== expected)
       return yield* new NativeClientError({ message: "Cached native client failed verification." });
     yield* publish(staging, target);
-    const buildMs = Number(response.headers["x-cod3-build-ms"] ?? 0);
+    const buildMs = Number(response.headers["x-fieldpane-build-ms"] ?? 0);
     yield* writeBuildMs(target, Number.isSafeInteger(buildMs) ? buildMs : 0);
     return true;
   }).pipe(
@@ -591,8 +591,8 @@ const upload = Effect.fn("nativeClient.upload")(function* (
   const created = yield* client
     .execute(
       authorized(remote, HttpClientRequest.post(`${remote.url}/${key}/uploads`)).pipe(
-        HttpClientRequest.setHeader("x-cod3-digest", yield* hashBundle(artifact)),
-        HttpClientRequest.setHeader("x-cod3-build-ms", String(yield* readBuildMs(artifact))),
+        HttpClientRequest.setHeader("x-fieldpane-digest", yield* hashBundle(artifact)),
+        HttpClientRequest.setHeader("x-fieldpane-build-ms", String(yield* readBuildMs(artifact))),
       ),
     )
     .pipe(

@@ -64,7 +64,7 @@ it("shows a captured MCP app for a failed deferred write", () => {
     toolName: "github.create_pull_request",
     status: "failed",
     input: {},
-    output: { cod3McpApp: mcpApp, result: { content: [], isError: true } },
+    output: { fieldpaneMcpApp: mcpApp, result: { content: [], isError: true } },
   };
   expect(buildThreadFeed([projected(item, 0)])).toMatchObject([
     { type: "activity-group" },
@@ -85,7 +85,7 @@ it("keeps an MCP app call's tool activity beside its app card", () => {
     toolName: "repro.aggregate_rum_events",
     input: { query: "@type:view" },
     output: {
-      cod3McpApp: mcpApp,
+      fieldpaneMcpApp: mcpApp,
       result: { content: [{ type: "text", text: "Notice\nview\tcount\n/home\t42" }] },
     },
   };

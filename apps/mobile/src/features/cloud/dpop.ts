@@ -75,7 +75,7 @@ export interface DpopProofKeyPair {
   readonly publicJwk: DpopPublicJwk;
 }
 
-const DPOP_PROOF_KEY_STORAGE_KEY = "cod3.cloud.dpop-proof-key";
+const DPOP_PROOF_KEY_STORAGE_KEY = "fieldpane.cloud.dpop-proof-key";
 
 interface NativeDpopKeys {
   /** A 32-byte private scalar followed by its 65-byte uncompressed public point. */

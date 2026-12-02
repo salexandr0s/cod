@@ -48,7 +48,7 @@ export interface McpClientCaller {
   /** When a peer link's session ends unless it is used again, answered as `fieldpane-Link-Expires-At`. */
   readonly linkExpiresAt?: DateTime.Utc | undefined;
   /**
-   * Narrower modes the client asked for on this request (`cod3-Mode-Limit`):
+   * Narrower modes the client asked for on this request (`fieldpane-Mode-Limit`):
    * another environment passing on the limits of the agent it calls for.
    */
   readonly narrowedTo?: ClientModes | undefined;
@@ -57,14 +57,6 @@ export interface McpClientCaller {
   /** An outside client's thread links go through this hosted app, as Copy thread's do. */
   readonly hostedAppUrl?: string | undefined;
 }
-
-/**
- * `cod3-Mode-Limit: <runtimeMode>/<interactionMode>` lets an OAuth client cap
- * a request below what it was approved with: another environment passes on
- * the limits of the agent it calls for. It can only narrow (see
- * `clientModeCeiling`), so a client gains nothing by sending a broad one.
- */
-export const MODE_LIMIT_HEADER = "cod3-mode-limit";
 
 /**
  * `fieldpane-Link-Expires-At: <ISO time>` answers a peer link's request with when its

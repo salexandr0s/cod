@@ -319,17 +319,19 @@ it.effect(
       const clerk = yield* DesktopClerk.DesktopClerk;
       yield* clerk.configure;
       const event = { preventDefault: vi.fn() };
-      listeners.get("open-url")!(event, "cod3-dev://app/auth/callback?code=clerk-code");
-      listeners.get("open-url")!(event, "cod3://app/welcome");
+      listeners.get("open-url")!(event, "fieldpane-dev://app/auth/callback?code=clerk-code");
+      listeners.get("open-url")!(event, "fieldpane://app/welcome");
       assert.equal(loadURL.mock.calls.length, 0);
       assert.equal(event.preventDefault.mock.calls.length, 0);
       listeners.get("second-instance")!({}, [
         "fieldpane",
-        "cod3-dev://app/settings/providers?instanceId=work&code=never-forward",
+        "fieldpane-dev://app/settings/providers?instanceId=work&code=never-forward",
       ]);
       yield* Effect.promise(() => revealed.promise);
-      assert.deepEqual(loadURL.mock.calls, [["cod3-dev://app/settings/providers?instanceId=work"]]);
-      listeners.get("open-url")!(event, "cod3-dev://app/welcome#agents:machine-id");
+      assert.deepEqual(loadURL.mock.calls, [
+        ["fieldpane-dev://app/settings/providers?instanceId=work"],
+      ]);
+      listeners.get("open-url")!(event, "fieldpane-dev://app/welcome#agents:machine-id");
       assert.equal(event.preventDefault.mock.calls.length, 1);
     }).pipe(
       Effect.scoped,

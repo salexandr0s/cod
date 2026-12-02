@@ -37,7 +37,7 @@ const useWorktreeRepositoryChoiceStore = create<WorktreeRepositoryChoiceStore>()
         })),
     }),
     {
-      name: "cod3:worktree-repository-choices:v1",
+      name: "fieldpane:worktree-repository-choices:v1",
       storage: createJSONStorage(() =>
         resolveStorage(typeof window !== "undefined" ? window.localStorage : undefined),
       ),

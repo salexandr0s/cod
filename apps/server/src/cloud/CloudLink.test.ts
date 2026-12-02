@@ -305,7 +305,7 @@ it.effect("mints a Fieldpane Connect credential under the host's device approval
         typ: RELAY_MINT_REQUEST_TYP,
         payload: {
           iss: "https://relay.test",
-          aud: "cod3-env:environment-1",
+          aud: "fieldpane-env:environment-1",
           sub: "cloud-user-1",
           // Longer than a file name can be, and not one: the marker is named by a digest.
           jti: "../mint-jti-1".padEnd(300, "x"),

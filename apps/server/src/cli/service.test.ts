@@ -21,7 +21,7 @@ const status = {
   supported: true,
   installed: true,
   current: true,
-  unitPath: "/home/me/.config/systemd/user/cod3.service",
+  unitPath: "/home/me/.config/systemd/user/fieldpane.service",
   logPath: "/home/me/.fieldpane/userdata/logs/boot-service.log",
 } as const;
 

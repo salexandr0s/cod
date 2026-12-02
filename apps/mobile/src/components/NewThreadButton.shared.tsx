@@ -1,7 +1,8 @@
 import { T, useGT } from "gt-react-native";
-import { Pressable, type StyleProp, type ViewStyle } from "react-native";
+import type { StyleProp, ViewStyle } from "react-native";
 
 import { cn } from "../lib/cn";
+import { IconPressable } from "./ui/IconPressable";
 import { AppText } from "./ui/AppText";
 import { SymbolView } from "./ui/AppSymbol";
 
@@ -14,7 +15,7 @@ export function NewThreadButton(props: {
 }) {
   const gt = useGT();
   return (
-    <Pressable
+    <IconPressable
       accessibilityLabel={gt("New thread")}
       accessibilityRole="button"
       onPress={props.onPress}
@@ -26,18 +27,20 @@ export function NewThreadButton(props: {
         props.className,
       )}
       style={props.style}
+      icon={
+        <SymbolView
+          name="square.and.pencil"
+          size={props.extended ? 24 : 28}
+          tintColorClassName="accent-primary-foreground"
+          type="monochrome"
+        />
+      }
     >
-      <SymbolView
-        name="square.and.pencil"
-        size={props.extended ? 24 : 28}
-        tintColorClassName="accent-primary-foreground"
-        type="monochrome"
-      />
       {props.extended && props.expanded !== false ? (
         <AppText className="text-[16px] font-fieldpane-medium text-primary-foreground">
           <T>New thread</T>
         </AppText>
       ) : null}
-    </Pressable>
+    </IconPressable>
   );
 }

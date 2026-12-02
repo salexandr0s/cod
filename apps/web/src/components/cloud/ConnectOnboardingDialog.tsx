@@ -415,7 +415,7 @@ function OnboardingTunnelLimitAlert({
   return (
     <TunnelLimitAlert
       upgrade={upgrade}
-      onLinkFieldpaneChat={onOpenAccountPage ? () => onOpenAccountPage("cod3-chat") : null}
+      onLinkFieldpaneChat={onOpenAccountPage ? () => onOpenAccountPage("fieldpane-chat") : null}
       onManageTunnels={onOpenAccountPage ? () => onOpenAccountPage("fieldpane-connect") : null}
     />
   );

@@ -10,7 +10,7 @@ launch Fieldpane and configure providers afterwards.
 
 Build Fieldpane from this checkout with the [development runbook](../operations/00_development.md#first-checkout). Packaged desktop builds include the `fieldpane` command.
 
-When moving a project from T3 Code, rename its project configuration from `t3.json` to `fieldpane.json`. The Fieldpane server uses `~/.fieldpane` for its own settings and history.
+Fieldpane reads project configuration from `fieldpane.json` and stores server settings and history in `~/.fieldpane`. Pair your clients again when starting with a fresh Fieldpane profile.
 
 ## Command line
 

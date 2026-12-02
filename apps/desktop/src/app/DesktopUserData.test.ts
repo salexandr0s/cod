@@ -7,74 +7,19 @@ import * as PlatformError from "effect/PlatformError";
 
 import { clearStaleGpuCaches, resolveUserDataPath } from "./DesktopUserData.ts";
 
-it.effect.each(["cod3", "cod3 (Alpha)"])(
-  "preserves Windows credential keys from %s without copying browser databases",
-  (sourceName) =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-v2-profile-" });
-      const source = path.join(directory, sourceName);
-      const destination = path.join(directory, "fieldpane-v2");
-      const state = '{"os_crypt":{"encrypted_key":"test-encrypted-key"}}';
-      yield* fs.makeDirectory(path.join(directory, "cod3 (Alpha)"), { recursive: true });
-      yield* fs.makeDirectory(path.join(source, "IndexedDB"), { recursive: true });
-      yield* fs.writeFileString(path.join(source, "Local State"), state);
-      yield* fs.writeFileString(path.join(source, "IndexedDB", "LOCK"), "V1 owns this database");
-      yield* resolveUserDataPath({
-        appDataDirectory: directory,
-        isDevelopment: false,
-        platform: "win32",
-      });
-      assert.equal(yield* fs.readFileString(path.join(destination, "Local State")), state);
-      assert.equal(yield* fs.readFileString(path.join(source, "Local State")), state);
-      assert.isFalse(yield* fs.exists(path.join(destination, "IndexedDB")));
-      yield* fs.writeFileString(path.join(destination, "Local State"), "existing V2 state");
-      yield* resolveUserDataPath({
-        appDataDirectory: directory,
-        isDevelopment: false,
-        platform: "win32",
-      });
-      assert.equal(
-        yield* fs.readFileString(path.join(destination, "Local State")),
-        "existing V2 state",
-      );
-    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
-);
-
-it.effect("reopens the existing profile on a renamed installation", () =>
+it.effect.each([
+  { isDevelopment: true, profile: "fieldpane-dev" },
+  { isDevelopment: false, profile: "fieldpane-v2" },
+])("uses $profile unless a profile is supplied", ({ isDevelopment, profile }) =>
   Effect.gen(function* () {
-    const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const directory = yield* fs.makeTempDirectoryScoped();
-    const previous = path.join(directory, "cod3-v2");
-    yield* fs.makeDirectory(previous);
+    const directory = yield* (yield* FileSystem.FileSystem).makeTempDirectoryScoped();
+    const input = { appDataDirectory: directory, isDevelopment };
+    assert.equal(yield* resolveUserDataPath(input), path.join(directory, profile));
+    const override = path.join(directory, "isolated");
     assert.equal(
-      yield* resolveUserDataPath({
-        appDataDirectory: directory,
-        isDevelopment: false,
-        platform: "darwin",
-      }),
-      previous,
-    );
-  }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
-);
-
-it.effect("honors an explicit isolated profile even when a previous install exists", () =>
-  Effect.gen(function* () {
-    const fs = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const directory = yield* fs.makeTempDirectoryScoped();
-    yield* fs.makeDirectory(path.join(directory, "cod3-v2"));
-    const profile = path.join(directory, "isolated");
-    assert.equal(
-      yield* resolveUserDataPath({
-        appDataDirectory: directory,
-        userDataPathOverride: profile,
-        isDevelopment: false,
-        platform: "darwin",
-      }),
-      profile,
+      yield* resolveUserDataPath({ ...input, userDataPathOverride: override }),
+      override,
     );
   }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );
@@ -135,7 +80,7 @@ it.effect("keeps GPU caches built on the first launch of a fresh install", () =>
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const appData = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-v2-fresh-" });
-    const userDataPath = path.join(appData, "cod3-v2");
+    const userDataPath = path.join(appData, "fieldpane-v2");
 
     yield* clearStaleGpuCaches({ userDataPath, electronVersion: "44.10.1" });
     yield* fs.makeDirectory(path.join(userDataPath, "GPUCache"));

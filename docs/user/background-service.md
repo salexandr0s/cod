@@ -148,14 +148,14 @@ that session open.
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `linger-unavailable`                    | Run `loginctl show-user "$(id -un)" --property=Linger` and check that systemd-logind is available.                             |
 | `user-manager-unavailable`              | Run `systemctl --user status` in a login session for the service user; check your distribution's systemd user-session support. |
-| `service-disabled` or `service-stopped` | Read the log and, on Linux, `systemctl --user status cod3.service`, then use the repair command printed by Fieldpane.          |
+| `service-disabled` or `service-stopped` | Read the log and, on Linux, `systemctl --user status fieldpane.service`, then use the repair command printed by Fieldpane.     |
 | `restart-pending`                       | A newer version is installed but the service still runs the previous one. Run `fieldpane service restart`.                     |
 
 On macOS, check **System Settings → General → Login Items** if the service no
 longer starts at login. If agent work cannot access Desktop, Documents, or
 Downloads, it may need Full Disk Access for the `fieldpane` executable listed in
 `ProgramArguments` in
-`~/Library/LaunchAgents/io.github.salexandr0s.cod3.service.plist`.
+`~/Library/LaunchAgents/io.github.salexandr0s.fieldpane.service.plist`.
 
 For failures after signing in to Fieldpane Connect, see
 [connection troubleshooting](./fieldpane-connect-troubleshooting.md).

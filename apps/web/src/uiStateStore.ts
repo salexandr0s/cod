@@ -4,14 +4,14 @@ import * as Schema from "effect/Schema";
 import { create } from "zustand";
 import { normalizeProjectPathForComparison } from "@fieldpane/client-runtime/state/projects";
 
-export const PERSISTED_STATE_KEY = "cod3:ui-state:v1";
+export const PERSISTED_STATE_KEY = "fieldpane:ui-state:v1";
 const LEGACY_PERSISTED_STATE_KEYS = [
-  "cod3:renderer-state:v8",
-  "cod3:renderer-state:v7",
-  "cod3:renderer-state:v6",
-  "cod3:renderer-state:v5",
-  "cod3:renderer-state:v4",
-  "cod3:renderer-state:v3",
+  "fieldpane:renderer-state:v8",
+  "fieldpane:renderer-state:v7",
+  "fieldpane:renderer-state:v6",
+  "fieldpane:renderer-state:v5",
+  "fieldpane:renderer-state:v4",
+  "fieldpane:renderer-state:v3",
   "codething:renderer-state:v4",
   "codething:renderer-state:v3",
   "codething:renderer-state:v2",

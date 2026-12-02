@@ -82,24 +82,24 @@ const VARIANT_CONFIG = {
   development: {
     appName: "Fieldpane Dev",
     scheme: "fieldpane-dev",
-    iosBundleIdentifier: "io.github.salexandr0s.cod3.dev",
-    androidPackage: "io.github.salexandr0s.cod3.dev",
+    iosBundleIdentifier: "io.github.salexandr0s.fieldpane.dev",
+    androidPackage: "io.github.salexandr0s.fieldpane.dev",
     relyingParty: "clerk.t3.codes",
     assets: DEVELOPMENT_ASSETS,
   },
   preview: {
     appName: "Fieldpane Preview",
     scheme: "fieldpane-preview",
-    iosBundleIdentifier: "io.github.salexandr0s.cod3.preview",
-    androidPackage: "io.github.salexandr0s.cod3.preview",
+    iosBundleIdentifier: "io.github.salexandr0s.fieldpane.preview",
+    androidPackage: "io.github.salexandr0s.fieldpane.preview",
     relyingParty: "clerk.t3.codes",
     assets: PREVIEW_ASSETS,
   },
   production: {
     appName: "Fieldpane",
     scheme: "fieldpane",
-    iosBundleIdentifier: "io.github.salexandr0s.cod3",
-    androidPackage: "io.github.salexandr0s.cod3",
+    iosBundleIdentifier: "io.github.salexandr0s.fieldpane",
+    androidPackage: "io.github.salexandr0s.fieldpane",
     relyingParty: "clerk.t3.codes",
     assets: RELEASE_ASSETS,
   },
@@ -236,9 +236,9 @@ const sharingPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
 const config: ExpoConfig = {
   name: variant.appName,
   // EAS verifies the slug of the already-registered update project.
-  slug: easProjectId ? "cod3" : "fieldpane",
+  slug: "fieldpane",
   platforms: ["ios", "android"],
-  scheme: [variant.scheme, variant.scheme.replace("fieldpane", "cod3")],
+  scheme: variant.scheme,
   version: repoEnv.FIELDPANE_MOBILE_VERSION ?? "2.3.0",
   runtimeVersion: {
     // Skip costly fingerprinting on dev launches; preview and production OTAs require matching native projects.

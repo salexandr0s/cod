@@ -29,14 +29,14 @@ describe("versionSkew", () => {
     ).toBe("npm install --global --prefix '/opt/maria'\\''s node' fieldpane@0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
-        kind: "cod3-launcher",
+        kind: "fieldpane-launcher",
         launcher: "fieldpane",
         baseDir: "/home/u/.fieldpane",
       }),
     ).toBe("'fieldpane' update --base-dir '/home/u/.fieldpane' 0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
-        kind: "cod3-launcher",
+        kind: "fieldpane-launcher",
         launcher: "/opt/maria's bin/fieldpane",
         baseDir: "/data/fieldpane home",
       }),

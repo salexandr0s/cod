@@ -63,12 +63,12 @@ export const make = Effect.fn("TartDeviceHost.make")(function* (
       if (yield* fs.exists(image).pipe(Effect.orElseSucceed(() => false))) return { cmd };
       return {
         reason:
-          "Create the reusable VM on this Mac with tart clone ghcr.io/cirruslabs/macos-tahoe-base:latest t3-mac. Then refresh devices.",
+          "Create the reusable VM on this Mac with tart clone ghcr.io/cirruslabs/macos-tahoe-base:latest fieldpane-mac. Then refresh devices.",
       };
     }
     return {
       reason:
-        "Install Tart on the server Mac with brew install openai/tools/tart. Then run tart clone ghcr.io/cirruslabs/macos-tahoe-base:latest t3-mac and refresh devices.",
+        "Install Tart on the server Mac with brew install openai/tools/tart. Then run tart clone ghcr.io/cirruslabs/macos-tahoe-base:latest fieldpane-mac and refresh devices.",
     };
   });
   let guest: TartGuest | undefined;

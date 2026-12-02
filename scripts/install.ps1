@@ -18,7 +18,7 @@ $ErrorActionPreference = "Stop"
 
 $repo = "salexandr0s/cod"
 $baseUrl = if ($env:FIELDPANE_RELEASE_BASE_URL) { $env:FIELDPANE_RELEASE_BASE_URL.TrimEnd("/") } else { "https://github.com/$repo/releases/download" }
-$fieldpaneHome = if ($env:FIELDPANE_HOME) { $env:FIELDPANE_HOME } elseif ($env:COD3_HOME) { $env:COD3_HOME } elseif (!(Test-Path (Join-Path $HOME ".fieldpane")) -and (Test-Path (Join-Path $HOME ".cod3"))) { Join-Path $HOME ".cod3" } else { Join-Path $HOME ".fieldpane" }
+$fieldpaneHome = if ($env:FIELDPANE_HOME) { $env:FIELDPANE_HOME } else { Join-Path $HOME ".fieldpane" }
 $binDir = if ($env:FIELDPANE_INSTALL_BIN_DIR) { $env:FIELDPANE_INSTALL_BIN_DIR } else { Join-Path $HOME ".local\bin" }
 # Absolute, so PATH never gets a folder that changes with the working directory.
 $binDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($binDir)

@@ -28,8 +28,8 @@ import * as MobileDatabase from "./mobile-database";
 import * as MobileSecureStorage from "./mobile-secure-storage";
 import { MobileStorageDecodeError, MobileStorageEncodeError } from "./mobile-storage";
 
-const PREFERENCES_KEY = "cod3.preferences";
-const PREFERENCES_FALLBACK_KEY = "cod3.preferences.fallback";
+const PREFERENCES_KEY = "fieldpane.preferences";
+const PREFERENCES_FALLBACK_KEY = "fieldpane.preferences.fallback";
 const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 
 export const PullRequestListControls = Schema.Struct({

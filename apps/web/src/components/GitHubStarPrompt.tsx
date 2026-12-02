@@ -12,8 +12,8 @@ import { sourceControlEnvironment } from "../state/sourceControl";
 import { toastManager } from "./ui/toast";
 
 // Separate keys so a count written by another tab can never undo a dismissal.
-const SENT_KEY = "cod3:github-star-prompt:sent";
-const DISMISSED_KEY = "cod3:github-star-prompt:dismissed";
+const SENT_KEY = "fieldpane:github-star-prompt:sent";
+const DISMISSED_KEY = "fieldpane:github-star-prompt:dismissed";
 const REPOSITORY = "salexandr0s/cod";
 const PROMPTS_BEFORE_ASKING = 5;
 const IDLE_MS = 30_000;

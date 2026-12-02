@@ -1,4 +1,5 @@
 import {
+  MCP_MODE_LIMIT_HEADER,
   EnvironmentId,
   ORCHESTRATION_PROTOCOL_VERSION,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
@@ -298,7 +299,7 @@ export const make = Effect.gen(function* () {
       ...(desktopAppUpdate ? { desktopAppUpdate: true, desktopAppChannelSwitch: true } : {}),
       serverBrowser: true,
       peerLinks: true,
-      mcpModeLimitHeader: true,
+      mcpModeLimitHeaderName: MCP_MODE_LIMIT_HEADER,
       linkFence: true,
       linkThreadStream: true,
       linkClientPairing: true,

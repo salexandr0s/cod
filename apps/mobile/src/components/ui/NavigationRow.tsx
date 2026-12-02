@@ -1,7 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
-import { Platform, Pressable, View } from "react-native";
+import { Platform, type Pressable, View } from "react-native";
 
 import { useAppearancePreferences } from "../../features/settings/appearance/AppearancePreferencesProvider";
+import { IconPressable } from "./IconPressable";
 import { cn } from "../../lib/cn";
 import { AppText } from "./AppText";
 import { SymbolView } from "./AppSymbol";
@@ -29,7 +30,7 @@ export function NavigationRow({
   const { themeVariables } = useAppearancePreferences();
   const { smallIconSize } = useAndroidControlSizing();
   return (
-    <Pressable
+    <IconPressable
       accessibilityRole="button"
       accessibilityLabel={[title, subtitle].filter(Boolean).join(", ")}
       android_ripple={{ color: themeVariables["--color-subtle-strong"] }}
@@ -41,8 +42,8 @@ export function NavigationRow({
         props.disabled && "opacity-45",
         className,
       )}
+      icon={leading ? <View className="size-6 items-center justify-center">{leading}</View> : null}
     >
-      {leading ? <View className="size-6 items-center justify-center">{leading}</View> : null}
       <View className="min-w-0 flex-1 gap-1">
         <AppText className={cn("text-base text-foreground", titleClassName)} numberOfLines={2}>
           {title}
@@ -62,6 +63,6 @@ export function NavigationRow({
       ) : !props.disabled ? (
         <SymbolView name="chevron.right" size={smallIconSize} tintColorClassName="accent-chevron" />
       ) : null}
-    </Pressable>
+    </IconPressable>
   );
 }

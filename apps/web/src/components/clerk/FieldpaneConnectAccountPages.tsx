@@ -23,7 +23,7 @@ export const FIELDPANE_CONNECT_ACCOUNT_PAGES = [
   },
   {
     label: "T3 Chat",
-    url: "cod3-chat",
+    url: "fieldpane-chat",
     icon: <MessageSquareIcon className="size-4" />,
     content: <FieldpaneChatUserProfilePage />,
   },

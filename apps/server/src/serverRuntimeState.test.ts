@@ -75,11 +75,16 @@ const startBesideBootService = Effect.fn("test.startBesideBootService")(function
   const [unitPath, unit] =
     input.platform === "darwin"
       ? [
-          path.join(root, "Library", "LaunchAgents", "io.github.salexandr0s.cod3.service.plist"),
+          path.join(
+            root,
+            "Library",
+            "LaunchAgents",
+            "io.github.salexandr0s.fieldpane.service.plist",
+          ),
           renderBootServicePlist(plan, { homeDir: root, environmentPath: "" }),
         ]
       : [
-          path.join(root, ".config", "systemd", "user", "cod3.service"),
+          path.join(root, ".config", "systemd", "user", "fieldpane.service"),
           renderBootServiceUnit(plan),
         ];
   yield* fs.makeDirectory(path.dirname(unitPath), { recursive: true });
@@ -341,7 +346,7 @@ describe("server ownership", () => {
               "launchctl print": { code: 113 },
               "launchctl print-disabled": {
                 code: 0,
-                stdout: '"io.github.salexandr0s.cod3.service" => false',
+                stdout: '"io.github.salexandr0s.fieldpane.service" => false',
               },
             },
           },
@@ -454,7 +459,7 @@ describe("server ownership", () => {
               "launchctl print": { code: 113 },
               "launchctl print-disabled": {
                 code: 0,
-                stdout: '"io.github.salexandr0s.cod3.service" => disabled',
+                stdout: '"io.github.salexandr0s.fieldpane.service" => disabled',
               },
             },
           },

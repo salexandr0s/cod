@@ -82,7 +82,7 @@ function setup(): Disposable {
   mocks.closeTab.mockReset().mockResolvedValue(undefined);
   mocks.registerWebview.mockReset().mockResolvedValue(undefined);
   mocks.getPreviewConfig.mockReset().mockResolvedValue({
-    partition: "persist:cod3-preview-default",
+    partition: "persist:fieldpane-preview-default",
     webPreferences: "contextIsolation=yes",
     preloadUrl: null,
   });

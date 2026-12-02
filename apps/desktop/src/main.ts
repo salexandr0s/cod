@@ -11,8 +11,6 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 // @effect-diagnostics-next-line nodeBuiltinImport:off - Version output must flush before Electron exits, without acquiring the runtime.
 import * as NodeFS from "node:fs";
-// @effect-diagnostics-next-line nodeBuiltinImport:off -- Electron selects its Keychain service synchronously before ready.
-import * as NodePath from "node:path";
 import * as NodeOS from "node:os";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -20,7 +18,6 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 
 import * as Electron from "electron";
-import { applyLegacyEnvironment } from "@fieldpane/shared/brandEnvironment";
 
 import * as NetService from "@fieldpane/shared/Net";
 import * as HostProcess from "@fieldpane/shared/HostProcess";
@@ -67,7 +64,6 @@ import * as DesktopShellEnvironment from "./shell/DesktopShellEnvironment.ts";
 import * as DesktopSshEnvironment from "./ssh/DesktopSshEnvironment.ts";
 import * as DesktopSshPasswordPrompts from "./ssh/DesktopSshPasswordPrompts.ts";
 import * as DesktopState from "./app/DesktopState.ts";
-import * as DesktopLegacyLocalStorage from "./app/DesktopLegacyLocalStorage.ts";
 import * as DesktopTelemetryPublisher from "./telemetry/DesktopTelemetryPublisher.ts";
 import * as DesktopRendererHistory from "./telemetry/DesktopRendererHistory.ts";
 import * as DesktopUpdatePolicy from "./updates/DesktopUpdatePolicy.ts";
@@ -85,23 +81,9 @@ import * as DesktopWslBackend from "./wsl/DesktopWslBackend.ts";
 import * as DesktopWslEnvironment from "./wsl/DesktopWslEnvironment.ts";
 import * as DesktopWslServerTree from "./wsl/DesktopWslServerTree.ts";
 
-applyLegacyEnvironment(process.env);
 const userDataPathOverride = process.argv
   .find((argument) => argument.startsWith("--user-data-dir="))
   ?.slice("--user-data-dir=".length);
-// Electron derives the macOS Safe Storage keychain service from its name before ready.
-if (
-  Effect.runSync(HostProcess.Platform) === "darwin" &&
-  !userDataPathOverride &&
-  NodeFS.existsSync(
-    NodePath.join(
-      Electron.app.getPath("appData"),
-      process.env.VITE_DEV_SERVER_URL ? "cod3-dev" : "cod3-v2",
-    ),
-  )
-)
-  Electron.app.setName("cod3");
-
 if (process.argv.includes("--version")) {
   try {
     NodeFS.writeSync(process.stdout.fd, `${Electron.app.getVersion()}\n`);
@@ -170,7 +152,6 @@ const layerDesktopFoundation = Layer.mergeAll(
   DesktopManagedPolicy.layer,
   DesktopState.layer,
   DesktopShutdown.layer,
-  DesktopLegacyLocalStorage.layer,
   DesktopAppSettings.layer,
   DesktopClientSettings.layer,
   DesktopConnectionCatalogStore.layer.pipe(Layer.provideMerge(DesktopSavedEnvironments.layer)),
@@ -253,7 +234,7 @@ const layerDesktopApplication = Layer.mergeAll(
   Layer.provideMerge(layerDesktopLocalEnvironmentAuth),
 );
 
-// Clerk resolves userData before Electron is ready, so it gets the synchronous FileSystem.
+// Chromium opens the GPU caches before ready, so Clerk must clear them synchronously.
 const layerDesktopClerk = DesktopClerk.layer.pipe(
   Layer.provide(DesktopPreReadyFileSystem.layer),
   Layer.provideMerge(ElectronShell.layer),

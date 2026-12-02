@@ -85,7 +85,7 @@ function shouldPreserveOriginHeader(policy: MainWindowRequestHeaderPolicy, url: 
 }
 
 /**
- * Strips Electron's synthetic `Origin` (`cod3://app`) and `Sec-Fetch-*` headers on outbound
+ * Strips Electron's synthetic `Origin` (`fieldpane://app`) and `Sec-Fetch-*` headers on outbound
  * main-window requests so origin-checking reverse proxies treat Desktop like native fieldpane clients.
  */
 export function stripDesktopOriginHeaders(

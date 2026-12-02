@@ -80,7 +80,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
           supported: true,
           installed: true,
           current: true,
-          unitPath: "/home/me/.config/systemd/user/cod3.service",
+          unitPath: "/home/me/.config/systemd/user/fieldpane.service",
           logPath: "/home/me/.fieldpane/userdata/logs/boot-service.log",
         };
         vi.spyOn(BootService, "layer").mockReturnValue(
@@ -143,7 +143,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
                 installed: true,
                 current: false,
                 otherBaseDir: "/srv/fieldpane",
-                unitPath: "/home/me/.config/systemd/user/cod3.service",
+                unitPath: "/home/me/.config/systemd/user/fieldpane.service",
                 logPath: "/home/me/.fieldpane/userdata/logs/boot-service.log",
               }),
               withStopped: (operation) => operation,

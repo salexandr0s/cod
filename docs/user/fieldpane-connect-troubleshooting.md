@@ -128,7 +128,7 @@ an active link between your account and the host.
   the host. See [Approve new devices](./remote-access.md#approve-new-devices).
 - **Your account reached its tunnel limit.** Remove an environment you do not
   use from your Fieldpane account's Fieldpane Connect page, or
-  [link a paid T3 Chat account](./remote-access.md#more-machines-with-cod3-chat)
+  [link a paid T3 Chat account](./remote-access.md#more-machines-with-fieldpane-chat)
   for a higher limit. Then restart Fieldpane on the host.
 
 ## The clock is off

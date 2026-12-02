@@ -65,7 +65,7 @@ import { readUnloadedThreadCount } from "../state/olderSettledShelf";
 import { resolveProjectDefaultProviderModelSelection } from "../providerInstances";
 import { resolveNewThreadModelSelection } from "@fieldpane/shared/usageLimits";
 
-export const LAST_USED_PROJECT_STORAGE_KEY = "cod3:last-used-project:v1";
+export const LAST_USED_PROJECT_STORAGE_KEY = "fieldpane:last-used-project:v1";
 export const lastUsedProjectKeySchema = Schema.NullOr(Schema.String);
 
 export function readLastUsedProjectKey(): string | null {

@@ -9,7 +9,7 @@ export type PreviewAction =
   | "reset-zoom"
   | "find";
 
-const EVENT_NAME = "cod3:preview-action";
+const EVENT_NAME = "fieldpane:preview-action";
 
 export function dispatchPreviewAction(action: PreviewAction): void {
   if (typeof window === "undefined") return;

@@ -60,7 +60,7 @@ permissions:
 jobs:
   android:
     name: Android ${{ matrix.abi }}
-    if: github.repository == vars.COD3_RELEASE_REPOSITORY && (github.event_name != 'workflow_dispatch' || inputs.platform == 'android')
+    if: github.repository == vars.FIELDPANE_RELEASE_REPOSITORY && (github.event_name != 'workflow_dispatch' || inputs.platform == 'android')
     runs-on: blacksmith-32vcpu-ubuntu-2404
     timeout-minutes: 45
     strategy:
@@ -161,7 +161,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          task-cache-read-token: ${{ secrets.COD3_TASK_CACHE_READ_TOKEN }}
+          task-cache-read-token: ${{ secrets.FIELDPANE_TASK_CACHE_READ_TOKEN }}
           install-args: --filter=@fieldpane/mobile... --filter=@fieldpane/scripts...
 
       - name: Setup Java
@@ -176,7 +176,7 @@ jobs:
         name: Log in to the native client cache
         if: github.event_name != 'pull_request'
         env:
-          WRITE_TOKEN: ${{ secrets.COD3_NATIVE_CLIENT_WRITE_TOKEN }}
+          WRITE_TOKEN: ${{ secrets.FIELDPANE_NATIVE_CLIENT_WRITE_TOKEN }}
         run: |
           if [ -z "$WRITE_TOKEN" ]; then
             echo "::warning::FIELDPANE_NATIVE_CLIENT_WRITE_TOKEN is not set; nothing can be shared, so nothing is built."
@@ -218,7 +218,7 @@ jobs:
 
   ios:
     name: iOS simulator
-    if: github.repository == vars.COD3_RELEASE_REPOSITORY && (github.event_name != 'workflow_dispatch' || inputs.platform == 'ios')
+    if: github.repository == vars.FIELDPANE_RELEASE_REPOSITORY && (github.event_name != 'workflow_dispatch' || inputs.platform == 'ios')
     runs-on: blacksmith-12vcpu-macos-27
     timeout-minutes: 60
     concurrency:
@@ -276,7 +276,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          task-cache-read-token: ${{ secrets.COD3_TASK_CACHE_READ_TOKEN }}
+          task-cache-read-token: ${{ secrets.FIELDPANE_TASK_CACHE_READ_TOKEN }}
           install-args: --filter=@fieldpane/mobile... --filter=@fieldpane/scripts...
 
       # Only this login can write to the cache; pull requests never get it.
@@ -284,7 +284,7 @@ jobs:
         name: Log in to the native client cache
         if: github.event_name != 'pull_request'
         env:
-          WRITE_TOKEN: ${{ secrets.COD3_NATIVE_CLIENT_WRITE_TOKEN }}
+          WRITE_TOKEN: ${{ secrets.FIELDPANE_NATIVE_CLIENT_WRITE_TOKEN }}
         run: |
           if [ -z "$WRITE_TOKEN" ]; then
             echo "::warning::FIELDPANE_NATIVE_CLIENT_WRITE_TOKEN is not set; nothing can be shared, so nothing is built."

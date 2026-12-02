@@ -11,13 +11,13 @@ import { patchNativeCli } from "../src/nativeHook.js";
 
 const home = NodeOS.homedir();
 const root = NodePath.resolve(import.meta.dirname, "../../..");
-const state = NodePath.join(home, ".config/cod3-task-cache");
+const state = NodePath.join(home, ".config/fieldpane-task-cache");
 const nonInteractive = process.argv.includes("--non-interactive");
 const installed = NodePath.join(home, ".local/share/fieldpane-task-cache");
 const hookConfig = NodePath.join(home, ".config/vite-plus/run-hook.json");
-const legacySourceLine = '. "$HOME/.config/cod3-task-cache/env"';
+const legacySourceLine = '. "$HOME/.config/fieldpane-task-cache/env"';
 const sourceLine =
-  '[ ! -r "$HOME/.config/cod3-task-cache/env" ] || . "$HOME/.config/cod3-task-cache/env"';
+  '[ ! -r "$HOME/.config/fieldpane-task-cache/env" ] || . "$HOME/.config/fieldpane-task-cache/env"';
 const profiles = [".profile", ".bashrc", ".bash_profile", ".bash_login", ".zshenv", ".zshrc"];
 if (process.argv.includes("--uninstall")) {
   for (const file of profiles) {

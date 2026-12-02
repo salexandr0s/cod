@@ -178,7 +178,7 @@ describe("renderCliShim", () => {
     });
     expect(run(shim, []).stdout).toContain(`home=${root}/home`);
     expect(run(shim, [], { FIELDPANE_HOME: "/elsewhere" }).stdout).toContain("home=/elsewhere");
-    expect(run(shim, [], { COD3_HOME: "/previous" }).stdout).toContain("home=/previous");
+    expect(run(shim, [], { FIELDPANE_HOME: "/previous" }).stdout).toContain("home=/previous");
     const relative = NodeChildProcess.spawnSync("./bin/fieldpane", [], {
       cwd: root,
       encoding: "utf8",

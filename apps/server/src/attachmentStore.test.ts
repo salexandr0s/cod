@@ -198,7 +198,7 @@ describe("threadHtmlRenderAttachmentIds", () => {
         {
           toolName: "weather.get_weather",
           output: {
-            cod3McpApp: {
+            fieldpaneMcpApp: {
               attachmentId: app,
               server: "weather",
               tool: "get_weather",

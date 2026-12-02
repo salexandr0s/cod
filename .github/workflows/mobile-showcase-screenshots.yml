@@ -28,7 +28,7 @@ on:
         type: choice
         options:
           - fieldpane
-          - cod3-chat
+          - fieldpane-chat
           - grove
           - ocean
           - ember

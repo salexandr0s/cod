@@ -46,11 +46,11 @@ Every user on the machine can read the policy, so do not put credentials in it.
 
 Use one of these per machine:
 
-| OS      | Native policy                                                                                        | Policy file                                     |
-| ------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| macOS   | Configuration profile for `io.github.salexandr0s.cod3`                                               | `/Library/Application Support/Cod3/policy.json` |
-| Windows | Group Policy template, or a `Policy` JSON value (both under `HKLM\SOFTWARE\Policies\Cod3Tools\Cod3`) | `C:\Program Files\Cod3\policy.json`             |
-| Linux   |                                                                                                      | `/etc/cod3/policy.json`                         |
+| OS      | Native policy                                                                                                  | Policy file                                          |
+| ------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| macOS   | Configuration profile for `io.github.salexandr0s.fieldpane`                                                    | `/Library/Application Support/Fieldpane/policy.json` |
+| Windows | Group Policy template, or a `Policy` JSON value (both under `HKLM\SOFTWARE\Policies\FieldpaneTools\Fieldpane`) | `C:\Program Files\Fieldpane\policy.json`             |
+| Linux   |                                                                                                                | `/etc/fieldpane/policy.json`                         |
 
 fieldpane does not merge sources. If a machine has both a native policy and a policy file, fieldpane
 refuses to start until you remove one.
@@ -59,10 +59,10 @@ refuses to start until you remove one.
 administrators.
 
 **macOS configuration profile.** Add a custom settings payload for the preference domain
-`io.github.salexandr0s.cod3`. The payload's keys are the policy's top-level keys (`schemaVersion`,
+`io.github.salexandr0s.fieldpane`. The payload's keys are the policy's top-level keys (`schemaVersion`,
 `organization`, `supportUrl`, `settings`, `limits`); JSON objects become dictionaries and lists
 become arrays. To make the payload from a policy file you checked, run
-`plutil -convert xml1 -o io.github.salexandr0s.cod3.plist policy.json` and upload the result, or run
+`plutil -convert xml1 -o io.github.salexandr0s.fieldpane.plist policy.json` and upload the result, or run
 `fieldpane policy templates <directory> --policy policy.json` to write a complete
 `macos/fieldpane.mobileconfig`. Install it as
 a device profile, since Fieldpane ignores user profiles, and deploy only one profile for this domain.
@@ -87,8 +87,8 @@ PowerShell, as an administrator:
 
 ```powershell
 $json = (Get-Content -Raw -Encoding UTF8 policy.json) -replace '\r?\n\s*', ''
-New-Item -Path HKLM:\SOFTWARE\Policies\Cod3Tools\Cod3 -Force | Out-Null
-Set-ItemProperty -Path HKLM:\SOFTWARE\Policies\Cod3Tools\Cod3 -Name Policy -Value $json -Type String
+New-Item -Path HKLM:\SOFTWARE\Policies\FieldpaneTools\Fieldpane -Force | Out-Null
+Set-ItemProperty -Path HKLM:\SOFTWARE\Policies\FieldpaneTools\Fieldpane -Name Policy -Value $json -Type String
 ```
 
 ## Check what the server loaded
@@ -298,7 +298,7 @@ own configuration, such as `~/.claude`, and which a user can also run outside Fi
 those CLIs, use their own managed configuration, such as Claude Code's managed settings.
 
 On a managed Windows machine, the desktop app does not run a WSL environment. A Fieldpane server a
-user starts inside WSL reads `/etc/cod3/policy.json` in that distro, not the Windows policy.
+user starts inside WSL reads `/etc/fieldpane/policy.json` in that distro, not the Windows policy.
 Deploy the policy file there too if your users run Fieldpane in WSL.
 
 Without `remote`, Fieldpane does not expose the server, but a user can still forward its local port

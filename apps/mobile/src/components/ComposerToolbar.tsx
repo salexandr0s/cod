@@ -1,8 +1,8 @@
+import { IconPressable } from "./ui/IconPressable";
 import type { ComponentProps, ReactNode } from "react";
 import { useCallback, useRef, useState } from "react";
 import {
   Platform,
-  Pressable,
   ScrollView,
   View,
   type LayoutChangeEvent,
@@ -59,7 +59,7 @@ export function ComposerInlineControl(props: {
         overflow: animatesLabel ? "hidden" : undefined,
       }}
     >
-      <Pressable
+      <IconPressable
         accessibilityLabel={props.accessibilityLabel ?? props.label}
         accessibilityHint={props.accessibilityHint}
         accessibilityRole={props.static ? undefined : "button"}
@@ -70,28 +70,30 @@ export function ComposerInlineControl(props: {
         disabled={props.disabled || props.static}
         onPress={props.onPress}
         style={{ opacity: props.disabled ? 0.45 : 1 }}
+        icon={
+          props.renderIcon ? (
+            <View
+              className="size-4 shrink-0 items-center justify-center"
+              style={{ width: iconSize, height: iconSize }}
+            >
+              {props.renderIcon(iconSize)}
+            </View>
+          ) : props.icon ? (
+            <SymbolView
+              name={props.icon}
+              size={iconSize}
+              tintColorClassName={
+                props.tone === "warning"
+                  ? "accent-warning-foreground"
+                  : props.emphasized || props.selected
+                    ? "accent-icon"
+                    : "accent-icon-muted"
+              }
+              type="monochrome"
+            />
+          ) : null
+        }
       >
-        {props.renderIcon ? (
-          <View
-            className="size-4 shrink-0 items-center justify-center"
-            style={{ width: iconSize, height: iconSize }}
-          >
-            {props.renderIcon(iconSize)}
-          </View>
-        ) : props.icon ? (
-          <SymbolView
-            name={props.icon}
-            size={iconSize}
-            tintColorClassName={
-              props.tone === "warning"
-                ? "accent-warning-foreground"
-                : props.emphasized || props.selected
-                  ? "accent-icon"
-                  : "accent-icon-muted"
-            }
-            type="monochrome"
-          />
-        ) : null}
         {props.iconOnly ? null : (
           <Animated.View
             className="shrink"
@@ -133,7 +135,7 @@ export function ComposerInlineControl(props: {
             type="monochrome"
           />
         )}
-      </Pressable>
+      </IconPressable>
     </Animated.View>
   );
 }
@@ -300,7 +302,7 @@ export function ComposerActionButton(props: {
   const circleSize = Math.round((props.size === "large" ? 44 : 30) * scale);
   const fadeIcon = props.disabled === true && props.variant !== "danger";
   return (
-    <Pressable
+    <IconPressable
       accessibilityLabel={props.accessibilityLabel}
       accessibilityRole="button"
       accessibilityState={{ disabled: props.disabled }}
@@ -310,40 +312,41 @@ export function ComposerActionButton(props: {
       onPress={props.onPress}
       onLongPress={props.onLongPress}
       onTouchStart={props.onTouchStart}
-    >
-      <View
-        style={{ width: circleSize, height: circleSize }}
-        className={cn(
-          "items-center justify-center rounded-full",
-          props.variant === "danger"
-            ? "bg-danger"
-            : props.disabled
-              ? "bg-foreground/12"
-              : "bg-primary",
-        )}
-      >
-        {/* Fade the icon as one layer: a translucent tint, or opacity on a Tabler icon (which
-            copies it onto every path), stacks where the SVG strokes overlap. */}
+      icon={
         <View
-          className={fadeIcon ? "opacity-38" : undefined}
-          needsOffscreenAlphaCompositing={fadeIcon}
+          style={{ width: circleSize, height: circleSize }}
+          className={cn(
+            "items-center justify-center rounded-full",
+            props.variant === "danger"
+              ? "bg-danger"
+              : props.disabled
+                ? "bg-foreground/12"
+                : "bg-primary",
+          )}
         >
-          <SymbolView
-            name={props.icon}
-            size={props.size === "large" ? Math.round(20 * scale) : smallIconSize}
-            weight="semibold"
-            tintColorClassName={
-              props.variant === "danger"
-                ? "accent-danger-foreground"
-                : props.disabled
-                  ? "accent-foreground"
-                  : "accent-primary-foreground"
-            }
-            type="monochrome"
-          />
+          {/* Fade the icon as one layer: a translucent tint, or opacity on a Tabler icon (which
+            copies it onto every path), stacks where the SVG strokes overlap. */}
+          <View
+            className={fadeIcon ? "opacity-38" : undefined}
+            needsOffscreenAlphaCompositing={fadeIcon}
+          >
+            <SymbolView
+              name={props.icon}
+              size={props.size === "large" ? Math.round(20 * scale) : smallIconSize}
+              weight="semibold"
+              tintColorClassName={
+                props.variant === "danger"
+                  ? "accent-danger-foreground"
+                  : props.disabled
+                    ? "accent-foreground"
+                    : "accent-primary-foreground"
+              }
+              type="monochrome"
+            />
+          </View>
         </View>
-      </View>
-    </Pressable>
+      }
+    />
   );
 }
 
@@ -375,7 +378,7 @@ export function ComposerToolbarButton(props: {
         : "accent-icon";
 
   return (
-    <Pressable
+    <IconPressable
       accessibilityLabel={props.accessibilityLabel ?? props.label}
       accessibilityRole="button"
       accessibilityState={props.active === undefined ? undefined : { selected: props.active }}
@@ -416,17 +419,19 @@ export function ComposerToolbarButton(props: {
         },
         props.style,
       ]}
+      icon={
+        props.iconNode ? (
+          <View className="h-4 w-4 items-center justify-center">{props.iconNode}</View>
+        ) : props.icon ? (
+          <SymbolView
+            name={props.icon}
+            size={16}
+            tintColorClassName={iconTintClassName}
+            type="monochrome"
+          />
+        ) : null
+      }
     >
-      {props.iconNode ? (
-        <View className="h-4 w-4 items-center justify-center">{props.iconNode}</View>
-      ) : props.icon ? (
-        <SymbolView
-          name={props.icon}
-          size={16}
-          tintColorClassName={iconTintClassName}
-          type="monochrome"
-        />
-      ) : null}
       {props.label ? (
         <Text
           className={cn(
@@ -454,6 +459,6 @@ export function ComposerToolbarButton(props: {
           type="monochrome"
         />
       )}
-    </Pressable>
+    </IconPressable>
   );
 }

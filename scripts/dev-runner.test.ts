@@ -125,7 +125,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           mode: "dev",
           baseEnv: {
             FIELDPANE_SERVICE_LAUNCHER_CONTEXT: '{"childVersion":"9.9.9"}',
-            FIELDPANE_BOOT_SERVICE_UNIT: "cod3.service",
+            FIELDPANE_BOOT_SERVICE_UNIT: "fieldpane.service",
           },
           serverOffset: 0,
           webOffset: 0,

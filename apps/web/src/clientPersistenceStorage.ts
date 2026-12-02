@@ -2,7 +2,7 @@ import { ClientSettingsSchema, type ClientSettings } from "@fieldpane/contracts"
 
 import { getLocalStorageItem, setLocalStorageItem } from "./hooks/useLocalStorage";
 
-const CLIENT_SETTINGS_STORAGE_KEY = "cod3:client-settings:v1";
+const CLIENT_SETTINGS_STORAGE_KEY = "fieldpane:client-settings:v1";
 
 function hasWindow(): boolean {
   return typeof window !== "undefined";

@@ -590,7 +590,7 @@ export const AuthOtherClientSessionsRevokeResult = Schema.Struct({
 export type AuthOtherClientSessionsRevokeResult = typeof AuthOtherClientSessionsRevokeResult.Type;
 
 class EnvironmentMetadataHttpApi extends HttpApiGroup.make("metadata").add(
-  HttpApiEndpoint.get("descriptor", "/.well-known/cod3/environment", {
+  HttpApiEndpoint.get("descriptor", "/.well-known/fieldpane/environment", {
     success: ExecutionEnvironmentDescriptor,
   }),
 ) {}

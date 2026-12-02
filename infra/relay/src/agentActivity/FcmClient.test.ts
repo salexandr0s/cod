@@ -48,7 +48,7 @@ const config = {
 } satisfies RelayConfiguration.RelayConfiguration["Service"];
 const input = {
   token: "device-token",
-  packageName: "io.github.salexandr0s.cod3.dev",
+  packageName: "io.github.salexandr0s.fieldpane.dev",
   data: { fieldpane_kind: "agent_activity", active: "true" },
   alert: false,
 };

@@ -80,4 +80,4 @@ jobs:
           AXIOM_TOKEN: ${{ secrets.AXIOM_TOKEN }}
           CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
           # Unset by default, so previews keep the T3 Chat link off.
-          FIELDPANECHAT_LINK_SECRET: ${{ secrets.COD3CHAT_LINK_SECRET }}
+          FIELDPANECHAT_LINK_SECRET: ${{ secrets.FIELDPANECHAT_LINK_SECRET }}

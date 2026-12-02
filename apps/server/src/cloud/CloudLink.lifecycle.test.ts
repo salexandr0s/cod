@@ -318,7 +318,7 @@ describe("releaseManagedTunnelOnShutdown", () => {
           publicKey: environmentKeys.publicKey,
           token: proof,
           typ: RELAY_LINK_PROOF_TYP,
-          issuer: "cod3-env:env_123",
+          issuer: "fieldpane-env:env_123",
           audience: relayIssuer,
         });
 

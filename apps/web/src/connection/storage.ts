@@ -45,7 +45,7 @@ import * as Stream from "effect/Stream";
 import { m } from "../i18n/messages";
 import { projectFaviconCache } from "../assets/projectFaviconCache";
 
-const DATABASE_NAME = "cod3:connection-runtime";
+const DATABASE_NAME = "fieldpane:connection-runtime";
 const DATABASE_VERSION = 5;
 const CATALOG_STORE_NAME = "catalog";
 const SHELL_STORE_NAME = "shell";
@@ -622,8 +622,8 @@ export const makeCatalogStore = Effect.fn("web.connectionStorage.makeCatalogStor
 
 // The stored names predate the rename and stay, so a tab still on an older version and an
 // updated one read and revoke the same grants.
-const PULL_REQUEST_ROUTING_KEY_PREFIX = "cod3:github-routing:";
-const PULL_REQUEST_ROUTING_CHANGED = "cod3:github-routing-changed";
+const PULL_REQUEST_ROUTING_KEY_PREFIX = "fieldpane:github-routing:";
+const PULL_REQUEST_ROUTING_CHANGED = "fieldpane:github-routing-changed";
 const isStoredPullRequestRoutingPermission = Schema.is(StoredPullRequestRoutingPermission);
 const encodeStoredPullRequestRoutingPermission = Schema.encodeSync(
   Schema.fromJsonString(StoredPullRequestRoutingPermission),

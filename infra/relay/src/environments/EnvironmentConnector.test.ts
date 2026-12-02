@@ -65,7 +65,7 @@ const settings = RelayConfiguration.RelayConfiguration.of({
     teamId: "team-id",
     keyId: "key-id",
     privateKey: Redacted.make("private-key"),
-    bundleId: "io.github.salexandr0s.cod3.dev",
+    bundleId: "io.github.salexandr0s.fieldpane.dev",
   },
   apnsDeliveryJobSigningSecret: Redacted.make("job-secret"),
   clerkSecretKey: Redacted.make("clerk-secret"),
@@ -97,7 +97,7 @@ function signMintResponse(
 ): RelayEnvironmentMintResponse {
   const requestProof = decodeRequestProof<RelayCloudMintCredentialProofPayload>(request.proof);
   const payload = {
-    iss: `cod3-env:${requestProof.environmentId}`,
+    iss: `fieldpane-env:${requestProof.environmentId}`,
     aud: "https://relay.example.test",
     sub: requestProof.environmentId,
     jti: "mint-response-jti",
@@ -124,7 +124,7 @@ function signHealthResponse(
 ): RelayEnvironmentHealthResponse {
   const requestProof = decodeRequestProof<RelayCloudEnvironmentHealthProofPayload>(request.proof);
   const payload = {
-    iss: `cod3-env:${requestProof.environmentId}`,
+    iss: `fieldpane-env:${requestProof.environmentId}`,
     aud: "https://relay.example.test",
     sub: requestProof.environmentId,
     jti: "health-response-jti",
@@ -260,7 +260,7 @@ describe("EnvironmentConnector", () => {
       expect(seenUrls).toEqual(["https://env.example.test/api/fieldpane-connect/health"]);
       expect(seenProofs[0]).toMatchObject({
         iss: "https://relay.example.test",
-        aud: "cod3-env:env-connector-test",
+        aud: "fieldpane-env:env-connector-test",
         sub: "user_123",
         environmentId: "env-connector-test",
         scope: ["environment:status"],
@@ -627,7 +627,7 @@ describe("EnvironmentConnector", () => {
       expect(seenUrls).toEqual(["https://env.example.test/api/fieldpane-connect/mint-credential"]);
       expect(seenProofs[0]).toMatchObject({
         iss: "https://relay.example.test",
-        aud: "cod3-env:env-connector-test",
+        aud: "fieldpane-env:env-connector-test",
         sub: "user_123",
         environmentId: "env-connector-test",
         clientProofKeyThumbprint: "client-proof-key-thumbprint",

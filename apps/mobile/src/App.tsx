@@ -140,9 +140,6 @@ function getAppStateFromPath(path: string, options: Parameters<typeof getStateFr
 const appLinking = {
   prefixes: [
     Linking.createURL("/"),
-    "cod3://",
-    "cod3-dev://",
-    "cod3-preview://",
     "fieldpane://",
     "fieldpane-dev://",
     "fieldpane-preview://",

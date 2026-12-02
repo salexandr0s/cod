@@ -84,7 +84,7 @@ try {
     await NodeFSP.writeFile(NodePath.join(cwd, "input.txt"), "version-a");
   }
   console.log("First checkout:\n" + (await run("a")));
-  const readerFile = NodePath.join(NodeOS.homedir(), ".config/cod3-task-cache/ci-reader.json");
+  const readerFile = NodePath.join(NodeOS.homedir(), ".config/fieldpane-task-cache/ci-reader.json");
   let reader;
   try {
     reader = JSON.parse(await NodeFSP.readFile(readerFile, "utf8"));
@@ -92,16 +92,18 @@ try {
     if (!(error instanceof Error) || !("code" in error) || error.code !== "ENOENT") throw error;
     const credentials = JSON.parse(
       await NodeFSP.readFile(
-        NodePath.join(NodeOS.homedir(), ".config/cod3-task-cache/credentials.json"),
+        NodePath.join(NodeOS.homedir(), ".config/fieldpane-task-cache/credentials.json"),
         "utf8",
       ),
     );
     reader = credentials[endpoint];
   }
   const otherHome = NodePath.join(root, "other-developer");
-  await NodeFSP.mkdir(NodePath.join(otherHome, ".config/cod3-task-cache"), { recursive: true });
+  await NodeFSP.mkdir(NodePath.join(otherHome, ".config/fieldpane-task-cache"), {
+    recursive: true,
+  });
   await NodeFSP.writeFile(
-    NodePath.join(otherHome, ".config/cod3-task-cache/credentials.json"),
+    NodePath.join(otherHome, ".config/fieldpane-task-cache/credentials.json"),
     JSON.stringify({
       [endpoint]: reader,
     }),

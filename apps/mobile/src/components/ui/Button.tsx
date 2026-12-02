@@ -1,5 +1,5 @@
+import { IconPressable } from "./IconPressable";
 import { SymbolView, type AppSymbolName } from "./AppSymbol";
-import { Pressable } from "react-native";
 import { AppActivityIndicator } from "./AppActivityIndicator";
 import { AppText } from "./AppText";
 import { cn } from "../../lib/cn";
@@ -29,7 +29,7 @@ export function Button(props: ButtonProps) {
   const [containerClassName, labelClassName] = TONE_CLASS_NAMES[props.tone ?? "secondary"];
   const disabled = Boolean(props.disabled || props.loading);
   return (
-    <Pressable
+    <IconPressable
       accessibilityRole="button"
       accessibilityLabel={props.accessibilityLabel ?? props.label}
       accessibilityHint={props.accessibilityHint}
@@ -42,18 +42,19 @@ export function Button(props: ButtonProps) {
         props.fullWidth ? "w-full" : "self-start",
         disabled ? "bg-subtle-strong" : containerClassName,
       )}
+      icon={
+        !props.loading && props.icon ? (
+          <SymbolView
+            name={props.icon}
+            size={18}
+            tintColorClassName={
+              disabled ? "accent-foreground-muted" : labelClassName.replace("text-", "accent-")
+            }
+          />
+        ) : null
+      }
     >
-      {props.loading ? (
-        <AppActivityIndicator colorClassName="accent-foreground-muted" />
-      ) : props.icon ? (
-        <SymbolView
-          name={props.icon}
-          size={18}
-          tintColorClassName={
-            disabled ? "accent-foreground-muted" : labelClassName.replace("text-", "accent-")
-          }
-        />
-      ) : null}
+      {props.loading ? <AppActivityIndicator colorClassName="accent-foreground-muted" /> : null}
       <AppText
         className={cn(
           "min-w-0 shrink text-center font-fieldpane-medium",
@@ -62,6 +63,6 @@ export function Button(props: ButtonProps) {
       >
         {props.label}
       </AppText>
-    </Pressable>
+    </IconPressable>
   );
 }

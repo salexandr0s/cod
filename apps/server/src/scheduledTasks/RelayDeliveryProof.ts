@@ -41,8 +41,8 @@ const make = Effect.gen(function* () {
   const verify: RelayDeliveryProof["Service"]["verify"] = Effect.fn("webhook.verifyRelayDelivery")(
     function* (input) {
       const proof = input.headers[RELAY_HOOK_DELIVERY_HEADER];
-      const deliveryId = input.headers["x-cod3-relay-delivery-id"];
-      const receivedAt = input.headers["x-cod3-relay-received-at"];
+      const deliveryId = input.headers["x-fieldpane-relay-delivery-id"];
+      const receivedAt = input.headers["x-fieldpane-relay-received-at"];
       if (proof === undefined || deliveryId === undefined || receivedAt === undefined) {
         return Option.none();
       }
@@ -59,7 +59,7 @@ const make = Effect.gen(function* () {
         token: proof,
         typ: RELAY_HOOK_DELIVERY_TYP,
         issuer: normalizeRelayIssuer(relayIssuer.value),
-        audience: `cod3-env:${environmentId}`,
+        audience: `fieldpane-env:${environmentId}`,
         maxTokenAge: MAX_PROOF_AGE,
       }).pipe(Effect.provideService(Signature.Signature, signature), Effect.option);
       // The proof must name exactly this delivery, so it cannot be lifted onto another one.

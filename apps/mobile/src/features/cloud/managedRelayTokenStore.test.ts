@@ -21,7 +21,7 @@ import { managedRelayAccessTokenStore } from "./managedRelayTokenStore";
 it.effect("falls back to an empty cache when persisted data is invalid", () =>
   Effect.gen(function* () {
     secureStore.clear();
-    secureStore.set("cod3.cloud.relay-access-tokens", "not-json");
+    secureStore.set("fieldpane.cloud.relay-access-tokens", "not-json");
 
     expect(yield* managedRelayAccessTokenStore.load).toEqual([]);
   }),

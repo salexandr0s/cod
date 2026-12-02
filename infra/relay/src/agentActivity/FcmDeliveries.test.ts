@@ -51,7 +51,7 @@ const target: LiveActivities.TargetRow = {
   platform: "android",
   ios_major_version: null,
   app_version: null,
-  bundle_id: "io.github.salexandr0s.cod3.dev",
+  bundle_id: "io.github.salexandr0s.fieldpane.dev",
   aps_environment: null,
   push_token: "fcm-token",
   push_to_start_token: null,

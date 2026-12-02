@@ -31,7 +31,7 @@ const relayRecentSpansQuery = (dataset: string) =>
 export const RelayObservability = Effect.gen(function* () {
   const { stage } = yield* Alchemy.Stack;
   const traces = yield* Axiom.Dataset("RelayTracesDataset", {
-    name: relayResourceNameForStage("cod3-relay-traces", stage),
+    name: relayResourceNameForStage("fieldpane-relay-traces", stage),
     kind: "otel:traces:v1",
     description: "fieldpane relay Worker HTTP request spans.",
     retentionDays: 30,
@@ -39,7 +39,7 @@ export const RelayObservability = Effect.gen(function* () {
   });
 
   const workerIngestToken = yield* Axiom.ApiToken("RelayWorkerAxiomIngestToken", {
-    name: relayResourceNameForStage("cod3-relay-otel-ingest", stage),
+    name: relayResourceNameForStage("fieldpane-relay-otel-ingest", stage),
     description: "Owned by Alchemy. Scoped OTLP ingest token for relay HTTP spans.",
     datasetCapabilities: Output.map(traces.name, (dataset) => ({
       [dataset]: { ingest: ["create" as const] },
@@ -47,7 +47,7 @@ export const RelayObservability = Effect.gen(function* () {
   });
 
   const mobileIngestToken = yield* Axiom.ApiToken("RelayMobileAxiomIngestToken", {
-    name: relayResourceNameForStage("cod3-mobile-otel-ingest", stage),
+    name: relayResourceNameForStage("fieldpane-mobile-otel-ingest", stage),
     description: "Owned by Alchemy. Scoped OTLP ingest token for Fieldpane mobile spans.",
     datasetCapabilities: Output.map(traces.name, (dataset) => ({
       [dataset]: { ingest: ["create" as const] },
@@ -55,7 +55,7 @@ export const RelayObservability = Effect.gen(function* () {
   });
 
   const clientIngestToken = yield* Axiom.ApiToken("RelayClientAxiomIngestToken", {
-    name: relayResourceNameForStage("cod3-relay-client-otel-ingest", stage),
+    name: relayResourceNameForStage("fieldpane-relay-client-otel-ingest", stage),
     description: "Owned by Alchemy. Scoped OTLP ingest token for first-party relay client spans.",
     datasetCapabilities: Output.map(traces.name, (dataset) => ({
       [dataset]: { ingest: ["create" as const] },
@@ -64,21 +64,21 @@ export const RelayObservability = Effect.gen(function* () {
 
   // expo-observe data, forwarded by src/mobileTelemetry. Mobile spans share the traces dataset.
   const mobileLogs = yield* Axiom.Dataset("MobileLogsDataset", {
-    name: relayResourceNameForStage("cod3-mobile-logs", stage),
+    name: relayResourceNameForStage("fieldpane-mobile-logs", stage),
     kind: "otel:logs:v1",
     description: "fieldpane mobile app errors, crashes, and log events from expo-observe.",
     retentionDays: 30,
     useRetentionPeriod: true,
   });
   const mobileMetrics = yield* Axiom.Dataset("MobileMetricsDataset", {
-    name: relayResourceNameForStage("cod3-mobile-metrics", stage),
+    name: relayResourceNameForStage("fieldpane-mobile-metrics", stage),
     kind: "otel:metrics:v1",
     description: "fieldpane mobile app startup and update metrics from expo-observe.",
     retentionDays: 30,
     useRetentionPeriod: true,
   });
   const mobileTelemetryIngestToken = yield* Axiom.ApiToken("MobileTelemetryAxiomIngestToken", {
-    name: relayResourceNameForStage("cod3-mobile-telemetry-ingest", stage),
+    name: relayResourceNameForStage("fieldpane-mobile-telemetry-ingest", stage),
     description: "Owned by Alchemy. Scoped ingest token the relay forwards mobile telemetry with.",
     datasetCapabilities: Output.map(
       Output.all(traces.name, mobileLogs.name, mobileMetrics.name),
@@ -94,7 +94,7 @@ export const RelayObservability = Effect.gen(function* () {
   });
 
   yield* Axiom.View("RelayRecentSpansView", {
-    name: relayResourceNameForStage("cod3-relay-recent-spans", stage),
+    name: relayResourceNameForStage("fieldpane-relay-recent-spans", stage),
     description: "Recent relay HTTP request spans.",
     datasets: [traces.name],
     aplQuery: Output.map(traces.name, relayRecentSpansQuery),
@@ -116,7 +116,7 @@ export const RelayObservability = Effect.gen(function* () {
 });
 
 const mobileSourceMapsBucketName = (stage: string) =>
-  relayResourceNameForStage("cod3-mobile-sourcemaps", stage);
+  relayResourceNameForStage("fieldpane-mobile-sourcemaps", stage);
 
 /**
  * Write-only S3 credentials for the source maps bucket: the `MOBILE_SOURCEMAPS_R2` secret.
@@ -127,7 +127,7 @@ export const MobileSourceMapsUploadCredentials = Effect.gen(function* () {
   const { accountId } = yield* yield* Cloudflare.CloudflareEnvironment;
   const bucketName = mobileSourceMapsBucketName(stage);
   const token = yield* Cloudflare.ApiToken.AccountApiToken("MobileSourceMapsUploadToken", {
-    name: relayResourceNameForStage("cod3-mobile-sourcemaps-upload", stage),
+    name: relayResourceNameForStage("fieldpane-mobile-sourcemaps-upload", stage),
     policies: [
       {
         effect: "allow",

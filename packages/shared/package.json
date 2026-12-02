@@ -411,10 +411,6 @@
       "types": "./src/installHome.ts",
       "import": "./src/installHome.ts"
     },
-    "./brandEnvironment": {
-      "types": "./src/brandEnvironment.ts",
-      "import": "./src/brandEnvironment.ts"
-    },
     "./devHome": {
       "types": "./src/devHome.ts",
       "import": "./src/devHome.ts"

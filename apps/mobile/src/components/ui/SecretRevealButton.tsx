@@ -1,5 +1,5 @@
+import { IconPressable } from "./IconPressable";
 import { useGT } from "gt-react-native";
-import { Pressable } from "react-native";
 
 import { SymbolView } from "./AppSymbol";
 
@@ -10,18 +10,19 @@ export function SecretRevealButton(props: {
 }) {
   const gt = useGT();
   return (
-    <Pressable
+    <IconPressable
       onPress={props.onPress}
       hitSlop={6}
       accessibilityRole="button"
       accessibilityLabel={props.revealed ? gt("Hide secret") : gt("Show secret")}
       className="size-10 items-center justify-center"
-    >
-      <SymbolView
-        name={props.revealed ? "eye.slash" : "eye"}
-        size={18}
-        tintColorClassName="accent-icon-muted"
-      />
-    </Pressable>
+      icon={
+        <SymbolView
+          name={props.revealed ? "eye.slash" : "eye"}
+          size={18}
+          tintColorClassName="accent-icon-muted"
+        />
+      }
+    />
   );
 }

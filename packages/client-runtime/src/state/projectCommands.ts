@@ -1,4 +1,3 @@
-import { FIELDPANE_PROJECT_FILE_NAME, LEGACY_PROJECT_FILE_NAME } from "@fieldpane/contracts";
 import { msg } from "gt-i18n";
 import { type MarkedText, markedTextEnglish } from "../errors/translatable.ts";
 import {
@@ -117,19 +116,7 @@ export function createProjectEnvironmentAtoms<R, E>(
       }),
     execute: (input) =>
       fileMetadata.seedAfterRead(
-        request(WS_METHODS.projectsReadFile, input).pipe(
-          Effect.filterOrElse(
-            (result) =>
-              result.exists !== false ||
-              !input.allowMissing ||
-              input.relativePath !== FIELDPANE_PROJECT_FILE_NAME,
-            (result) =>
-              request(WS_METHODS.projectsReadFile, {
-                ...input,
-                relativePath: LEGACY_PROJECT_FILE_NAME,
-              }).pipe(Effect.map((previous) => (previous.exists === false ? result : previous))),
-          ),
-        ),
+        request(WS_METHODS.projectsReadFile, input),
         (result, isCurrent) =>
           result.exists === false
             ? Effect.void

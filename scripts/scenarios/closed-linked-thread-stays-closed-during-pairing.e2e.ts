@@ -69,7 +69,7 @@ test(
           if (location.pathname !== `/${via}/${parentId}`) return;
           const id = `linked-thread:${encodeURIComponent(via)}:${encodeURIComponent(linked)}:${encodeURIComponent(childId)}`;
           localStorage.setItem(
-            "cod3:right-panel-state:v2",
+            "fieldpane:right-panel-state:v2",
             JSON.stringify({
               version: 16,
               state: {

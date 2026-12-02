@@ -18,7 +18,7 @@ const MANIFEST = `<manifest xmlns:android="http://schemas.android.com/apk/res/an
 </manifest>`;
 
 // Trimmed from the MainActivity.kt that `expo prebuild` generates for this app.
-const MAIN_ACTIVITY = `package io.github.salexandr0s.cod3
+const MAIN_ACTIVITY = `package io.github.salexandr0s.fieldpane
 
 import android.os.Build
 import android.os.Bundle

@@ -1,6 +1,6 @@
 import type { DesktopBridge } from "@fieldpane/contracts";
 
-const SNAP_SHOT_FOCUS_EVENT = "cod3:focus-composer";
+const SNAP_SHOT_FOCUS_EVENT = "fieldpane:focus-composer";
 
 export function dispatchSnapShotComposerFocus(): void {
   if (typeof window === "undefined") return;

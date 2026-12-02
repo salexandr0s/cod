@@ -187,7 +187,7 @@ export async function startEnvironment(
     processes.push(spawn(runner("dev:web", ["--", "--host", "127.0.0.1"]), baseEnv, log));
     for (let i = 0; ; i++) {
       try {
-        if ((await fetch(`${webOrigin}/.well-known/cod3/environment`)).ok) break;
+        if ((await fetch(`${webOrigin}/.well-known/fieldpane/environment`)).ok) break;
       } catch {}
       if (i > 300) throw new Error(`web client for ${home} never answered; see ${log}`);
       await new Promise((r) => setTimeout(r, 500));
@@ -195,7 +195,7 @@ export async function startEnvironment(
   }
   const reachableHost = host === "0.0.0.0" || host === "::" ? "127.0.0.1" : host;
   const origin = `http://${reachableHost.includes(":") ? `[${reachableHost}]` : reachableHost}:${serverPort}`;
-  const descriptor = await (await fetch(`${origin}/.well-known/cod3/environment`)).json();
+  const descriptor = await (await fetch(`${origin}/.well-known/fieldpane/environment`)).json();
   return {
     home,
     origin,
@@ -290,9 +290,9 @@ export async function openBrowser({ width = 1440, height = 720, args = [] } = {}
   const context = await browser.newContext({ viewport: { width, height }, colorScheme: "dark" });
   await context.addInitScript(() => {
     // "none" is what a release build shows: no dev or nightly artwork.
-    if (!localStorage.getItem("cod3:client-settings:v1")) {
+    if (!localStorage.getItem("fieldpane:client-settings:v1")) {
       localStorage.setItem(
-        "cod3:client-settings:v1",
+        "fieldpane:client-settings:v1",
         JSON.stringify({ environmentIdentificationMode: "none" }),
       );
     }

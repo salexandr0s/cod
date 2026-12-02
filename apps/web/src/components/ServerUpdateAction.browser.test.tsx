@@ -70,7 +70,7 @@ const legacyAuth = {
   policy: "remote-reachable",
   bootstrapMethods: ["one-time-token"],
   sessionMethods: ["bearer-access-token"],
-  sessionCookieName: "cod3_session",
+  sessionCookieName: "fieldpane_session",
 } as const;
 
 const currentSession = {

@@ -36,13 +36,13 @@ export class ManagedPolicyFileError extends Schema.TaggedError<ManagedPolicyFile
 export function managedPolicyPath(platform: NodeJS.Platform): string {
   switch (platform) {
     case "darwin":
-      return "/Library/Application Support/Cod3/policy.json";
+      return "/Library/Application Support/Fieldpane/policy.json";
     case "win32":
       // Not ProgramData, where a user can create the folder first and own it; and not
       // %ProgramFiles%, which a user can point somewhere they write.
-      return "C:\\Program Files\\Cod3\\policy.json";
+      return "C:\\Program Files\\Fieldpane\\policy.json";
     default:
-      return "/etc/cod3/policy.json";
+      return "/etc/fieldpane/policy.json";
   }
 }
 
@@ -96,8 +96,8 @@ export const readManagedPolicyFile = Effect.fn("readManagedPolicyFile")(function
 
 /** Where a configuration profile's managed preferences land on macOS. */
 export const MACOS_MANAGED_PREFERENCES_PATH =
-  "/Library/Managed Preferences/io.github.salexandr0s.cod3.plist";
-const WINDOWS_POLICY_SUBKEY = "SOFTWARE\\Policies\\Cod3Tools\\Cod3";
+  "/Library/Managed Preferences/io.github.salexandr0s.fieldpane.plist";
+const WINDOWS_POLICY_SUBKEY = "SOFTWARE\\Policies\\FieldpaneTools\\Fieldpane";
 /**
  * The registry key Group Policy and Intune write to on Windows. It holds either the Group Policy
  * template's values, one per control, or a `Policy` string with the whole policy as JSON.

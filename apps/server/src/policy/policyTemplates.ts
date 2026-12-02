@@ -343,7 +343,7 @@ const nullPath = (
   return undefined;
 };
 
-/** A device configuration profile that installs `document` for `io.github.salexandr0s.cod3`. */
+/** A device configuration profile that installs `document` for `io.github.salexandr0s.fieldpane`. */
 export function macosProfile(
   document: ManagedPolicyDocument,
   uuids: { readonly profile: string; readonly payload: string },
@@ -364,8 +364,8 @@ export function macosProfile(
     PayloadContent: [
       {
         PayloadDisplayName: "fieldpane policy",
-        PayloadIdentifier: `io.github.salexandr0s.cod3.policy.${uuids.payload}`,
-        PayloadType: "io.github.salexandr0s.cod3",
+        PayloadIdentifier: `io.github.salexandr0s.fieldpane.policy.${uuids.payload}`,
+        PayloadType: "io.github.salexandr0s.fieldpane",
         PayloadUUID: uuids.payload,
         PayloadVersion: 1,
         ...document,
@@ -373,7 +373,7 @@ export function macosProfile(
     ],
     PayloadDescription: "Configures fieldpane for every user on this Mac.",
     PayloadDisplayName: `fieldpane policy for ${document.organization}`,
-    PayloadIdentifier: `io.github.salexandr0s.cod3.policy`,
+    PayloadIdentifier: `io.github.salexandr0s.fieldpane.policy`,
     PayloadOrganization: document.organization,
     PayloadScope: "System",
     PayloadType: "Configuration",

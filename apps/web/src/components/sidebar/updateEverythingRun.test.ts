@@ -20,7 +20,7 @@ function relaunchWhileRestarting(environmentId: EnvironmentId) {
   vi.useFakeTimers({ now });
   const store = new Map([
     [
-      "cod3:update-everything-result:v1",
+      "fieldpane:update-everything-result:v1",
       JSON.stringify({
         savedAt: now,
         localVersion: null,

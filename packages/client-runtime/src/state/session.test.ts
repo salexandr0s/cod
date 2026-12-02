@@ -41,7 +41,7 @@ const SESSION = {
     policy: "remote-reachable",
     bootstrapMethods: [],
     sessionMethods: [],
-    sessionCookieName: "cod3_session",
+    sessionCookieName: "fieldpane_session",
   },
   scopes: ["orchestration:read"],
 } satisfies AuthSessionState;

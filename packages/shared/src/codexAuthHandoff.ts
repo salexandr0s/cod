@@ -75,9 +75,7 @@ export function readCodexAuthHandoff(value: string, development: boolean) {
     const url = new URL(value);
     if (
       value.length > 32_768 ||
-      !(development ? ["fieldpane-dev:", "cod3-dev:"] : ["fieldpane:", "cod3:"]).includes(
-        url.protocol,
-      ) ||
+      url.protocol !== (development ? "fieldpane-dev:" : "fieldpane:") ||
       url.host !== "auth" ||
       url.pathname !== "/codex" ||
       url.username ||

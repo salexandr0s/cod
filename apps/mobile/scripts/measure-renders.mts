@@ -85,7 +85,7 @@ const connectInspector = Effect.fn("measure.connectInspector")(function* (metro:
   const targets = yield* http
     .get(`${metro}/json/list`)
     .pipe(Effect.flatMap(HttpClientResponse.schemaBodyJson(InspectorTargets)));
-  const target = targets.find((entry) => entry.appId.startsWith("io.github.salexandr0s.cod3"));
+  const target = targets.find((entry) => entry.appId.startsWith("io.github.salexandr0s.fieldpane"));
   if (!target)
     return yield* new MeasureError({
       message: `No fieldpane app is attached to Metro at ${metro}.`,
@@ -132,7 +132,7 @@ const connectServer = Effect.fn("measure.connectServer")(function* (options: Opt
     HttpClient.filterStatusOk,
   );
   const descriptor = yield* http
-    .get(`${options.server}/.well-known/cod3/environment`)
+    .get(`${options.server}/.well-known/fieldpane/environment`)
     .pipe(Effect.flatMap(HttpClientResponse.schemaBodyJson(ExecutionEnvironmentDescriptor)));
   const shell = yield* http
     .get(`${options.server}/api/orchestration/shell`)

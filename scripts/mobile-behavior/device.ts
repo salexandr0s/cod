@@ -29,7 +29,7 @@ export class DeviceError extends Schema.TaggedError<DeviceError>()("DeviceError"
   message: Schema.String,
 }) {}
 
-export const APP_ID = "io.github.salexandr0s.cod3.dev";
+export const APP_ID = "io.github.salexandr0s.fieldpane.dev";
 export const SCHEME = "fieldpane-dev";
 
 export interface ProbeState {

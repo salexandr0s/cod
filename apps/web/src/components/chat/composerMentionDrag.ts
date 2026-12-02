@@ -2,9 +2,9 @@ import { PullRequestContextMetadata } from "@fieldpane/contracts";
 import { serializeComposerFileLink } from "@fieldpane/shared/composerTrigger";
 import { Option, Schema } from "effect";
 
-export const COMPOSER_MENTION_DRAG_TYPE = "application/x-cod3-composer-mention";
+export const COMPOSER_MENTION_DRAG_TYPE = "application/x-fieldpane-composer-mention";
 
-export const COMPOSER_PULL_REQUEST_DRAG_TYPE = "application/x-cod3-pull-request";
+export const COMPOSER_PULL_REQUEST_DRAG_TYPE = "application/x-fieldpane-pull-request";
 
 const PullRequestDragPayload = Schema.fromJsonString(PullRequestContextMetadata);
 const decodePullRequestPayload = Schema.decodeUnknownOption(PullRequestDragPayload);

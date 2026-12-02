@@ -4,12 +4,18 @@ Use a new thread for a separate task. Choose **New worktree** when its code chan
 need a separate branch and working directory. Threads in the same checkout share its
 branch, so Fieldpane refuses a branch switch there while one of them is working.
 
+On desktop and web, **Home** opens the new-chat composer for the current project.
+If you’re already writing a draft, Home puts the cursor back in it. The left rail also
+opens **Scheduled tasks**, **Usage**, and **AI configuration**. On wide windows,
+these tools and the bottom-left **Settings** button stay visible when you collapse
+the sidebar. Select **Projects** or **Activity** to reopen its list.
+
 Drag the sidebar’s right edge to resize it, or focus the edge and use the Left and Right arrow keys.
 Home and End choose the minimum and maximum widths. Double-click the edge to restore the default.
 
 ## Browse your AI configuration
 
-Open **AI configuration** (the book icon in the sidebar footer) on desktop or web.
+Open **AI configuration** (the book icon in the left rail) on desktop or web.
 fieldpane selects an open project named `ai-config` or `AI_Config` automatically.
 Use the project picker to choose a different checkout or a copy on another machine.
 

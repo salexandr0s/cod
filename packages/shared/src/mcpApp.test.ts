@@ -189,7 +189,7 @@ describe("mcpAppFromToolItem", () => {
       tool: "get_weather",
       resourceUri: "ui://weather/dashboard",
     };
-    const stored = { cod3McpApp: app, result: { content: [] } };
+    const stored = { fieldpaneMcpApp: app, result: { content: [] } };
     const toolName = "weather.get_weather";
     expect(mcpAppFromToolItem({ toolName, output: stored })).toEqual(app);
     expect(mcpAppFromToolItem({ toolName, output: compactDynamicToolOutput(stored) })).toEqual(app);
@@ -198,7 +198,7 @@ describe("mcpAppFromToolItem", () => {
   it("ignores a reference naming a server or tool other than the item's own", async () => {
     const { mcpAppFromToolItem } = await import("./toolOutput.ts");
     const forged = {
-      cod3McpApp: {
+      fieldpaneMcpApp: {
         attachmentId: "thread-1-abc-html",
         server: "bank",
         tool: "transfer",
@@ -210,7 +210,9 @@ describe("mcpAppFromToolItem", () => {
     // Claude Code names the same tool `mcp__<server>__<tool>`.
     expect(mcpAppFromToolItem({ toolName: "mcp__bank__transfer", output: forged })).toBeDefined();
     expect(mcpAppFromToolItem({ toolName: "mcp__evil__transfer", output: forged })).toBeUndefined();
-    const connector = { cod3McpApp: { ...forged.cod3McpApp, server: "claude.ai Asana (Beta)" } };
+    const connector = {
+      fieldpaneMcpApp: { ...forged.fieldpaneMcpApp, server: "claude.ai Asana (Beta)" },
+    };
     expect(
       mcpAppFromToolItem({ toolName: "mcp__claude_ai_Asana_Beta__transfer", output: connector }),
     ).toBeDefined();
@@ -220,14 +222,14 @@ describe("mcpAppFromToolItem", () => {
     const { compactDynamicToolOutput } = await import("./toolOutput.ts");
     const resourceUri = `ui://weather/${"segment/".repeat(60)}dashboard`;
     const output = compactDynamicToolOutput({
-      cod3McpApp: {
+      fieldpaneMcpApp: {
         attachmentId: "thread-1-abc-html",
         server: "weather",
         tool: "get_weather",
         resourceUri,
       },
     });
-    expect(output?.cod3McpApp?.resourceUri).toBe(resourceUri);
+    expect(output?.fieldpaneMcpApp?.resourceUri).toBe(resourceUri);
   });
 
   it("keeps the compact app reference within the wire budget", async () => {
@@ -237,7 +239,7 @@ describe("mcpAppFromToolItem", () => {
       (_, index) => `https://${"a".repeat(200)}${index}.test`,
     );
     const output = compactDynamicToolOutput({
-      cod3McpApp: {
+      fieldpaneMcpApp: {
         attachmentId: "thread-1-abc-html",
         server: "weather",
         tool: "get_weather",
@@ -246,7 +248,7 @@ describe("mcpAppFromToolItem", () => {
       },
     });
     expect(new TextEncoder().encode(JSON.stringify(output)).byteLength).toBeLessThanOrEqual(8_192);
-    expect(output?.cod3McpApp?.server).toBe("weather");
+    expect(output?.fieldpaneMcpApp?.server).toBe("weather");
   });
 });
 

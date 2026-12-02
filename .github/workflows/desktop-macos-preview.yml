@@ -92,7 +92,7 @@ jobs:
       # channel. The Linux browser secret helper is not part of a macOS app.
       - name: Build JS bundle
         env:
-          FIELDPANE_TELEMETRY_CHANNEL: ${{ github.repository == vars.COD3_RELEASE_REPOSITORY && 'preview' || 'dev' }}
+          FIELDPANE_TELEMETRY_CHANNEL: ${{ github.repository == vars.FIELDPANE_RELEASE_REPOSITORY && 'preview' || 'dev' }}
         run: vp run ${{ steps.bundle_build.outputs.script }}
 
       # Same layout as release.yml's js-bundle so release-desktop.yml can

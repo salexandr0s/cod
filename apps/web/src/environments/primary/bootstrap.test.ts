@@ -29,8 +29,8 @@ describe("environmentBootstrap", () => {
     vi.stubEnv("VITE_HTTP_URL", "https://remote.example.com");
     vi.stubEnv("VITE_WS_URL", "wss://remote.example.com");
 
-    expect(resolvePrimaryEnvironmentHttpUrl("/.well-known/cod3/environment")).toBe(
-      "https://remote.example.com/.well-known/cod3/environment",
+    expect(resolvePrimaryEnvironmentHttpUrl("/.well-known/fieldpane/environment")).toBe(
+      "https://remote.example.com/.well-known/fieldpane/environment",
     );
   });
 
@@ -73,8 +73,8 @@ describe("environmentBootstrap", () => {
       },
     });
 
-    expect(resolvePrimaryEnvironmentHttpUrl("/.well-known/cod3/environment")).toBe(
-      "http://127.0.0.1:5733/.well-known/cod3/environment",
+    expect(resolvePrimaryEnvironmentHttpUrl("/.well-known/fieldpane/environment")).toBe(
+      "http://127.0.0.1:5733/.well-known/fieldpane/environment",
     );
   });
 });

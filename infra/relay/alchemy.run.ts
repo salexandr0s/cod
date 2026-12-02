@@ -17,7 +17,7 @@ import { ManagedEndpointZone, RelayApiZone, RelayDeploymentConfig } from "./src/
 import * as RelayWorker from "./src/worker.ts";
 
 export default Alchemy.Stack(
-  "Cod3Relay",
+  "FieldpaneRelay",
   {
     providers: Layer.mergeAll(
       Axiom.providers(),

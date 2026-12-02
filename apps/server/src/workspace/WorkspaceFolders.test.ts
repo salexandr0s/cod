@@ -263,7 +263,7 @@ it.layer(NodeServices.layer)("WorkspaceFolders", (it) => {
           const service = yield* WorkspaceFolders.WorkspaceFolders;
           for (const exclusion of ["Documents", "."]) {
             yield* fs.writeFileString(
-              path.join(workspaceRoot, "cod3.json"),
+              path.join(workspaceRoot, "fieldpane.json"),
               JSON.stringify({
                 ignoreRepositories: [exclusion],
               }),

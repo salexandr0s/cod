@@ -15,7 +15,7 @@ describe("provider auth return destinations", () => {
   );
   it.each([
     "fieldpane://attacker/welcome",
-    "cod3://app/welcome/../evil",
+    "fieldpane://app/welcome/../evil",
     "https://attacker.example/welcome",
   ])("rejects %s", (url) => expect(providerAuthReturnUrl(url)).toBeUndefined());
 });

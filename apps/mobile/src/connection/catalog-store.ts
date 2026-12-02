@@ -15,8 +15,8 @@ import { m } from "../i18n/messages";
 import * as MobileSecureStorage from "../persistence/mobile-secure-storage";
 import { migrateLegacyConnectionCatalog } from "./migration";
 
-export const CONNECTION_CATALOG_KEY = "cod3.connection-catalog.v1";
-export const LEGACY_CONNECTIONS_KEY = "cod3.connections";
+export const CONNECTION_CATALOG_KEY = "fieldpane.connection-catalog.v1";
+export const LEGACY_CONNECTIONS_KEY = "fieldpane.connections";
 
 const CATALOG_ERROR_MESSAGES = {
   decode: msg("Could not decode the local connection catalog: {cause}"),

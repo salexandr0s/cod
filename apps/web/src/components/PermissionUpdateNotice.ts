@@ -26,7 +26,8 @@ const legacyPermissionEnvironmentsAtom = Atom.make((get) =>
   }),
 ).pipe(Atom.withLabel("web-legacy-permission-environments"));
 
-const dismissalKey = (environmentId: EnvironmentId) => `cod3:permission-update:v1:${environmentId}`;
+const dismissalKey = (environmentId: EnvironmentId) =>
+  `fieldpane:permission-update:v1:${environmentId}`;
 
 /** Shows the notice and returns a withdraw that closes it without recording a dismissal. */
 function showPermissionNotice(

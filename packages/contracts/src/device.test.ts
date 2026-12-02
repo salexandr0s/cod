@@ -86,7 +86,7 @@ describe("device state for clients from before Expo hosts", () => {
     const host = { ...summary, id: "tart:local", kind: "tart" as const };
     const device = {
       hostId: host.id,
-      id: "t3-mac",
+      id: "fieldpane-mac",
       platform: "macos" as const,
       name: "Mac",
       version: "macOS",

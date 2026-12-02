@@ -1,4 +1,5 @@
 import {
+  MCP_MODE_LIMIT_HEADER,
   type EnvironmentId,
   OrchestratorMcpFailure,
   type PeerLinkError,
@@ -35,7 +36,7 @@ export interface PeerCallLimits {
 
 /**
  * Calls a linked environment's fieldpane MCP tools as this environment's outside
- * agent. Each call carries the calling agent's limits in `cod3-Mode-Limit`, so
+ * agent. Each call carries the calling agent's limits in `fieldpane-Mode-Limit`, so
  * the peer enforces the narrower of those and the link's own access.
  */
 export class PeerMcpClient extends Context.Service<
@@ -195,7 +196,7 @@ const make = Effect.gen(function* () {
         .resolve(input.environmentId)
         .pipe(Effect.mapError(fromLinkError));
       const limitHeader = {
-        [McpInvocationContext.MODE_LIMIT_HEADER]: `${input.limits.runtimeMode}/${input.limits.interactionMode}`,
+        [MCP_MODE_LIMIT_HEADER]: `${input.limits.runtimeMode}/${input.limits.interactionMode}`,
       };
       const senderHeader =
         input.sender === undefined

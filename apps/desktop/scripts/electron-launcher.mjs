@@ -15,8 +15,8 @@ const devBundleIdSuffix = NodePath.basename(repoRoot)
   .replaceAll(/[^a-z0-9]+/g, "");
 const APP_DISPLAY_NAME = isDevelopment ? "Fieldpane (Dev)" : "fieldpane";
 const APP_BUNDLE_ID = isDevelopment
-  ? `io.github.salexandr0s.cod3.dev.${devBundleIdSuffix || "local"}`
-  : "io.github.salexandr0s.cod3";
+  ? `io.github.salexandr0s.fieldpane.dev.${devBundleIdSuffix || "local"}`
+  : "io.github.salexandr0s.fieldpane";
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["fieldpane-dev"] : ["fieldpane"];
 const LAUNCHER_VERSION = 20;
 const developmentMacIconPngPath = NodePath.join(

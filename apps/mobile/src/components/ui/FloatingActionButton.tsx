@@ -1,4 +1,4 @@
-import { Pressable } from "react-native";
+import { IconPressable } from "./IconPressable";
 import type { FloatingActionButtonProps } from "./FloatingActionButton.types";
 import { AppText } from "./AppText";
 import { SymbolView } from "./AppSymbol";
@@ -6,7 +6,7 @@ import { cn } from "../../lib/cn";
 
 export function FloatingActionButton(props: FloatingActionButtonProps) {
   return (
-    <Pressable
+    <IconPressable
       accessibilityRole="button"
       accessibilityLabel={props.label}
       onPress={props.onPress}
@@ -16,14 +16,16 @@ export function FloatingActionButton(props: FloatingActionButtonProps) {
         props.className,
       )}
       style={props.style}
+      icon={
+        <SymbolView
+          name={props.icon}
+          size={24}
+          tintColorClassName={
+            props.tone === "primary" ? "accent-primary-foreground" : "accent-secondary-foreground"
+          }
+        />
+      }
     >
-      <SymbolView
-        name={props.icon}
-        size={24}
-        tintColorClassName={
-          props.tone === "primary" ? "accent-primary-foreground" : "accent-secondary-foreground"
-        }
-      />
       {props.variant === "extended" && props.expanded !== false ? (
         <AppText
           textRole="footnote"
@@ -34,6 +36,6 @@ export function FloatingActionButton(props: FloatingActionButtonProps) {
           {props.label}
         </AppText>
       ) : null}
-    </Pressable>
+    </IconPressable>
   );
 }

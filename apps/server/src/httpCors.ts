@@ -10,7 +10,7 @@ export const browserApiCorsAllowedHeaders = [
   ORCHESTRATION_PROTOCOL_HEADER,
 ] as const;
 
-export const DESKTOP_RENDERER_ORIGINS = ["cod3://app", "cod3-dev://app"] as const;
+export const DESKTOP_RENDERER_ORIGINS = ["fieldpane://app", "fieldpane-dev://app"] as const;
 
 /** MCP refuses every browser Origin with 403, so the browser CORS layer must not answer for it. */
 export const MCP_HTTP_PATH = "/mcp";

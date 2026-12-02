@@ -471,7 +471,7 @@ export function getMobileThemeVariables(
       ? appearance === "light"
         ? colors.toolbarControlHover
         : colors.sidebarRowActive
-      : themeId === "cod3-chat"
+      : themeId === "fieldpane-chat"
         ? appearance === "light"
           ? colors.toolbarControl
           : colors.surface
@@ -493,9 +493,9 @@ export function getMobileThemeVariables(
     mobileColors,
     appearance,
     groupedCard,
-    themeId === "cod3-chat" && appearance === "dark"
+    themeId === "fieldpane-chat" && appearance === "dark"
       ? [colors.messageActionForeground, colors.messageAction]
-      : themeId !== DEFAULT_MOBILE_THEME_ID && themeId !== "cod3-chat"
+      : themeId !== DEFAULT_MOBILE_THEME_ID && themeId !== "fieldpane-chat"
         ? [colors.messageAction, colors.messageActionForeground]
         : undefined,
   );

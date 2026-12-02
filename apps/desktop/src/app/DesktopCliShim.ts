@@ -51,7 +51,6 @@ export const renderCliShim = (input: {
           ]
         : []),
       `set "FIELDPANE_CLI_PATH=${cmdText(input.shimPath)}"`,
-      'if not defined FIELDPANE_HOME if defined COD3_HOME set "FIELDPANE_HOME=%COD3_HOME%"',
       `if not defined FIELDPANE_HOME set "FIELDPANE_HOME=${cmdText(input.fieldpaneHome)}"`,
       'set "ELECTRON_RUN_AS_NODE=1"',
       // Electron's Windows executable starts without stdin; this tells the CLI to reopen the console.
@@ -74,7 +73,7 @@ export const renderCliShim = (input: {
     `# ${MARKER}`,
     `export FIELDPANE_CLI_PATH=${shellWord(input.shimPath)}`,
     `home=${shellWord(input.fieldpaneHome)}`,
-    'export FIELDPANE_HOME="${FIELDPANE_HOME:-${COD3_HOME:-$home}}"',
+    'export FIELDPANE_HOME="${FIELDPANE_HOME:-$home}"',
     "export ELECTRON_RUN_AS_NODE=1",
     `app=${shellWord(target.kind === "appimage" ? target.appImage : target.executable)}`,
     'if [ ! -x "$app" ]; then',

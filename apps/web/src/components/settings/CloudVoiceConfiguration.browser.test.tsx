@@ -38,7 +38,7 @@ vi.mock("../../state/environments", async (importOriginal) => ({
 }));
 
 const id = EnvironmentId.make("voice-host");
-const grantKey = "cod3:voice-audio-grant:v1";
+const grantKey = "fieldpane:voice-audio-grant:v1";
 
 async function withVoicePanel(
   route: (url: URL, request: RequestInfo | URL, init?: RequestInit) => Promise<Response> | null,

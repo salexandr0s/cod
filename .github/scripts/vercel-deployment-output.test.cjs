@@ -18,7 +18,7 @@ const steps = [
 ];
 assert.equal(steps.length, 3, "Expected both release steps and the preview step");
 
-const url = "https://cod3-fixture-pinglabs.vercel.app";
+const url = "https://fieldpane-fixture-pinglabs.vercel.app";
 const warning = 'Error while parsing config file: "/runner/fieldpane/pnpm-lock.yaml"';
 
 function runStep(script, stdout, exitCode = 0) {

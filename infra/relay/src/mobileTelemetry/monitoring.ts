@@ -310,7 +310,7 @@ export const MobileMonitoring = Effect.fn("MobileMonitoring")(function* (
     dashboard: Output.map(datasets, (names) => {
       const charts = mobileDashboardCharts(names);
       return {
-        name: relayResourceNameForStage("cod3-mobile-health", stage),
+        name: relayResourceNameForStage("fieldpane-mobile-health", stage),
         owner: "X-AXIOM-EVERYONE",
         description: `fieldpane mobile app crashes and errors. Crashes count JS and native once each. Runbook: ${RUNBOOK_URL}`,
         refreshTime: 300,

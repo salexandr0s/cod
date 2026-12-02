@@ -72,9 +72,9 @@ it("deduplicates shared summaries and retries delivery without credentials in qu
     const serialized = NodeFS.readFileSync(NodePath.join(queue, files[0]!), "utf8");
     expect(serialized).not.toContain("SECRET");
     expect(JSON.parse(serialized).event.host).toBe("test-host");
-    NodeFS.mkdirSync(NodePath.join(home, ".config/cod3-task-cache"), { recursive: true });
+    NodeFS.mkdirSync(NodePath.join(home, ".config/fieldpane-task-cache"), { recursive: true });
     NodeFS.writeFileSync(
-      NodePath.join(home, ".config/cod3-task-cache/credentials.json"),
+      NodePath.join(home, ".config/fieldpane-task-cache/credentials.json"),
       JSON.stringify({ [endpoint]: { name: "alice", token: "secret-token" } }),
     );
     using request = vi
@@ -114,9 +114,9 @@ it("skips unauthenticated endpoints without consuming the delivery budget", asyn
       NodePath.join(queue, "b.json"),
       JSON.stringify({ endpoint, event: { id: "current" } }),
     );
-    NodeFS.mkdirSync(NodePath.join(home, ".config/cod3-task-cache"), { recursive: true });
+    NodeFS.mkdirSync(NodePath.join(home, ".config/fieldpane-task-cache"), { recursive: true });
     NodeFS.writeFileSync(
-      NodePath.join(home, ".config/cod3-task-cache/credentials.json"),
+      NodePath.join(home, ".config/fieldpane-task-cache/credentials.json"),
       JSON.stringify({ [endpoint]: { name: "alice", token: "secret-token" } }),
     );
     using request = vi
@@ -146,7 +146,7 @@ it("drops revoked credentials and continues delivering other queued endpoints", 
   const home = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cache-revoked-"));
   try {
     const queue = NodePath.join(home, ".cache/fieldpane-task-cache/telemetry");
-    const state = NodePath.join(home, ".config/cod3-task-cache");
+    const state = NodePath.join(home, ".config/fieldpane-task-cache");
     NodeFS.mkdirSync(queue, { recursive: true });
     NodeFS.mkdirSync(state, { recursive: true });
     NodeFS.writeFileSync(
@@ -181,7 +181,7 @@ it("delivers an event queued while the previous flusher releases its lock", asyn
   const endpoint = "https://cache.example/projects/fieldpane";
   try {
     const queue = NodePath.join(home, ".cache/fieldpane-task-cache/telemetry");
-    const state = NodePath.join(home, ".config/cod3-task-cache");
+    const state = NodePath.join(home, ".config/fieldpane-task-cache");
     NodeFS.mkdirSync(queue, { recursive: true });
     NodeFS.mkdirSync(state, { recursive: true });
     NodeFS.writeFileSync(

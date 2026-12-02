@@ -466,6 +466,7 @@ export function AppSidebarLayout({
   );
   const sidebarProviderStyle = {
     "--sidebar-width": `${renderedSidebarWidth}px`,
+    "--workspace-sidebar-titlebar-width": `${titlebarWidth}px`,
     "--panel-animation-duration": `${panelAnimationDurationMs}ms`,
     ...windowControlsInsetStyle,
   } as CSSProperties;
@@ -483,7 +484,7 @@ export function AppSidebarLayout({
             <SidebarTitlebarWidthProbe isElectron={isElectron} onWidthChange={setTitlebarWidth} />
             <Sidebar
               side="left"
-              collapsible="offcanvas"
+              collapsible="icon"
               data-app-sidebar=""
               {...sidebarArea}
               role="navigation"
@@ -500,7 +501,11 @@ export function AppSidebarLayout({
               style={windowControlsInsetStyle}
             >
               <ThreadSidebar routeReveal={sidebarRouteReveal} />
-              <SidebarRail width={renderedSidebarWidth} onDoubleClick={resetSidebarWidth} />
+              <SidebarRail
+                className="group-data-[collapsible=icon]:hidden"
+                width={renderedSidebarWidth}
+                onDoubleClick={resetSidebarWidth}
+              />
             </Sidebar>
           </>
         ) : null}

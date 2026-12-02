@@ -28,7 +28,6 @@ import {
   GitCommandError,
   type GitCommandFailureReason,
   FIELDPANE_PROJECT_FILE_NAME,
-  LEGACY_PROJECT_FILE_NAME,
   type ReviewBranchCommitsInput,
   type ReviewDiffChangeType,
   type ReviewDiffFileContentsInput,
@@ -5711,18 +5710,13 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
   );
 
   // A new worktree has no files yet, so fieldpane.json and its pattern file come from the ref itself.
-  const readProjectConfigAtRef = (cwd: string, ref: string) => {
-    const read = (name: string) =>
-      executeGit("GitVcsDriver.createWorktree.readProjectFile", cwd, ["show", `${ref}:${name}`], {
-        allowNonZeroExit: true,
-      });
-    return read(FIELDPANE_PROJECT_FILE_NAME).pipe(
-      Effect.filterOrElse(
-        (result) => result.exitCode === 0,
-        () => read(LEGACY_PROJECT_FILE_NAME),
-      ),
+  const readProjectConfigAtRef = (cwd: string, ref: string) =>
+    executeGit(
+      "GitVcsDriver.createWorktree.readProjectFile",
+      cwd,
+      ["show", `${ref}:${FIELDPANE_PROJECT_FILE_NAME}`],
+      { allowNonZeroExit: true },
     );
-  };
 
   const readWorktreeSparsePatterns = Effect.fn("readWorktreeSparsePatterns")(function* (
     cwd: string,

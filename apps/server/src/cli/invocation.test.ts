@@ -369,8 +369,12 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
         );
       const baseDir = path.join(root, ".fieldpane");
 
-      expect(yield* resolve("fieldpane")).toEqual({ kind: "cod3-launcher", launcher, baseDir });
-      expect(yield* resolve(launcher)).toEqual({ kind: "cod3-launcher", launcher, baseDir });
+      expect(yield* resolve("fieldpane")).toEqual({
+        kind: "fieldpane-launcher",
+        launcher,
+        baseDir,
+      });
+      expect(yield* resolve(launcher)).toEqual({ kind: "fieldpane-launcher", launcher, baseDir });
       expect(yield* resolve(executable)).toBeNull();
       expect(yield* resolve(copy)).toBeNull();
 
@@ -382,7 +386,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
         { mode: 0o755 },
       );
       expect(yield* resolve(executable, path.join(root, "bin"))).toEqual({
-        kind: "cod3-launcher",
+        kind: "fieldpane-launcher",
         launcher,
         baseDir,
       });

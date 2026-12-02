@@ -201,8 +201,8 @@ vi.mock("electron", () => ({
 const layerBrowserSession = Layer.succeed(
   BrowserSession.BrowserSession,
   BrowserSession.BrowserSession.of({
-    getPartition: () => Effect.succeed("persist:cod3-preview-test"),
-    isPartition: (partition) => partition.startsWith("persist:cod3-preview-"),
+    getPartition: () => Effect.succeed("persist:fieldpane-preview-test"),
+    isPartition: (partition) => partition.startsWith("persist:fieldpane-preview-"),
     getSession: () => Effect.succeed(previewSession as unknown as Electron.Session),
     clearCookies: () => Effect.void,
     cookiesCleared: () => Effect.void,

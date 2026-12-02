@@ -20,8 +20,7 @@ set -eu
 repo="salexandr0s/cod"
 base_url="${FIELDPANE_RELEASE_BASE_URL:-https://github.com/${repo}/releases/download}"
 default_home="$HOME/.fieldpane"
-if [ ! -d "$default_home" ] && [ -d "$HOME/.cod3" ]; then default_home="$HOME/.cod3"; fi
-fieldpane_home="${FIELDPANE_HOME:-${COD3_HOME:-$default_home}}"
+fieldpane_home="${FIELDPANE_HOME:-$default_home}"
 case "$fieldpane_home" in
   /*) ;;
   *)

@@ -1,5 +1,6 @@
+import { IconPressable } from "./IconPressable";
 import { type ComponentProps, type ReactNode, useRef } from "react";
-import { Platform, Pressable, View } from "react-native";
+import { Platform, View } from "react-native";
 import { cn } from "../../lib/cn";
 import { SymbolView } from "./AppSymbol";
 import { AppText as Text } from "./AppText";
@@ -118,7 +119,7 @@ export function ControlPill(props: {
   }
 
   return (
-    <Pressable
+    <IconPressable
       accessibilityLabel={props.accessibilityLabel ?? props.label}
       accessibilityRole="button"
       onPress={props.activateOnPressIn ? handlePress : props.onPress}
@@ -126,18 +127,20 @@ export function ControlPill(props: {
       onPressOut={props.activateOnPressIn ? handlePressOut : undefined}
       disabled={props.disabled}
       className={containerClassName}
+      icon={
+        props.iconNode ? (
+          <View className="h-4 w-4 items-center justify-center">{props.iconNode}</View>
+        ) : props.icon ? (
+          <SymbolView
+            name={props.icon}
+            size={smallIconSize}
+            tintColorClassName={iconTintClassName}
+            type="monochrome"
+          />
+        ) : null
+      }
     >
-      {props.iconNode ? (
-        <View className="h-4 w-4 items-center justify-center">{props.iconNode}</View>
-      ) : props.icon ? (
-        <SymbolView
-          name={props.icon}
-          size={smallIconSize}
-          tintColorClassName={iconTintClassName}
-          type="monochrome"
-        />
-      ) : null}
       {props.label ? <Text className={labelClassName}>{props.label}</Text> : null}
-    </Pressable>
+    </IconPressable>
   );
 }

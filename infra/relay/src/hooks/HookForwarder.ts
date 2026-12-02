@@ -51,8 +51,8 @@ const DROPPED_REQUEST_HEADERS = new Set([
   "cookie",
   "x-real-ip",
   // Only the relay may set this; a sender could otherwise collide delivery ids.
-  "x-cod3-relay-delivery-id",
-  "x-cod3-relay-received-at",
+  "x-fieldpane-relay-delivery-id",
+  "x-fieldpane-relay-received-at",
   RELAY_HOOK_DELIVERY_HEADER,
   // The environment trusts trace context only from the relay, which sets its own.
   "traceparent",
@@ -234,7 +234,7 @@ const make = Effect.gen(function* () {
         typ: RELAY_HOOK_DELIVERY_TYP,
         payload: {
           iss: normalizeRelayIssuer(settings.relayIssuer),
-          aud: `cod3-env:${input.environmentId}`,
+          aud: `fieldpane-env:${input.environmentId}`,
           sub: input.environmentId,
           jti: input.jti,
           iat: now,

@@ -145,6 +145,7 @@ import { openDiscoverProjects } from "./DiscoverProjectsDialog";
 import { isCommandPaletteOpen, openCommandPalette } from "../commandPaletteBus";
 import { registerSettleAndAdvance } from "../settleAndAdvance";
 import { resolveThreadActionProjectRef, startNewThreadFromContext } from "../lib/chatThreadActions";
+import { requestWorkspaceFocus } from "../lib/workspaceFocus";
 import { useClientSettings } from "../hooks/useSettings";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { useLocalStorage } from "../hooks/useLocalStorage";
@@ -355,9 +356,9 @@ const EMPTY_DRAFT_IDS: readonly DraftId[] = [];
 
 const SETTLED_TAIL_INITIAL_COUNT = 10;
 const SETTLED_TAIL_PAGE_COUNT = 25;
-const SETTLED_SHELF_EXPANDED_KEY = "cod3:sidebar:settled-expanded";
-const SNOOZED_SHELF_EXPANDED_KEY = "cod3:sidebar:snoozed-expanded";
-const WORKING_SHELF_EXPANDED_KEY = "cod3:sidebar:working-expanded";
+const SETTLED_SHELF_EXPANDED_KEY = "fieldpane:sidebar:settled-expanded";
+const SNOOZED_SHELF_EXPANDED_KEY = "fieldpane:sidebar:snoozed-expanded";
+const WORKING_SHELF_EXPANDED_KEY = "fieldpane:sidebar:working-expanded";
 
 const inboxReturns = createInboxReturnTracker();
 
@@ -550,12 +551,12 @@ function useSidebarThreads(input: {
     ? workingThreads
     : routeThreadOnly(workingThreads, routeRowThreadKey);
   const [devicesExpanded, setDevicesExpanded] = useLocalStorage(
-    "cod3:sidebar:devices-expanded",
+    "fieldpane:sidebar:devices-expanded",
     true,
     Schema.Boolean,
   );
   const [projectsExpanded, setProjectsExpanded] = useLocalStorage(
-    "cod3:sidebar:projects-expanded",
+    "fieldpane:sidebar:projects-expanded",
     true,
     Schema.Boolean,
   );
@@ -1375,6 +1376,25 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       openProjectSettings(projectGroup);
     },
   );
+  const homeActive =
+    newThreadContext.routeDraftId !== null && routeDraftThread !== null && routeThreadRef === null;
+  const openHome = useStableCallback(() => {
+    clearSelection();
+    if (isMobile) setOpenMobile(false);
+    if (homeActive) {
+      requestWorkspaceFocus({ area: "composer", selector: '[contenteditable="true"]' });
+      return;
+    }
+    const projectRef = resolveThreadActionProjectRef({
+      ...newThreadContext,
+      activeThread: newThreadContext.activeThread ?? undefined,
+    });
+    if (projectRef) {
+      void handleNewThread(projectRef);
+    } else {
+      void router.navigate({ to: "/" });
+    }
+  });
   const openHomeDraft = useStableCallback((ref: ScopedProjectRef) => {
     if (isMobile) setOpenMobile(false);
     return handleNewThread(ref);
@@ -3289,19 +3309,24 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       : undefined);
   const newThreadInProjectShortcutLabel = shortcutLabelForCommand(keybindings, "chat.newLocal");
   return (
-    <SidebarFolderDrop>
-      <SidebarChromeHeader
-        isElectron={isElectron}
-        environment={
-          soleEnvironment
-            ? {
-                label: soleEnvironment.label,
-                machine: environmentMachineById.get(soleEnvironment.environmentId) ?? "server",
-              }
-            : null
-        }
-      />
+    <SidebarFolderDrop
+      header={
+        <SidebarChromeHeader
+          isElectron={isElectron}
+          environment={
+            soleEnvironment
+              ? {
+                  label: soleEnvironment.label,
+                  machine: environmentMachineById.get(soleEnvironment.environmentId) ?? "server",
+                }
+              : null
+          }
+        />
+      }
+    >
       <SidebarThreadContent
+        homeActive={homeActive}
+        onHome={openHome}
         groupedByProject={boringSidebarEnabled}
         ref={sidebarContentRef}
         className="min-h-full"

@@ -1,4 +1,5 @@
 import {
+  MCP_MODE_LIMIT_HEADER,
   AuthMcpClientAccess,
   AuthMcpRegistrationError,
   AuthMcpTokenError,
@@ -240,7 +241,8 @@ export const LoopbackHost = Context.Reference<(host: string) => boolean>(
 
 /** Whether a peer holds a linked agent to its limits and keeps its work within its link. */
 const linkLimitsHold = (peer: { readonly capabilities: ExecutionEnvironmentCapabilities }) =>
-  peer.capabilities.mcpModeLimitHeader === true && peer.capabilities.linkFence === true;
+  peer.capabilities.mcpModeLimitHeaderName === MCP_MODE_LIMIT_HEADER &&
+  peer.capabilities.linkFence === true;
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

@@ -16,7 +16,7 @@ export const RELAY_HEALTH_RESPONSE_TYP = "fieldpane-env-health+jwt";
 export const RELAY_ACTIVITY_PUBLISH_TYP = "fieldpane-env-activity+jwt";
 export const RELAY_MANAGED_TUNNEL_RECOVERY_TYP = "fieldpane-env-managed-tunnel-recovery+jwt";
 export const RELAY_HOOK_DELIVERY_TYP = "fieldpane-relay-hook-delivery+jwt";
-export const RELAY_HOOK_DELIVERY_HEADER = "x-cod3-relay-delivery";
+export const RELAY_HOOK_DELIVERY_HEADER = "x-fieldpane-relay-delivery";
 
 export class RelayJwtError extends Schema.TaggedError<RelayJwtError>()("RelayJwtError", {
   operation: Schema.Literals(["sign", "verify", "decode"]),

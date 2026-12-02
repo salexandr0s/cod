@@ -122,7 +122,7 @@ function SkillDestination(props: SkillProps) {
     connected.includes(project.environmentId),
   );
   const [last, remember] = useLocalStorage(
-    "cod3:library-skill-destination:v1",
+    "fieldpane:library-skill-destination:v1",
     null,
     LastDestination,
   );

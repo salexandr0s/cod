@@ -13,8 +13,8 @@ import * as Scope from "effect/Scope";
 import * as Electron from "electron";
 
 export const DESKTOP_HOST = "app";
-const DESKTOP_PRODUCTION_SCHEME = "cod3";
-const DESKTOP_DEVELOPMENT_SCHEME = "cod3-dev";
+const DESKTOP_PRODUCTION_SCHEME = "fieldpane";
+const DESKTOP_DEVELOPMENT_SCHEME = "fieldpane-dev";
 
 export function getAppLinkScheme(isDevelopment: boolean): string {
   return isDevelopment ? "fieldpane-dev" : "fieldpane";

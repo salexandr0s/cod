@@ -2,7 +2,7 @@ import { expect } from "e2e";
 import { test, WEB } from "./fieldpane.ts";
 
 test(
-  "Search across project filters and fold grouped project folders",
+  "Navigate Home, tools, projects and activity from the sidebar",
   WEB,
   async ({ fieldpane, app, browser, screen }) => {
     const client = await fieldpane.project("Web client");
@@ -12,11 +12,24 @@ test(
       title: "Review the navigation",
       messages: ["Review the navigation layout."],
     });
-    await fieldpane.thread({
+    const paletteThread = await fieldpane.thread({
       project: library,
       title: "Update the color palette",
       messages: ["Check the theme colors."],
     });
+    await fieldpane.open(current);
+    const home = screen.getByLabel("Fieldpane home", { exact: true });
+    await home.tap();
+    await expect(
+      screen.getByRole("button", "New thread in Web client", { exact: true }),
+    ).toBeVisible();
+    await expect(home).toHaveAttribute("aria-current", "page");
+    await app.screenshot("home-current-project");
+    const composer = screen.getByRole("textbox", /^Message /);
+    await composer.fill("Keep this draft");
+    await home.tap();
+    await expect(composer).toHaveText("Keep this draft");
+    await expect(composer).toBeFocused();
     await fieldpane.open(current);
     const picker = screen.getByRole("combobox", "Projects", { exact: true });
     const resize = screen.getByRole("separator", "Resize Sidebar");
@@ -77,6 +90,39 @@ test(
     const projectsView = screen.getByRole("button", "Projects view", { exact: true });
     const activityView = screen.getByRole("button", "Activity view", { exact: true });
     await expect(activityView).toHaveAttribute("aria-pressed", "true");
+    const toggleSidebar = screen.getByRole("button", "Toggle main sidebar");
+    const settings = screen.getByRole("button", "Settings", { exact: true });
+    await toggleSidebar.tap();
+    await expect(picker).toBeHidden();
+    await expect(home).toBeVisible();
+    await expect(activityView).toBeVisible();
+    await expect(projectsView).toBeVisible();
+    await app.screenshot("collapsed-navigation");
+    await screen.getByRole("button", "Scheduled tasks", { exact: true }).tap();
+    await expect(screen.getByRole("button", "New task")).toBeVisible();
+    await browser.keyboard.press("Escape");
+    await screen.getByRole("button", "Usage", { exact: true }).tap();
+    await expect(screen.getByRole("dialog", "Usage")).toBeVisible();
+    await browser.keyboard.press("Escape");
+    for (const label of ["Pull requests", "Issues"]) {
+      const tool = screen.getByRole("button", label, { exact: true }).first();
+      await tool.tap();
+      await expect(tool).toHaveAttribute("aria-current", "page");
+    }
+    const libraryTool = screen.getByRole("button", "AI configuration", { exact: true });
+    await libraryTool.tap();
+    await expect(libraryTool).toHaveAttribute("aria-current", "page");
+    await home.tap();
+    await expect(
+      screen.getByRole("button", "New thread in Design system", { exact: true }),
+    ).toBeVisible();
+    await expect(picker).toBeHidden();
+    await settings.tap();
+    await expect(screen.getByRole("dialog")).toBeVisible();
+    await browser.keyboard.press("Escape");
+    await expect(screen.getByRole("dialog")).toBeHidden();
+    await expect(picker).toBeHidden();
+    await fieldpane.open(paletteThread);
     await projectsView.press("Enter");
     const folder = screen.getByRole("button", "Web client", { exact: true });
     await expect(folder).toBeVisible();
@@ -88,11 +134,20 @@ test(
     await activityView.tap();
     await expect(folder).toBeHidden();
     await expect(activityView).toHaveAttribute("aria-pressed", "true");
+    await toggleSidebar.tap();
+    await activityView.tap();
+    await expect(picker).toBeVisible();
     await projectsView.tap();
+    const workflows = screen.getByRole("button", "Workflows", { exact: true });
+    await expect(workflows).toBeHidden();
     await fieldpane.open("/settings/labs");
     await expect(
       screen.getByLabel("Boring sidebar (group by project)", { exact: true }),
     ).toBeChecked();
+    await screen.getByLabel("Workflows", { exact: true }).tap();
+    await fieldpane.open(current);
+    await workflows.tap();
+    await expect(workflows).toHaveAttribute("aria-current", "page");
     await fieldpane.open(current);
     await screen.getByRole("button", "Collapse all folders").tap();
     await expect(folder).toHaveAttribute("aria-expanded", "false");
@@ -104,7 +159,8 @@ test(
 
     await browser.setViewport({ width: 390, height: 740 });
     await browser.emulateMedia({ colorScheme: "dark" });
-    await screen.getByRole("button", "Toggle main sidebar").tap();
+    await expect(projectsView).toBeHidden();
+    await toggleSidebar.tap();
     await activityView.tap();
     await expect(folder).toBeHidden();
     await projectsView.tap();
@@ -124,7 +180,7 @@ test(
     await expect(searchButton).toBeFocused();
     await screen.getByRole("button", "Show all projects", { exact: true }).tap();
     await expect(picker).toBeVisible();
-    await screen.getByRole("link", "Fieldpane home").tap();
+    await home.tap();
     await expect(picker).toBeHidden();
   },
 );

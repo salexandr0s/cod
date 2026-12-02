@@ -28,16 +28,12 @@ const writeProjectFile = Effect.fn("writeProjectFile")(function* (cwd: string, c
 
 it.layer(layerTest)("FieldpaneProjectFileLoader", (it) => {
   describe("load", () => {
-    it.effect("loads a legacy project until the canonical file is created", () =>
+    it.effect("loads the Fieldpane project file", () =>
       Effect.gen(function* () {
         const loader = yield* FieldpaneProjectFileLoader.FieldpaneProjectFileLoader;
         const cwd = yield* makeTempDir;
-        const fs = yield* FileSystem.FileSystem;
-        const path = yield* Path.Path;
-        yield* fs.writeFileString(path.join(cwd, "cod3.json"), "{}");
+        yield* writeProjectFile(cwd, "{}");
         expect(Option.isSome(yield* loader.load(cwd))).toBe(true);
-        yield* writeProjectFile(cwd, "{invalid");
-        expect(Option.isNone(yield* loader.load(cwd))).toBe(true);
       }),
     );
 

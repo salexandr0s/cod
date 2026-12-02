@@ -277,7 +277,7 @@ it.layer(NodeServices.layer)("server self update", (it) => {
       for (const harness of [service, desktop]) {
         expect(
           (yield* harness.selfUpdate.update({ targetVersion: "1.1.0" }).pipe(Effect.flip)).reason,
-        ).toBe("Example Corp manages fieldpane updates.");
+        ).toBe("Example Corp manages Fieldpane updates.");
       }
       expect([...service.order, ...desktop.order]).toEqual([]);
     }),
@@ -301,7 +301,7 @@ it.layer(NodeServices.layer)("server self update", (it) => {
       expect(
         (yield* selfUpdate.update({ targetVersion: "1.2.0-nightly.20261028.1" }).pipe(Effect.flip))
           .reason,
-      ).toBe("Example Corp manages fieldpane updates. Only stable releases can be installed.");
+      ).toBe("Example Corp manages Fieldpane updates. Only stable releases can be installed.");
       expect(order).toEqual([]);
       // The mirror lists only 1.1.0's archive.
       expect((yield* selfUpdate.update({ targetVersion: "1.2.0" }).pipe(Effect.flip)).reason).toBe(
@@ -489,7 +489,7 @@ it.layer(NodeServices.layer)("pruning runtimes on start", (it) => {
         "fieldpane",
       );
       yield* fs.writeFileString(
-        path.join(agentsDir, "io.github.salexandr0s.cod3.service.plist"),
+        path.join(agentsDir, "io.github.salexandr0s.fieldpane.service.plist"),
         `<plist><dict>\n<key>ProgramArguments</key>\n<array>\n<string>${program}</string>\n<string>__service-launcher</string>\n</array>\n</dict></plist>\n`,
       );
     }

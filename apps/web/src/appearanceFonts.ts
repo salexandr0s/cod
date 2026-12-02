@@ -17,7 +17,7 @@ export const DEFAULT_SANS_FONT_STACK =
 export const DEFAULT_CODE_FONT_STACK =
   '"SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace';
 
-export const TYPOGRAPHY_ADVANCED_STORAGE_KEY = "cod3:typography-advanced";
+export const TYPOGRAPHY_ADVANCED_STORAGE_KEY = "fieldpane:typography-advanced";
 
 export function resolveTerminalFontPreference(input: {
   readonly advanced: boolean;

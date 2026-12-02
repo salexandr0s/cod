@@ -20,7 +20,7 @@ import {
   type RfbClient,
 } from "rfb2";
 
-export const TART_VM_NAME = "t3-mac";
+export const TART_VM_NAME = "fieldpane-mac";
 const TART_BOOT_ARGS = [
   "run",
   "--no-graphics",
@@ -90,7 +90,7 @@ async function waitForLogin(tart: string, signal: AbortSignal) {
 const launchScript = [
   "set -eu",
   'test "$(/usr/sbin/sysctl -n kern.bootsessionuuid)" = "$1"',
-  'dir=$(mktemp -d "${TMPDIR:-/tmp}/t3-app.XXXXXXXX")',
+  'dir=$(mktemp -d "${TMPDIR:-/tmp}/fieldpane-app.XXXXXXXX")',
   'app="$dir/$2"',
   'mkdir "$app"',
   '/usr/bin/tar -xf - -C "$app"',
@@ -109,7 +109,7 @@ async function transferApp(
   if (!/^[^/\0\r\n]+\.app$/i.test(name)) throw new Error("Expected a Mac .app bundle.");
   return guestInput(
     tart,
-    ["exec", "-i", TART_VM_NAME, "/bin/sh", "-c", launchScript, "t3", bootId, name],
+    ["exec", "-i", TART_VM_NAME, "/bin/sh", "-c", launchScript, "fieldpane", bootId, name],
     archive,
     signal,
   );
@@ -143,13 +143,13 @@ async function installNativeHelper(
   signal: AbortSignal,
 ) {
   const prefix =
-    'set -eu; test "$(/usr/sbin/sysctl -n kern.bootsessionuuid)" = "$1"; dir="$HOME/Library/Application Support/T3 Device/agent-device-$2"; ';
+    'set -eu; test "$(/usr/sbin/sysctl -n kern.bootsessionuuid)" = "$1"; dir="$HOME/Library/Application Support/Fieldpane Device/agent-device-$2"; ';
   const args = (script: string) => [
     TART_VM_NAME,
     "/bin/sh",
     "-c",
     prefix + script,
-    "t3",
+    "fieldpane",
     bootId,
     versions["agent-device"],
   ];
@@ -322,7 +322,7 @@ export async function bootGuest(tart: string, onDisconnect: () => void, cancel?:
           "/bin/sh",
           "-c",
           'test "$(/usr/sbin/sysctl -n kern.bootsessionuuid)" = "$1" && /usr/bin/sudo -n /sbin/shutdown -h now',
-          "t3",
+          "fieldpane",
           bootId,
         ],
         { timeout: 4000 },
@@ -412,14 +412,14 @@ export async function bootGuest(tart: string, onDisconnect: () => void, cancel?:
         const script = [
           "set -eu",
           'test "$(/usr/sbin/sysctl -n kern.bootsessionuuid)" = "$1"',
-          "img=$(mktemp -t t3-device-capture)",
+          "img=$(mktemp -t fieldpane-device-capture)",
           `trap 'rm -f "$img"' EXIT`,
           '/usr/sbin/screencapture -x -t png "$img"',
           '/bin/cat "$img"',
         ].join("\n");
         const { stdout } = await execute(
           tart,
-          ["exec", TART_VM_NAME, "/bin/sh", "-c", script, "t3", currentBoot],
+          ["exec", TART_VM_NAME, "/bin/sh", "-c", script, "fieldpane", currentBoot],
           {
             signal: life.signal,
             encoding: "buffer",
@@ -441,7 +441,7 @@ export async function bootGuest(tart: string, onDisconnect: () => void, cancel?:
           'test "$(/usr/sbin/sysctl -n kern.bootsessionuuid)" = "$1"',
           `bundle=$(/usr/bin/osascript -l JavaScript -e 'ObjC.import("AppKit"); $.NSWorkspace.sharedWorkspace.frontmostApplication.bundleIdentifier.js')`,
           "text=$(cat; printf .)",
-          'exec "$HOME/Library/Application Support/T3 Device/agent-device-$2/helper" type --bundle-id "$bundle" --delay-ms 30 --text "${text%.}"',
+          'exec "$HOME/Library/Application Support/Fieldpane Device/agent-device-$2/helper" type --bundle-id "$bundle" --delay-ms 30 --text "${text%.}"',
         ].join("\n");
         await guestInput(
           tart,
@@ -452,7 +452,7 @@ export async function bootGuest(tart: string, onDisconnect: () => void, cancel?:
             "/bin/sh",
             "-c",
             script,
-            "t3",
+            "fieldpane",
             currentBoot,
             versions["agent-device"],
           ],
@@ -471,8 +471,8 @@ export async function bootGuest(tart: string, onDisconnect: () => void, cancel?:
             TART_VM_NAME,
             "/bin/sh",
             "-c",
-            'test "$(/usr/sbin/sysctl -n kern.bootsessionuuid)" = "$1" && exec "$HOME/Library/Application Support/T3 Device/agent-device-$2/helper" snapshot --surface frontmost-app',
-            "t3",
+            'test "$(/usr/sbin/sysctl -n kern.bootsessionuuid)" = "$1" && exec "$HOME/Library/Application Support/Fieldpane Device/agent-device-$2/helper" snapshot --surface frontmost-app',
+            "fieldpane",
             currentBoot,
             versions["agent-device"],
           ],
@@ -491,7 +491,7 @@ export async function bootGuest(tart: string, onDisconnect: () => void, cancel?:
             "/bin/sh",
             "-c",
             'set -eu; test "$(/usr/sbin/sysctl -n kern.bootsessionuuid)" = "$1"; test -f "$2"; /usr/bin/shasum -a 256 -- "$2"',
-            "t3",
+            "fieldpane",
             currentBoot,
             path,
           ],

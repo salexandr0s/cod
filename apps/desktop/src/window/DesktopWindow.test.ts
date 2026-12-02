@@ -83,7 +83,7 @@ function makeFakeBrowserWindow() {
     copyImageAt: vi.fn(),
     focus: vi.fn(),
     isDestroyed: vi.fn(() => false),
-    getURL: vi.fn(() => "cod3-dev://app/"),
+    getURL: vi.fn(() => "fieldpane-dev://app/"),
     getZoomLevel: vi.fn(() => zoomLevel),
     getZoomFactor: vi.fn(() => 1.2 ** zoomLevel),
     setZoomLevel: vi.fn((level: number) => {
@@ -377,8 +377,8 @@ function layerTest(input: {
           getBrowserSession: () => Effect.succeed({} as Electron.Session),
           setMainWindow: input.setPreviewMainWindow ?? (() => Effect.void),
           prepareWebview: () => Effect.void,
-          isBrowserPartition: (partition) => partition.startsWith("persist:cod3-preview-"),
-          getBrowserPartition: () => Effect.succeed("persist:cod3-preview-test"),
+          isBrowserPartition: (partition) => partition.startsWith("persist:fieldpane-preview-"),
+          getBrowserPartition: () => Effect.succeed("persist:fieldpane-preview-test"),
           reapplyZoom: () =>
             Effect.sync(() => {
               input.previewZoomReapplies?.push(input.window.webContents.getZoomLevel());
@@ -488,8 +488,8 @@ const makeSplashScenario = (createOutcomes: readonly (Electron.BrowserWindow | n
           Layer.mock(PreviewManager.PreviewManager)({
             getBrowserSession: () => Effect.succeed({} as Electron.Session),
             setMainWindow: () => Effect.void,
-            isBrowserPartition: (partition) => partition.startsWith("persist:cod3-preview-"),
-            getBrowserPartition: () => Effect.succeed("persist:cod3-preview-test"),
+            isBrowserPartition: (partition) => partition.startsWith("persist:fieldpane-preview-"),
+            getBrowserPartition: () => Effect.succeed("persist:fieldpane-preview-test"),
           }),
         ),
       ),
@@ -544,7 +544,7 @@ describe("DesktopWindow", () => {
   });
 
   it("rejects renderer navigations whose origin only serializes as null", () => {
-    for (const applicationUrl of ["cod3://app/", "cod3-dev://app/"]) {
+    for (const applicationUrl of ["fieldpane://app/", "fieldpane-dev://app/"]) {
       assert.isTrue(
         DesktopWindow.isSameOriginRendererNavigation({
           applicationUrl,
@@ -555,20 +555,20 @@ describe("DesktopWindow", () => {
     }
     for (const navigationUrl of [
       "fieldpane://other/",
-      "cod3://app.example/",
-      "cod3://app:8080/",
+      "fieldpane://app.example/",
+      "fieldpane://app:8080/",
       "fieldpane://user@other/",
-      "cod3:app",
-      "cod3-dev://app/",
+      "fieldpane:app",
+      "fieldpane-dev://app/",
       "file:///etc/passwd",
       "data:text/html,<p>hi</p>",
       "javascript:alert(1)",
       "about:blank",
-      "blob:cod3://app/0b5e2c4a",
+      "blob:fieldpane://app/0b5e2c4a",
     ]) {
       assert.isFalse(
         DesktopWindow.isSameOriginRendererNavigation({
-          applicationUrl: "cod3://app/",
+          applicationUrl: "fieldpane://app/",
           navigationUrl,
         }),
         navigationUrl,
@@ -1558,7 +1558,7 @@ describe("DesktopWindow", () => {
           }
           const webPreferences: Electron.WebPreferences = {};
           willAttachWebview({ preventDefault: () => {} }, webPreferences, {
-            partition: "persist:cod3-preview-test",
+            partition: "persist:fieldpane-preview-test",
           });
 
           assert.deepEqual(webPreferences.additionalArguments, expected);
@@ -1588,9 +1588,9 @@ describe("DesktopWindow", () => {
           return yield* Effect.die("will-navigate listener was not registered");
         }
         for (const [url, expectedPrevented] of [
-          ["cod3-dev://app/threads?id=1#latest", false],
+          ["fieldpane-dev://app/threads?id=1#latest", false],
           ["fieldpane-dev://other/", true],
-          ["cod3://app/", true],
+          ["fieldpane://app/", true],
         ] as const) {
           const preventDefault = vi.fn();
           willNavigate({ preventDefault }, url);

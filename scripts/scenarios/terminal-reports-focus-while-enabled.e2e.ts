@@ -49,7 +49,7 @@ test(
       );
     await fieldpane.open(thread);
     await browser.evaluate(() => {
-      localStorage.setItem("cod3:theme", "dark");
+      localStorage.setItem("fieldpane:theme", "dark");
       return null;
     });
     await fieldpane.open(thread);

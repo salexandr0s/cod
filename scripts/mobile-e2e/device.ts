@@ -8,7 +8,7 @@ import * as Schema from "effect/Schema";
 import type { Snapshot } from "./checks.ts";
 import type { Pose } from "./poses.ts";
 
-export const BUNDLE_ID = "io.github.salexandr0s.cod3.dev";
+export const BUNDLE_ID = "io.github.salexandr0s.fieldpane.dev";
 
 export interface RunResult {
   readonly code: number;

@@ -58,7 +58,7 @@ it.effect("authenticates each release page until the requested channel is found"
     const httpClient = HttpClient.make((request) => {
       const url = new URL(request.url);
       assert.equal(url.origin, "https://api.github.com");
-      assert.equal(url.pathname, "/repos/pingdotgg/fieldpane/releases");
+      assert.equal(url.pathname, "/repos/salexandr0s/cod/releases");
       assert.equal(request.headers.accept, "application/vnd.github+json");
       assert.equal(request.headers.authorization, "Bearer gh-token");
       const page = url.searchParams.get("page") ?? "";
@@ -158,7 +158,7 @@ it.layer(NodeServices.layer)("fieldpane update under a managed policy", (it) => 
   it.effect("refuses to update when updates are off", () =>
     Effect.gen(function* () {
       const error = yield* runWithPolicy({ mode: "off" });
-      assert.equal(error.message, "Example Corp manages fieldpane updates.");
+      assert.equal(error.message, "Example Corp manages Fieldpane updates.");
     }),
   );
 
@@ -175,7 +175,7 @@ it.layer(NodeServices.layer)("fieldpane update under a managed policy", (it) => 
       for (const error of [byChannel, byVersion]) {
         assert.equal(
           error.message,
-          "Example Corp manages fieldpane updates. Only stable releases can be installed.",
+          "Example Corp manages Fieldpane updates. Only stable releases can be installed.",
         );
       }
     }),
@@ -575,7 +575,7 @@ it.layer(NodeServices.layer)("fieldpane update with a background service", (it) 
       yield* fs.makeDirectory(runtime.versionDir, { recursive: true });
       yield* fs.writeFileString(runtime.entryPath, "");
       yield* fs.writeFileString(runtime.sentinelPath, `${version}\n`);
-      const unitPath = path.join(baseDir, "cod3.service");
+      const unitPath = path.join(baseDir, "fieldpane.service");
       const logPath = path.join(baseDir, "boot-service.log");
       // An earlier `fieldpane update` pointed the service at this version without restarting it.
       const service = Layer.mock(BootService.BootService, {
@@ -715,7 +715,7 @@ it.layer(NodeServices.layer)("fieldpane update checks the database before switch
           supported: true,
           installed: false,
           current: false,
-          unitPath: path.join(baseDir, "cod3.service"),
+          unitPath: path.join(baseDir, "fieldpane.service"),
           logPath: path.join(baseDir, "boot-service.log"),
         }),
       });

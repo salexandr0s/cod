@@ -44,7 +44,7 @@ describe("ElectronProtocol", () => {
         clerkFrontendApiHostname: undefined,
       });
       const request = (pathname: string, init?: RequestInit) =>
-        Effect.promise(() => handler!(new Request(`cod3://app${pathname}`, init)));
+        Effect.promise(() => handler!(new Request(`fieldpane://app${pathname}`, init)));
 
       const page = yield* request("/settings/connections");
       assert.equal(yield* Effect.promise(() => page.text()), "<html>app</html>");
@@ -86,11 +86,11 @@ describe("ElectronProtocol", () => {
 
           const response = yield* Effect.promise(() =>
             handler!(
-              new Request("cod3-dev://app/api/health?verbose=1", {
+              new Request("fieldpane-dev://app/api/health?verbose=1", {
                 headers: {
                   accept: "application/json",
-                  origin: "cod3-dev://app",
-                  referer: "cod3-dev://app/",
+                  origin: "fieldpane-dev://app",
+                  referer: "fieldpane-dev://app/",
                   "sec-fetch-site": "same-origin",
                 },
               }),
@@ -147,9 +147,9 @@ describe("ElectronProtocol", () => {
             clerkFrontendApiHostname: undefined,
           });
           yield* Effect.promise(() =>
-            handler!(new Request("cod3-dev://app//example.com/src/main.tsx?t=1")),
+            handler!(new Request("fieldpane-dev://app//example.com/src/main.tsx?t=1")),
           );
-          yield* Effect.promise(() => handler!(new Request("cod3-dev://app/\\example.com/")));
+          yield* Effect.promise(() => handler!(new Request("fieldpane-dev://app/\\example.com/")));
         }),
       );
 

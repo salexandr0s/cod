@@ -6,6 +6,7 @@ import { createWorkspaceFocusController, workspaceAreaProps } from "../lib/works
 import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
 import {
   DEFAULT_CLIENT_SETTINGS,
+  DEFAULT_SERVER_SETTINGS,
   EnvironmentId,
   type LocalApi,
   ProjectId,
@@ -14,7 +15,7 @@ import {
 } from "@fieldpane/contracts";
 import { isMacPlatform } from "@fieldpane/shared/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { userEvent } from "vite-plus/test/browser";
+import { page, userEvent } from "vite-plus/test/browser";
 
 import { act, fakeTimers, render } from "../../test/render";
 import { openCommandPalette } from "../commandPaletteBus";
@@ -34,7 +35,7 @@ import type { Project } from "../types";
 import Sidebar from "./Sidebar";
 import { THREAD_JUMP_HINT_SHOW_DELAY_MS } from "./Sidebar.logic";
 import { SortableThreadRow } from "./sidebar/SidebarThreadRow";
-import { SidebarProvider } from "./ui/sidebar";
+import { Sidebar as SidebarPanel, SidebarProvider } from "./ui/sidebar";
 
 vi.mock(import("../state/olderSettledShelf"), async (original) => {
   const actual = await original();
@@ -358,6 +359,29 @@ function threadShell(projectId: ProjectId, index: number): EnvironmentThreadShel
   });
 }
 
+it("keeps thread labels in place as the sidebar opens through compact widths", async () => {
+  await page.viewport(1280, 800);
+  const activeProject = project("active");
+  vi.mocked(useProjects).mockReturnValue([activeProject]);
+  vi.mocked(useQuietThreadShells).mockReturnValue([threadShell(activeProject.id, 0)]);
+  await using screen = await render(
+    <SidebarProvider>
+      <style>{appCss}</style>
+      <SidebarPanel collapsible="icon">
+        <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
+      </SidebarPanel>
+    </SidebarProvider>,
+  );
+  const panel = screen.container.querySelector<HTMLElement>('[data-slot="sidebar-container"]')!;
+  panel.style.setProperty("--sidebar-width", "280px");
+  const label = screen.getByText("Thread 0", { exact: true }).first();
+  await expect.element(label).toBeVisible();
+  const expanded = label.element().getBoundingClientRect();
+  panel.style.width = "140px";
+  expect(panel.getBoundingClientRect().width).toBe(140);
+  expect(label.element().getBoundingClientRect().toJSON()).toEqual(expanded.toJSON());
+});
+
 describe("sidebar render isolation", () => {
   // regression: #33100 Cmd+J re-rendered every sidebar row, which took hundreds of ms with many threads
   it("does not re-render thread rows when a quick Mod shortcut opens and focuses the terminal", async () => {
@@ -629,6 +653,7 @@ describe("sidebar settled pagination", () => {
           {
             scratchWorkspaceRoot: null,
             shellThreadFamilies: false,
+            settings: DEFAULT_SERVER_SETTINGS,
           } as unknown as EnvironmentServerConfig,
         ],
       ]),

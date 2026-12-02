@@ -1,20 +1,15 @@
-export const BUILT_IN_THEME_IDS = ["cod3-chat", "grove", "ocean", "ember", "iris"] as const;
+export const BUILT_IN_THEME_IDS = ["fieldpane-chat", "grove", "ocean", "ember", "iris"] as const;
 
 export const MOBILE_DEFAULT_THEME_ID = "fieldpane";
 
 export const MOBILE_THEME_IDS = [MOBILE_DEFAULT_THEME_ID, ...BUILT_IN_THEME_IDS] as const;
 
-/** Reserve appearance keywords, built-ins, and legacy aliases so custom themes cannot capture stored preferences. */
+/** Reserve appearance keywords and built-ins so custom themes cannot capture stored preferences. */
 export const RESERVED_THEME_IDS: ReadonlySet<string> = new Set([
   "system",
   "light",
   "dark",
   ...BUILT_IN_THEME_IDS,
-  "cod3-chat-dark",
-  "cod3-grove",
-  "cod3-ocean",
-  "cod3-ember",
-  "cod3-iris",
 ]);
 
 /** The mobile default id is valid in saved themes but cannot be published because web/desktop cannot resolve it. */
@@ -236,8 +231,8 @@ export const FIELDPANE_DARK_THEME_COLORS: ThemeColors = {
 };
 
 export const FIELDPANE_CHAT_THEME: ThemeDefinition = {
-  id: "cod3-chat",
-  label: "T3 Chat",
+  id: "fieldpane-chat",
+  label: "Fieldpane Chat",
   appearance: "light",
   colors: {
     canvas: "oklch(0.982446 0.010114 325.653)",

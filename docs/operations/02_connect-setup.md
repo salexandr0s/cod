@@ -32,17 +32,17 @@ Create a Clerk JWT template named `fieldpane-relay` with `{ "aud": "fieldpane-re
 
 ### Desktop OAuth redirects
 
-Enable Clerk's Native API, add `cod3-dev://app/` and `cod3://app/` to the SSO redirect allowlist, and add `cod3-dev://app` and `cod3://app` to `allowed_origins` via `PATCH https://api.clerk.com/v1/instance` (preserving existing entries).
+Enable Clerk's Native API, add `fieldpane-dev://app/` and `fieldpane://app/` to the SSO redirect allowlist, and add `fieldpane-dev://app` and `fieldpane://app` to `allowed_origins` via `PATCH https://api.clerk.com/v1/instance` (preserving existing entries).
 
 ### Android native sign-in redirects
 
 In Clerk **Native applications > Allowlist for mobile SSO redirect**, allow each variant's callback:
 
-| Variant     | Callback                                              |
-| ----------- | ----------------------------------------------------- |
-| Development | `clerk://io.github.salexandr0s.cod3.dev.callback`     |
-| Preview     | `clerk://io.github.salexandr0s.cod3.preview.callback` |
-| Production  | `clerk://io.github.salexandr0s.cod3.callback`         |
+| Variant     | Callback                                                   |
+| ----------- | ---------------------------------------------------------- |
+| Development | `clerk://io.github.salexandr0s.fieldpane.dev.callback`     |
+| Preview     | `clerk://io.github.salexandr0s.fieldpane.preview.callback` |
+| Production  | `clerk://io.github.salexandr0s.fieldpane.callback`         |
 
 ### Restricting sign-ups
 
@@ -52,17 +52,17 @@ Use Clerk's allowlist or Restricted mode for new sign-ups (an enabled empty allo
 
 The relay sends Android push notifications directly via FCM HTTP v1 (no Expo Push account required):
 
-1. Register each Android package (`io.github.salexandr0s.cod3.{dev,preview}` / `io.github.salexandr0s.cod3`) in Firebase and download `google-services.json`.
+1. Register each Android package (`io.github.salexandr0s.fieldpane.{dev,preview}` / `io.github.salexandr0s.fieldpane`) in Firebase and download `google-services.json`.
 2. Pass `FIELDPANE_ANDROID_GOOGLE_SERVICES_FILE=/abs/path/google-services.json` when prebuilding/building locally or as an EAS file variable (available to fingerprint generation as well).
 3. Enable the FCM API and store the Firebase service-account JSON only in the relay's `FCM_SERVICE_ACCOUNT` secret (never in EAS app env or the repo). Set `APNS_ENABLED=false` for an Android-only relay stage.
 4. For local smoke/watch verification without deploying a relay, use `vp run push:android:smoke` and `vp run push:android:watch` from `infra/relay`.
 
 ## Desktop passkeys
 
-For a signed macOS build (`io.github.salexandr0s.cod3`):
+For a signed macOS build (`io.github.salexandr0s.fieldpane`):
 
 1. Create an explicit macOS App ID with **Associated Domains** and a matching distribution provisioning profile.
-2. In Clerk Native API settings, add an iOS app with the same Apple Team ID and bundle ID, and verify `https://<frontend-api>/.well-known/apple-app-site-association` includes `<TEAM_ID>.io.github.salexandr0s.cod3`.
+2. In Clerk Native API settings, add an iOS app with the same Apple Team ID and bundle ID, and verify `https://<frontend-api>/.well-known/apple-app-site-association` includes `<TEAM_ID>.io.github.salexandr0s.fieldpane`.
 3. Configure signing per [Apple signing and notarization](./03_release.md#apple-signing-and-notarization-macos). Local signed builds use `FIELDPANE_APPLE_TEAM_ID`, `FIELDPANE_MACOS_PROVISIONING_PROFILE`, and optionally `FIELDPANE_CLERK_PASSKEY_RP_DOMAINS`. Bump the build version after changing Associated Domains so macOS refreshes cached Shared Web Credentials.
 
 Unsigned `dev:desktop` cannot exercise passkeys. For renderer HMR with passkeys, launch an installed signed build against `vp run dev:web`:

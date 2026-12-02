@@ -21,7 +21,7 @@ test(
       environmentId(`http://${MOBILE.host}:${MOBILE.serverPort}`),
     );
     await device.openLink(`fieldpane-dev://threads/${environment}/${threadId}/terminal`, {
-      app: "io.github.salexandr0s.cod3.dev",
+      app: "io.github.salexandr0s.fieldpane.dev",
     });
     await device.alert("accept").catch(() => {});
 

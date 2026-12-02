@@ -534,7 +534,7 @@ function FieldpaneConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: nu
         action={
           // At the cap the alert below carries the same actions.
           !openAccountPage || showLimitAlert ? null : usage.upgrade ? (
-            <InlineButton onClick={() => openAccountPage("cod3-chat")}>
+            <InlineButton onClick={() => openAccountPage("fieldpane-chat")}>
               <T>Get more tunnels</T>
             </InlineButton>
           ) : usage.used >= usage.limit ? (
@@ -553,7 +553,7 @@ function FieldpaneConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: nu
           {showLimitAlert ? (
             <TunnelLimitAlert
               upgrade={usage.upgrade}
-              onLinkFieldpaneChat={openAccountPage ? () => openAccountPage("cod3-chat") : null}
+              onLinkFieldpaneChat={openAccountPage ? () => openAccountPage("fieldpane-chat") : null}
               onManageTunnels={openAccountPage ? () => openAccountPage("fieldpane-connect") : null}
             />
           ) : null}

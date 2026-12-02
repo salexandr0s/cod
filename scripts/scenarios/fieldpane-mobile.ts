@@ -11,7 +11,7 @@ import { APP_DIR, MOBILE, MOBILE_FIELDPANE_HOME } from "../e2e.config.ts";
 import { run, ScenarioError } from "./shell.ts";
 import { makeState, runPromise, type FieldpaneState } from "./fieldpane.ts";
 
-const APP_ID = "io.github.salexandr0s.cod3.dev";
+const APP_ID = "io.github.salexandr0s.fieldpane.dev";
 const SCHEME = "fieldpane-dev";
 
 export interface MobileFieldpane extends FieldpaneState {

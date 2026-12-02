@@ -122,7 +122,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))(
                 current: true,
                 installedBaseDir: "/home/me/.fieldpane",
                 ...(++reads >= input.otherFromRead ? { otherBaseDir: "/home/me/.fieldpane" } : {}),
-                unitPath: "/home/me/.config/systemd/user/cod3.service",
+                unitPath: "/home/me/.config/systemd/user/fieldpane.service",
                 logPath: "/home/me/.fieldpane/userdata/logs/boot-service.log",
               })),
               withStopped: (operation) => operation,

@@ -246,7 +246,7 @@ private final class FieldpaneSocksConnection {
           self.onOutcome(
             FieldpaneTunnelFailure.classify(
               status: response?.statusCode,
-              portRefused: response?.value(forHTTPHeaderField: "x-cod3-tunnel-port-refused") != nil
+              portRefused: response?.value(forHTTPHeaderField: "x-fieldpane-tunnel-port-refused") != nil
             ))
           return self.finish(socksReply(replyFailure))
         }

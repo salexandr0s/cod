@@ -1,6 +1,6 @@
 import type { DesktopBridge } from "@fieldpane/contracts";
 
-export const DESKTOP_PASTE_AS_TEXT_EVENT = "cod3:paste-as-text";
+export const DESKTOP_PASTE_AS_TEXT_EVENT = "fieldpane:paste-as-text";
 
 /**
  * Arm composer paste handling before Electron delivers the native clipboard event. The event

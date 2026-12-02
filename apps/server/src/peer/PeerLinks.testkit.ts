@@ -1,6 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
+  MCP_MODE_LIMIT_HEADER,
   EnvironmentHttpApi,
   EnvironmentId,
   type AuthMcpClientAccess,
@@ -55,7 +56,7 @@ export const descriptorOf = (
   serverVersion: "0.0.0-test",
   capabilities: {
     repositoryIdentity: true,
-    mcpModeLimitHeader: true,
+    mcpModeLimitHeaderName: MCP_MODE_LIMIT_HEADER,
     linkFence: true,
     ...capabilities,
   },
@@ -102,7 +103,7 @@ export const servePeer = <E, R, E2 = never, R2 = never>(
       (httpEffect) =>
         Effect.gen(function* () {
           const request = yield* HttpServerRequest.HttpServerRequest;
-          if (request.url.startsWith("/.well-known/cod3/environment")) {
+          if (request.url.startsWith("/.well-known/fieldpane/environment")) {
             yield* Ref.update(probes, (count) => count + 1);
             if (yield* Ref.get(asleep)) {
               yield* Queue.offer(unanswered, undefined);

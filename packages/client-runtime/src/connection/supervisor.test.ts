@@ -1945,7 +1945,7 @@ describe("EnvironmentSupervisor", () => {
         const pathname = new URL(request.url).pathname;
         httpPaths.push(pathname);
         switch (pathname) {
-          case "/.well-known/cod3/environment":
+          case "/.well-known/fieldpane/environment":
             return Promise.resolve(
               Response.json({
                 environmentId: TARGET.environmentId,
@@ -1982,7 +1982,7 @@ describe("EnvironmentSupervisor", () => {
                   policy: "loopback-browser",
                   bootstrapMethods: ["one-time-token"],
                   sessionMethods: ["dpop-access-token"],
-                  sessionCookieName: "cod3_session_test",
+                  sessionCookieName: "fieldpane_session_test",
                 },
                 scopes: AuthStandardClientScopes,
               }),

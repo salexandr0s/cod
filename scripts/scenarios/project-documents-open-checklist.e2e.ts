@@ -66,7 +66,7 @@ test(
     await resize.press("Home");
     await expect(resize).toHaveAttribute("aria-valuenow", "160");
     await browser.evaluate(() => {
-      localStorage.setItem("cod3:theme-appearance-mode", "dark");
+      localStorage.setItem("fieldpane:theme-appearance-mode", "dark");
       return null;
     });
     await fieldpane.open(thread);

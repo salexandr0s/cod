@@ -53,7 +53,7 @@ jobs:
   # without it and checks the variable itself.
   resolve_commit:
     name: Resolve release commit
-    if: github.repository == vars.COD3_RELEASE_REPOSITORY && (github.event_name != 'schedule' || vars.PAUSE_NIGHTLY != 'true')
+    if: github.repository == vars.FIELDPANE_RELEASE_REPOSITORY && (github.event_name != 'schedule' || vars.PAUSE_NIGHTLY != 'true')
     runs-on: blacksmith-8vcpu-ubuntu-2404
     timeout-minutes: 5
     outputs:
@@ -137,7 +137,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          task-cache-read-token: ${{ secrets.COD3_TASK_CACHE_READ_TOKEN }}
+          task-cache-read-token: ${{ secrets.FIELDPANE_TASK_CACHE_READ_TOKEN }}
         env:
           pnpm_config_cache_dir: ${{ runner.temp }}/pnpm-metadata
 
@@ -250,7 +250,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          task-cache-read-token: ${{ secrets.COD3_TASK_CACHE_READ_TOKEN }}
+          task-cache-read-token: ${{ secrets.FIELDPANE_TASK_CACHE_READ_TOKEN }}
 
       - name: Ensure Electron runtime is installed
         run: vp run --filter @fieldpane/desktop ensure:electron
@@ -282,7 +282,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          task-cache-read-token: ${{ secrets.COD3_TASK_CACHE_READ_TOKEN }}
+          task-cache-read-token: ${{ secrets.FIELDPANE_TASK_CACHE_READ_TOKEN }}
 
       - name: Ensure Electron runtime is installed
         run: vp run --filter @fieldpane/desktop ensure:electron
@@ -322,7 +322,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          task-cache-read-token: ${{ secrets.COD3_TASK_CACHE_READ_TOKEN }}
+          task-cache-read-token: ${{ secrets.FIELDPANE_TASK_CACHE_READ_TOKEN }}
 
       - name: Resolve Playwright version
         id: playwright_version
@@ -381,7 +381,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          task-cache-read-token: ${{ secrets.COD3_TASK_CACHE_READ_TOKEN }}
+          task-cache-read-token: ${{ secrets.FIELDPANE_TASK_CACHE_READ_TOKEN }}
 
       # No Electron setup here: `fieldpane` (apps/server) has no Electron dependency
       # and none of its tests touch the runtime. Only the non-server `test`
@@ -598,7 +598,7 @@ jobs:
       # other repositories report "dev" telemetry.
       - name: Build JS bundle
         env:
-          FIELDPANE_TELEMETRY_CHANNEL: ${{ github.repository == vars.COD3_RELEASE_REPOSITORY && needs.preflight.outputs.release_channel || 'dev' }}
+          FIELDPANE_TELEMETRY_CHANNEL: ${{ github.repository == vars.FIELDPANE_RELEASE_REPOSITORY && needs.preflight.outputs.release_channel || 'dev' }}
         run: vp run ${{ steps.bundle_build.outputs.script }}
 
       # Two paths under apps/ so the artifact root is apps/; consumers download
@@ -844,7 +844,7 @@ jobs:
         timeout-minutes: 5
         env:
           GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          PACKAGE_NAME: io.github.salexandr0s.cod3
+          PACKAGE_NAME: io.github.salexandr0s.fieldpane
           APK_OUTPUT_DIR: ${{ runner.temp }}/android-apk
         run: |
           if [ -n "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON" ]; then
@@ -1031,7 +1031,7 @@ jobs:
   update_feed:
     name: Check the update feed
     needs: [preflight, release]
-    if: ${{ !cancelled() && github.repository == vars.COD3_RELEASE_REPOSITORY && ((github.event_name == 'schedule' && vars.PAUSE_NIGHTLY != 'true') || needs.preflight.outputs.release_channel == 'nightly') }}
+    if: ${{ !cancelled() && github.repository == vars.FIELDPANE_RELEASE_REPOSITORY && ((github.event_name == 'schedule' && vars.PAUSE_NIGHTLY != 'true') || needs.preflight.outputs.release_channel == 'nightly') }}
     runs-on: blacksmith-2vcpu-ubuntu-2404
     timeout-minutes: 5
     permissions:
@@ -1194,7 +1194,7 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-      FIELDPANE_WEB_ROUTER_URL: ${{ vars.COD3_WEB_ROUTER_URL }}
+      FIELDPANE_WEB_ROUTER_URL: ${{ vars.FIELDPANE_WEB_ROUTER_URL }}
       VERCEL_TEAM_SLUG: ${{ vars.VERCEL_TEAM_SLUG }}
     steps:
       - name: Checkout
@@ -1290,9 +1290,9 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-      FIELDPANE_WEB_ROUTER_URL: ${{ vars.COD3_WEB_ROUTER_URL }}
-      FIELDPANE_WEB_LATEST_DOMAIN: ${{ vars.COD3_WEB_LATEST_DOMAIN }}
-      FIELDPANE_WEB_NIGHTLY_DOMAIN: ${{ vars.COD3_WEB_NIGHTLY_DOMAIN }}
+      FIELDPANE_WEB_ROUTER_URL: ${{ vars.FIELDPANE_WEB_ROUTER_URL }}
+      FIELDPANE_WEB_LATEST_DOMAIN: ${{ vars.FIELDPANE_WEB_LATEST_DOMAIN }}
+      FIELDPANE_WEB_NIGHTLY_DOMAIN: ${{ vars.FIELDPANE_WEB_NIGHTLY_DOMAIN }}
       VERCEL_TEAM_SLUG: ${{ vars.VERCEL_TEAM_SLUG }}
     steps:
       # Only what setup-ci-deps reads to install vp and Node. The alias call

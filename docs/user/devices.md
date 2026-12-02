@@ -61,7 +61,7 @@ on the server Mac.
 
 ```sh
 brew install openai/tools/tart
-tart clone ghcr.io/cirruslabs/macos-tahoe-base:latest t3-mac
+tart clone ghcr.io/cirruslabs/macos-tahoe-base:latest fieldpane-mac
 ```
 
 Refresh devices and choose **Start Mac**. Enable agent device access and give

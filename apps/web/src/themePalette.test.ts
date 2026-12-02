@@ -7,7 +7,6 @@ import { appAtomRegistry } from "./rpc/atomRegistry";
 
 import {
   applyThemePalette,
-  canonicalThemePreference,
   contextChipVariables,
   getThemeDefinition,
   getThemeColorsForMode,
@@ -758,7 +757,6 @@ describe("stored theme preferences", () => {
       expect(resolveDesktopTheme("paper", true, undefined, halves)).toBe("system");
 
       expect(getThemeDefinition("constructor")).toEqual(publishedTheme);
-      expect(canonicalThemePreference("constructor")).toBe("constructor");
       const publishedHalves = parseThemeHalves(JSON.stringify({ dark: "constructor" }));
       expect(publishedHalves).toEqual({ dark: "constructor" });
       expect(resolveThemeAppearance("paper", true, true, undefined, publishedHalves)).toBe("dark");
