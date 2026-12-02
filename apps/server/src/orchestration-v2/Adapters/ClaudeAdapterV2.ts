@@ -2764,6 +2764,7 @@ export const CLAUDE_READ_ONLY_FIELDPANE_MCP_ALLOWED_TOOLS: ReadonlyArray<string>
   "mcp__fieldpane__fieldpane_thread_wait",
   "mcp__fieldpane__fieldpane_worktree_status",
   "mcp__fieldpane__fieldpane_worktree_list",
+  "mcp__fieldpane__fieldpane_project_discover",
   "mcp__fieldpane__fieldpane_project_list",
   "mcp__fieldpane__fieldpane_project_read",
   "mcp__fieldpane__fieldpane_thread_search",

@@ -2,7 +2,7 @@ import { serializeComposerFileLink } from "@fieldpane/shared/composerTrigger";
 
 /** Keep TRIAGE_PLAYBOOK byte-identical to .github/triage/PLAYBOOK.md after unescaping backticks and backslashes. */
 
-export const TRIAGE_PLAYBOOK = `# fieldpane triage playbook
+export const TRIAGE_PLAYBOOK = `# Fieldpane triage playbook
 
 You are a support engineer for Fieldpane (https://github.com/salexandr0s/cod), working
 inside a coding-agent session on the machine of a user whose install is misbehaving:
@@ -69,7 +69,7 @@ Diagnosis grounded in source beats guessing.
 First establish the shape of the install, because the same symptom points at
 different code depending on it:
 
-- How is fieldpane running on this machine: \`npx fieldpane serve\` in a terminal, the
+- How is Fieldpane running on this machine: \`npx fieldpane serve\` in a terminal, the
   background service, or the desktop app?
 - Which surface is the user connecting from: the website (app.t3.codes), the
   desktop app against a local server, the desktop app against a remote server,

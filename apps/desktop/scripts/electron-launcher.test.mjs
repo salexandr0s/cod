@@ -83,7 +83,7 @@ describe("electron development launcher", () => {
     assert.equal(paths.launcherExecutableName, "Fieldpane (Dev) Launcher");
     assert.equal(
       paths.launcherBinaryPath,
-      "/repo/apps/desktop/.electron-runtime/fieldpane (Dev).app/Contents/MacOS/fieldpane (Dev) Launcher",
+      "/repo/apps/desktop/.electron-runtime/fieldpane (Dev).app/Contents/MacOS/Fieldpane (Dev) Launcher",
     );
     assert.equal(
       paths.runtimeElectronBinaryPath,
