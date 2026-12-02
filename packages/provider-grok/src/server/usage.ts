@@ -1,18 +1,18 @@
-import type { UsageTokenTotals } from "@cod3/contracts";
+import type { UsageTokenTotals } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
 import {
   tokenCount,
   totalTokens,
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@cod3/provider-core/server/usage";
+} from "@fieldpane/provider-core/server/usage";
 
 import type { GrokSettings } from "../settings.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 
 export const GROK_COST_USD_TICKS_PER_DOLLAR = 10_000_000_000;
 
@@ -92,7 +92,7 @@ function parseGrokRecord(parsed: unknown): readonly UsageRecord[] {
   const usageRecord = usage as Record<string, unknown>;
 
   const sessionId = typeof paramsRecord["sessionId"] === "string" ? paramsRecord["sessionId"] : "";
-  // cod3's prompt ids restart with each Grok process, so a resumed session reuses them.
+  // Fieldpane's prompt ids restart with each Grok process, so a resumed session reuses them.
   const promptId = typeof updateRecord["prompt_id"] === "string" ? updateRecord["prompt_id"] : null;
 
   const meta = paramsRecord["_meta"];

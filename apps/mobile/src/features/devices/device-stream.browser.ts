@@ -1,7 +1,7 @@
 import {
   createDeviceStreamClient,
   type DeviceScreenSize,
-} from "@cod3/client-runtime/device/stream";
+} from "@fieldpane/client-runtime/device/stream";
 
 import type { DeviceStreamConfiguration } from "./device-stream-document";
 

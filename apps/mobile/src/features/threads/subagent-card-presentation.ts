@@ -1,6 +1,6 @@
-import { isActiveSubagentStatus } from "@cod3/client-runtime/state/subagentRuntime";
-import type { OrchestrationV2Subagent } from "@cod3/contracts";
-import { formatDuration } from "@cod3/shared/orchestrationTimingCopy";
+import { isActiveSubagentStatus } from "@fieldpane/client-runtime/state/subagentRuntime";
+import type { OrchestrationV2Subagent } from "@fieldpane/contracts";
+import { formatDuration } from "@fieldpane/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 
 import { m, type MessageResolver } from "../../i18n/messages";

@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@cod3/contracts";
+import { WS_METHODS } from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 
 import { createEnvironmentRpcCommand, createEnvironmentRpcQueryAtomFamily } from "./runtime.ts";

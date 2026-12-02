@@ -1,4 +1,8 @@
-import { EnvironmentId, managedCapabilityDenial, type ManagedPolicySummary } from "@cod3/contracts";
+import {
+  EnvironmentId,
+  managedCapabilityDenial,
+  type ManagedPolicySummary,
+} from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import "~/index.css";

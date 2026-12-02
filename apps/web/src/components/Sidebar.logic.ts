@@ -1,50 +1,57 @@
-import type { EnvironmentServerConfig } from "@cod3/client-runtime/connection";
-import { scopeThreadRef, scopedThreadKey } from "@cod3/client-runtime/environment";
-import { resolveThreadWorkingStartedAt } from "@cod3/client-runtime/state/models";
-import { isShownUnderParent } from "@cod3/client-runtime/state/threads";
-import { backgroundWorkHoldsCompletion } from "@cod3/shared/orchestrationV2PendingBackgroundWork";
-import { threadPullRequestSearchTerms } from "@cod3/shared/threadPullRequests";
+import type { EnvironmentServerConfig } from "@fieldpane/client-runtime/connection";
+import { scopeThreadRef, scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import { resolveThreadWorkingStartedAt } from "@fieldpane/client-runtime/state/models";
+import { isShownUnderParent } from "@fieldpane/client-runtime/state/threads";
+import { backgroundWorkHoldsCompletion } from "@fieldpane/shared/orchestrationV2PendingBackgroundWork";
+import { threadPullRequestSearchTerms } from "@fieldpane/shared/threadPullRequests";
 import * as React from "react";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import {
   isAtomCommandInterrupted,
   type AtomCommandResult,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { defaultAnimateLayoutChanges, type AnimateLayoutChanges } from "@dnd-kit/sortable";
 import {
   threadSearchMatchKey,
   threadSearchSubject,
   type ThreadSearchShell,
-} from "@cod3/client-runtime/state/thread-search";
-import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@cod3/shared/paletteSearch";
+} from "@fieldpane/client-runtime/state/thread-search";
+import {
+  foldSearchQuery,
+  rankSearchItems,
+  scoreThreadSearch,
+} from "@fieldpane/shared/paletteSearch";
 import {
   type ContextMenuItem,
   type EnvironmentId,
   type ResolvedKeybindingsConfig,
   type ScopedThreadRef,
   type ThreadId,
-} from "@cod3/contracts";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@cod3/contracts/settings";
+} from "@fieldpane/contracts";
+import type {
+  SidebarProjectSortOrder,
+  SidebarThreadSortOrder,
+} from "@fieldpane/contracts/settings";
 import type { AsyncResult } from "effect/reactivity";
 import {
   effectiveSnoozed,
   hasUnseenRunFailure,
   type ThreadSnoozeShell,
-} from "@cod3/client-runtime/state/thread-settled";
+} from "@fieldpane/client-runtime/state/thread-settled";
 import {
   getThreadSortTimestamp,
   planPinnedReorder,
   sortThreads,
   toSortableTimestamp,
   type ThreadSortInput,
-} from "@cod3/client-runtime/state/thread-sort";
+} from "@fieldpane/client-runtime/state/thread-sort";
 import type { SidebarThreadSummary, Thread } from "../types";
 import { normalizeSearchText } from "../lib/utils";
 import { isLatestRunSettled } from "../session-logic";
-import { THREAD_STATUS_TEXT } from "@cod3/client-runtime/state/thread-activity-announcement";
+import { THREAD_STATUS_TEXT } from "@fieldpane/client-runtime/state/thread-activity-announcement";
 import { observeIntersection } from "../lib/observeIntersection";
-import { deadlineAfter, deadlineStore, type ClockStore } from "@cod3/client-runtime/clock";
+import { deadlineAfter, deadlineStore, type ClockStore } from "@fieldpane/client-runtime/clock";
 import { useDeadlinePassed } from "../hooks/useDeadline";
 import { legacyProjectCwdPreferenceKey } from "../uiStateStore";
 import { isElectron } from "../env";
@@ -1123,14 +1130,14 @@ export function firstValidTimestampMs(
   return 0;
 }
 
-export { sortActiveThreadsByOrderKey as sortThreadsForSidebar } from "@cod3/client-runtime/state/thread-sort";
+export { sortActiveThreadsByOrderKey as sortThreadsForSidebar } from "@fieldpane/client-runtime/state/thread-sort";
 export {
   sortInboxThreadsByReturn,
   sortWorkingThreadsBySend,
-} from "@cod3/client-runtime/state/thread-inbox";
+} from "@fieldpane/client-runtime/state/thread-inbox";
 
-export { pinOrderKeyBetween } from "@cod3/client-runtime/state/thread-sort";
-export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@cod3/client-runtime/state/thread-sort";
+export { pinOrderKeyBetween } from "@fieldpane/client-runtime/state/thread-sort";
+export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@fieldpane/client-runtime/state/thread-sort";
 
 const EMPTY_CONTENT_MATCH_KEYS: ReadonlySet<string> = new Set<string>();
 

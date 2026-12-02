@@ -2,18 +2,18 @@ import {
   scopedProjectKey,
   scopedThreadKey,
   scopeProjectRef,
-} from "@cod3/client-runtime/environment";
+} from "@fieldpane/client-runtime/environment";
 import {
   type EnvironmentId,
   INCOGNITO_BROWSER_PROFILE_ID,
   type PreviewSessionSnapshot,
   type ScopedProjectRef,
   type ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 
-import { normalizePreviewUrl } from "@cod3/shared/preview";
+import { normalizePreviewUrl } from "@fieldpane/shared/preview";
 import {
   previewStateAtom,
   previewThreadRefsAtom,
@@ -44,7 +44,7 @@ import {
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
   type ProjectGroupingSettings,
-} from "@cod3/client-runtime/state/project-grouping";
+} from "@fieldpane/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "./sidebarProjectGrouping";
 import type { Project } from "./types";
 

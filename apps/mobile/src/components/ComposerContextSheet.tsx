@@ -4,18 +4,18 @@ import { Button } from "./ui/Button";
 import * as Dialog from "./ui/Dialog";
 import { useOpenPullRequest } from "../native/useOpenPullRequest";
 import { SourceFileSurface } from "../features/files/SourceFileSurface";
-import { filePreviewKind } from "@cod3/shared/filePreview";
+import { filePreviewKind } from "@fieldpane/shared/filePreview";
 import type {
   ComposerContextRecord,
   ElementContextSource,
   EnvironmentId,
   ProjectId,
   ScopedThreadRef,
-} from "@cod3/contracts";
-import { formatAttachmentSize } from "@cod3/client-runtime/state/attachments";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/contracts";
+import { formatAttachmentSize } from "@fieldpane/client-runtime/state/attachments";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../lib/changeRequestTerm";
-import { videoMimeType } from "@cod3/shared/video";
+import { videoMimeType } from "@fieldpane/shared/video";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { REVIEW_MONO_FONT_FAMILY } from "../features/review/reviewDiffRendering";

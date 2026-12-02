@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentId } from "@fieldpane/contracts";
 
 import { createAtomCommandScheduler, type AtomCommandConcurrency } from "./runtime.ts";
 

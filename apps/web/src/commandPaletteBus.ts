@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestLinkedThreadsResult } from "@cod3/contracts";
+import type { EnvironmentId, PullRequestLinkedThreadsResult } from "@fieldpane/contracts";
 
 import { dispatchCommandPalette, isCommandPaletteMounted } from "./commandPaletteStore";
 

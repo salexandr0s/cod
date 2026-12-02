@@ -11,15 +11,15 @@ import {
   RunId,
   type RuntimeMode,
   ThreadId,
-} from "@cod3/contracts";
-import { ACP_PROTOCOL } from "@cod3/provider-acp/server/adapter";
-import { FxSettings } from "@cod3/provider-fx/settings";
-import { FX_DRIVER_KIND, makeFxAdapterV2 } from "@cod3/provider-fx/testing";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import { ProviderAdapterV2RuntimePolicy } from "@cod3/provider-core/server/ProviderAdapter";
-import * as TestProviderHost from "@cod3/provider-testing/TestProviderHost";
-import { resolveSelfInvocation } from "@cod3/shared/nodeRuntime";
+} from "@fieldpane/contracts";
+import { ACP_PROTOCOL } from "@fieldpane/provider-acp/server/adapter";
+import { FxSettings } from "@fieldpane/provider-fx/settings";
+import { FX_DRIVER_KIND, makeFxAdapterV2 } from "@fieldpane/provider-fx/testing";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import { ProviderAdapterV2RuntimePolicy } from "@fieldpane/provider-core/server/ProviderAdapter";
+import * as TestProviderHost from "@fieldpane/provider-testing/TestProviderHost";
+import { resolveSelfInvocation } from "@fieldpane/shared/nodeRuntime";
 import * as DateTime from "effect/DateTime";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -166,7 +166,7 @@ const openFxSession = Effect.fn("openFxSession")(function* (input: {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const replayDir = yield* fileSystem.makeTempDirectoryScoped({
-    prefix: `cod3-fx-${input.scenario}-`,
+    prefix: `fieldpane-fx-${input.scenario}-`,
   });
   const statusPath = path.join(replayDir, "status.json");
   const transcript = yield* decodeAcpReplayTranscript(
@@ -317,7 +317,7 @@ describe("FxAdapterV2", () => {
       scenario: "supervised-mode-policy",
       runtimeMode: "approval-required",
       modeOptions: [
-        { id: "_cod3/session-mode", value: "auto" },
+        { id: "_fieldpane/session-mode", value: "auto" },
         { id: "mode", value: "auto" },
       ],
       frames: [

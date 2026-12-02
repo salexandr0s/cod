@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { DesktopEnvironmentBootstrap } from "@cod3/contracts";
+import type { DesktopEnvironmentBootstrap } from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 
 import { readDesktopSecondaryBootstraps } from "./desktopLocal";

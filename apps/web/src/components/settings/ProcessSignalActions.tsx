@@ -1,4 +1,4 @@
-import type { ServerProcessSignal } from "@cod3/contracts";
+import type { ServerProcessSignal } from "@fieldpane/contracts";
 import { T, useGT, Var } from "gt-react";
 
 import { InlineButton } from "../ui/button";

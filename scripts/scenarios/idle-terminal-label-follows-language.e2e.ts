@@ -1,21 +1,21 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "An idle numbered terminal shows its name in the app's language after switching threads",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const project = await cod3.project("demo");
-    const thread = await cod3.thread({ project, title: "Terminal work", messages: ["Start"] });
-    await cod3.thread({ project, title: "Other work", messages: ["Start"] });
+  async ({ fieldpane, app, browser, screen }) => {
+    const project = await fieldpane.project("demo");
+    const thread = await fieldpane.thread({ project, title: "Terminal work", messages: ["Start"] });
+    await fieldpane.thread({ project, title: "Other work", messages: ["Start"] });
 
-    await cod3.open("/settings/general");
+    await fieldpane.open("/settings/general");
     await screen.getByLabel("Language", { exact: true }).tap();
     await screen.getByText("日本語", { exact: true }).tap();
     await screen.getByLabel("言語", { exact: true }).waitFor();
 
-    await cod3.open(thread);
+    await fieldpane.open(thread);
     const drawerToggle = screen.getByRole("button", "ターミナルドロワーの切り替え");
     await drawerToggle.tap();
     const input = browser.locator('[aria-label="ターミナルの入力"][data-workspace-focus-default]');

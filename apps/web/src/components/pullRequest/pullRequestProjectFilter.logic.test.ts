@@ -1,8 +1,8 @@
-import { EnvironmentId, ProjectId } from "@cod3/contracts";
+import { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { findScopedProject } from "./pullRequestList.logic";
-import { pullRequestFilterProjects } from "@cod3/client-runtime/pull-request-project-filter";
+import { pullRequestFilterProjects } from "@fieldpane/client-runtime/pull-request-project-filter";
 
 const cups = EnvironmentId.make("env-cups");
 const nucbox = EnvironmentId.make("env-nucbox");
@@ -14,12 +14,12 @@ const labels = new Map([
 function project(
   id: string,
   environmentId = nucbox,
-  canonicalKey: string | null = "github.com/pingdotgg/cod3",
+  canonicalKey: string | null = "github.com/pingdotgg/fieldpane",
 ) {
   return {
     id: ProjectId.make(id),
     environmentId,
-    title: "cod3",
+    title: "Fieldpane",
     workspaceRoot: `/work/${id}`,
     repositoryIdentity: canonicalKey === null ? null : { canonicalKey },
     faviconPath: `${id}/favicon.png`,
@@ -38,8 +38,8 @@ describe("pull request project filter choices", () => {
     const choices = pullRequestFilterProjects(projects, labels);
 
     expect(choices.map(({ id, environmentId, title }) => ({ id, environmentId, title }))).toEqual([
-      { id: "main", environmentId: cups, title: "cod3 · cups" },
-      { id: "main", environmentId: nucbox, title: "cod3 · nucbox-1" },
+      { id: "main", environmentId: cups, title: "fieldpane · cups" },
+      { id: "main", environmentId: nucbox, title: "fieldpane · nucbox-1" },
     ]);
     expect(choices[1]?.workspaceRoot).toBe("/work/main");
     expect(choices[1]?.faviconPath).toBe("main/favicon.png");
@@ -52,7 +52,7 @@ describe("pull request project filter choices", () => {
     const choices = pullRequestFilterProjects(projects, labels, selected);
 
     expect(choices.filter((choice) => choice.environmentId === nucbox)).toEqual([
-      { ...projects[1], title: "cod3 · nucbox-1" },
+      { ...projects[1], title: "fieldpane · nucbox-1" },
     ]);
     expect(findScopedProject(choices, nucbox, "worktree")).toBeDefined();
     expect(findScopedProject(choices, nucbox, "main")).toBeUndefined();
@@ -62,21 +62,21 @@ describe("pull request project filter choices", () => {
   it("distinguishes same-named repositories on one server by checkout path", () => {
     const projects = [
       project("upstream"),
-      project("fork", nucbox, "github.com/juliusmarminge/cod3"),
+      project("fork", nucbox, "github.com/juliusmarminge/fieldpane"),
     ];
 
     const choices = pullRequestFilterProjects(projects, labels);
 
     expect(choices.map((choice) => choice.title)).toEqual([
-      "cod3 · nucbox-1 · /work/fork",
-      "cod3 · nucbox-1 · /work/upstream",
+      "fieldpane · nucbox-1 · /work/fork",
+      "fieldpane · nucbox-1 · /work/upstream",
     ]);
   });
 
   // regression: #9948 project filter deduplication must not merge across hosts
   it("keeps repositories on different hosts separate", () => {
     const choices = pullRequestFilterProjects(
-      [project("github"), project("enterprise", nucbox, "git.example.com/pingdotgg/cod3")],
+      [project("github"), project("enterprise", nucbox, "git.example.com/pingdotgg/fieldpane")],
       labels,
     );
 
@@ -91,8 +91,8 @@ describe("pull request project filter choices", () => {
     );
 
     expect(choices.map((choice) => choice.title)).toEqual([
-      "cod3 · nucbox-1 · /work/first",
-      "cod3 · nucbox-1 · /work/second",
+      "fieldpane · nucbox-1 · /work/first",
+      "fieldpane · nucbox-1 · /work/second",
     ]);
   });
 
@@ -107,8 +107,8 @@ describe("pull request project filter choices", () => {
     const choices = pullRequestFilterProjects([first, second], repeatedLabels);
 
     expect(choices.map((choice) => choice.title)).toEqual([
-      "cod3 · nucbox-1 · /work/main · env-cups",
-      "cod3 · nucbox-1 · /work/main · env-nucbox",
+      "fieldpane · nucbox-1 · /work/main · env-cups",
+      "fieldpane · nucbox-1 · /work/main · env-nucbox",
     ]);
   });
 });

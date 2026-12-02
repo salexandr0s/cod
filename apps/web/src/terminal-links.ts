@@ -1,4 +1,4 @@
-import { parseFileUrlHref, resolvePathLinkTarget } from "@cod3/shared/fileLinks";
+import { parseFileUrlHref, resolvePathLinkTarget } from "@fieldpane/shared/fileLinks";
 import { isMacPlatform } from "./lib/utils";
 
 export type TerminalLinkKind = "url" | "path";

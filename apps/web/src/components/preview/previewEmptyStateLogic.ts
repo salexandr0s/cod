@@ -1,4 +1,4 @@
-import type { ProjectScript } from "@cod3/contracts";
+import type { ProjectScript } from "@fieldpane/contracts";
 
 export function getConfiguredPreviewUrls(
   scripts: ReadonlyArray<ProjectScript> | undefined,

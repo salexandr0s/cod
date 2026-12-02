@@ -1,4 +1,4 @@
-import { VoiceTranscriptionDestination } from "@cod3/contracts";
+import { VoiceTranscriptionDestination } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { useSyncExternalStore } from "react";
 import { randomUUID } from "../lib/utils";

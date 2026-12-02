@@ -1,4 +1,4 @@
-import { createMcpAppEnvironmentAtoms } from "@cod3/client-runtime/state/mcp-apps";
+import { createMcpAppEnvironmentAtoms } from "@fieldpane/client-runtime/state/mcp-apps";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

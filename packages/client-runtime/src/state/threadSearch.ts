@@ -6,7 +6,7 @@ import {
   type OrchestrationV2SearchThreadsInput,
   type OrchestrationV2SearchThreadsResult,
   type OrchestrationV2ThreadFamily,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -15,8 +15,8 @@ import {
   messageSearchTokens,
   THREAD_OPEN_DEDUPE_MS,
   type ThreadSearchSubject,
-} from "@cod3/shared/paletteSearch";
-import { threadSearchPullRequests } from "@cod3/shared/threadPullRequests";
+} from "@fieldpane/shared/paletteSearch";
+import { threadSearchPullRequests } from "@fieldpane/shared/threadPullRequests";
 
 import type { EnvironmentThreadShell } from "./models.ts";
 import { getThreadSortTimestamp } from "./threadSort.ts";

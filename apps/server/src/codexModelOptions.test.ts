@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
 
-import { ProviderInstanceId } from "@cod3/contracts";
-import { createModelSelection } from "@cod3/shared/model";
+import { ProviderInstanceId } from "@fieldpane/contracts";
+import { createModelSelection } from "@fieldpane/shared/model";
 
 import { getCodexServiceTierOptionValue } from "./codexModelOptions.ts";
 

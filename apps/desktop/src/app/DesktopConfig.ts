@@ -1,4 +1,4 @@
-import { OtlpHeadersFromString, OtlpProtocol } from "@cod3/shared/observability";
+import { OtlpHeadersFromString, OtlpProtocol } from "@fieldpane/shared/observability";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Option from "effect/Option";
@@ -37,27 +37,31 @@ export const DesktopConfig = Config.all({
   appDataDirectory: trimmedString("APPDATA"),
   xdgConfigHome: trimmedString("XDG_CONFIG_HOME"),
   xdgDataHome: trimmedString("XDG_DATA_HOME"),
-  cod3Home: trimmedString("COD3_HOME"),
+  fieldpaneHome: trimmedString("FIELDPANE_HOME"),
   devServerUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option),
-  appUserModelIdOverride: trimmedString("COD3_DESKTOP_APP_USER_MODEL_ID"),
-  devRemoteCod3ServerEntryPath: trimmedString("COD3_DEV_REMOTE_COD3_SERVER_ENTRY_PATH"),
-  configuredBackendPort: Config.Port("COD3_PORT").pipe(Config.option),
-  commitHashOverride: trimmedString("COD3_COMMIT_HASH"),
-  desktopLanHostOverride: trimmedString("COD3_DESKTOP_LAN_HOST"),
-  desktopHttpsEndpointUrls: commaSeparatedStrings("COD3_DESKTOP_HTTPS_ENDPOINTS"),
-  otlpTracesUrl: trimmedString("COD3_OTLP_TRACES_URL"),
-  otlpMetricsUrl: trimmedString("COD3_OTLP_METRICS_URL"),
-  otlpLogsUrl: trimmedString("COD3_OTLP_LOGS_URL"),
-  otlpExportIntervalMs: Config.Int("COD3_OTLP_EXPORT_INTERVAL_MS").pipe(Config.withDefault(10_000)),
-  otlpHeaders: Config.schema(OtlpHeadersFromString, "COD3_OTLP_HEADERS").pipe(Config.option),
-  otlpProtocol: Config.schema(OtlpProtocol, "COD3_OTLP_PROTOCOL").pipe(
+  appUserModelIdOverride: trimmedString("FIELDPANE_DESKTOP_APP_USER_MODEL_ID"),
+  devRemoteFieldpaneServerEntryPath: trimmedString(
+    "FIELDPANE_DEV_REMOTE_FIELDPANE_SERVER_ENTRY_PATH",
+  ),
+  configuredBackendPort: Config.Port("FIELDPANE_PORT").pipe(Config.option),
+  commitHashOverride: trimmedString("FIELDPANE_COMMIT_HASH"),
+  desktopLanHostOverride: trimmedString("FIELDPANE_DESKTOP_LAN_HOST"),
+  desktopHttpsEndpointUrls: commaSeparatedStrings("FIELDPANE_DESKTOP_HTTPS_ENDPOINTS"),
+  otlpTracesUrl: trimmedString("FIELDPANE_OTLP_TRACES_URL"),
+  otlpMetricsUrl: trimmedString("FIELDPANE_OTLP_METRICS_URL"),
+  otlpLogsUrl: trimmedString("FIELDPANE_OTLP_LOGS_URL"),
+  otlpExportIntervalMs: Config.Int("FIELDPANE_OTLP_EXPORT_INTERVAL_MS").pipe(
+    Config.withDefault(10_000),
+  ),
+  otlpHeaders: Config.schema(OtlpHeadersFromString, "FIELDPANE_OTLP_HEADERS").pipe(Config.option),
+  otlpProtocol: Config.schema(OtlpProtocol, "FIELDPANE_OTLP_PROTOCOL").pipe(
     Config.withDefault("http/json"),
   ),
-  desktopLauncherPath: trimmedString("COD3_DESKTOP_LAUNCHER_PATH"),
+  desktopLauncherPath: trimmedString("FIELDPANE_DESKTOP_LAUNCHER_PATH"),
   appImagePath: trimmedString("APPIMAGE"),
-  disableAutoUpdate: optionalBoolean("COD3_DISABLE_AUTO_UPDATE"),
-  mockUpdates: optionalBoolean("COD3_DESKTOP_MOCK_UPDATES"),
-  mockUpdateServerPort: Config.Port("COD3_DESKTOP_MOCK_UPDATE_SERVER_PORT").pipe(
+  disableAutoUpdate: optionalBoolean("FIELDPANE_DISABLE_AUTO_UPDATE"),
+  mockUpdates: optionalBoolean("FIELDPANE_DESKTOP_MOCK_UPDATES"),
+  mockUpdateServerPort: Config.Port("FIELDPANE_DESKTOP_MOCK_UPDATE_SERVER_PORT").pipe(
     Config.withDefault(3000),
   ),
 });

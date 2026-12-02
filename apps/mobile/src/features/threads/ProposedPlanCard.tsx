@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId } from "@cod3/contracts";
-import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@cod3/shared/proposedPlanText";
+} from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@fieldpane/shared/proposedPlanText";
 import { useGT } from "gt-react-native";
 import { m } from "../../i18n/messages";
 import { useRef, useState, type ReactNode } from "react";
@@ -62,7 +62,7 @@ export function ProposedPlanCard(props: {
       <View className="flex-row items-center gap-2">
         <Text
           accessibilityRole="header"
-          className="flex-1 font-cod3-bold text-base text-foreground"
+          className="flex-1 font-fieldpane-bold text-base text-foreground"
         >
           {proposedPlanTitle(props.markdown) ?? gt("Proposed plan")}
         </Text>

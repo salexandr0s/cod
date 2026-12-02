@@ -2,7 +2,7 @@ import {
   EnvironmentId,
   type OrchestrationV2ArchivedShellSnapshot,
   type ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Arr from "effect/Array";
 import { pipe } from "effect/Function";
 import * as Order from "effect/Order";

@@ -1,4 +1,4 @@
-import type { DesktopWslState } from "@cod3/contracts";
+import type { DesktopWslState } from "@fieldpane/contracts";
 import { AsyncResult, AtomRegistry } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 

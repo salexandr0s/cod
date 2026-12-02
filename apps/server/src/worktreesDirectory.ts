@@ -1,9 +1,9 @@
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
 
 import * as ServerConfig from "./config.ts";
 import * as ServerSettings from "./serverSettings.ts";

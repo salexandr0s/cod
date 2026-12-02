@@ -1,4 +1,4 @@
-import { chunkTerminalWrite } from "@cod3/contracts";
+import { chunkTerminalWrite } from "@fieldpane/contracts";
 
 import { encodeTerminalPaste } from "./terminalInput";
 

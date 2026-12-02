@@ -1,4 +1,4 @@
-import type { DeviceServiceState, EnvironmentId } from "@cod3/contracts";
+import type { DeviceServiceState, EnvironmentId } from "@fieldpane/contracts";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 import { Button } from "~/components/ui/button";

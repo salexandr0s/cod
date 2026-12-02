@@ -4,14 +4,14 @@ import {
   EditorId,
   EnvironmentAuthorizationError,
   EnvironmentId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   mapAtomCommandResult,
   type AtomCommandFailure,
   type AtomCommandResult,
-} from "@cod3/client-runtime/state/runtime";
-import { parseFileUrlHref, splitFilePathPosition } from "@cod3/shared/fileLinks";
-import { safeDecodeURIComponent } from "@cod3/shared/markdownLinks";
+} from "@fieldpane/client-runtime/state/runtime";
+import { parseFileUrlHref, splitFilePathPosition } from "@fieldpane/shared/fileLinks";
+import { safeDecodeURIComponent } from "@fieldpane/shared/markdownLinks";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";

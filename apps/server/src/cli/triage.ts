@@ -4,8 +4,12 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeReadlinePromises from "node:readline/promises";
 
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { isCommandAvailable, resolveCommandPath, resolveSpawnCommand } from "@cod3/shared/shell";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import {
+  isCommandAvailable,
+  resolveCommandPath,
+  resolveSpawnCommand,
+} from "@fieldpane/shared/shell";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
@@ -156,13 +160,13 @@ export const triageCommand = Command.make("triage", {
   model: modelFlag,
 }).pipe(
   Command.withDescription(
-    "Investigate a cod3 problem on this machine with Claude Code, Codex, or Antigravity, and help file a good issue.",
+    "Investigate a Fieldpane problem on this machine with Claude Code, Codex, or Antigravity, and help file a good issue.",
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
       // Triage is a user-facing feature: always the userdata state, never dev.
       const explicitBaseDir = Option.getOrUndefined(flags.baseDir);
-      const envHome = yield* Config.String("COD3_HOME").pipe(Config.option);
+      const envHome = yield* Config.String("FIELDPANE_HOME").pipe(Config.option);
       const baseDir = yield* resolveBaseDir(explicitBaseDir ?? Option.getOrUndefined(envHome));
       const paths = yield* ServerConfig.deriveServerPaths(baseDir, undefined, {});
 

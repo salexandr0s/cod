@@ -1,26 +1,26 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type { ModelSelection, ProjectId, ProviderInstanceId } from "@cod3/contracts";
+import type { ModelSelection, ProjectId, ProviderInstanceId } from "@fieldpane/contracts";
 import {
   isProviderAvailable,
   isProviderTextGenerationCapable,
   resolveProjectProviderInstanceEnabled,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
-import { exhaustedUsageWindow } from "@cod3/shared/usageLimits";
-import { fallbackTextGenerationModelSelection } from "@cod3/shared/serverSettings";
+import { exhaustedUsageWindow } from "@fieldpane/shared/usageLimits";
+import { fallbackTextGenerationModelSelection } from "@fieldpane/shared/serverSettings";
 import * as ServerSettings from "../serverSettings.ts";
-import type { ProviderTextGeneration } from "@cod3/provider-core/server/textGeneration";
-import { TextGenerationError } from "@cod3/contracts";
+import type { ProviderTextGeneration } from "@fieldpane/provider-core/server/textGeneration";
+import { TextGenerationError } from "@fieldpane/contracts";
 
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import type { ProviderInstance } from "@cod3/provider-core/server/driver";
+import type { ProviderInstance } from "@fieldpane/provider-core/server/driver";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as ThreadTitleLinks from "./ThreadTitleLinks.ts";
 import * as TextGenerators from "./TextGenerators.ts";
-import * as TextGenerationOperations from "@cod3/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@fieldpane/provider-core/server/textGenerationOperations";
 
 export type {
   BranchNameGenerationInput,
@@ -35,10 +35,10 @@ export type {
   ThreadTitleGenerationResult,
   TranscriptionPostProcessingInput,
   TranscriptionPostProcessingResult,
-} from "@cod3/provider-core/server/textGeneration";
+} from "@fieldpane/provider-core/server/textGeneration";
 
 export class TextGeneration extends Context.Service<TextGeneration, ProviderTextGeneration>()(
-  "cod3/textGeneration/TextGeneration",
+  "fieldpane/textGeneration/TextGeneration",
 ) {}
 
 type TextGenerationOp =

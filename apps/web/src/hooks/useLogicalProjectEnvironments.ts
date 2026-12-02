@@ -1,13 +1,17 @@
-import { availableScratchWorkspaceRoot } from "@cod3/client-runtime/operations/projects";
-import { isScratchProject } from "@cod3/client-runtime/state/projects";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import { type EnvironmentId, type ProjectId, resolveEnvironmentMachineKind } from "@cod3/contracts";
+import { availableScratchWorkspaceRoot } from "@fieldpane/client-runtime/operations/projects";
+import { isScratchProject } from "@fieldpane/client-runtime/state/projects";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import {
+  type EnvironmentId,
+  type ProjectId,
+  resolveEnvironmentMachineKind,
+} from "@fieldpane/contracts";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@cod3/client-runtime/state/project-grouping";
+} from "@fieldpane/client-runtime/state/project-grouping";
 import { useProjects } from "../state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "../state/environments";
 import { useClientSettings } from "./useSettings";

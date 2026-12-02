@@ -1,6 +1,6 @@
-import type { EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/models";
-import { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/models";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { act, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vite-plus/test";

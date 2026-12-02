@@ -1,13 +1,16 @@
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import type { VcsRef } from "@cod3/client-runtime/state/vcs";
-import { type AtomCommandResult, mapAtomCommandResult } from "@cod3/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import type { VcsRef } from "@fieldpane/client-runtime/state/vcs";
+import {
+  type AtomCommandResult,
+  mapAtomCommandResult,
+} from "@fieldpane/client-runtime/state/runtime";
 import type {
   VcsListRefsInput,
   VcsListRefsResult,
   VcsSwitchRefInput,
   VcsSwitchRefResult,
-} from "@cod3/contracts";
-import { deriveLocalBranchNameFromRemoteRef } from "@cod3/shared/git";
+} from "@fieldpane/contracts";
+import { deriveLocalBranchNameFromRemoteRef } from "@fieldpane/shared/git";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react-native";

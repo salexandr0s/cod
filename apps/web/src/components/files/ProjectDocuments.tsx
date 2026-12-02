@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectEntry } from "@cod3/contracts";
+import type { EnvironmentId, ProjectEntry } from "@fieldpane/contracts";
 import { useGT, useMessages } from "gt-react";
 import {
   ChevronRightIcon,

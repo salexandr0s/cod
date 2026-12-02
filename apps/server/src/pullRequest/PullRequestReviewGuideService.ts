@@ -20,9 +20,9 @@ import {
   type PullRequestStack,
   type RepositoryIdentity,
   type ThreadPullRequestKey,
-} from "@cod3/contracts";
-import type { ReviewGuideStackLayer } from "@cod3/provider-core/server/textGeneration";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
+} from "@fieldpane/contracts";
+import type { ReviewGuideStackLayer } from "@fieldpane/provider-core/server/textGeneration";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 
 import * as ServerConfig from "../config.ts";
@@ -53,7 +53,7 @@ export class PullRequestReviewGuideService extends Context.Service<
       PullRequestService.PullRequestError
     >;
   }
->()("cod3/pullRequest/PullRequestReviewGuideService") {}
+>()("fieldpane/pullRequest/PullRequestReviewGuideService") {}
 
 const keyString = (key: ThreadPullRequestKey) => `${key.host}/${key.repository}#${key.number}`;
 
@@ -207,7 +207,7 @@ const make = Effect.gen(function* () {
         ),
       );
     // FETCH_HEAD is workspace-global; isolate this run's base from concurrent fetches.
-    const baseRef = `refs/cod3/review-guide/${runId}/base`;
+    const baseRef = `refs/fieldpane/review-guide/${runId}/base`;
     yield* fetch([`+refs/heads/${detail.baseBranch}:${baseRef}`]);
     yield* Effect.addFinalizer(() =>
       git

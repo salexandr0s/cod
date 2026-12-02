@@ -4,16 +4,16 @@ import {
   type ChangeRequest,
   type SourceControlProviderAuth,
   type SourceControlProviderDiscoveryItem,
-} from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+} from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import {
   isMissingExecutable,
   providerAuth,
   type SourceControlManagedCliDiscoverySpec,
-} from "@cod3/source-control-core/server/discovery";
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
-import * as SourceControlProvider from "@cod3/source-control-core/server/SourceControlProvider";
-import { readSourceControlHostSettings } from "@cod3/source-control-core/shared/definition";
+} from "@fieldpane/source-control-core/server/discovery";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@fieldpane/source-control-core/server/SourceControlProvider";
+import { readSourceControlHostSettings } from "@fieldpane/source-control-core/shared/definition";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -590,10 +590,10 @@ export const make = Effect.gen(function* () {
             args: ["fetch", "--no-tags", remoteName, `+refs/pull/${pull.number}/head:${tracking}`],
           });
           const exists = branches.includes(localBranch);
-          // cod3 records which pull request it made `pr-<n>` for, and reuses only that branch, and
+          // fieldpane records which pull request it made `pr-<n>` for, and reuses only that branch, and
           // only while it holds nothing the pull request lacks: an unrelated branch of the name,
           // or local commits, are never switched to, moved or lost.
-          const ownerKey = `branch.${localBranch}.cod3TanstackSourcePull`;
+          const ownerKey = `branch.${localBranch}.fieldpaneTanstackSourcePull`;
           const owner = `${pullRepository ?? ""}#${pull.number}`;
           if (exists && input.force !== true) {
             const recorded = yield* git

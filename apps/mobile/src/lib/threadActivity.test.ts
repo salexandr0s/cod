@@ -13,8 +13,8 @@ import {
   type OrchestrationV2RunAttempt,
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2TurnItem,
-} from "@cod3/contracts";
-import { summarizeToolGroup } from "@cod3/client-runtime/work-log/presentation";
+} from "@fieldpane/contracts";
+import { summarizeToolGroup } from "@fieldpane/client-runtime/work-log/presentation";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -1552,7 +1552,7 @@ describe("retained v2 feed presentation", () => {
           {
             ...base(id, "2026-06-20T00:00:02.000Z", index),
             type: "dynamic_tool",
-            toolName: "cod3.delegate_task",
+            toolName: "fieldpane.delegate_task",
             input: { task: "Identical task" },
             output,
             ...overrides,
@@ -1944,7 +1944,7 @@ describe("streamed feed updates", () => {
   const delegation: OrchestrationV2TurnItem = {
     ...item("delegation", 3, runs[0]),
     type: "dynamic_tool",
-    toolName: "cod3.delegate_task",
+    toolName: "fieldpane.delegate_task",
     input: { task: "Check" },
     output: { taskId: "child" },
   };

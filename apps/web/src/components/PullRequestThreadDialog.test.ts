@@ -3,7 +3,7 @@ import {
   AuthSourceControlWriteScope,
   EnvironmentId,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { isValidElement, type ReactNode } from "react";

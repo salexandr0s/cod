@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["FieldpaneTerminalModule"],
+    "podspecPath": "FieldpaneTerminalNative.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.fieldpaneterminal.FieldpaneTerminalModule"]
+  }
+}

@@ -25,17 +25,17 @@ export interface RelayClientTracingResource {
 }
 
 export class RelayClientTracer extends Context.Reference(
-  "@cod3/shared/relayTracing/RelayClientTracer",
+  "@fieldpane/shared/relayTracing/RelayClientTracer",
   {
     defaultValue: () => Option.none<Tracer.Tracer>(),
   },
 ) {}
 
-class LocalTracer extends Context.Reference("@cod3/shared/relayTracing/LocalTracer", {
+class LocalTracer extends Context.Reference("@fieldpane/shared/relayTracing/LocalTracer", {
   defaultValue: () => Option.none<Tracer.Tracer>(),
 }) {}
 
-/** Export only cod3 Connect spans; wrap local work with {@link withLocalTracing}. */
+/** Export only Fieldpane Connect spans; wrap local work with {@link withLocalTracing}. */
 export const withRelayClientTracing = <A, E, R>(
   effect: Effect.Effect<A, E, R>,
 ): Effect.Effect<A, E, R> =>
@@ -166,11 +166,11 @@ export function layer(
       serviceName: resource.serviceName,
       serviceVersion: resource.serviceVersion,
       attributes: {
-        "service.namespace": "cod3",
+        "service.namespace": "fieldpane",
         "service.instance.id": resource.serviceInstanceId,
         "service.runtime": resource.runtime,
-        "cod3.component": resource.component ?? "relay-client",
-        "cod3.client.surface": resource.client,
+        "fieldpane.component": resource.component ?? "relay-client",
+        "fieldpane.client.surface": resource.client,
         ...resource.attributes,
       },
     },

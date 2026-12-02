@@ -4,7 +4,7 @@ import type {
   DeviceServiceState,
   DeviceSummary,
   ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { ArrowUpRight, CircleAlert, Play, Monitor, Smartphone, X } from "lucide-react";
 import { useAtomMount } from "@effect/atom-react";
 import { T, useGT, Var } from "gt-react";

@@ -4,8 +4,8 @@ import {
   createPullRequestStackAtomFamily,
   patchPullRequestListEntries,
   pullRequestPendingEditsAtom,
-} from "@cod3/client-runtime/state/pull-requests";
-import type { EnvironmentId, PullRequestListInput, PullRequestRef } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/pull-requests";
+import type { EnvironmentId, PullRequestListInput, PullRequestRef } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";

@@ -1,6 +1,9 @@
 import * as Schema from "effect/Schema";
-import { splitFilePathPosition } from "@cod3/shared/fileLinks";
-import { audioMimeTypeFromExtension, mediaMimeTypeFromExtension } from "@cod3/shared/mediaPreview";
+import { splitFilePathPosition } from "@fieldpane/shared/fileLinks";
+import {
+  audioMimeTypeFromExtension,
+  mediaMimeTypeFromExtension,
+} from "@fieldpane/shared/mediaPreview";
 import {
   extractInlineCodeSpans,
   extractMarkdownLinkHrefs,
@@ -9,7 +12,7 @@ import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
   resolveMarkdownFileLinkTarget,
-} from "@cod3/shared/markdownLinks";
+} from "@fieldpane/shared/markdownLinks";
 import {
   needsWorkspaceBasenameLookup,
   pickWorkspaceLinkMatch,

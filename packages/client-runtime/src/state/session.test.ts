@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, type AuthSessionState } from "@cod3/contracts";
+import { EnvironmentId, type AuthSessionState } from "@fieldpane/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

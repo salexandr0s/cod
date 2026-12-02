@@ -9,9 +9,9 @@ import {
   ThreadId,
   type DesktopAppActivationRequest,
   type DesktopAppActivationResponse,
-} from "@cod3/contracts";
-import { resolveDesktopAppControlAddress } from "@cod3/shared/desktopAppControl";
-import * as HostProcess from "@cod3/shared/HostProcess";
+} from "@fieldpane/contracts";
+import { resolveDesktopAppControlAddress } from "@fieldpane/shared/desktopAppControl";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import { it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { afterEach, describe, expect } from "vite-plus/test";
@@ -86,7 +86,9 @@ describe("desktop app control server", () => {
       const platform = yield* HostProcess.Platform;
       const userId = yield* HostProcess.UserId;
       yield* Effect.promise(async () => {
-        const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "cod3-app-cancel-test-"));
+        const root = await NodeFSP.mkdtemp(
+          NodePath.join(NodeOS.tmpdir(), "fieldpane-app-cancel-test-"),
+        );
         const target = makeTarget(NodePath.join(root, "userdata"), platform, userId);
         let resolveCanceled: (requestId: string) => void = () => undefined;
         const canceled = new Promise<string>((resolve) => {
@@ -126,7 +128,7 @@ describe("desktop app control server", () => {
       if (platform === "win32") return;
       yield* Effect.promise(async () => {
         const root = await NodeFSP.mkdtemp(
-          NodePath.join(NodeOS.tmpdir(), "cod3-app-takeover-test-"),
+          NodePath.join(NodeOS.tmpdir(), "fieldpane-app-takeover-test-"),
         );
         const target = makeTarget(NodePath.join(root, "userdata"), platform, userId);
         const older = await startOkServer(target, userId);
@@ -149,7 +151,7 @@ describe("desktop app control server", () => {
       if (platform === "win32") return;
       yield* Effect.promise(async () => {
         const root = await NodeFSP.mkdtemp(
-          NodePath.join(NodeOS.tmpdir(), "cod3-app-reclaim-test-"),
+          NodePath.join(NodeOS.tmpdir(), "fieldpane-app-reclaim-test-"),
         );
         const target = makeTarget(NodePath.join(root, "userdata"), platform, userId);
         const server = await startOkServer(target, userId);

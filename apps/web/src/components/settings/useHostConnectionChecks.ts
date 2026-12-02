@@ -1,8 +1,8 @@
-import { AuthSettingsWriteScope } from "@cod3/contracts";
+import { AuthSettingsWriteScope } from "@fieldpane/contracts";
 import { readEnvironmentScope } from "../../state/session";
 import { useRef, useState } from "react";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import type { SshDeviceHostConfig } from "@cod3/contracts";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import type { SshDeviceHostConfig } from "@fieldpane/contracts";
 import { deviceEnvironment } from "../../state/device";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {

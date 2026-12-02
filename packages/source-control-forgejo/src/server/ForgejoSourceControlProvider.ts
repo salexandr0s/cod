@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -7,22 +7,22 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Result from "effect/Result";
 import * as Semaphore from "effect/Semaphore";
-import { SourceControlProviderError } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
+import { SourceControlProviderError } from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
 import * as ForgejoCli from "./ForgejoCli.ts";
-import * as SourceControlProvider from "@cod3/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@fieldpane/source-control-core/server/SourceControlProvider";
 import {
   isMissingExecutable,
   providerAuth,
   probeSourceControlProvider,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@cod3/source-control-core/server/discovery";
+} from "@fieldpane/source-control-core/server/discovery";
 import {
   parseGitRemoteHost,
   unknownRemoteProvider,
-} from "@cod3/source-control-core/shared/definition";
+} from "@fieldpane/source-control-core/shared/definition";
 import { ForgejoPullRequestSchema, toForgejoChangeRequest } from "./forgejoPullRequests.ts";
 import * as ForgejoChangeRequestTemplate from "./forgejoChangeRequestTemplate.ts";
 

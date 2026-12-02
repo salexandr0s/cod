@@ -4,7 +4,7 @@ import {
   type AtomCommandOptions,
   type AtomCommandResult,
   runAtomCommand,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { useContext } from "react";
 
 export function useAtomCommand<A, E, W>(

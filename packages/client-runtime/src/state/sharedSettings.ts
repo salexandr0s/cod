@@ -1,5 +1,5 @@
-import type { ServerSettings, ServerSettingsPatch } from "@cod3/contracts";
-import { isModelSelectionProviderEnabled } from "@cod3/shared/serverSettings";
+import type { ServerSettings, ServerSettingsPatch } from "@fieldpane/contracts";
+import { isModelSelectionProviderEnabled } from "@fieldpane/shared/serverSettings";
 import * as Struct from "effect/Struct";
 
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";

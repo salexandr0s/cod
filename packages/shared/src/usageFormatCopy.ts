@@ -1,4 +1,4 @@
-import type { UsageSource } from "@cod3/contracts";
+import type { UsageSource } from "@fieldpane/contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

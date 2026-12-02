@@ -11,11 +11,11 @@ import {
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
-import { boundedSnapshotProjection } from "@cod3/shared/orchestrationV2BoundedSnapshot";
+import { boundedSnapshotProjection } from "@fieldpane/shared/orchestrationV2BoundedSnapshot";
 
 import {
   buildBoundedThreadStreamSnapshot,

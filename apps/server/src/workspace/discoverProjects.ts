@@ -5,9 +5,9 @@ import {
   WorkspaceFoldersError,
   type WorkspaceDiscoverProjectsResult,
   type WorkspaceScanFoldersInput,
-} from "@cod3/contracts";
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
-import * as HostProcess from "@cod3/shared/HostProcess";
+} from "@fieldpane/contracts";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as ProcessRunner from "../processRunner.ts";

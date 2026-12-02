@@ -1,4 +1,4 @@
-import { ProviderInstanceId, type ModelSelection } from "@cod3/contracts";
+import { ProviderInstanceId, type ModelSelection } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { resolveNewThreadModelSelectionOverride } from "./chatThreadActions";
 

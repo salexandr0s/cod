@@ -1,4 +1,4 @@
-import { ThreadId, type DeviceServiceState } from "@cod3/contracts";
+import { ThreadId, type DeviceServiceState } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { selectedThreadDevicePreview, threadDevicePreviews } from "./threadDevicePreviews";

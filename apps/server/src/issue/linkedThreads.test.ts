@@ -1,4 +1,4 @@
-import { IssueTrackerKind } from "@cod3/contracts";
+import { IssueTrackerKind } from "@fieldpane/contracts";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

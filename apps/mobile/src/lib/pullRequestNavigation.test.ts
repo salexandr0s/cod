@@ -1,4 +1,4 @@
-import { ProjectId } from "@cod3/contracts";
+import { ProjectId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { pullRequestCandidateForIssueLink } from "./pullRequestNavigation";

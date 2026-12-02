@@ -10,18 +10,18 @@ import {
   type SourceControlRepositoryVisibility,
   type VcsError,
   type VcsProcessExitFailureKind,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { SpawnExecutableResolution } from "@cod3/shared/shell";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { SpawnExecutableResolution } from "@fieldpane/shared/shell";
 import { AzureCliInstallLocation } from "./azureCliLauncher.ts";
 import {
   decodeAzureDevOpsPullRequestJson,
   decodeAzureDevOpsPullRequestListJson,
   type NormalizedAzureDevOpsPullRequestRecord,
 } from "./azureDevOpsPullRequests.ts";
-import * as SourceControlProvider from "@cod3/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@fieldpane/source-control-core/server/SourceControlProvider";
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 
@@ -221,7 +221,7 @@ export class AzureDevOpsCli extends Context.Service<
       readonly args: ReadonlyArray<string>;
       readonly timeoutMs?: number;
       readonly maxOutputBytes?: number;
-      /** The remote cod3 selected; without one, the checkout's primary remote scopes the command. */
+      /** The remote fieldpane selected; without one, the checkout's primary remote scopes the command. */
       readonly remoteUrl?: string;
       readonly stdin?: string;
     }) => Effect.Effect<SourceControlHost.SourceControlProcessOutput, AzureDevOpsCliError>;
@@ -271,7 +271,7 @@ export class AzureDevOpsCli extends Context.Service<
       readonly remoteUrl?: string;
     }) => Effect.Effect<string | null, AzureDevOpsCliError>;
   }
->()("@cod3/source-control-azure-devops/server/AzureDevOpsCli") {}
+>()("@fieldpane/source-control-azure-devops/server/AzureDevOpsCli") {}
 
 function normalizeChangeRequestId(reference: string): string {
   const trimmed = reference.trim().replace(/^#/, "");
@@ -358,7 +358,7 @@ function decodeAzureDevOpsJson<S extends Schema.Top>(
   );
 }
 
-/** The remote that scopes `az` when cod3 selected none, from `git remote -v` output. */
+/** The remote that scopes `az` when Fieldpane selected none, from `git remote -v` output. */
 export function primaryRemoteUrl(output: string) {
   if (!output.endsWith("\n")) return null;
   const remotes = new Map<string, string>();

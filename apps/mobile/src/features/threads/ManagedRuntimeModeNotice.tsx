@@ -1,9 +1,9 @@
-import { managedRuntimeModeDenial } from "@cod3/client-runtime/contract-labels";
+import { managedRuntimeModeDenial } from "@fieldpane/client-runtime/contract-labels";
 import {
   clampManagedRuntimeMode,
   type ManagedPolicySummary,
   type RuntimeMode,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useGT, useMessages } from "gt-react-native";
 import { View } from "react-native";
 

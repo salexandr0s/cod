@@ -13,11 +13,11 @@ describe("DesktopEarlyElectronStartup", () => {
 
   it("reads the persisted linux password-store preference before Electron is ready", () => {
     const preference = resolveEarlyLinuxPasswordStorePreference({
-      env: { COD3_HOME: "/home/user/.cod3-test" },
+      env: { FIELDPANE_HOME: "/home/user/.fieldpane-test" },
       homeDirectory: "/home/user",
       joinPath,
       readFileString: (path) => {
-        assert.equal(path, "/home/user/.cod3-test/userdata/desktop-settings.json");
+        assert.equal(path, "/home/user/.fieldpane-test/userdata/desktop-settings.json");
         return JSON.stringify({ linuxPasswordStore: "kwallet6" });
       },
     });
@@ -27,7 +27,7 @@ describe("DesktopEarlyElectronStartup", () => {
 
   it("accepts JSONC in the early desktop settings file", () => {
     const preference = resolveEarlyLinuxPasswordStorePreference({
-      env: { COD3_HOME: "/home/user/.cod3-test" },
+      env: { FIELDPANE_HOME: "/home/user/.fieldpane-test" },
       homeDirectory: "/home/user",
       joinPath,
       readFileString: () => `{
@@ -133,7 +133,7 @@ describe("DesktopEarlyElectronStartup", () => {
 
 describe("Linux device scale persistence failures", () => {
   const input = {
-    env: { COD3_HOME: "/isolated" },
+    env: { FIELDPANE_HOME: "/isolated" },
     homeDirectory: "/home/user",
     joinPath: NodePath.posix.join,
   };

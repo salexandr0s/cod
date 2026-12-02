@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import { assert, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as DateTime from "effect/DateTime";
@@ -16,15 +16,15 @@ import {
   DEFAULT_SERVER_SETTINGS,
   VcsProcessSpawnError,
   VcsProcessTimeoutError,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type {
   SourceControlCliDiscoverySpec,
   SourceControlManagedCliDiscoverySpec,
   SourceControlProviderDiscoverySpec,
-} from "@cod3/source-control-core/server/discovery";
-import type * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
-import { fakeSourceControlProvider } from "@cod3/source-control-testing/fakeSourceControlDriver";
-import * as TestSourceControlHost from "@cod3/source-control-testing/TestSourceControlHost";
+} from "@fieldpane/source-control-core/server/discovery";
+import type * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
+import { fakeSourceControlProvider } from "@fieldpane/source-control-testing/fakeSourceControlDriver";
+import * as TestSourceControlHost from "@fieldpane/source-control-testing/TestSourceControlHost";
 
 import * as ServerSettings from "../serverSettings.ts";
 import * as ServerConfig from "../config.ts";
@@ -155,7 +155,7 @@ function makeRegistry(input: {
           ? Layer.mock(ServerSettings.ServerSettingsService)(input.settings)
           : ServerSettings.ServerSettingsService.layerTest(),
         ServerConfig.layerTest(process.cwd(), {
-          prefix: "cod3-source-control-registry-test-",
+          prefix: "fieldpane-source-control-registry-test-",
         }).pipe(Layer.provide(NodeServices.layer)),
       ),
     ),

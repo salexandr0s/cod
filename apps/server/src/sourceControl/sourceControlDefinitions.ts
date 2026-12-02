@@ -1,12 +1,12 @@
-import * as AzureDevOpsDriver from "@cod3/source-control-azure-devops/server/driver";
-import * as BitbucketDriver from "@cod3/source-control-bitbucket/server/driver";
-import * as CursorOriginDriver from "@cod3/source-control-cursor-origin/server/driver";
-import { builtInSourceControlDefinitions } from "@cod3/source-control-definitions/registry";
-import * as ForgejoDriver from "@cod3/source-control-forgejo/server/driver";
-import * as GitCafeDriver from "@cod3/source-control-gitcafe/server/driver";
-import * as GitHubDriver from "@cod3/source-control-github/server/driver";
-import * as GitLabDriver from "@cod3/source-control-gitlab/server/driver";
-import * as TanStackSourceDriver from "@cod3/source-control-tanstack-source/server/driver";
+import * as AzureDevOpsDriver from "@fieldpane/source-control-azure-devops/server/driver";
+import * as BitbucketDriver from "@fieldpane/source-control-bitbucket/server/driver";
+import * as CursorOriginDriver from "@fieldpane/source-control-cursor-origin/server/driver";
+import { builtInSourceControlDefinitions } from "@fieldpane/source-control-definitions/registry";
+import * as ForgejoDriver from "@fieldpane/source-control-forgejo/server/driver";
+import * as GitCafeDriver from "@fieldpane/source-control-gitcafe/server/driver";
+import * as GitHubDriver from "@fieldpane/source-control-github/server/driver";
+import * as GitLabDriver from "@fieldpane/source-control-gitlab/server/driver";
+import * as TanStackSourceDriver from "@fieldpane/source-control-tanstack-source/server/driver";
 
 /**
  * In the shared registry's order, which is the order hosts are listed and probed in. Feature

@@ -4,19 +4,19 @@ import type {
   ReviewCommentContextRecord,
   ThreadContextRecord,
   UserInputQuestion,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   projectComposerContextForProvider,
   replaceComposerContextReferences,
-} from "@cod3/shared/composerContextReferences";
-import { formatThreadLink } from "@cod3/shared/threadLinks";
+} from "@fieldpane/shared/composerContextReferences";
+import { formatThreadLink } from "@fieldpane/shared/threadLinks";
 import {
   buildPendingUserInputAnswers,
   normalizeSelectedOptionValues,
   resolvePendingUserInputAnswer,
   type PendingUserInputAnswer,
   type PendingUserInputDraftAnswer,
-} from "@cod3/client-runtime/state/pending-user-input";
+} from "@fieldpane/client-runtime/state/pending-user-input";
 
 import { collectInlineContextIds } from "./lib/composerContextReferences";
 import {

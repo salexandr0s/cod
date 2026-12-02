@@ -1,5 +1,8 @@
-import type { EnvironmentProject, EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, ProviderInstanceId, ThreadId } from "@cod3/contracts";
+import type {
+  EnvironmentProject,
+  EnvironmentThreadShell,
+} from "@fieldpane/client-runtime/state/shell";
+import { EnvironmentId, ProjectId, ProviderInstanceId, ThreadId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { buildHomeProjectScopes, findHomeProjectScope } from "./homeThreadList";
@@ -119,33 +122,33 @@ describe("home project scopes", () => {
     const localEnvironmentId = EnvironmentId.make("environment-local");
     const remoteEnvironmentId = EnvironmentId.make("environment-remote");
     const repositoryIdentity = {
-      canonicalKey: "github.com/pingdotgg/cod3",
+      canonicalKey: "github.com/pingdotgg/fieldpane",
       locator: {
         source: "git-remote" as const,
         remoteName: "origin",
-        remoteUrl: "git@github.com:pingdotgg/cod3.git",
+        remoteUrl: "git@github.com:pingdotgg/fieldpane.git",
       },
     };
     const projects = [
       makeProject({
         environmentId: localEnvironmentId,
         id: ProjectId.make("project-local"),
-        title: "cod3",
+        title: "Fieldpane",
         repositoryIdentity,
       }),
       makeProject({
         environmentId: remoteEnvironmentId,
         id: ProjectId.make("project-remote-with-identity"),
-        title: "cod3",
-        workspaceRoot: "/remote/cod3",
+        title: "Fieldpane",
+        workspaceRoot: "/remote/fieldpane",
         repositoryIdentity,
         updatedAt: "2026-06-01T00:00:00.000Z",
       }),
       makeProject({
         environmentId: remoteEnvironmentId,
         id: ProjectId.make("project-remote-fresh"),
-        title: "cod3",
-        workspaceRoot: "/remote/cod3/",
+        title: "Fieldpane",
+        workspaceRoot: "/remote/fieldpane/",
         updatedAt: "2026-06-02T00:00:00.000Z",
       }),
     ];

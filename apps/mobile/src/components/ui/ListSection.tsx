@@ -29,8 +29,8 @@ export function ListSection(props: {
               textRole="footnote"
               className={
                 props.prominentTitle
-                  ? "shrink font-cod3-semibold text-foreground"
-                  : "shrink font-cod3-medium text-foreground-muted"
+                  ? "shrink font-fieldpane-semibold text-foreground"
+                  : "shrink font-fieldpane-medium text-foreground-muted"
               }
             >
               {props.title}

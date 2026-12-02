@@ -4,16 +4,19 @@ import type {
   OrchestrationV2ProviderGoal,
   OrchestrationV2ProviderSession,
   ThreadId,
-} from "@cod3/contracts";
-import type { EnvironmentThreadShell, ThreadStructure } from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/contracts";
+import type {
+  EnvironmentThreadShell,
+  ThreadStructure,
+} from "@fieldpane/client-runtime/state/shell";
 import {
   presentPendingBackgroundWork,
   presentProviderGoal,
   type RunStopPresentation,
-} from "@cod3/client-runtime/state/thread-execution";
-import { childThreadInputsTitle } from "@cod3/client-runtime/state/threads";
-import { commandDisplayText } from "@cod3/client-runtime/work-log/command-label";
-import { formatDuration } from "@cod3/shared/orchestrationTimingCopy";
+} from "@fieldpane/client-runtime/state/thread-execution";
+import { childThreadInputsTitle } from "@fieldpane/client-runtime/state/threads";
+import { commandDisplayText } from "@fieldpane/client-runtime/work-log/command-label";
+import { formatDuration } from "@fieldpane/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 import { msg, T, Var } from "gt-react";
 import {

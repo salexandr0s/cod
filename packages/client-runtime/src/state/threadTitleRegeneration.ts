@@ -3,7 +3,7 @@ import type {
   OrchestrationV2ShellSnapshot,
   ThreadId,
   ThreadTitleRegenerationOutcome,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import type { Atom, AtomRegistry } from "effect/reactivity";
 

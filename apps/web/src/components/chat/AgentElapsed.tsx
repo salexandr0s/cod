@@ -1,6 +1,6 @@
-import type { RuntimeSubagent } from "@cod3/client-runtime/state/subagentRuntime";
-import { isOrchestrationV2WorkActive } from "@cod3/contracts";
-import { deriveSubagentElapsedMs } from "@cod3/shared/orchestrationTiming";
+import type { RuntimeSubagent } from "@fieldpane/client-runtime/state/subagentRuntime";
+import { isOrchestrationV2WorkActive } from "@fieldpane/contracts";
+import { deriveSubagentElapsedMs } from "@fieldpane/shared/orchestrationTiming";
 import { msg, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import { tickTextContent } from "~/lib/tickTextContent";

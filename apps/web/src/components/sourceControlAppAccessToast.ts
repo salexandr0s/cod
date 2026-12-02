@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@cod3/contracts";
-import { appSignInTargetForRemote } from "@cod3/client-runtime/source-control-clients";
-import { runAtomCommand } from "@cod3/client-runtime/state/runtime";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import { appSignInTargetForRemote } from "@fieldpane/client-runtime/source-control-clients";
+import { runAtomCommand } from "@fieldpane/client-runtime/state/runtime";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";

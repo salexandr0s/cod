@@ -1,6 +1,9 @@
-import type { EnvironmentPresentation, PreparedConnection } from "@cod3/client-runtime/connection";
-import { connectionCatalogDisplayUrl } from "@cod3/client-runtime/connection";
-import type { EnvironmentId, ServerConfig } from "@cod3/contracts";
+import type {
+  EnvironmentPresentation,
+  PreparedConnection,
+} from "@fieldpane/client-runtime/connection";
+import { connectionCatalogDisplayUrl } from "@fieldpane/client-runtime/connection";
+import type { EnvironmentId, ServerConfig } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 

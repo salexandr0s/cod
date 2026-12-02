@@ -2,8 +2,8 @@ import {
   DEFAULT_PROVIDER_HEALTH_REFRESH_INTERVAL,
   type ServerProvider,
   ServerSettingsError,
-} from "@cod3/contracts";
-import { resolveServerBackgroundActivitySettings } from "@cod3/shared/backgroundActivitySettings";
+} from "@fieldpane/contracts";
+import { resolveServerBackgroundActivitySettings } from "@fieldpane/shared/backgroundActivitySettings";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -50,7 +50,7 @@ const FAILED_CHECK_RECHECK_DELAY = "30 seconds";
  * A provider that also records check results in its own state must leave that failure out of it.
  */
 export const DeferringFailedCheck = Context.Reference<boolean>(
-  "cod3/provider/DeferringFailedCheck",
+  "fieldpane/provider/DeferringFailedCheck",
   {
     defaultValue: () => false,
   },

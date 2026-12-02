@@ -48,7 +48,7 @@ export class CursorSdkCatalog extends Context.Service<
       apiKey: string,
     ) => Effect.Effect<CursorSdkCatalogSnapshot, CursorSdkCatalogError>;
   }
->()("@cod3/provider-cursor/server/CursorSdkCatalog") {}
+>()("@fieldpane/provider-cursor/server/CursorSdkCatalog") {}
 
 export interface CursorSdkCatalogProbes {
   readonly readUser: (apiKey: string) => Effect.Effect<SDKUser, CursorSdkCatalogError>;

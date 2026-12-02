@@ -4,8 +4,8 @@ import {
   ProviderInstanceId,
   ProviderThreadId,
   type OrchestrationV2ProviderThread,
-} from "@cod3/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@cod3/contracts/settings";
+} from "@fieldpane/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@fieldpane/contracts/settings";
 import type * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import { expect, it, vi } from "vite-plus/test";

@@ -298,7 +298,7 @@ export type FontFamilyPreference = typeof FontFamilyPreference.Type;
 
 /** Clients apply each environment theme set once; later local choices persist until the next set. Empty clears it. */
 export const DefaultThemePreference = Schema.String.check(Schema.isMaxLength(64));
-// Excluded from RPC patches so cod3 theme set can validate syntax and resolvability.
+// Excluded from RPC patches so fieldpane theme set can validate syntax and resolvability.
 export type DefaultThemePreference = typeof DefaultThemePreference.Type;
 
 /** A mode clients apply once per set, like the default theme. Empty sets none. */
@@ -409,7 +409,52 @@ export const VoiceTranscriptionDestination = Schema.Union([
 ]);
 export type VoiceTranscriptionDestination = typeof VoiceTranscriptionDestination.Type;
 
+export const PetActivitySchema = Schema.Literals([
+  "idle",
+  "working",
+  "attention",
+  "done",
+  "failed",
+  "offline",
+]);
+export type PetActivity = typeof PetActivitySchema.Type;
+
+export const MAX_PET_THREADS = 5;
+export const PetThreads = Schema.Array(
+  Schema.Struct({
+    environmentId: EnvironmentId,
+    threadId: ThreadId,
+    title: Schema.String.check(Schema.isMaxLength(160)),
+    environment: Schema.String.check(Schema.isMaxLength(80)),
+    activity: Schema.Literals(["attention", "failed", "done", "working"]),
+  }),
+).check(Schema.isMaxLength(MAX_PET_THREADS));
+export type PetThreads = typeof PetThreads.Type;
+
+export const PET_GRID_SIZE = 12;
+export const MAX_CUSTOM_PETS = 24;
+export const MAX_PET_NAME_LENGTH = 32;
+export const PetCharacter = Schema.Struct({
+  id: TrimmedNonEmptyString.check(Schema.isMaxLength(64)),
+  name: TrimmedNonEmptyString.check(Schema.isMaxLength(MAX_PET_NAME_LENGTH)),
+  pixels: Schema.String.check(Schema.isPattern(/^[0-9a-f]{144}$/), Schema.isPattern(/[1-9a-f]/)),
+});
+export type PetCharacter = typeof PetCharacter.Type;
+
+export const PetPreferences = Schema.Struct({
+  enabled: Schema.Boolean,
+  selectedId: TrimmedNonEmptyString.check(Schema.isMaxLength(64)),
+  characters: Schema.Array(PetCharacter).check(Schema.isMaxLength(MAX_CUSTOM_PETS)),
+});
+export type PetPreferences = typeof PetPreferences.Type;
+export const DEFAULT_PET_PREFERENCES: PetPreferences = {
+  enabled: false,
+  selectedId: "luna-and-spike",
+  characters: [],
+};
+
 export const ClientSettingsSchema = Schema.Struct({
+  pets: PetPreferences.pipe(Schema.withDecodingDefault(Effect.succeed(DEFAULT_PET_PREFERENCES))),
   notificationMode: NotificationMode.pipe(
     Schema.withDecodingDefault(Effect.succeed("off" as const)),
   ),
@@ -748,7 +793,7 @@ export const CodexSettings = makeProviderSettingsSchema(
         description:
           "Account-specific Codex home. Keeps auth.json separate while sharing state from CODEX_HOME.",
         providerSettingsForm: {
-          placeholder: "~/.codex-cod3/personal",
+          placeholder: "~/.codex-fieldpane/personal",
           clearWhenEmpty: "omit",
         },
       }),
@@ -1282,14 +1327,14 @@ const NULLABLE_PROJECT_SETTINGS_OVERRIDES: ReadonlySet<ProjectScopedServerSettin
   "sidebarAutoSettleAfterDays",
 ]);
 
-/** Reclaimable bytes from which the offline `cod3 doctor` repair is worth suggesting. */
+/** Reclaimable bytes from which the offline `fieldpane doctor` repair is worth suggesting. */
 export const DATABASE_COMPACTION_RECOMMENDED_BYTES = 1024 ** 3;
 
 export const DatabaseStorageStatus = Schema.Struct({
   databaseBytes: Schema.Number,
   /** Free pages inside the file that an offline VACUUM (or incremental auto_vacuum) returns to disk. */
   reclaimableBytes: Schema.Number,
-  /** False on databases created before incremental auto_vacuum; `cod3 doctor` converts them. */
+  /** False on databases created before incremental auto_vacuum; `fieldpane doctor` converts them. */
   incrementalVacuumEnabled: Schema.Boolean,
   /** Run on the host while offline. */
   compactCommand: Schema.String,
@@ -1407,7 +1452,7 @@ export const ServerSettings = Schema.Struct({
   ),
   /** Holds an OS sleep inhibitor while any run is active; closing a laptop lid still sleeps it. */
   keepAwakeWhileAgentsWork: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
-  /** New cod3 Connect device keys wait for approval from someone already trusted here. */
+  /** New Fieldpane Connect device keys wait for approval from someone already trusted here. */
   requireConnectDeviceApproval: Schema.Boolean.pipe(
     Schema.withDecodingDefault(Effect.succeed(false)),
   ),
@@ -1501,7 +1546,7 @@ export const ServerSettings = Schema.Struct({
    * and tasks on another machine; tasks already running there finish.
    */
   linkedEnvironmentsEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
-  /** Beta: durable workflows from the workflows folder of the cod3 home. Off runs none of them. */
+  /** Beta: durable workflows from the workflows folder of the Fieldpane home. Off runs none of them. */
   workflowsEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   /** Beta: Claude and Codex predict the next prompt after completed turns. Codex follows a change at once; open Claude threads after they restart. */
   promptSuggestionsEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
@@ -1538,12 +1583,12 @@ export const ServerSettings = Schema.Struct({
   environmentIcon: ForwardCompatibleNullable(EnvironmentMachineKind).pipe(
     Schema.withDecodingDefault(Effect.succeed(null)),
   ),
-  /** Null inherits cod3.json, then local; omit it on the wire for older clients requiring a literal. */
+  /** Null inherits fieldpane.json, then local; omit it on the wire for older clients requiring a literal. */
   defaultThreadEnvMode: OmittedWhenNull(ThreadEnvMode),
   newWorktreesStartFromOrigin: Schema.Boolean.pipe(
     Schema.withDecodingDefault(Effect.succeed(true)),
   ),
-  /** Null inherits cod3.json, then recursive; unknown values decode to null for older clients. */
+  /** Null inherits fieldpane.json, then recursive; unknown values decode to null for older clients. */
   worktreeSubmodules: ForwardCompatibleNullable(WorktreeSubmodules).pipe(
     Schema.withDecodingDefault(Effect.succeed(null)),
   ),
@@ -1568,7 +1613,7 @@ export const ServerSettings = Schema.Struct({
   branchNamingMode: BranchNamingMode.pipe(
     Schema.withDecodingDefault(Effect.succeed("static" as const)),
   ),
-  branchNamePrefix: TrimmedString.pipe(Schema.withDecodingDefault(Effect.succeed("cod3"))),
+  branchNamePrefix: TrimmedString.pipe(Schema.withDecodingDefault(Effect.succeed("fieldpane"))),
   branchNameInstructions: TrimmedString.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
   removeAgentCreditsOnMerge: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   sourceControlWritingStyle: SourceControlWritingStyleSetting.pipe(
@@ -2161,5 +2206,6 @@ export const ClientSettingsPatch = Schema.Struct({
   snapShotAnimations: Schema.optionalKey(Schema.Boolean),
   wordWrap: Schema.optionalKey(Schema.Boolean),
   mathRenderingEnabled: Schema.optionalKey(Schema.Boolean),
+  pets: Schema.optionalKey(PetPreferences),
 });
 export type ClientSettingsPatch = typeof ClientSettingsPatch.Type;

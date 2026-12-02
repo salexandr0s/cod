@@ -3,7 +3,7 @@ import {
   type PullRequestCapabilities,
   type PullRequestListState,
   type PullRequestViewerPermissions,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   PullRequestProviderError,
   tailLogLines,
@@ -12,7 +12,7 @@ import {
   type ProviderCheckRerun,
   type ProviderRepositoryRef,
   type PullRequestProviderApi,
-} from "@cod3/source-control-core/server/PullRequestProvider";
+} from "@fieldpane/source-control-core/server/PullRequestProvider";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -784,7 +784,10 @@ export const make = Effect.gen(function* () {
           yield* send(input.action, input, { method: "DELETE", path: `${path}/auto-merge` });
           return;
         default:
-          return yield* failure(input.action, `TanStack Source cannot ${input.action} from cod3.`);
+          return yield* failure(
+            input.action,
+            `TanStack Source cannot ${input.action} from Fieldpane.`,
+          );
       }
     }),
 

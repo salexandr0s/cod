@@ -1,13 +1,13 @@
-import { resolveUserMessagePresentation } from "@cod3/client-runtime/user-message";
+import { resolveUserMessagePresentation } from "@fieldpane/client-runtime/user-message";
 import {
   EnvironmentContextRecord,
   type OrchestrationMessageContext,
   ThreadContextRecord,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   collectComposerContextReferences,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 import { Schema } from "effect";
 import { PLAN_IMPLEMENTATION_PROMPT_PREFIX } from "../../proposedPlan";
 

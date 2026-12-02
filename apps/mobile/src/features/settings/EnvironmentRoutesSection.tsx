@@ -12,12 +12,12 @@ import {
   connectionRoutes,
   isLearned,
   pendingRouteOrder,
-} from "@cod3/client-runtime/connection";
-import { type EnvironmentId, sessionGrantsScope } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/connection";
+import { type EnvironmentId, sessionGrantsScope } from "@fieldpane/contracts";
 import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,
-} from "@cod3/shared/authScopeOptions";
+} from "@fieldpane/shared/authScopeOptions";
 import { AsyncResult } from "effect/reactivity";
 import * as Option from "effect/Option";
 import { useState } from "react";

@@ -1,9 +1,9 @@
-import type { ModelSelection, ProviderDriverKind } from "@cod3/contracts";
+import type { ModelSelection, ProviderDriverKind } from "@fieldpane/contracts";
 import { useGT, useMessages } from "gt-react-native";
 import {
   buildTraitsTriggerDisplay,
   getPromptControlledTraits,
-} from "@cod3/client-runtime/model-traits";
+} from "@fieldpane/client-runtime/model-traits";
 import type { ModelOption } from "../lib/modelOptions";
 import { resolveProviderOptionDescriptors } from "../lib/providerOptions";
 import { AppText as Text } from "./ui/AppText";

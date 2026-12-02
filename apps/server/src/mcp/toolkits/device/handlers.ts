@@ -9,7 +9,7 @@ import {
   DeviceToolUnavailableError,
   LOCAL_DEVICE_HOST_ID,
   TART_DEVICE_HOST_ID,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as DeviceService from "../../../device/DeviceService.ts";
@@ -50,7 +50,7 @@ export function agentDeviceQuickStart(
   const platformNotes =
     host?.kind === "simlock"
       ? [
-          "This device is leased from a Simlock pool (alpha in cod3). The lease returns it to the pool, wiped, when it ends, so call device_close with shutdown: true when you are done. It starts with no apps installed.",
+          "This device is leased from a Simlock pool (alpha in Fieldpane). The lease returns it to the pool, wiped, when it ends, so call device_close with shutdown: true when you are done. It starts with no apps installed.",
           host.installDirectory
             ? `agent-device accepts install for this lease only when run from ${host.installDirectory}.`
             : "",
@@ -86,7 +86,7 @@ export function agentDeviceQuickStart(
     "Each device_open returns its own command; opening another device does not retarget this one.",
     ...(target === ""
       ? [
-          "The command is removed when the device closes or cod3 restarts. If it is missing, call device_open again.",
+          "The command is removed when the device closes or fieldpane restarts. If it is missing, call device_open again.",
         ]
       : []),
     platformNotes,

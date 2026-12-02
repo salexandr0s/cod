@@ -2,7 +2,7 @@ import {
   createVcsActionManager,
   createVcsEnvironmentAtoms,
   createVcsStatusRevalidationAtomFamily,
-} from "@cod3/client-runtime/state/vcs";
+} from "@fieldpane/client-runtime/state/vcs";
 import * as Equal from "effect/Equal";
 import { AsyncResult, Atom } from "effect/reactivity";
 

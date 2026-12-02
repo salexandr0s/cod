@@ -1,4 +1,4 @@
-import type { EnvironmentId, SecretReference, UnifiedSettings } from "@cod3/contracts";
+import type { EnvironmentId, SecretReference, UnifiedSettings } from "@fieldpane/contracts";
 import { T, useGT, Var } from "gt-react";
 import { useId, useState } from "react";
 

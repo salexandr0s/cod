@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@cod3/contracts";
+import type { ServerProviderSkill } from "@fieldpane/contracts";
 
 export type InlineSkill = Pick<ServerProviderSkill, "name" | "displayName">;
 

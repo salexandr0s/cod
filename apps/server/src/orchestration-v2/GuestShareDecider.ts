@@ -9,7 +9,7 @@ import {
   type OrchestrationV2ServerCommand,
   type ThreadGuestMessage,
   type ThreadGuestShare,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";
 

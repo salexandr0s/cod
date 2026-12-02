@@ -6,13 +6,13 @@ import {
   type PullRequestReviewCommentDraft,
   type PullRequestReviewThread,
   type PullRequestState,
-} from "@cod3/contracts";
-import { sortChecks } from "@cod3/source-control-core/server/pullRequestChecks";
+} from "@fieldpane/contracts";
+import { sortChecks } from "@fieldpane/source-control-core/server/pullRequestChecks";
 import type {
   ProviderChangeRequest,
   ProviderChangeRequestActivity,
   ProviderChangeRequestStack,
-} from "@cod3/source-control-core/server/PullRequestProvider";
+} from "@fieldpane/source-control-core/server/PullRequestProvider";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 

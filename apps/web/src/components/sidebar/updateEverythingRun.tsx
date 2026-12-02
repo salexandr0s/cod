@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AVAILABLE_CONNECTION_STATE } from "@cod3/client-runtime/connection";
+import { AVAILABLE_CONNECTION_STATE } from "@fieldpane/client-runtime/connection";
 import {
   nudgeReconnectDuringUpdateRestart,
   serverUpdateStateAtom,
-} from "@cod3/client-runtime/state/server";
-import { EnvironmentId, type ServerConfig } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/server";
+import { EnvironmentId, type ServerConfig } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -387,10 +387,13 @@ export function startDesktopUpdateLaunchNotice(): () => void {
           type: "error",
           title: m(msg("Update did not apply")),
           description: m(
-            msg("cod3 is still on {current}. Install {version} again from the update button.", {
-              current: APP_VERSION,
-              version: notAppliedVersion,
-            }),
+            msg(
+              "Fieldpane is still on {current}. Install {version} again from the update button.",
+              {
+                current: APP_VERSION,
+                version: notAppliedVersion,
+              },
+            ),
           ),
         }),
       );

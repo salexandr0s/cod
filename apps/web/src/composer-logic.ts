@@ -1,15 +1,19 @@
-import type { ClientSettings } from "@cod3/contracts/settings";
-import type { AssistantCitation, EnvironmentId, ResolvedKeybindingsConfig } from "@cod3/contracts";
-import type { ComposerPathSearchTarget } from "@cod3/client-runtime/state/threads";
+import type { ClientSettings } from "@fieldpane/contracts/settings";
+import type {
+  AssistantCitation,
+  EnvironmentId,
+  ResolvedKeybindingsConfig,
+} from "@fieldpane/contracts";
+import type { ComposerPathSearchTarget } from "@fieldpane/client-runtime/state/threads";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@cod3/shared/assistantCitations";
+} from "@fieldpane/shared/assistantCitations";
 import {
   detectComposerPullRequestTrigger,
   isCurrencyAmountQuery,
   isPathWord,
-} from "@cod3/shared/composerTrigger";
+} from "@fieldpane/shared/composerTrigger";
 import {
   splitPromptIntoComposerSegments,
   type ComposerPromptSegment,
@@ -333,4 +337,4 @@ export function extendReplacementRangeForTrailingSpace(
   return text[rangeEnd] === " " ? rangeEnd + 1 : rangeEnd;
 }
 
-export { replaceTextRange } from "@cod3/shared/composerTrigger";
+export { replaceTextRange } from "@fieldpane/shared/composerTrigger";

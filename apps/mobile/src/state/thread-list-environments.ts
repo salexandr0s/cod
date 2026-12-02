@@ -4,7 +4,7 @@ import {
   type EnvironmentMachineKind,
   type ServerConfig,
   type ServerProvider,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 
 export type ThreadListProvider = Pick<

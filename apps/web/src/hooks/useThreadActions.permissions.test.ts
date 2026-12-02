@@ -5,12 +5,12 @@ import {
   ProjectId,
   ThreadId,
   type ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
 import { useDiffPanelStore } from "../diffPanelStore";
 import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "../previewMiniPlayerStore";
 import { useRightPanelStore } from "../rightPanelStore";

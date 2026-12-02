@@ -1,5 +1,5 @@
-import { managedRuntimeModeDenial } from "@cod3/client-runtime/contract-labels";
-import type { ManagedPolicySummary, RuntimeMode } from "@cod3/contracts";
+import { managedRuntimeModeDenial } from "@fieldpane/client-runtime/contract-labels";
+import type { ManagedPolicySummary, RuntimeMode } from "@fieldpane/contracts";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "~/i18n/messages";
 import {

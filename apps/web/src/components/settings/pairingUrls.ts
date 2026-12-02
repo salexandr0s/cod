@@ -1,5 +1,5 @@
 import { buildHostedPairingUrl } from "../../hostedPairing";
-import { setPairingTokenOnUrl } from "@cod3/shared/remote";
+import { setPairingTokenOnUrl } from "@fieldpane/shared/remote";
 
 export function resolveDesktopPairingUrl(endpointUrl: string, credential: string): string {
   const url = new URL(endpointUrl);

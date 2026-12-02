@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as PartitionedSemaphore from "effect/PartitionedSemaphore";
 import { Atom, type AtomRegistry } from "effect/reactivity";

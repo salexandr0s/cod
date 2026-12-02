@@ -4,7 +4,7 @@ import type {
   PullRequestDetailView,
   PullRequestRef,
   PullRequestReferenceCandidate,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   debouncedPullRequestCompletionSearch,
   detectPullRequestComposerTrigger,
@@ -14,7 +14,7 @@ import {
   type PullRequestCompletion,
   type PullRequestCompletionSupport,
   type PullRequestComposerTrigger,
-} from "@cod3/shared/pullRequestComposerTrigger";
+} from "@fieldpane/shared/pullRequestComposerTrigger";
 import { msg, useMessages } from "gt-react";
 import { CircleCheckIcon, CircleDotIcon } from "lucide-react";
 import { useId, useState, type Ref } from "react";

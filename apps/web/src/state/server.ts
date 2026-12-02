@@ -8,16 +8,16 @@ import {
   type ServerLifecycleWelcomePayload,
   type ServerProvider,
   type ServerSettings,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   AVAILABLE_CONNECTION_STATE,
   presentConnectionState,
   type EnvironmentPresentation,
-} from "@cod3/client-runtime/connection";
-import { createServerEnvironmentAtoms } from "@cod3/client-runtime/state/server";
-import { createOutdatedServerUpdateCommand } from "@cod3/client-runtime/state/outdatedServerUpdate";
-import { createEnvironmentServerConfigsAtom } from "@cod3/client-runtime/state/shell";
-import { mergeWithDefaultKeybindings } from "@cod3/shared/keybindings";
+} from "@fieldpane/client-runtime/connection";
+import { createServerEnvironmentAtoms } from "@fieldpane/client-runtime/state/server";
+import { createOutdatedServerUpdateCommand } from "@fieldpane/client-runtime/state/outdatedServerUpdate";
+import { createEnvironmentServerConfigsAtom } from "@fieldpane/client-runtime/state/shell";
+import { mergeWithDefaultKeybindings } from "@fieldpane/shared/keybindings";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

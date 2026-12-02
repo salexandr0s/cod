@@ -78,19 +78,21 @@ describe("PublishClientConfig", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const dir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-relay-client-config-" });
+      const dir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-relay-client-config-" });
       const target = path.join(dir, "client.env");
       yield* fs.writeFileString(target, "KEEP=yes\n");
       const configured = Effect.provide(
-        ConfigProvider.layer(ConfigProvider.fromUnknown({ COD3_RELAY_CLIENT_CONFIG_ENV: target })),
+        ConfigProvider.layer(
+          ConfigProvider.fromUnknown({ FIELDPANE_RELAY_CLIENT_CONFIG_ENV: target }),
+        ),
       );
 
       yield* stack.deploy(PublishClientConfig(clientConfig("v1"))).pipe(configured);
       const first = yield* fs.readFileString(target);
       expect(first).toContain("KEEP=yes\n");
-      expect(first).toContain("COD3_RELAY_URL=https://relay.example.com\n");
-      expect(first).toContain("COD3_RELAY_CLIENT_OTLP_TRACES_TOKEN=client-v1\n");
-      expect(first).toContain("COD3_MOBILE_OTLP_TRACES_TOKEN=mobile-v1\n");
+      expect(first).toContain("FIELDPANE_RELAY_URL=https://relay.example.com\n");
+      expect(first).toContain("FIELDPANE_RELAY_CLIENT_OTLP_TRACES_TOKEN=client-v1\n");
+      expect(first).toContain("FIELDPANE_MOBILE_OTLP_TRACES_TOKEN=mobile-v1\n");
 
       yield* fs.writeFileString(target, `${first}MANUAL=1\n`);
       yield* stack.deploy(PublishClientConfig(clientConfig("v1"))).pipe(configured);
@@ -98,7 +100,7 @@ describe("PublishClientConfig", () => {
 
       yield* stack.deploy(PublishClientConfig(clientConfig("v2"))).pipe(configured);
       const third = yield* fs.readFileString(target);
-      expect(third).toContain("COD3_RELAY_CLIENT_OTLP_TRACES_TOKEN=client-v2\n");
+      expect(third).toContain("FIELDPANE_RELAY_CLIENT_OTLP_TRACES_TOKEN=client-v2\n");
       expect(third).not.toContain("client-v1");
       expect(third).toContain("KEEP=yes\n");
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
@@ -108,14 +110,14 @@ describe("PublishClientConfig", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const dir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-relay-client-config-" });
+      const dir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-relay-client-config-" });
       const target = path.join(dir, "client.env");
       const exit = yield* stack
         .deploy(PublishClientConfig({ ...clientConfig("v1"), url: undefined }))
         .pipe(
           Effect.provide(
             ConfigProvider.layer(
-              ConfigProvider.fromUnknown({ COD3_RELAY_CLIENT_CONFIG_ENV: target }),
+              ConfigProvider.fromUnknown({ FIELDPANE_RELAY_CLIENT_CONFIG_ENV: target }),
             ),
           ),
           Effect.exit,
@@ -130,7 +132,7 @@ describe("PublishClientConfig", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const dir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-relay-client-config-" });
+      const dir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-relay-client-config-" });
       const target = path.join(dir, "client.env");
       const exit = yield* stack
         .deploy(
@@ -142,7 +144,7 @@ describe("PublishClientConfig", () => {
         .pipe(
           Effect.provide(
             ConfigProvider.layer(
-              ConfigProvider.fromUnknown({ COD3_RELAY_CLIENT_CONFIG_ENV: target }),
+              ConfigProvider.fromUnknown({ FIELDPANE_RELAY_CLIENT_CONFIG_ENV: target }),
             ),
           ),
           Effect.exit,

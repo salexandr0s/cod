@@ -2,7 +2,7 @@ import type {
   PullRequestCheck,
   PullRequestCheckStatus,
   PullRequestChecksState,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 

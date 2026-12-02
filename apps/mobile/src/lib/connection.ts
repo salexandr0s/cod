@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@cod3/contracts";
-import { type EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
+import { EnvironmentId } from "@fieldpane/contracts";
+import { type EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
 
 export interface SavedRemoteConnection {
   readonly environmentId: EnvironmentId;

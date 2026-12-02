@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { useRef, useSyncExternalStore, use } from "react";
 import { useSyncExternalStoreWithSelector } from "use-sync-external-store/with-selector";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
@@ -12,25 +12,25 @@ import {
   ServerSettings,
   type ServerSettingsPatch,
   sessionGrantsScope,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   type ClientSettingsPatch,
   type ClientSettings,
   DEFAULT_CLIENT_SETTINGS,
   type EnvironmentIdentificationMode,
   type UnifiedSettings,
-} from "@cod3/contracts/settings";
-import { safeErrorLogAttributes } from "@cod3/client-runtime/errors";
+} from "@fieldpane/contracts/settings";
+import { safeErrorLogAttributes } from "@fieldpane/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import {
   filterSharedServerPatch,
   splitSharedServerPatch,
   supportsSharedSettingsSync,
-} from "@cod3/client-runtime/state/shared-settings";
+} from "@fieldpane/client-runtime/state/shared-settings";
 import { ensureLocalApi } from "~/localApi";
 import { subscribeBrowserClientSettingsWrites } from "~/clientPersistenceStorage";
 import {
@@ -43,7 +43,7 @@ import {
 import {
   modelPreferencesMigrationPatch,
   resolveModelPreferences,
-} from "@cod3/shared/serverSettings";
+} from "@fieldpane/shared/serverSettings";
 import * as Equal from "effect/Equal";
 import * as Struct from "effect/Struct";
 import * as Option from "effect/Option";

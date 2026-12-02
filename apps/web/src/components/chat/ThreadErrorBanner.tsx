@@ -1,9 +1,9 @@
-import type { OrchestrationV2ProviderFailureClass } from "@cod3/contracts";
+import type { OrchestrationV2ProviderFailureClass } from "@fieldpane/contracts";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_WORKSPACE_ADMIN_REQUEST,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
-} from "@cod3/shared/usageLimits";
+} from "@fieldpane/shared/usageLimits";
 import { msg, T, useGT } from "gt-react";
 import { memo } from "react";
 import { m } from "../../i18n/messages";

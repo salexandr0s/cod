@@ -2,7 +2,7 @@ import {
   isDeliveredProviderTurn,
   type OrchestrationV2Run,
   type OrchestrationV2ThreadProjection,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 export function unsentManualContinuationSource(
   run: Pick<OrchestrationV2Run, "manualContinuationOfRunId"> | undefined,

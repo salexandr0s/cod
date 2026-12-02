@@ -1,7 +1,7 @@
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import type { EnvironmentShellStatus } from "@cod3/client-runtime/state/shell";
-import type { EnvironmentThreadState } from "@cod3/client-runtime/state/threads";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@cod3/contracts";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import type { EnvironmentShellStatus } from "@fieldpane/client-runtime/state/shell";
+import type { EnvironmentThreadState } from "@fieldpane/client-runtime/state/threads";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import type { DraftId } from "./composerDraftStore";
 

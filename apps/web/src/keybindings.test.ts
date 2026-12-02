@@ -3,14 +3,14 @@ import {
   compileResolvedKeybindingsConfig,
   DEFAULT_RESOLVED_KEYBINDINGS,
   mergeWithDefaultKeybindings,
-} from "@cod3/shared/keybindings";
+} from "@fieldpane/shared/keybindings";
 
 import {
   type KeybindingCommand,
   type KeybindingShortcut,
   type KeybindingWhenNode,
   type ResolvedKeybindingsConfig,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   effectiveShortcutsForCommand,
   formatShortcutLabel,

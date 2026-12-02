@@ -2,12 +2,12 @@ import {
   type ClientSettings,
   type EnvironmentId,
   resolveEnvironmentMachineKind,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useGT } from "gt-react";
 
 import { isDesktopLocalConnectionTarget } from "../connection/desktopLocal";
 import { useClientSettings } from "../hooks/useSettings";
-import { getProjectOrderKey } from "@cod3/client-runtime/state/project-grouping";
+import { getProjectOrderKey } from "@fieldpane/client-runtime/state/project-grouping";
 import { useProjects, useVisibleThreadShells } from "../state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "../state/environments";
 import { buildSidebarProjectSnapshots } from "../sidebarProjectGrouping";

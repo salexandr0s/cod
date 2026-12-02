@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/source-control-github",
+  "name": "@fieldpane/source-control-github",
   "private": true,
   "type": "module",
   "exports": {
@@ -18,18 +18,18 @@
     "generate": "graphqlgen"
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
-    "@cod3/provider-core": "workspace:*",
-    "@cod3/shared": "workspace:*",
-    "@cod3/source-control-core": "workspace:*",
     "@effect/platform-node": "catalog:",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/provider-core": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
+    "@fieldpane/source-control-core": "workspace:*",
     "effect": "catalog:",
     "yaml": "catalog:"
   },
   "devDependencies": {
-    "@cod3/source-control-testing": "workspace:*",
     "@effect/graphql-generator": "catalog:",
     "@effect/vitest": "catalog:",
+    "@fieldpane/source-control-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

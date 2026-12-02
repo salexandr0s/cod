@@ -19,42 +19,42 @@ describe("loadRepoEnv", () => {
     const repoRoot = makeTemporaryDirectory();
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env"),
-      "COD3_CLERK_PUBLISHABLE_KEY=pk_root\nCOD3_CLERK_JWT_TEMPLATE=template_root\nCOD3_CLERK_CLI_OAUTH_CLIENT_ID=oauth_root\nCOD3_RELAY_URL=https://root.example.test\n",
+      "FIELDPANE_CLERK_PUBLISHABLE_KEY=pk_root\nFIELDPANE_CLERK_JWT_TEMPLATE=template_root\nFIELDPANE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_root\nFIELDPANE_RELAY_URL=https://root.example.test\n",
     );
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env.local"),
-      "COD3_CLERK_PUBLISHABLE_KEY=pk_local\nCOD3_CLERK_JWT_TEMPLATE=template_local\nCOD3_CLERK_CLI_OAUTH_CLIENT_ID=oauth_local\nCOD3_RELAY_URL=https://local.example.test\n",
+      "FIELDPANE_CLERK_PUBLISHABLE_KEY=pk_local\nFIELDPANE_CLERK_JWT_TEMPLATE=template_local\nFIELDPANE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_local\nFIELDPANE_RELAY_URL=https://local.example.test\n",
     );
 
-    expect(loadRepoEnv({ baseEnv: {}, repoRoot }).COD3_RELAY_URL).toBe(
+    expect(loadRepoEnv({ baseEnv: {}, repoRoot }).FIELDPANE_RELAY_URL).toBe(
       "https://local.example.test",
     );
     expect(
       loadRepoEnv({
         baseEnv: {
-          COD3_CLERK_PUBLISHABLE_KEY: "pk_ci",
-          COD3_CLERK_JWT_TEMPLATE: "template_ci",
-          COD3_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
-          COD3_RELAY_URL: "https://ci.example.test",
+          FIELDPANE_CLERK_PUBLISHABLE_KEY: "pk_ci",
+          FIELDPANE_CLERK_JWT_TEMPLATE: "template_ci",
+          FIELDPANE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
+          FIELDPANE_RELAY_URL: "https://ci.example.test",
         },
         repoRoot,
       }),
     ).toMatchObject({
-      COD3_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      COD3_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
+      FIELDPANE_CLERK_PUBLISHABLE_KEY: "pk_ci",
+      FIELDPANE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
       VITE_CLERK_PUBLISHABLE_KEY: "pk_ci",
       EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      COD3_CLERK_JWT_TEMPLATE: "template_ci",
+      FIELDPANE_CLERK_JWT_TEMPLATE: "template_ci",
       VITE_CLERK_JWT_TEMPLATE: "template_ci",
       EXPO_PUBLIC_CLERK_JWT_TEMPLATE: "template_ci",
-      COD3_RELAY_URL: "https://ci.example.test",
-      VITE_COD3_RELAY_URL: "https://ci.example.test",
+      FIELDPANE_RELAY_URL: "https://ci.example.test",
+      VITE_FIELDPANE_RELAY_URL: "https://ci.example.test",
     });
   });
 });
 
 function makeTemporaryDirectory() {
-  const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cod3-public-config-"));
+  const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "fieldpane-public-config-"));
   temporaryDirectories.push(directory);
   return directory;
 }

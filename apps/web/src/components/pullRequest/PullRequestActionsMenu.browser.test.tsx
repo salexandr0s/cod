@@ -1,6 +1,6 @@
 import "~/index.css";
-import { EnvironmentId, ProjectId } from "@cod3/contracts";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { EnvironmentId, ProjectId } from "@fieldpane/contracts";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { Cause } from "effect";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";

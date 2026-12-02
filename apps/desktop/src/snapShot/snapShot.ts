@@ -14,7 +14,7 @@ import {
   type SnapShotKeyChord,
   type SnapShotModifier,
   type SnapShotShortcut,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 interface AccessibilityTreeNode {
   readonly name?: string;

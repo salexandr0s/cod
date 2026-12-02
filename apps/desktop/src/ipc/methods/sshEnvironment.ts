@@ -3,8 +3,8 @@ import {
   fetchRemoteSessionState,
   RemoteEnvironmentAuthUndeclaredStatusError,
   type RemoteEnvironmentAuthError,
-} from "@cod3/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@cod3/client-runtime/environment";
+} from "@fieldpane/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@fieldpane/client-runtime/environment";
 import {
   EnvironmentAuthInvalidError,
   DesktopDiscoveredSshHostSchema,
@@ -23,9 +23,9 @@ import {
   EnvironmentScopeRequiredError,
   AuthAccessTokenResult,
   AuthSessionState,
-} from "@cod3/contracts";
-import { SshHttpBridgeError } from "@cod3/ssh/errors";
-import { resolveLoopbackSshHttpBaseUrl } from "@cod3/ssh/tunnel";
+} from "@fieldpane/contracts";
+import { SshHttpBridgeError } from "@fieldpane/ssh/errors";
+import { resolveLoopbackSshHttpBaseUrl } from "@fieldpane/ssh/tunnel";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

@@ -1,7 +1,7 @@
 import {
   isMonochromeSourceControlIcon,
   sourceControlClients,
-} from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/client-runtime/source-control-clients";
 import type { ImageSourcePropType } from "react-native";
 
 import { SOURCE_CONTROL_LINK_ICON_SOURCES } from "./markdownLinkIcons.generated";

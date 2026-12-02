@@ -1,18 +1,18 @@
-import type { AssetResource, ThreadId } from "@cod3/contracts";
+import type { AssetResource, ThreadId } from "@fieldpane/contracts";
 import {
   audioMimeTypeFromExtension,
   mediaMimeType,
   mediaMimeTypeFromExtension,
-} from "@cod3/shared/mediaPreview";
+} from "@fieldpane/shared/mediaPreview";
 
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
   type MarkdownImageSource,
 } from "./markdownImages.ts";
-import { fileBasename } from "@cod3/shared/path";
-import { splitFilePathPosition } from "@cod3/shared/fileLinks";
-import { splitMarkdownLinkSearchAndHash } from "@cod3/shared/markdownLinks";
+import { fileBasename } from "@fieldpane/shared/path";
+import { splitFilePathPosition } from "@fieldpane/shared/fileLinks";
+import { splitMarkdownLinkSearchAndHash } from "@fieldpane/shared/markdownLinks";
 import {
   mediaFileReference,
   mediaReferenceFileName,

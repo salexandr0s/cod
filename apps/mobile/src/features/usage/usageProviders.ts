@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@cod3/contracts";
+import type { UsageProviderKind } from "@fieldpane/contracts";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { providerColors } from "./providerColors";
 

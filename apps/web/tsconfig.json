@@ -29,6 +29,7 @@
     ]
   },
   "include": [
+    "../../assets/pets/artwork.ts",
     "src",
     "vite",
     "vite.config.ts",

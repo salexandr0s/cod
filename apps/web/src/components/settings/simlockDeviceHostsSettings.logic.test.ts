@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { SecretProviderId, type EnvironmentId } from "@cod3/contracts";
+import { SecretProviderId, type EnvironmentId } from "@fieldpane/contracts";
 
 import {
   newSimlockDeviceHost,

@@ -17,9 +17,9 @@ import {
   mcpClientScopes,
   parseMcpApprovalCode,
   type RuntimeMode,
-} from "@cod3/contracts";
-import { DEFAULT_HOSTED_APP_URL } from "@cod3/shared/connectAuth";
-import { encodeOAuthScope } from "@cod3/shared/oauthScope";
+} from "@fieldpane/contracts";
+import { DEFAULT_HOSTED_APP_URL } from "@fieldpane/shared/connectAuth";
+import { encodeOAuthScope } from "@fieldpane/shared/oauthScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -87,7 +87,7 @@ export const protectedResourceMetadata = (
   authorization_servers: [urls.issuer],
   scopes_supported: MCP_OAUTH_SCOPES,
   bearer_methods_supported: ["header"],
-  resource_name: "cod3",
+  resource_name: "Fieldpane",
 });
 
 export const authorizationServerMetadata = (
@@ -149,7 +149,7 @@ const ClientIdPayload = Schema.Struct({
   v: Schema.Literal(1),
   n: Schema.String,
   r: Schema.Array(Schema.String),
-  /** Registered as another cod3 environment's peer link. */
+  /** Registered as another Fieldpane environment's peer link. */
   p: Schema.optionalKey(Schema.Literal(1)),
 });
 const decodeClientIdPayload = Schema.decodeUnknownOption(Schema.fromJsonString(ClientIdPayload));
@@ -213,7 +213,7 @@ export class McpOAuth extends Context.Service<
       readonly urls: McpOAuthUrls;
       readonly request: AuthMcpAuthorizationRequest;
     }) => Effect.Effect<AuthorizationRequest, McpOAuthPageError | McpOAuthRedirectError>;
-    /** A browser cookie session, or a cod3 Connect session from the hosted app, that may approve. */
+    /** A browser cookie session, or a Fieldpane Connect session from the hosted app, that may approve. */
     readonly approvingSession: (
       request: HttpServerRequest.HttpServerRequest,
       authorization: AuthorizationRequest,
@@ -237,7 +237,7 @@ export class McpOAuth extends Context.Service<
       readonly token: AuthMcpTokenRequest;
     }) => Effect.Effect<AuthMcpTokenResult, AuthMcpTokenError>;
   }
->()("cod3/auth/McpOAuth") {}
+>()("fieldpane/auth/McpOAuth") {}
 
 const redirectWith = (
   redirectUri: string,
@@ -352,7 +352,7 @@ const make = Effect.gen(function* () {
         return yield* new AuthMcpRegistrationError({
           error: "invalid_client_metadata",
           error_description:
-            'Linked environments is off on that machine. Turn it on in its Settings → Labs, or without a desktop, set "linkedEnvironmentsEnabled": true in userdata/settings.json in its cod3 home (~/.cod3 by default).',
+            'Linked environments is off on that machine. Turn it on in its Settings → Labs, or without a desktop, set "linkedEnvironmentsEnabled": true in userdata/settings.json in its Fieldpane home (~/.fieldpane by default).',
         });
       }
       const clientId = yield* signClientId(name, redirectUris, peerLink);

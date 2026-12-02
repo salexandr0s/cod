@@ -1,0 +1,4 @@
+interface:
+  display_name: "fieldpane App Testing"
+  short_description: "Test web and desktop in fieldpane's Browser panel"
+  default_prompt: "Use $test-fieldpane-app to verify the affected web or desktop flow through fieldpane's Browser panel."

@@ -1,11 +1,11 @@
-import { scopeProjectRef } from "@cod3/client-runtime/environment";
-import { EnvironmentId, ProjectId, type ScopedThreadRef } from "@cod3/contracts";
+import { scopeProjectRef } from "@fieldpane/client-runtime/environment";
+import { EnvironmentId, ProjectId, type ScopedThreadRef } from "@fieldpane/contracts";
 
 import {
   readPullRequestDetailSnapshot,
   resolvePullRequestReferenceHost,
 } from "../components/pullRequest/pullRequestDetail.logic";
-import { projectChangeRequestUrl } from "@cod3/client-runtime/change-request-links";
+import { projectChangeRequestUrl } from "@fieldpane/client-runtime/change-request-links";
 import { selectActiveRightPanelSurface, useRightPanelStore } from "../rightPanelStore";
 import { useProject } from "../state/entities";
 import { pullRequestEnvironment } from "../state/pullRequests";

@@ -4,7 +4,9 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import * as NodeUtil from "node:util";
 
-export interface Cod3PublicConfig {
+import { applyLegacyEnvironment } from "@fieldpane/shared/brandEnvironment";
+
+export interface FieldpanePublicConfig {
   readonly clerkPublishableKey: string | undefined;
   readonly clerkJwtTemplate: string | undefined;
   readonly clerkCliOAuthClientId: string | undefined;
@@ -30,125 +32,127 @@ export function loadRepoEnv({
 } = {}): Record<string, string | undefined> {
   const rootEnv = readEnvFile(NodePath.join(repoRoot, ".env"));
   const localEnv = readEnvFile(NodePath.join(repoRoot, ".env.local"));
-  const config = resolvePublicConfig(baseEnv, localEnv, rootEnv);
+  const shellEnv = { ...baseEnv };
+  for (const env of [shellEnv, localEnv, rootEnv]) applyLegacyEnvironment(env);
+  const config = resolvePublicConfig(shellEnv, localEnv, rootEnv);
 
   return {
     ...rootEnv,
     ...localEnv,
-    ...baseEnv,
+    ...shellEnv,
     ...(config.clerkPublishableKey
       ? {
-          COD3_CLERK_PUBLISHABLE_KEY: config.clerkPublishableKey,
+          FIELDPANE_CLERK_PUBLISHABLE_KEY: config.clerkPublishableKey,
           VITE_CLERK_PUBLISHABLE_KEY: config.clerkPublishableKey,
           EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: config.clerkPublishableKey,
         }
       : {}),
     ...(config.clerkJwtTemplate
       ? {
-          COD3_CLERK_JWT_TEMPLATE: config.clerkJwtTemplate,
+          FIELDPANE_CLERK_JWT_TEMPLATE: config.clerkJwtTemplate,
           VITE_CLERK_JWT_TEMPLATE: config.clerkJwtTemplate,
           EXPO_PUBLIC_CLERK_JWT_TEMPLATE: config.clerkJwtTemplate,
         }
       : {}),
     ...(config.clerkCliOAuthClientId
       ? {
-          COD3_CLERK_CLI_OAUTH_CLIENT_ID: config.clerkCliOAuthClientId,
+          FIELDPANE_CLERK_CLI_OAUTH_CLIENT_ID: config.clerkCliOAuthClientId,
           VITE_CLERK_CLI_OAUTH_CLIENT_ID: config.clerkCliOAuthClientId,
         }
       : {}),
     ...(config.relayUrl
       ? {
-          COD3_RELAY_URL: config.relayUrl,
-          VITE_COD3_RELAY_URL: config.relayUrl,
+          FIELDPANE_RELAY_URL: config.relayUrl,
+          VITE_FIELDPANE_RELAY_URL: config.relayUrl,
         }
       : {}),
     ...(config.mobileOtlpTracesUrl
       ? {
-          COD3_MOBILE_OTLP_TRACES_URL: config.mobileOtlpTracesUrl,
+          FIELDPANE_MOBILE_OTLP_TRACES_URL: config.mobileOtlpTracesUrl,
           EXPO_PUBLIC_OTLP_TRACES_URL: config.mobileOtlpTracesUrl,
         }
       : {}),
     ...(config.mobileOtlpTracesDataset
       ? {
-          COD3_MOBILE_OTLP_TRACES_DATASET: config.mobileOtlpTracesDataset,
+          FIELDPANE_MOBILE_OTLP_TRACES_DATASET: config.mobileOtlpTracesDataset,
           EXPO_PUBLIC_OTLP_TRACES_DATASET: config.mobileOtlpTracesDataset,
         }
       : {}),
     ...(config.mobileOtlpTracesToken
       ? {
-          COD3_MOBILE_OTLP_TRACES_TOKEN: config.mobileOtlpTracesToken,
+          FIELDPANE_MOBILE_OTLP_TRACES_TOKEN: config.mobileOtlpTracesToken,
           EXPO_PUBLIC_OTLP_TRACES_TOKEN: config.mobileOtlpTracesToken,
         }
       : {}),
     ...(config.relayClientOtlpTracesUrl
       ? {
-          COD3_RELAY_CLIENT_OTLP_TRACES_URL: config.relayClientOtlpTracesUrl,
+          FIELDPANE_RELAY_CLIENT_OTLP_TRACES_URL: config.relayClientOtlpTracesUrl,
           VITE_RELAY_OTLP_TRACES_URL: config.relayClientOtlpTracesUrl,
         }
       : {}),
     ...(config.relayClientOtlpTracesDataset
       ? {
-          COD3_RELAY_CLIENT_OTLP_TRACES_DATASET: config.relayClientOtlpTracesDataset,
+          FIELDPANE_RELAY_CLIENT_OTLP_TRACES_DATASET: config.relayClientOtlpTracesDataset,
           VITE_RELAY_OTLP_TRACES_DATASET: config.relayClientOtlpTracesDataset,
         }
       : {}),
     ...(config.relayClientOtlpTracesToken
       ? {
-          COD3_RELAY_CLIENT_OTLP_TRACES_TOKEN: config.relayClientOtlpTracesToken,
+          FIELDPANE_RELAY_CLIENT_OTLP_TRACES_TOKEN: config.relayClientOtlpTracesToken,
           VITE_RELAY_OTLP_TRACES_TOKEN: config.relayClientOtlpTracesToken,
         }
       : {}),
   };
 }
 
-function resolvePublicConfig(...sources: readonly Environment[]): Cod3PublicConfig {
+function resolvePublicConfig(...sources: readonly Environment[]): FieldpanePublicConfig {
   return {
     clerkPublishableKey: firstNonEmpty(
       sources,
-      "COD3_CLERK_PUBLISHABLE_KEY",
+      "FIELDPANE_CLERK_PUBLISHABLE_KEY",
       "VITE_CLERK_PUBLISHABLE_KEY",
       "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY",
     ),
     clerkJwtTemplate: firstNonEmpty(
       sources,
-      "COD3_CLERK_JWT_TEMPLATE",
+      "FIELDPANE_CLERK_JWT_TEMPLATE",
       "VITE_CLERK_JWT_TEMPLATE",
       "EXPO_PUBLIC_CLERK_JWT_TEMPLATE",
     ),
     clerkCliOAuthClientId: firstNonEmpty(
       sources,
-      "COD3_CLERK_CLI_OAUTH_CLIENT_ID",
+      "FIELDPANE_CLERK_CLI_OAUTH_CLIENT_ID",
       "VITE_CLERK_CLI_OAUTH_CLIENT_ID",
     ),
-    relayUrl: firstNonEmpty(sources, "COD3_RELAY_URL", "VITE_COD3_RELAY_URL"),
+    relayUrl: firstNonEmpty(sources, "FIELDPANE_RELAY_URL", "VITE_FIELDPANE_RELAY_URL"),
     mobileOtlpTracesUrl: firstNonEmpty(
       sources,
-      "COD3_MOBILE_OTLP_TRACES_URL",
+      "FIELDPANE_MOBILE_OTLP_TRACES_URL",
       "EXPO_PUBLIC_OTLP_TRACES_URL",
     ),
     mobileOtlpTracesDataset: firstNonEmpty(
       sources,
-      "COD3_MOBILE_OTLP_TRACES_DATASET",
+      "FIELDPANE_MOBILE_OTLP_TRACES_DATASET",
       "EXPO_PUBLIC_OTLP_TRACES_DATASET",
     ),
     mobileOtlpTracesToken: firstNonEmpty(
       sources,
-      "COD3_MOBILE_OTLP_TRACES_TOKEN",
+      "FIELDPANE_MOBILE_OTLP_TRACES_TOKEN",
       "EXPO_PUBLIC_OTLP_TRACES_TOKEN",
     ),
     relayClientOtlpTracesUrl: firstNonEmpty(
       sources,
-      "COD3_RELAY_CLIENT_OTLP_TRACES_URL",
+      "FIELDPANE_RELAY_CLIENT_OTLP_TRACES_URL",
       "VITE_RELAY_OTLP_TRACES_URL",
     ),
     relayClientOtlpTracesDataset: firstNonEmpty(
       sources,
-      "COD3_RELAY_CLIENT_OTLP_TRACES_DATASET",
+      "FIELDPANE_RELAY_CLIENT_OTLP_TRACES_DATASET",
       "VITE_RELAY_OTLP_TRACES_DATASET",
     ),
     relayClientOtlpTracesToken: firstNonEmpty(
       sources,
-      "COD3_RELAY_CLIENT_OTLP_TRACES_TOKEN",
+      "FIELDPANE_RELAY_CLIENT_OTLP_TRACES_TOKEN",
       "VITE_RELAY_OTLP_TRACES_TOKEN",
     ),
   };

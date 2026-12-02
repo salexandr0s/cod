@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import {
   EnvironmentId,
   ThreadId,
   type WorkflowQuestion,
   type WorkflowRun,
   type WorkflowRunReference,
-} from "@cod3/contracts";
-import { formatModelSlugName } from "@cod3/shared/model";
-import { formatDuration } from "@cod3/shared/orchestrationTiming";
+} from "@fieldpane/contracts";
+import { formatModelSlugName } from "@fieldpane/shared/model";
+import { formatDuration } from "@fieldpane/shared/orchestrationTiming";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import {
   ArrowLeftIcon,
@@ -26,7 +26,7 @@ import {
   MoonIcon,
   SquareIcon,
 } from "lucide-react";
-import { secondTick } from "@cod3/client-runtime/clock";
+import { secondTick } from "@fieldpane/client-runtime/clock";
 import {
   createContext,
   useContext,
@@ -72,7 +72,7 @@ import {
   type WorkflowQuickSteps,
   type WorkflowRunNode,
   type WorkflowRunTone,
-} from "@cod3/client-runtime/workflows";
+} from "@fieldpane/client-runtime/workflows";
 import type { WorkflowPaneTab } from "./workflowPane.logic";
 import { WorkflowReferenceChip } from "./WorkflowReferences";
 

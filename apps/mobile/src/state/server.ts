@@ -1,9 +1,9 @@
-import { createServerEnvironmentAtoms } from "@cod3/client-runtime/state/server";
+import { createServerEnvironmentAtoms } from "@fieldpane/client-runtime/state/server";
 import {
   createOutdatedServerDescriptionCommand,
   createOutdatedServerUpdateCommand,
-} from "@cod3/client-runtime/state/outdatedServerUpdate";
-import { createEnvironmentServerConfigsAtom } from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/client-runtime/state/outdatedServerUpdate";
+import { createEnvironmentServerConfigsAtom } from "@fieldpane/client-runtime/state/shell";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";

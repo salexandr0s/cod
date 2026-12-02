@@ -64,8 +64,8 @@ export const ActorOther = Schema.Struct({
 })
 export interface ActorOther extends Schema.Struct.Type<typeof ActorOther.fields> {}
 
-/** `query Cod3ExpoViewer` */
-export const Cod3ExpoViewer = GraphQL.query("Cod3ExpoViewer", {
+/** `query FieldpaneExpoViewer` */
+export const FieldpaneExpoViewer = GraphQL.query("FieldpaneExpoViewer", {
   document: {
     variables: [],
     selections: [
@@ -86,9 +86,9 @@ export const Cod3ExpoViewer = GraphQL.query("Cod3ExpoViewer", {
     ]))
   })
 })
-export declare namespace Cod3ExpoViewer {
-  export type Variables = typeof Cod3ExpoViewer.variables.Type
-  export type Result = typeof Cod3ExpoViewer.result.Type
+export declare namespace FieldpaneExpoViewer {
+  export type Variables = typeof FieldpaneExpoViewer.variables.Type
+  export type Result = typeof FieldpaneExpoViewer.result.Type
 }
 
 export const CreateDeviceRunSessionDeviceRunSession = Schema.Struct({
@@ -96,14 +96,14 @@ export const CreateDeviceRunSessionDeviceRunSession = Schema.Struct({
 })
 export interface CreateDeviceRunSessionDeviceRunSession extends Schema.Struct.Type<typeof CreateDeviceRunSessionDeviceRunSession.fields> {}
 
-export const Cod3CreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
+export const FieldpaneCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
   /** Create a device run session */
   createDeviceRunSession: CreateDeviceRunSessionDeviceRunSession
 })
-export interface Cod3CreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof Cod3CreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
+export interface FieldpaneCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof FieldpaneCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
 
-/** `mutation Cod3CreateEasSimulatorSession` */
-export const Cod3CreateEasSimulatorSession = GraphQL.mutation("Cod3CreateEasSimulatorSession", {
+/** `mutation FieldpaneCreateEasSimulatorSession` */
+export const FieldpaneCreateEasSimulatorSession = GraphQL.mutation("FieldpaneCreateEasSimulatorSession", {
   document: {
     variables: [
       { name: "input", body: "CreateDeviceRunSessionInput!" }
@@ -118,12 +118,12 @@ export const Cod3CreateEasSimulatorSession = GraphQL.mutation("Cod3CreateEasSimu
   },
   result: Schema.Struct({
     /** Mutations that create, stop, update, and delete device run sessions */
-    deviceRunSession: Cod3CreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
+    deviceRunSession: FieldpaneCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
   })
 })
-export declare namespace Cod3CreateEasSimulatorSession {
-  export type Variables = typeof Cod3CreateEasSimulatorSession.variables.Type
-  export type Result = typeof Cod3CreateEasSimulatorSession.result.Type
+export declare namespace FieldpaneCreateEasSimulatorSession {
+  export type Variables = typeof FieldpaneCreateEasSimulatorSession.variables.Type
+  export type Result = typeof FieldpaneCreateEasSimulatorSession.result.Type
 }
 
 export const AgentDeviceRunSessionRemoteConfig = Schema.Struct({
@@ -157,8 +157,8 @@ export const DeviceRunSessionQuery = Schema.Struct({
 })
 export interface DeviceRunSessionQuery extends Schema.Struct.Type<typeof DeviceRunSessionQuery.fields> {}
 
-/** `query Cod3EasSimulatorSession` */
-export const Cod3EasSimulatorSession = GraphQL.query("Cod3EasSimulatorSession", {
+/** `query FieldpaneEasSimulatorSession` */
+export const FieldpaneEasSimulatorSession = GraphQL.query("FieldpaneEasSimulatorSession", {
   document: {
     variables: [
       { name: "id", body: "ID!" }
@@ -175,9 +175,9 @@ export const Cod3EasSimulatorSession = GraphQL.query("Cod3EasSimulatorSession", 
     deviceRunSessions: DeviceRunSessionQuery
   })
 })
-export declare namespace Cod3EasSimulatorSession {
-  export type Variables = typeof Cod3EasSimulatorSession.variables.Type
-  export type Result = typeof Cod3EasSimulatorSession.result.Type
+export declare namespace FieldpaneEasSimulatorSession {
+  export type Variables = typeof FieldpaneEasSimulatorSession.variables.Type
+  export type Result = typeof FieldpaneEasSimulatorSession.result.Type
 }
 
 export const NodeDeviceRunSession = Schema.Struct({
@@ -213,8 +213,8 @@ export const AppQuery = Schema.Struct({
 })
 export interface AppQuery extends Schema.Struct.Type<typeof AppQuery.fields> {}
 
-/** `query Cod3ActiveEasSimulatorSessions` */
-export const Cod3ActiveEasSimulatorSessions = GraphQL.query("Cod3ActiveEasSimulatorSessions", {
+/** `query FieldpaneActiveEasSimulatorSessions` */
+export const FieldpaneActiveEasSimulatorSessions = GraphQL.query("FieldpaneActiveEasSimulatorSessions", {
   document: {
     variables: [
       { name: "appId", body: "String!" },
@@ -233,9 +233,9 @@ export const Cod3ActiveEasSimulatorSessions = GraphQL.query("Cod3ActiveEasSimula
     app: AppQuery
   })
 })
-export declare namespace Cod3ActiveEasSimulatorSessions {
-  export type Variables = typeof Cod3ActiveEasSimulatorSessions.variables.Type
-  export type Result = typeof Cod3ActiveEasSimulatorSessions.result.Type
+export declare namespace FieldpaneActiveEasSimulatorSessions {
+  export type Variables = typeof FieldpaneActiveEasSimulatorSessions.variables.Type
+  export type Result = typeof FieldpaneActiveEasSimulatorSessions.result.Type
 }
 
 export const EnsureDeviceRunSessionStoppedDeviceRunSession = Schema.Struct({
@@ -244,7 +244,7 @@ export const EnsureDeviceRunSessionStoppedDeviceRunSession = Schema.Struct({
 })
 export interface EnsureDeviceRunSessionStoppedDeviceRunSession extends Schema.Struct.Type<typeof EnsureDeviceRunSessionStoppedDeviceRunSession.fields> {}
 
-export const Cod3StopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
+export const FieldpaneStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
   /**
    * Ensure a device run session is stopped. Idempotent: if the session has already
    * finished, the existing session is returned unchanged (an ERRORED session stays
@@ -252,10 +252,10 @@ export const Cod3StopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
    */
   ensureDeviceRunSessionStopped: EnsureDeviceRunSessionStoppedDeviceRunSession
 })
-export interface Cod3StopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof Cod3StopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
+export interface FieldpaneStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof FieldpaneStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
 
-/** `mutation Cod3StopEasSimulatorSession` */
-export const Cod3StopEasSimulatorSession = GraphQL.mutation("Cod3StopEasSimulatorSession", {
+/** `mutation FieldpaneStopEasSimulatorSession` */
+export const FieldpaneStopEasSimulatorSession = GraphQL.mutation("FieldpaneStopEasSimulatorSession", {
   document: {
     variables: [
       { name: "id", body: "ID!" }
@@ -270,13 +270,13 @@ export const Cod3StopEasSimulatorSession = GraphQL.mutation("Cod3StopEasSimulato
   },
   result: Schema.Struct({
     /** Mutations that create, stop, update, and delete device run sessions */
-    deviceRunSession: Cod3StopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
+    deviceRunSession: FieldpaneStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
   })
 })
-export declare namespace Cod3StopEasSimulatorSession {
-  export type Variables = typeof Cod3StopEasSimulatorSession.variables.Type
-  export type Result = typeof Cod3StopEasSimulatorSession.result.Type
+export declare namespace FieldpaneStopEasSimulatorSession {
+  export type Variables = typeof FieldpaneStopEasSimulatorSession.variables.Type
+  export type Result = typeof FieldpaneStopEasSimulatorSession.result.Type
 }
 
 /** Every operation in ExpoApi.graphql. */
-export const ExpoApiGraphQLGroup = GraphQLGroup.make(Cod3ExpoViewer, Cod3CreateEasSimulatorSession, Cod3EasSimulatorSession, Cod3ActiveEasSimulatorSessions, Cod3StopEasSimulatorSession)
+export const ExpoApiGraphQLGroup = GraphQLGroup.make(FieldpaneExpoViewer, FieldpaneCreateEasSimulatorSession, FieldpaneEasSimulatorSession, FieldpaneActiveEasSimulatorSessions, FieldpaneStopEasSimulatorSession)

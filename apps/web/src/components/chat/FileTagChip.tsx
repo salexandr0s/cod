@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import { ContextChipLabel } from "../ContextChip";
 import { WorkspaceEntryIcon } from "./WorkspaceEntryIcon";
 

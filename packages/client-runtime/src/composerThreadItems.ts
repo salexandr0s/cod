@@ -4,8 +4,12 @@ import {
   type EnvironmentMachineKind,
   type ScopedThreadRef,
   type ThreadId,
-} from "@cod3/contracts";
-import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@cod3/shared/paletteSearch";
+} from "@fieldpane/contracts";
+import {
+  foldSearchQuery,
+  rankSearchItems,
+  scoreThreadSearch,
+} from "@fieldpane/shared/paletteSearch";
 
 import type { EnvironmentThreadShell } from "./state/models.ts";
 import { threadSearchSubject, type ThreadSearchShell } from "./state/threadSearch.ts";

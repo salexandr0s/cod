@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@cod3/shared/keybindings";
-import { DEFAULT_CLIENT_SETTINGS } from "@cod3/contracts/settings";
-import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@cod3/contracts";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@fieldpane/shared/keybindings";
+import { DEFAULT_CLIENT_SETTINGS } from "@fieldpane/contracts/settings";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@fieldpane/contracts";
 import { act, render } from "../../test/render";
 import { CommandPalette } from "./CommandPalette";
 import { openCommandPalette } from "../commandPaletteBus";
@@ -228,7 +228,11 @@ it("keeps the caret in place when an edit briefly makes the folder path not a pa
 });
 
 it.each([
-  { flow: "Git URL", value: "https://github.com/pingdotgg/cod3.git", submit: "Continue (Enter)" },
+  {
+    flow: "Git URL",
+    value: "https://github.com/pingdotgg/fieldpane.git",
+    submit: "Continue (Enter)",
+  },
   { flow: "New project", value: "demo-tab-order", submit: /^Create \(/ },
 ])("moves focus from the $flow input to its enabled submit button on Tab", async (step) => {
   await using _screen = await render(<CommandPalette>{null}</CommandPalette>);

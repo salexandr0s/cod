@@ -1,5 +1,5 @@
 import { makeAggregateState } from "./agentActivityAggregate.ts";
-import type { RelayAgentActivityState, RelayDeliveryResult } from "@cod3/contracts/relay";
+import type { RelayAgentActivityState, RelayDeliveryResult } from "@fieldpane/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -420,7 +420,7 @@ describe("AgentActivityPublisher", () => {
           apnsDeliveryJobSigningSecret: Redacted.make("job-signing-secret"),
           clerkSecretKey: Redacted.make("clerk-secret"),
           clerkPublishableKey: "pk_test_test",
-          clerkJwtAudience: "cod3-relay",
+          clerkJwtAudience: "fieldpane-relay",
           cloudMintPrivateKey: Redacted.make("cloud-private-key"),
           cloudMintPublicKey: "cloud-public-key",
           managedEndpointBaseDomain: undefined,

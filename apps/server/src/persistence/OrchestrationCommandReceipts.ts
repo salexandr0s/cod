@@ -1,5 +1,5 @@
-import { CommandId, IsoDateTime, NonNegativeInt, ProjectId, ThreadId } from "@cod3/contracts";
-import * as NodeSqliteClient from "@cod3/shared/nodeSqliteClient";
+import { CommandId, IsoDateTime, NonNegativeInt, ProjectId, ThreadId } from "@fieldpane/contracts";
+import * as NodeSqliteClient from "@fieldpane/shared/nodeSqliteClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
 import * as Context from "effect/Context";
@@ -48,7 +48,7 @@ export class OrchestrationCommandReceiptRepository extends Context.Service<
       OrchestrationCommandReceiptRepositoryError
     >;
   }
->()("cod3/persistence/OrchestrationCommandReceipts/OrchestrationCommandReceiptRepository") {}
+>()("fieldpane/persistence/OrchestrationCommandReceipts/OrchestrationCommandReceiptRepository") {}
 
 const makeOrchestrationCommandReceiptRepository = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

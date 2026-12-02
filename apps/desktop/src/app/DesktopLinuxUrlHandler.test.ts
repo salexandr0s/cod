@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -36,11 +36,11 @@ const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {
     platform: "linux",
     isPackaged: true,
     isDevelopment: false,
-    displayName: "cod3 (Alpha)",
-    linuxDesktopEntryName: "io.github.salexandr0s.Cod3.desktop",
+    displayName: "Fieldpane (Alpha)",
+    linuxDesktopEntryName: "io.github.salexandr0s.Fieldpane.desktop",
     linuxApplicationsDir: "/home/alice/.local/share/applications",
     desktopLauncherPath: Option.none(),
-    appImagePath: Option.some("/home/alice/Applications/cod3.AppImage"),
+    appImagePath: Option.some("/home/alice/Applications/fieldpane.AppImage"),
     path,
     ...overrides,
   } as unknown as DesktopEnvironment.DesktopEnvironment["Service"]);
@@ -186,42 +186,50 @@ const emptyRecording = (): RecordedRegistration => ({
 describe("DesktopLinuxUrlHandler", () => {
   it("renders a scheme-handler desktop entry with freedesktop Exec quoting", () => {
     const entry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-      displayName: "cod3 (Nightly)",
-      execTarget: '/home/al ice/Apps/cod3 "100%" $HOME\\x.AppImage',
-      scheme: "cod3",
-      iconPath: "/home/al ice/icons/cod3\\x.png",
+      displayName: "Fieldpane (Nightly)",
+      execTarget: '/home/al ice/Apps/fieldpane "100%" $HOME\\x.AppImage',
+      scheme: "fieldpane",
+      iconPath: "/home/al ice/icons/fieldpane\\x.png",
     });
 
     assert.include(entry, "[Desktop Entry]");
-    assert.include(entry, "Name=cod3 (Nightly)");
+    assert.include(entry, "Name=Fieldpane (Nightly)");
     assert.include(
       entry,
-      'Exec="/home/al ice/Apps/cod3 \\\\"100%%\\\\" \\\\$HOME\\\\\\\\x.AppImage" %U',
+      'Exec="/home/al ice/Apps/fieldpane \\\\"100%%\\\\" \\\\$HOME\\\\\\\\x.AppImage" %U',
     );
     assert.include(entry, "NoDisplay=true");
     assert.notInclude(entry, "StartupWMClass=");
-    assert.include(entry, "MimeType=x-scheme-handler/cod3;");
-    assert.include(entry, "Icon=/home/al ice/icons/cod3\\\\x.png");
+    assert.include(entry, "MimeType=x-scheme-handler/fieldpane;");
+    assert.include(entry, "Icon=/home/al ice/icons/fieldpane\\\\x.png");
   });
 
   it.each([
-    { from: "cod3-0.1.8-x86_64.AppImage", to: "cod3-x86_64.AppImage", restored: true },
+    { from: "fieldpane-0.1.8-x86_64.AppImage", to: "fieldpane-x86_64.AppImage", restored: true },
     {
-      from: "cod3-0.1.9-nightly.20261110.4449-arm64.AppImage",
-      to: "cod3-Nightly-arm64.AppImage",
+      from: "fieldpane-0.1.9-nightly.20261110.4449-arm64.AppImage",
+      to: "fieldpane-Nightly-arm64.AppImage",
       restored: true,
     },
-    { from: "cod3-0.1.8-x86_64.AppImage", to: "cod3-0.1.9-x86_64.AppImage", restored: false },
-    { from: "cod3.AppImage", to: "cod3-x86_64.AppImage", restored: false },
-    { from: "cod3-x86_64.AppImage", to: "cod3-x86_64.AppImage", restored: false },
-    { from: "../cod3-0.1.8-x86_64.AppImage", to: "cod3-x86_64.AppImage", restored: false },
+    {
+      from: "fieldpane-0.1.8-x86_64.AppImage",
+      to: "fieldpane-0.1.9-x86_64.AppImage",
+      restored: false,
+    },
+    { from: "fieldpane.AppImage", to: "fieldpane-x86_64.AppImage", restored: false },
+    { from: "fieldpane-x86_64.AppImage", to: "fieldpane-x86_64.AppImage", restored: false },
+    {
+      from: "../fieldpane-0.1.8-x86_64.AppImage",
+      to: "fieldpane-x86_64.AppImage",
+      restored: false,
+    },
   ])("finds the launch path an update from $from to $to removed", ({ from, to, restored }) => {
     for (const dir of ["/home/alice/Applications", '/home/al ice/My "100%" $Apps\\x']) {
       const previous = dir + "/" + from;
       const previousEntry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-        displayName: "cod3",
+        displayName: "Fieldpane",
         execTarget: previous,
-        scheme: "cod3",
+        scheme: "fieldpane",
       });
       assert.equal(
         DesktopLinuxUrlHandler.replacedVersionedAppImagePath({
@@ -245,13 +253,13 @@ describe("DesktopLinuxUrlHandler", () => {
         assert.equal(recorded.files.length, 1);
         assert.equal(
           recorded.files[0]?.path,
-          "/home/alice/.local/share/applications/io.github.salexandr0s.Cod3.desktop",
+          "/home/alice/.local/share/applications/io.github.salexandr0s.Fieldpane.desktop",
         );
         assert.include(
           recorded.files[0]?.content,
-          "Exec=/home/alice/Applications/cod3.AppImage %U",
+          "Exec=/home/alice/Applications/fieldpane.AppImage %U",
         );
-        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/cod3;");
+        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/fieldpane;");
         assert.deepEqual(recorded.commands, [
           {
             command: "update-desktop-database",
@@ -259,7 +267,11 @@ describe("DesktopLinuxUrlHandler", () => {
           },
           {
             command: "xdg-mime",
-            args: ["default", "io.github.salexandr0s.Cod3.desktop", "x-scheme-handler/cod3"],
+            args: [
+              "default",
+              "io.github.salexandr0s.Fieldpane.desktop",
+              "x-scheme-handler/fieldpane",
+            ],
           },
         ]);
       });
@@ -275,10 +287,10 @@ describe("DesktopLinuxUrlHandler", () => {
       assert.include(
         recorded.files[0]?.content,
         DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-          displayName: "cod3 (Alpha)",
+          displayName: "Fieldpane (Alpha)",
           execTarget: process.execPath,
-          scheme: "cod3",
-          iconPath: "/home/alice/.local/share/icons/io.github.salexandr0s.Cod3.desktop.png",
+          scheme: "fieldpane",
+          iconPath: "/home/alice/.local/share/icons/io.github.salexandr0s.Fieldpane.desktop.png",
         }),
       );
     });
@@ -289,10 +301,10 @@ describe("DesktopLinuxUrlHandler", () => {
 
     return Effect.gen(function* () {
       yield* runRegister(recorded, {
-        environment: { desktopLauncherPath: Option.some("/opt/cod3 desktop/cod3") },
+        environment: { desktopLauncherPath: Option.some("/opt/fieldpane desktop/fieldpane") },
       });
 
-      assert.include(recorded.files[0]?.content, 'Exec="/opt/cod3 desktop/cod3" %U');
+      assert.include(recorded.files[0]?.content, 'Exec="/opt/fieldpane desktop/fieldpane" %U');
     });
   });
 
@@ -302,10 +314,10 @@ describe("DesktopLinuxUrlHandler", () => {
     return Effect.gen(function* () {
       yield* runRegister(recorded, {
         existingEntry: DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-          displayName: "cod3 (Alpha)",
-          execTarget: "/home/alice/Applications/cod3.AppImage",
-          scheme: "cod3",
-          iconPath: "/home/alice/.local/share/icons/io.github.salexandr0s.Cod3.desktop.png",
+          displayName: "Fieldpane (Alpha)",
+          execTarget: "/home/alice/Applications/fieldpane.AppImage",
+          scheme: "fieldpane",
+          iconPath: "/home/alice/.local/share/icons/io.github.salexandr0s.Fieldpane.desktop.png",
         }),
       });
 
@@ -318,7 +330,11 @@ describe("DesktopLinuxUrlHandler", () => {
         },
         {
           command: "xdg-mime",
-          args: ["default", "io.github.salexandr0s.Cod3.desktop", "x-scheme-handler/cod3"],
+          args: [
+            "default",
+            "io.github.salexandr0s.Fieldpane.desktop",
+            "x-scheme-handler/fieldpane",
+          ],
         },
       ]);
     });
@@ -326,14 +342,14 @@ describe("DesktopLinuxUrlHandler", () => {
 
   it.effect("installs a persistent icon even when the desktop entry is already current", () => {
     const recorded = emptyRecording();
-    const iconPath = "/home/alice/.local/share/icons/io.github.salexandr0s.Cod3.desktop.png";
+    const iconPath = "/home/alice/.local/share/icons/io.github.salexandr0s.Fieldpane.desktop.png";
     return Effect.gen(function* () {
       yield* runRegister(recorded, {
-        iconSource: "/tmp/.mount_cod3/resources/icon.png",
+        iconSource: "/tmp/.mount_fieldpane/resources/icon.png",
         existingEntry: DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-          displayName: "cod3 (Alpha)",
-          execTarget: "/home/alice/Applications/cod3.AppImage",
-          scheme: "cod3",
+          displayName: "Fieldpane (Alpha)",
+          execTarget: "/home/alice/Applications/fieldpane.AppImage",
+          scheme: "fieldpane",
           iconPath,
         }),
       });
@@ -348,7 +364,7 @@ describe("DesktopLinuxUrlHandler", () => {
     const recorded = emptyRecording();
     return Effect.gen(function* () {
       yield* runRegister(recorded, {
-        iconSource: "/tmp/.mount_cod3/resources/icon.png",
+        iconSource: "/tmp/.mount_fieldpane/resources/icon.png",
         iconWriteError: PlatformError.systemError({
           _tag: "PermissionDenied",
           module: "FileSystem",
@@ -373,14 +389,14 @@ describe("DesktopLinuxUrlHandler", () => {
       yield* runRegister(unpackaged, {
         environment: {
           isPackaged: false,
-          linuxDesktopEntryName: "io.github.salexandr0s.Cod3.Development.desktop",
+          linuxDesktopEntryName: "io.github.salexandr0s.Fieldpane.Development.desktop",
         },
       });
 
       assert.deepEqual(nonLinux.files, []);
       assert.equal(
         unpackaged.files[0]?.path,
-        "/home/alice/.local/share/applications/io.github.salexandr0s.Cod3.Development.desktop",
+        "/home/alice/.local/share/applications/io.github.salexandr0s.Fieldpane.Development.desktop",
       );
       assert.deepEqual(unpackaged.commands, []);
     });
@@ -401,7 +417,7 @@ describe("DesktopLinuxUrlHandler", () => {
           method: "writeFileString",
           description: "read-only filesystem",
           pathOrDescriptor:
-            "/home/alice/.local/share/applications/io.github.salexandr0s.Cod3.desktop",
+            "/home/alice/.local/share/applications/io.github.salexandr0s.Fieldpane.desktop",
         }),
       });
 
@@ -584,7 +600,7 @@ const themeIconFixture = (source: Uint8Array) =>
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-theme-icons-" });
+    const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "fieldpane-theme-icons-" });
     yield* fileSystem.makeDirectory(path.join(root, "resources", "icons"), { recursive: true });
     yield* fileSystem.writeFile(path.join(root, "resources", "icons", "256x256.png"), source);
     const hicolorDir = path.join(root, "icons", "hicolor");
@@ -616,17 +632,17 @@ it.layer(NodeServices.layer)("DesktopLinuxUrlHandler theme icons", (it) => {
 
       yield* registerWithRealFileSystem(run);
       assert.deepEqual([...(yield* fileSystem.readDirectory(fixture.appsDir))].sort(), [
-        "io.github.salexandr0s.Cod3.png",
-        "io.github.salexandr0s.cod3.png",
+        "io.github.salexandr0s.Fieldpane.png",
+        "io.github.salexandr0s.fieldpane.png",
       ]);
-      for (const name of ["io.github.salexandr0s.cod3", "io.github.salexandr0s.Cod3"]) {
+      for (const name of ["io.github.salexandr0s.fieldpane", "io.github.salexandr0s.Fieldpane"]) {
         const target = path.join(fixture.appsDir, `${name}.png`);
         assert.deepEqual([...(yield* fileSystem.readFile(target))], [...icon]);
         yield* fileSystem.utimes(target, fixture.pastSeconds, fixture.pastSeconds);
       }
 
       yield* registerWithRealFileSystem(run);
-      for (const name of ["io.github.salexandr0s.cod3", "io.github.salexandr0s.Cod3"]) {
+      for (const name of ["io.github.salexandr0s.fieldpane", "io.github.salexandr0s.Fieldpane"]) {
         const info = yield* fileSystem.stat(path.join(fixture.appsDir, `${name}.png`));
         assert.equal(Option.getOrThrow(info.mtime).getTime(), fixture.pastSeconds * 1000);
       }
@@ -641,8 +657,8 @@ it.layer(NodeServices.layer)("DesktopLinuxUrlHandler theme icons", (it) => {
       const path = yield* Path.Path;
       const fixture = yield* themeIconFixture(new Uint8Array([1, 2, 3]));
       yield* fixture.seedCache;
-      const lower = path.join(fixture.appsDir, "io.github.salexandr0s.cod3.png");
-      const upper = path.join(fixture.appsDir, "io.github.salexandr0s.Cod3.png");
+      const lower = path.join(fixture.appsDir, "io.github.salexandr0s.fieldpane.png");
+      const upper = path.join(fixture.appsDir, "io.github.salexandr0s.Fieldpane.png");
       yield* fileSystem.writeFile(lower, new Uint8Array([3, 2, 1]));
       yield* fileSystem.writeFile(upper, new Uint8Array([1, 2, 3]));
       for (const target of [lower, upper]) {
@@ -684,7 +700,7 @@ it.layer(NodeServices.layer)("DesktopLinuxUrlHandler theme icons", (it) => {
       yield* registerWithRealFileSystem(run);
 
       assert.isTrue(
-        yield* fileSystem.exists(path.join(fixture.appsDir, "io.github.salexandr0s.Cod3.png")),
+        yield* fileSystem.exists(path.join(fixture.appsDir, "io.github.salexandr0s.Fieldpane.png")),
       );
       assert.equal(iconCacheRuns(run), 1);
     }),

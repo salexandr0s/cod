@@ -5,7 +5,7 @@ import {
   SourceControlProviderKind,
   type PullRequestListEntry,
   type PullRequestListResult,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   appendPullRequestListPage,
   DEFAULT_PR_LIST_CONTROLS,
@@ -410,9 +410,9 @@ describe("pullRequestProjectChoices", () => {
   const project = (id: string, environmentId: EnvironmentId) => ({
     id: ProjectId.make(id),
     environmentId,
-    title: "cod3",
+    title: "Fieldpane",
     workspaceRoot: `/work/${id}`,
-    repositoryIdentity: { canonicalKey: "github.com/pingdotgg/cod3" },
+    repositoryIdentity: { canonicalKey: "github.com/pingdotgg/fieldpane" },
   });
   const projects = [project("main", laptop), project("worktree", laptop), project("main", desktop)];
   const choices = (
@@ -431,22 +431,22 @@ describe("pullRequestProjectChoices", () => {
 
   it("lists each repository once per environment that serves pull requests", () => {
     expect(choices(() => true)).toEqual([
-      { id: "main", environmentId: desktop, title: "cod3 · desktop" },
-      { id: "main", environmentId: laptop, title: "cod3 · laptop" },
+      { id: "main", environmentId: desktop, title: "fieldpane · desktop" },
+      { id: "main", environmentId: laptop, title: "fieldpane · laptop" },
     ]);
     expect(choices((environmentId) => environmentId === desktop)).toEqual([
-      { id: "main", environmentId: desktop, title: "cod3" },
+      { id: "main", environmentId: desktop, title: "Fieldpane" },
     ]);
   });
 
   it("keeps the saved scope when its environment stops serving or has not loaded", () => {
     const scope = { projectId: "worktree", projectEnvironmentId: laptop };
     expect(choices((environmentId) => environmentId === desktop, scope)).toEqual([
-      { id: "main", environmentId: desktop, title: "cod3 · desktop" },
-      { id: "worktree", environmentId: laptop, title: "cod3 · laptop" },
+      { id: "main", environmentId: desktop, title: "fieldpane · desktop" },
+      { id: "worktree", environmentId: laptop, title: "fieldpane · laptop" },
     ]);
     expect(choices(() => false, scope)).toEqual([
-      { id: "worktree", environmentId: laptop, title: "cod3" },
+      { id: "worktree", environmentId: laptop, title: "Fieldpane" },
     ]);
   });
 });

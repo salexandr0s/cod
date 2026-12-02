@@ -1,4 +1,4 @@
-import { VoiceTranscriptionDestination } from "@cod3/contracts";
+import { VoiceTranscriptionDestination } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { File, Paths } from "expo-file-system";
 import * as SecureStore from "expo-secure-store";

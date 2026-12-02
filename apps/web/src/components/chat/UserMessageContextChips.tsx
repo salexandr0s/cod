@@ -1,15 +1,15 @@
 import { msg, T, useGT, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import { useNativeFileDrag } from "../../useNativeFileDrag";
-import { resolvePathLinkTarget } from "@cod3/shared/fileLinks";
+import { resolvePathLinkTarget } from "@fieldpane/shared/fileLinks";
 import { documentChipKindForFileName } from "~/pierre-icons";
-import { isSvgAttachment } from "@cod3/shared/image";
+import { isSvgAttachment } from "@fieldpane/shared/image";
 import { useRenderedAppearance } from "../../hooks/useTheme";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
 import { ReadOnlySourcePreview } from "../files/AttachmentFilePreview";
 import { useRightPanelStore } from "~/rightPanelStore";
-import { COMPOSER_CONTEXT_KINDS } from "@cod3/contracts";
-import { formatAttachmentSize } from "@cod3/client-runtime/state/attachments";
+import { COMPOSER_CONTEXT_KINDS } from "@fieldpane/contracts";
+import { formatAttachmentSize } from "@fieldpane/client-runtime/state/attachments";
 import { use, type ReactNode } from "react";
 import { FileDiff } from "@pierre/diffs/react";
 import { DiffWorkerPoolProvider } from "../DiffWorkerPoolProvider";
@@ -30,7 +30,7 @@ import { EnvironmentContextChip } from "../EnvironmentContextChip";
 import { ThreadContextChip } from "../ThreadContextChip";
 import { ResponseReplyCard } from "./AssistantCitationChip";
 import { MessageCircleIcon, MousePointerClickIcon, PaintbrushIcon } from "lucide-react";
-import type { ComposerContextId, KnownComposerContextRecord } from "@cod3/contracts";
+import type { ComposerContextId, KnownComposerContextRecord } from "@fieldpane/contracts";
 import { buildExpandedImagePreview } from "./ExpandedImagePreview";
 import { WorkspaceEntryIcon, WorkspaceEntryTooltip } from "./WorkspaceEntryIcon";
 import { TerminalContextInlineChip } from "./TerminalContextInlineChip";
@@ -52,7 +52,7 @@ import {
   reviewCommentRangeText,
   reviewCommentSectionText,
 } from "~/lib/composerContextRecords";
-import { formatComposerContextReference } from "@cod3/shared/composerContextReferences";
+import { formatComposerContextReference } from "@fieldpane/shared/composerContextReferences";
 import { ContextChip, ContextChipLabel, type ContextChipKind } from "../ContextChip";
 import { createContextPresentationRegistry } from "../contextPresentationRegistry";
 import type { ChatMarkdownContextReference } from "../ChatMarkdown";
@@ -280,7 +280,7 @@ function UserMessageElementDetails({
 }
 
 interface UserMessageContextRenderContext {
-  environmentId: import("@cod3/contracts").EnvironmentId;
+  environmentId: import("@fieldpane/contracts").EnvironmentId;
   reference: ChatMarkdownContextReference;
   annotationImage: ChatImageAttachment | null;
   attachment: ChatImageAttachment | ChatFileAttachment | null;

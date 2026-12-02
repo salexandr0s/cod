@@ -3,7 +3,7 @@ import {
   type DesktopSshEnvironmentBootstrap,
   type DesktopSshEnvironmentTarget,
   EnvironmentId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
@@ -31,14 +31,14 @@ export class CloudSession extends Context.Service<
     readonly identity: Effect.Effect<Option.Option<CloudSessionIdentity>>;
     readonly clerkToken: Effect.Effect<string, ConnectionAttemptError>;
   }
->()("@cod3/client-runtime/platform/capabilities/CloudSession") {}
+>()("@fieldpane/client-runtime/platform/capabilities/CloudSession") {}
 
 export class RelayDeviceIdentity extends Context.Service<
   RelayDeviceIdentity,
   {
     readonly deviceId: Effect.Effect<Option.Option<string>, ConnectionAttemptError>;
   }
->()("@cod3/client-runtime/platform/capabilities/RelayDeviceIdentity") {}
+>()("@fieldpane/client-runtime/platform/capabilities/RelayDeviceIdentity") {}
 
 /**
  * A random id this client keeps across launches. Environments it connects to
@@ -47,7 +47,7 @@ export class RelayDeviceIdentity extends Context.Service<
  */
 export class AnalyticsDevice extends Context.Reference<{
   readonly id: Effect.Effect<Option.Option<string>>;
-}>("@cod3/client-runtime/platform/capabilities/AnalyticsDevice", {
+}>("@fieldpane/client-runtime/platform/capabilities/AnalyticsDevice", {
   defaultValue: () => ({ id: Effect.succeedNone }),
 }) {}
 
@@ -56,14 +56,14 @@ export class ClientPresentation extends Context.Service<
   {
     readonly metadata: AuthClientPresentationMetadata;
   }
->()("@cod3/client-runtime/platform/capabilities/ClientPresentation") {}
+>()("@fieldpane/client-runtime/platform/capabilities/ClientPresentation") {}
 
 export class PrimaryEnvironmentAuth extends Context.Service<
   PrimaryEnvironmentAuth,
   {
     readonly bearerToken: Effect.Effect<Option.Option<string>, ConnectionAttemptError>;
   }
->()("@cod3/client-runtime/platform/capabilities/PrimaryEnvironmentAuth") {}
+>()("@fieldpane/client-runtime/platform/capabilities/PrimaryEnvironmentAuth") {}
 
 export class SshEnvironmentGateway extends Context.Service<
   SshEnvironmentGateway,
@@ -92,4 +92,4 @@ export class SshEnvironmentGateway extends Context.Service<
       target: DesktopSshEnvironmentTarget,
     ) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@cod3/client-runtime/platform/capabilities/SshEnvironmentGateway") {}
+>()("@fieldpane/client-runtime/platform/capabilities/SshEnvironmentGateway") {}

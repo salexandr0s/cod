@@ -1,14 +1,14 @@
-import { type KnownTerminalSession } from "@cod3/client-runtime/state/terminal";
-import { DEFAULT_TERMINAL_ID, type ProjectScript } from "@cod3/contracts";
-import { nextTerminalId } from "@cod3/shared/terminalLabels";
-import { resolveTerminalSessionLabel } from "@cod3/shared/terminalLabelsCopy";
+import { type KnownTerminalSession } from "@fieldpane/client-runtime/state/terminal";
+import { DEFAULT_TERMINAL_ID, type ProjectScript } from "@fieldpane/contracts";
+import { nextTerminalId } from "@fieldpane/shared/terminalLabels";
+import { resolveTerminalSessionLabel } from "@fieldpane/shared/terminalLabelsCopy";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
-export { resolveTerminalSessionLabel } from "@cod3/shared/terminalLabelsCopy";
+export { resolveTerminalSessionLabel } from "@fieldpane/shared/terminalLabelsCopy";
 
 export interface TerminalMenuSession {
   readonly terminalId: string;

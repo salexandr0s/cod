@@ -1,5 +1,5 @@
 import { useAtomMount } from "@effect/atom-react";
-import { asLaunchingThread } from "@cod3/client-runtime/state/thread-inbox";
+import { asLaunchingThread } from "@fieldpane/client-runtime/state/thread-inbox";
 import { ThreadHoverCard, ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { ThreadTerminalStatusButton } from "../ThreadStatusIndicators";
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
@@ -8,7 +8,7 @@ import { contextMenuSourceOf } from "../../contextMenuSource";
 import { requestCustomSnooze } from "../CustomSnoozeDialog";
 import { useSupportsMultiplePullRequests } from "~/hooks/useSupportsMultiplePullRequests";
 import { useDeadlinePassed } from "~/hooks/useDeadline";
-import { resolveThreadCurrentPullRequestLink } from "@cod3/client-runtime/thread-pull-requests";
+import { resolveThreadCurrentPullRequestLink } from "@fieldpane/client-runtime/thread-pull-requests";
 import { useDraggable } from "@dnd-kit/core";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -16,28 +16,28 @@ import {
   canSnooze,
   hasQueuedTurnStart,
   QUEUED_TURN_START_GRACE_MS,
-} from "@cod3/client-runtime/state/thread-settled";
-import { formatDiffCount } from "@cod3/client-runtime/diff-count";
+} from "@fieldpane/client-runtime/state/thread-settled";
+import { formatDiffCount } from "@fieldpane/client-runtime/diff-count";
 import {
   resolveSettledThreadTimestamp,
   resolveThreadActivityTimestamp,
-} from "@cod3/client-runtime/state/thread-sort";
-import { type EnvironmentThreadSearchMatch } from "@cod3/client-runtime/state/thread-search";
+} from "@fieldpane/client-runtime/state/thread-sort";
+import { type EnvironmentThreadSearchMatch } from "@fieldpane/client-runtime/state/thread-search";
 import {
   formatWorkingDurationLabel,
   resolveThreadProviderStack,
-} from "@cod3/client-runtime/state/models";
-import { scopeThreadRef, scopedThreadKey } from "@cod3/client-runtime/environment";
-import { toServerClock } from "@cod3/client-runtime/clock";
+} from "@fieldpane/client-runtime/state/models";
+import { scopeThreadRef, scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import { toServerClock } from "@fieldpane/client-runtime/clock";
 import {
   AuthOrchestrationOperateScope,
   type ContextMenuSource,
   type EnvironmentId,
   type EnvironmentMachineKind,
   type ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
-import type { TimestampFormat } from "@cod3/contracts/settings";
+import type { TimestampFormat } from "@fieldpane/contracts/settings";
 import {
   AlarmClockIcon,
   AlarmClockOffIcon,
@@ -85,7 +85,7 @@ import { useEnvironmentQuery } from "../../state/query";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { formatRelativeTime, parseTimestampDate } from "../../timestampFormat";
 import type { SidebarThreadSummary } from "../../types";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
@@ -117,7 +117,7 @@ import {
 import { pickSnoozePreset, resolveSnoozePresets, type SnoozePreset } from "../Sidebar.snooze";
 import { useThreadShell } from "../../state/entities";
 import { ProjectFavicon, type ProjectFaviconProject } from "../ProjectFavicon";
-import type { ThreadSearchMatch } from "@cod3/shared/paletteSearch";
+import type { ThreadSearchMatch } from "@fieldpane/shared/paletteSearch";
 import {
   HighlightedSearchText,
   SearchMatchHintLine,

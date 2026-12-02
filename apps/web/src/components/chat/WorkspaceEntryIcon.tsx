@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@cod3/contracts";
-import { formatAttachmentSize } from "@cod3/client-runtime/state/attachments";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import { formatAttachmentSize } from "@fieldpane/client-runtime/state/attachments";
 import { useMessages } from "gt-react";
 
 import { useFileMetadata } from "../../hooks/useFileMetadata";

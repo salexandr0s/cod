@@ -6,8 +6,11 @@ import {
   type ScopedThreadRef,
   type ThreadId,
   WS_METHODS,
-} from "@cod3/contracts";
-import { normalizeProjectPathForComparison, resolveWorkspaceFilePath } from "@cod3/shared/path";
+} from "@fieldpane/contracts";
+import {
+  normalizeProjectPathForComparison,
+  resolveWorkspaceFilePath,
+} from "@fieldpane/shared/path";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

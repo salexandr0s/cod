@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@cod3/contracts";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { shouldShowOpenInPicker } from "./OpenInPicker.logic";

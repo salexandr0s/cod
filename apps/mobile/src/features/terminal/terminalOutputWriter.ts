@@ -2,7 +2,7 @@ import {
   INITIAL_TERMINAL_OUTPUT_CURSOR,
   readTerminalOutputUpdate,
   type TerminalOutputState,
-} from "@cod3/client-runtime/state/terminal";
+} from "@fieldpane/client-runtime/state/terminal";
 
 /** One writer per mounted native view; intermediate snapshots can be coalesced safely. */
 export function createTerminalOutputWriter(

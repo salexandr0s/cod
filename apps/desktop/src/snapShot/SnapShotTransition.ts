@@ -114,7 +114,7 @@ function createWindow(
     resizable: false,
     show: false,
     skipTaskbar: true,
-    title: "cod3 Snapshot Animation",
+    title: "fieldpane Snapshot Animation",
     transparent: true,
     webPreferences: {
       backgroundThrottling: false,
@@ -310,7 +310,7 @@ export class SnapShotTransition {
         }
       }
       if (this.waitForCompositorFrame) {
-        // Renderer frames alone can leave a transparent gap; composite the snapshot before revealing cod3.
+        // Renderer frames alone can leave a transparent gap; composite the snapshot before revealing fieldpane.
         await Promise.all(
           overlays.map(async (overlay) => {
             if (this.active !== active || overlay.window.isDestroyed()) return;

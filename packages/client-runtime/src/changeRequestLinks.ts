@@ -1,5 +1,10 @@
-import type { EnvironmentId, ProjectId, PullRequestRef, RepositoryIdentity } from "@cod3/contracts";
-import type { ChangeRequestLink } from "@cod3/source-control-core/shared/definition";
+import type {
+  EnvironmentId,
+  ProjectId,
+  PullRequestRef,
+  RepositoryIdentity,
+} from "@fieldpane/contracts";
+import type { ChangeRequestLink } from "@fieldpane/source-control-core/shared/definition";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 

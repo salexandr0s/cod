@@ -268,6 +268,7 @@ export class ProjectMutationError extends Schema.TaggedError<ProjectMutationErro
   "ProjectMutationError",
   {
     commandId: CommandId,
+    conflictingProjectId: Schema.optionalKey(ProjectId),
     message: Schema.String,
     cause: Schema.optional(Schema.Defect()),
   },

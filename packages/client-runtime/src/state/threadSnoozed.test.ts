@@ -1,9 +1,9 @@
 // @effect-diagnostics globalDate:off -- Tests exercise local calendar snooze boundaries.
 import * as DateTime from "effect/DateTime";
-import { RunId, RuntimeRequestId } from "@cod3/contracts";
-import { ThreadId } from "@cod3/contracts";
-import { TurnId } from "@cod3/contracts";
-import type { SnoozePresetSetting } from "@cod3/contracts/settings";
+import { RunId, RuntimeRequestId } from "@fieldpane/contracts";
+import { ThreadId } from "@fieldpane/contracts";
+import { TurnId } from "@fieldpane/contracts";
+import type { SnoozePresetSetting } from "@fieldpane/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

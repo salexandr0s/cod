@@ -1,18 +1,18 @@
-import { tokenizeCliArgs } from "@cod3/shared/cliArgs";
+import { tokenizeCliArgs } from "@fieldpane/shared/cliArgs";
 
-const COD3_CODEX_LAUNCH_ARGS_ENV = "COD3_CODEX_LAUNCH_ARGS";
+const FIELDPANE_CODEX_LAUNCH_ARGS_ENV = "FIELDPANE_CODEX_LAUNCH_ARGS";
 
 export const resolveCodexLaunchArgs = (
   launchArgs?: string,
   environment: NodeJS.ProcessEnv = process.env,
 ) => {
-  const override = environment[COD3_CODEX_LAUNCH_ARGS_ENV];
+  const override = environment[FIELDPANE_CODEX_LAUNCH_ARGS_ENV];
   return override?.trim() ? override : launchArgs?.trim() || "";
 };
 
 const codexLaunchArgv = (launchArgs?: string): ReadonlyArray<string> => tokenizeCliArgs(launchArgs);
 
-// cod3 unsubscribes only when it unloads a thread; Codex's own unload delay would stack on that.
+// fieldpane unsubscribes only when it unloads a thread; Codex's own unload delay would stack on that.
 export const codexAppServerArgs = (launchArgs?: string) => [
   "app-server",
   "-c",

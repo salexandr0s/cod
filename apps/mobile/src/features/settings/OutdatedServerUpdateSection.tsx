@@ -1,8 +1,8 @@
 import { useGT, useMessages } from "gt-react-native";
 import { useAtom, useAtomValue } from "@effect/atom-react";
-import { serverUpdateFailureText } from "@cod3/client-runtime/state/server";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId } from "@cod3/contracts";
+import { serverUpdateFailureText } from "@fieldpane/client-runtime/state/server";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { useState } from "react";
 import { View } from "react-native";
@@ -60,7 +60,7 @@ export function OutdatedServerUpdateSection({
       gt("Update {environment}?", { environment: label }),
       gt(
         "Install {product} {version}. {product} restarts on that machine and reconnects. Running threads may be interrupted.",
-        { product: "cod3", version: targetVersion },
+        { product: "Fieldpane", version: targetVersion },
       ),
       [
         { text: gt("Cancel"), style: "cancel" },
@@ -80,7 +80,7 @@ export function OutdatedServerUpdateSection({
   }
 
   return (
-    <SettingsSection title="cod3">
+    <SettingsSection title="Fieldpane">
       <View className="gap-1 p-4">
         <Text className="text-base text-foreground">
           {release
@@ -99,7 +99,7 @@ export function OutdatedServerUpdateSection({
                 ? gt("Version {version} is available.", { version: release.targetVersion })
                 : gt("No newer version is available yet.")
               : gt("This app needs a newer version of {product} on this machine.", {
-                  product: "cod3",
+                  product: "Fieldpane",
                 })}
         </Text>
         {error || state.status === "failed" ? (

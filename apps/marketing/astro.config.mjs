@@ -10,7 +10,7 @@ delete process.env.VP_RUN_NODE_CLIENT_PATH;
 
 export default defineConfig({
   site:
-    process.env.COD3_SITE_URL ??
+    process.env.FIELDPANE_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : `http://localhost:${process.env.PORT ?? 4173}`),

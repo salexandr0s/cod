@@ -1,9 +1,9 @@
 import { m } from "../i18n/messages";
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
-import { resolvePathLinkTarget } from "@cod3/shared/fileLinks";
+import { resolvePathLinkTarget } from "@fieldpane/shared/fileLinks";
 import { clientHostEnvironmentAtom } from "../state/clientHostEnvironment";
-import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@cod3/shared/fileLinks";
+import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@fieldpane/shared/fileLinks";
 import {
   isMarkdownFileLinkLabel,
   isWindowsDrivePathHref,
@@ -12,21 +12,21 @@ import {
   extractInlineCodeSpans,
   extractMarkdownLinkHrefs,
   inlineCodeFilePathCandidate,
-} from "@cod3/shared/markdownLinks";
-import { taskListMarkerOffset } from "@cod3/shared/markdownTaskEdits";
-import { isHostPath, resolveWorkspaceFilePath } from "@cod3/shared/path";
+} from "@fieldpane/shared/markdownLinks";
+import { taskListMarkerOffset } from "@fieldpane/shared/markdownTaskEdits";
+import { isHostPath, resolveWorkspaceFilePath } from "@fieldpane/shared/path";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   SOURCE_CONTROL_MEDIA_ASSET,
-} from "@cod3/contracts";
-import { chatMarkdownImageSource } from "@cod3/shared/markdownHast";
+} from "@fieldpane/contracts";
+import { chatMarkdownImageSource } from "@fieldpane/shared/markdownHast";
 import { useAtomValue } from "@effect/atom-react";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@cod3/shared/composerContextClipboard";
+} from "@fieldpane/shared/composerContextClipboard";
 import {
   FileSpreadsheetIcon,
   FileTextIcon,
@@ -52,23 +52,23 @@ import {
   type ScopedThreadRef,
   type ServerProviderSkill,
   type ThreadPullRequestKey,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
+} from "@fieldpane/client-runtime/state/runtime";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
 import type {
   CodexArtifactTemplate,
   CodexArtifactTemplateKind,
-} from "@cod3/shared/codexArtifactTemplates";
-import { codexArtifactTemplatePresentationLabel } from "@cod3/shared/codexArtifactTemplatesCopy";
+} from "@fieldpane/shared/codexArtifactTemplates";
+import { codexArtifactTemplatePresentationLabel } from "@fieldpane/shared/codexArtifactTemplatesCopy";
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@cod3/client-runtime/markdown-images";
-import { mediaUrlReference } from "@cod3/client-runtime/media-reference";
-import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@cod3/shared/mediaPreview";
+} from "@fieldpane/client-runtime/markdown-images";
+import { mediaUrlReference } from "@fieldpane/client-runtime/media-reference";
+import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@fieldpane/shared/mediaPreview";
 import { InlineAudioPreview } from "./files/InlineAudioPreview";
 import { HostImageUrlContext } from "./chat/hostImageUrl";
 import * as Cause from "effect/Cause";
@@ -87,12 +87,12 @@ import React, {
   useState,
   type ReactNode,
 } from "react";
-import { parseAssistantCitationHref } from "@cod3/shared/assistantCitations";
-import { parseComposerContextHref } from "@cod3/shared/composerContextReferences";
-import { parseThreadLinkHref } from "@cod3/shared/threadLinks";
+import { parseAssistantCitationHref } from "@fieldpane/shared/assistantCitations";
+import { parseComposerContextHref } from "@fieldpane/shared/composerContextReferences";
+import { parseThreadLinkHref } from "@fieldpane/shared/threadLinks";
 import { AssistantCitationEmbed } from "./chat/AssistantCitationChip";
 import { MarkdownThreadLink } from "./chat/MarkdownThreadLink";
-import { artifactTemplateFromHastProperties } from "@cod3/shared/codexArtifactTemplates";
+import { artifactTemplateFromHastProperties } from "@fieldpane/shared/codexArtifactTemplates";
 import {
   decodeMarkdownLinkEscapes,
   renderCodexInlineDirectivesAsMarkdown,
@@ -173,13 +173,13 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@cod3/client-runtime/workspace-basename-lookup";
-import { resolvePullRequestPreviewTarget } from "@cod3/client-runtime/change-request-links";
+} from "@fieldpane/client-runtime/workspace-basename-lookup";
+import { resolvePullRequestPreviewTarget } from "@fieldpane/client-runtime/change-request-links";
 import {
   mayContainStandaloneIssueLink,
   resolveIssueLinkTarget,
-} from "@cod3/client-runtime/issue-links";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/client-runtime/issue-links";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { useOpenChangeRequestLink } from "~/lib/openPullRequestLink";
 import { textDirection } from "~/textDirection";
 import { useOpenLink } from "../browser/useOpenLink";
@@ -204,8 +204,8 @@ import {
   withProperties,
 } from "./chat/markdownIslands";
 import type { Element as HastElement } from "hast";
-import { matchInlineSkills } from "@cod3/shared/inlineSkills";
-import { collectComposerModelMentions } from "@cod3/client-runtime/composer-model-mentions";
+import { matchInlineSkills } from "@fieldpane/shared/inlineSkills";
+import { collectComposerModelMentions } from "@fieldpane/client-runtime/composer-model-mentions";
 import { splitMarkdownBlocks } from "./chat/markdownStreamBlocks";
 import { MarkdownMermaidCodeBlock } from "./chat/MarkdownMermaidCodeBlock";
 import { MarkdownTable } from "./chat/MarkdownTable";
@@ -624,7 +624,7 @@ function useChatMarkdownState(
     setLocalMedia(null);
   }
   // Layout cleanup blocks stale requests from reaching onImageExpand before paint.
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- layout cleanup invalidates media requests still loading for the old scope before paint
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- layout cleanup invalidates media requests still loading for the old scope before paint
   useLayoutEffect(
     () => () => {
       mediaRequestId.current += 1;
@@ -2049,7 +2049,7 @@ const MarkdownSource = memo(function MarkdownSource({
 }) {
   const render = markdownRenderer(markdown);
   const entry = render.parse(text);
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
   useEffect(() => {
     if (cache) render.remember(text, entry);
   }, [render, text, entry, cache]);

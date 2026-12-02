@@ -1,4 +1,4 @@
-import { runAtomCommand } from "@cod3/client-runtime/state/runtime";
+import { runAtomCommand } from "@fieldpane/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
 import { AudioModule, RecordingPresets, type RecordingStatus } from "expo-audio";
 import { File } from "expo-file-system";
@@ -22,7 +22,7 @@ import { getNativeShowcaseScene } from "../showcase/nativeShowcaseScene";
 import {
   voiceInputBlocksSubmission,
   type VoiceTranscriber,
-} from "@cod3/client-runtime/voice-input";
+} from "@fieldpane/client-runtime/voice-input";
 import { createLazyVoiceRecorder } from "./lazyVoiceRecorder";
 import { VOICE_WAVEFORM_SAMPLE_COUNT } from "./voiceInputMetering";
 import { VoiceInputSession } from "./voiceInputSession";

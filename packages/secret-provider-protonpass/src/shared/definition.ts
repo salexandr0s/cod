@@ -1,5 +1,5 @@
-import { SecretProviderKind } from "@cod3/contracts";
-import { defineSecretProvider } from "@cod3/secret-provider-core/shared/definition";
+import { SecretProviderKind } from "@fieldpane/contracts";
+import { defineSecretProvider } from "@fieldpane/secret-provider-core/shared/definition";
 import * as Schema from "effect/Schema";
 
 // The CLI also accepts whole-item URIs. Require a field before passing any reference to it.

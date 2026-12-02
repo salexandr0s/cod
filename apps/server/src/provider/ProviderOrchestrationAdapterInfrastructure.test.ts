@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProviderDriverKind } from "@cod3/contracts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import { ProviderDriverKind } from "@fieldpane/contracts";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";

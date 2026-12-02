@@ -1,4 +1,4 @@
-import type { ServerConfig } from "@cod3/contracts";
+import type { ServerConfig } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveEnvironmentIconPickerLock } from "./EnvironmentIconPicker";

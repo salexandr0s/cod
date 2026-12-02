@@ -13,7 +13,7 @@ import { RotatingFileSink, makeAsyncRotatingFileSink } from "./logging.ts";
 const tempDirectories: string[] = [];
 
 const makeTempDirectory = (): string => {
-  const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cod3-logging-"));
+  const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "fieldpane-logging-"));
   tempDirectories.push(directory);
   return directory;
 };

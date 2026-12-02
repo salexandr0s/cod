@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderDriverKind, ProviderInstanceId } from "@cod3/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@fieldpane/contracts";
 
 import { decideProviderSessionTransition } from "./ProviderSessionTransitionPolicy.ts";
 

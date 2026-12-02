@@ -23,7 +23,7 @@ export function SettingsSection(props: Omit<ComponentProps<typeof ListSection>, 
             <Text
               accessibilityRole="header"
               textRole="footnote"
-              className="shrink font-cod3-semibold text-foreground"
+              className="shrink font-fieldpane-semibold text-foreground"
             >
               {props.title}
             </Text>

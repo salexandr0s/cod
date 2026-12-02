@@ -1,6 +1,6 @@
-import type { EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
-import type { EnvironmentShellStatus } from "@cod3/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId } from "@cod3/contracts";
+import type { EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
+import type { EnvironmentShellStatus } from "@fieldpane/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 
 import { scopedProjectKey } from "../../lib/scopedEntities";

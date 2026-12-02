@@ -8,10 +8,10 @@ import {
   type ThreadLinkedPullRequest,
   type ThreadId,
   type ThreadPullRequestLink,
-} from "@cod3/contracts";
-import { resolveSelectableModel, type SelectableModelOption } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import { resolveSelectableModel, type SelectableModelOption } from "@fieldpane/shared/model";
 import type { AsyncResult } from "effect/reactivity";
-import type { PromptLinkPullRequest, PromptLinkRepository } from "@cod3/shared/promptLinks";
+import type { PromptLinkPullRequest, PromptLinkRepository } from "@fieldpane/shared/promptLinks";
 import {
   threadPullRequestKeyOf,
   threadPullRequestsOf,

@@ -11,13 +11,13 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
 import * as TestClock from "effect/testing/TestClock";
 
-import { DEFAULT_SERVER_SETTINGS, ServerSettingsError } from "@cod3/contracts";
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
-import * as SourceControlRateLimit from "@cod3/source-control-core/server/SourceControlRateLimit";
-import { readSourceControlHostSettings } from "@cod3/source-control-core/shared/definition";
-import * as FeatureFlags from "@cod3/shared/FeatureFlags";
-import { applyServerSettingsPatch } from "@cod3/shared/serverSettings";
-import * as TestSourceControlHost from "@cod3/source-control-testing/TestSourceControlHost";
+import { DEFAULT_SERVER_SETTINGS, ServerSettingsError } from "@fieldpane/contracts";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
+import * as SourceControlRateLimit from "@fieldpane/source-control-core/server/SourceControlRateLimit";
+import { readSourceControlHostSettings } from "@fieldpane/source-control-core/shared/definition";
+import * as FeatureFlags from "@fieldpane/shared/FeatureFlags";
+import { applyServerSettingsPatch } from "@fieldpane/shared/serverSettings";
+import * as TestSourceControlHost from "@fieldpane/source-control-testing/TestSourceControlHost";
 
 import * as GitHubClient from "../shared/definition.ts";
 import * as GitHubAppAccess from "./GitHubAppAccess.ts";
@@ -537,7 +537,7 @@ describe("GitHubAppAccess", () => {
     });
     return Effect.gen(function* () {
       const access = yield* GitHubAppAccess.GitHubAppAccess;
-      expect(yield* access.reach("github.com", "pingdotgg/cod3")).toBe("covered");
+      expect(yield* access.reach("github.com", "pingdotgg/fieldpane")).toBe("covered");
       expect(yield* access.reach("github.com", "acme/one")).toBe("covered");
       expect(yield* access.reach("github.com", "acme/two")).toBe("not-covered");
       expect(yield* access.reach("github.com", "https://github.com/Acme/One.git")).toBe("covered");
@@ -580,7 +580,7 @@ describe("GitHubAppAccess", () => {
         access
           .credentialFor("github.com", repository)
           .pipe(Effect.map((held) => Redacted.value(held.token)));
-      expect(yield* tokenFor("pingdotgg/cod3")).toBe("ghu_current");
+      expect(yield* tokenFor("pingdotgg/fieldpane")).toBe("ghu_current");
       expect(yield* tokenFor("someone/else")).toBe("gh-token");
     }).pipe(Effect.provide(layer));
   });
@@ -596,7 +596,7 @@ describe("GitHubAppAccess", () => {
     });
     const tokenFor = Effect.flatMap(Effect.service(GitHubAppAccess.GitHubAppAccess), (access) =>
       access
-        .credentialFor("github.com", "pingdotgg/cod3")
+        .credentialFor("github.com", "pingdotgg/fieldpane")
         .pipe(Effect.map((held) => Redacted.value(held.token))),
     );
     return Effect.gen(function* () {

@@ -4,7 +4,7 @@ import {
   type ProviderInteractionMode,
   type RuntimeMode,
   type ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import type * as Ref from "effect/Ref";
 
@@ -24,7 +24,7 @@ export interface DispatchModeLimitValue extends DispatchModes {
 }
 
 export const DispatchModeLimit = Context.Reference<DispatchModeLimitValue | undefined>(
-  "cod3/orchestration-v2/DispatchModeLimit",
+  "fieldpane/orchestration-v2/DispatchModeLimit",
   { defaultValue: () => undefined },
 );
 

@@ -1,7 +1,7 @@
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
-import { resolvePullRequestAuthorFilter } from "@cod3/contracts";
+import { resolvePullRequestAuthorFilter } from "@fieldpane/contracts";
 import type {
   EnvironmentId,
   PullRequestListEntry,
@@ -19,10 +19,10 @@ import type {
   PullRequestListState,
   PullRequestState,
   PullRequestSummary,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
-import { isStalePullRequestReply } from "@cod3/client-runtime/pull-request-reply";
-import { toSortableTimestamp } from "@cod3/client-runtime/state/thread-sort";
+import { isStalePullRequestReply } from "@fieldpane/client-runtime/pull-request-reply";
+import { toSortableTimestamp } from "@fieldpane/client-runtime/state/thread-sort";
 import type { PullRequestListSort } from "./pullRequestListPreferences";
 
 export interface EnvironmentPullRequestEntry extends PullRequestListEntry {

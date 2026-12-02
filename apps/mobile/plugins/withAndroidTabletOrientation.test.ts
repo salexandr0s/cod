@@ -45,15 +45,18 @@ async function prebuildAndroid(input = { manifest: MANIFEST, mainActivity: MAIN_
   const projectRoot = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "tablet-orientation-"));
   projectRoots.push(projectRoot);
   const sourceRoot = NodePath.join(projectRoot, "android/app/src/main");
-  const activityPath = NodePath.join(sourceRoot, "java/io/github/salexandr0s/cod3/MainActivity.kt");
+  const activityPath = NodePath.join(
+    sourceRoot,
+    "java/io/github/salexandr0s/fieldpane/MainActivity.kt",
+  );
   const manifestPath = NodePath.join(sourceRoot, "AndroidManifest.xml");
   NodeFS.mkdirSync(NodePath.dirname(activityPath), { recursive: true });
   NodeFS.writeFileSync(manifestPath, input.manifest);
   NodeFS.writeFileSync(activityPath, input.mainActivity);
 
   const config = withAndroidTabletOrientation({
-    name: "cod3",
-    slug: "cod3",
+    name: "fieldpane",
+    slug: "fieldpane",
     orientation: "portrait",
   });
   // Prebuild registers Expo's orientation mod after app plugins. Mods run in

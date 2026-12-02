@@ -1,4 +1,8 @@
-import type { PullRequestListEntry, PullRequestSummary, ScopedThreadRef } from "@cod3/contracts";
+import type {
+  PullRequestListEntry,
+  PullRequestSummary,
+  ScopedThreadRef,
+} from "@fieldpane/contracts";
 import {
   ArrowLeftIcon,
   ChevronRightIcon,
@@ -14,7 +18,7 @@ import type { ReactNode } from "react";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/client-runtime/source-control-clients";
 
 import { useOpenLink } from "~/browser/useOpenLink";
 import { cn } from "~/lib/utils";

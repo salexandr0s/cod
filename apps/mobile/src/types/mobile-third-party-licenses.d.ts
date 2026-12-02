@@ -1,4 +1,4 @@
-declare module "@cod3/mobile-third-party-licenses" {
+declare module "@fieldpane/mobile-third-party-licenses" {
   const manifest: unknown;
   export default manifest;
 }

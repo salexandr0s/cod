@@ -1,8 +1,8 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import { usePullRequestConnected } from "./usePullRequestConnected";
 import { RegistryContext, useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import type { PullRequestDetail } from "@cod3/contracts";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import type { PullRequestDetail } from "@fieldpane/contracts";
 import { msg } from "gt-react-native";
 import { use, useState } from "react";
 import {

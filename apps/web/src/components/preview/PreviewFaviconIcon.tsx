@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@cod3/contracts";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
 import { type ReactNode, useState } from "react";
 
 import { useFaviconForThreadUrl } from "~/browserFaviconStore";

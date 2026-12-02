@@ -4,11 +4,11 @@ import {
   type ModelSelection,
   type ServerProviderModel,
   TextGenerationError,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type { MuseSettings } from "../settings.ts";
-import { sanitizeBranchFragment, sanitizeFeatureBranchName } from "@cod3/shared/git";
-import { getModelSelectionStringOptionValue } from "@cod3/shared/model";
-import { extractJsonObject } from "@cod3/shared/schemaJson";
+import { sanitizeBranchFragment, sanitizeFeatureBranchName } from "@fieldpane/shared/git";
+import { getModelSelectionStringOptionValue } from "@fieldpane/shared/model";
+import { extractJsonObject } from "@fieldpane/shared/schemaJson";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -22,23 +22,23 @@ import {
 } from "./sdk.ts";
 import { museModelCapabilities, resolveMuseReasoningEffort } from "./modelCatalog.ts";
 import { isMuseUsageLimitFailure } from "./usageLimits.ts";
-import type { ProviderTextGeneration } from "@cod3/provider-core/server/textGeneration";
+import type { ProviderTextGeneration } from "@fieldpane/provider-core/server/textGeneration";
 import {
   generatedThreadTitle,
   investigationUnsupported,
   TranscriptionPostProcessingOutput,
-} from "@cod3/provider-core/server/textGenerationOperations";
+} from "@fieldpane/provider-core/server/textGenerationOperations";
 import {
   buildBranchNamePrompt,
   buildCommitMessagePrompt,
   buildPrContentPrompt,
   buildThreadTitlePrompt,
-} from "@cod3/provider-core/server/textGenerationPrompts";
+} from "@fieldpane/provider-core/server/textGenerationPrompts";
 import {
   sanitizeCommitSubject,
   sanitizePrTitle,
   toJsonSchemaObject,
-} from "@cod3/provider-core/server/textGenerationUtils";
+} from "@fieldpane/provider-core/server/textGenerationUtils";
 
 const SessionStarted = Schema.Struct({ session: Schema.Struct({ sessionId: Schema.String }) });
 const ItemNotification = Schema.Struct({
@@ -103,10 +103,10 @@ function museFailureDetail(cause: unknown): string {
   if (error?.quota !== undefined || isMuseUsageLimitFailure(error?.message))
     return "Muse Code usage limit reached. Try again after it resets.";
   if (error?.kind === "authRequired")
-    return "Muse Code is not signed in. Run `muse login` on this cod3 server host.";
+    return "Muse Code is not signed in. Run `muse login` on this Fieldpane server host.";
   if (error?.kind === "modelError")
     return "Muse Code's model request failed. Try again or choose another Muse model.";
-  return "Muse Code text generation failed. Check Muse login and availability on this cod3 server host.";
+  return "Muse Code text generation failed. Check Muse login and availability on this Fieldpane server host.";
 }
 
 async function generateMuseText(
@@ -149,7 +149,7 @@ async function generateMuseText(
       await host.connection.command("userInput/cancel", {
         sessionId,
         userInputId: request.userInputId,
-        reason: "cod3 text generation cannot request user input.",
+        reason: "fieldpane text generation cannot request user input.",
       });
     }
   };
@@ -198,7 +198,7 @@ async function generateMuseText(
   });
   host.connection.onProtocolError(rejectCompletion);
   host.connection.onServerRequest(async () => {
-    const error = new Error("cod3 text generation cannot approve interactive requests.");
+    const error = new Error("fieldpane text generation cannot approve interactive requests.");
     rejectCompletion(error);
     throw error;
   });
@@ -276,7 +276,7 @@ export const makeMuseTextGeneration = Effect.fn("makeMuseTextGeneration")(functi
     );
     const response = yield* Effect.gen(function* () {
       // Metadata requests already include their context and do not need checkout configuration.
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-muse-text-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "fieldpane-muse-text-" });
       const host = yield* Effect.acquireRelease(
         createMuseSdkHostEffect(
           {

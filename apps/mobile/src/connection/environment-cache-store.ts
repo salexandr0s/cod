@@ -6,8 +6,8 @@ import {
   makeStoredShellSnapshotEncoder,
   makeStoredThreadSnapshotEncoder,
   makeThreadCacheWriteOrder,
-} from "@cod3/client-runtime/platform";
-import { type EnvironmentId, ServerConfig, VcsListRefsResult } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/platform";
+import { type EnvironmentId, ServerConfig, VcsListRefsResult } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

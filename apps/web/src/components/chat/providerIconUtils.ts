@@ -1,5 +1,5 @@
-import type { ProviderDriverKind } from "@cod3/contracts";
-import { resolveModelShortName } from "@cod3/client-runtime/provider-clients";
+import type { ProviderDriverKind } from "@fieldpane/contracts";
+import { resolveModelShortName } from "@fieldpane/client-runtime/provider-clients";
 
 export type ModelEsque = {
   slug: string;

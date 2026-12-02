@@ -1,5 +1,5 @@
-import { type EnvironmentId, SourceControlProviderKind } from "@cod3/contracts";
-import { runAtomCommand } from "@cod3/client-runtime/state/runtime";
+import { type EnvironmentId, SourceControlProviderKind } from "@fieldpane/contracts";
+import { runAtomCommand } from "@fieldpane/client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 import { StarIcon } from "lucide-react";
@@ -45,7 +45,7 @@ function showStarPrompt(environmentId: EnvironmentId) {
       toastManager.update(id, {
         type: "success",
         title: m(msg("Thanks for the star!")),
-        description: m(msg("It really helps cod3 grow.")),
+        description: m(msg("It really helps Fieldpane grow.")),
         timeout: 5_000,
         actionProps: undefined,
         data: {},
@@ -61,7 +61,7 @@ function showStarPrompt(environmentId: EnvironmentId) {
     });
   };
   const id = toastManager.add({
-    title: m(msg("Enjoying cod3?")),
+    title: m(msg("Enjoying Fieldpane?")),
     description: m(msg("Give us a star on GitHub to let us know!")),
     timeout: 0,
     onClose: dismiss,

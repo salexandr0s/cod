@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
-import { ClaudeSettings, ProviderInstanceId } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { createModelSelection } from "@cod3/shared/model";
+import { ClaudeSettings, ProviderInstanceId } from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { createModelSelection } from "@fieldpane/shared/model";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -19,13 +19,13 @@ import {
   SYNTHETIC_CLAUDE_STANDARD_MODEL,
 } from "../provider/ClaudeModelCatalog.testFixtures.ts";
 import * as TextGeneration from "./TextGeneration.ts";
-import { sanitizeThreadTitle } from "@cod3/provider-core/server/textGenerationUtils";
+import { sanitizeThreadTitle } from "@fieldpane/provider-core/server/textGenerationUtils";
 import { makeClaudeTextGeneration } from "./ClaudeTextGeneration.ts";
-import { writeFakeCli } from "@cod3/provider-testing/fakeCli";
+import { writeFakeCli } from "@fieldpane/provider-testing/fakeCli";
 const decodeClaudeSettings = Schema.decodeSync(ClaudeSettings);
 
 const layerClaudeTextGenerationTest = ServerConfig.ServerConfig.layerTest(process.cwd(), {
-  prefix: "cod3-claude-text-generation-test-",
+  prefix: "fieldpane-claude-text-generation-test-",
 }).pipe(Layer.provideMerge(NodeServices.layer));
 
 // The stub behaviour lives in Node so the same implementation runs on Windows,
@@ -75,29 +75,30 @@ function withFakeClaudeEnv<A, E, R>(
 ) {
   return Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-claude-text-" });
+    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-claude-text-" });
     const binDir = yield* makeFakeClaudeBinary(tempDir, input.lifecyclePort);
     const pathDelimiter = (yield* HostProcess.isWindows) ? ";" : ":";
     const hostEnv = yield* HostProcess.Environment;
     const fakeClaudeEnv: Record<string, string | undefined> = {
-      COD3_FAKE_CLAUDE_OUTPUT: input.output,
-      COD3_FAKE_CLAUDE_REJECTS_NO_SESSION_PERSISTENCE: input.rejectsNoSessionPersistence
+      FIELDPANE_FAKE_CLAUDE_OUTPUT: input.output,
+      FIELDPANE_FAKE_CLAUDE_REJECTS_NO_SESSION_PERSISTENCE: input.rejectsNoSessionPersistence
         ? "1"
         : undefined,
-      COD3_FAKE_CLAUDE_EXIT_CODE: input.exitCode === undefined ? undefined : String(input.exitCode),
-      COD3_FAKE_CLAUDE_STDERR: input.stderr,
-      COD3_FAKE_CLAUDE_EXPECTED_TOOLS: input.expectedTools,
-      COD3_FAKE_CLAUDE_ARGS_MUST_CONTAIN: input.argsMustContain,
-      COD3_FAKE_CLAUDE_ARGS_MUST_NOT_CONTAIN: input.argsMustNotContain,
-      COD3_FAKE_CLAUDE_STDIN_MUST_CONTAIN: input.stdinMustContain,
-      COD3_FAKE_CLAUDE_IMAGE_REJECTION: input.imageRejection,
-      COD3_FAKE_CLAUDE_IMAGE_ATTEMPT_LOG: input.imageAttemptLog,
-      COD3_FAKE_CLAUDE_CWD_MUST_NOT_BE: input.cwdMustNotBe,
-      COD3_FAKE_CLAUDE_CONFIG_DIR_MUST_BE: input.configDirMustBe,
+      FIELDPANE_FAKE_CLAUDE_EXIT_CODE:
+        input.exitCode === undefined ? undefined : String(input.exitCode),
+      FIELDPANE_FAKE_CLAUDE_STDERR: input.stderr,
+      FIELDPANE_FAKE_CLAUDE_EXPECTED_TOOLS: input.expectedTools,
+      FIELDPANE_FAKE_CLAUDE_ARGS_MUST_CONTAIN: input.argsMustContain,
+      FIELDPANE_FAKE_CLAUDE_ARGS_MUST_NOT_CONTAIN: input.argsMustNotContain,
+      FIELDPANE_FAKE_CLAUDE_STDIN_MUST_CONTAIN: input.stdinMustContain,
+      FIELDPANE_FAKE_CLAUDE_IMAGE_REJECTION: input.imageRejection,
+      FIELDPANE_FAKE_CLAUDE_IMAGE_ATTEMPT_LOG: input.imageAttemptLog,
+      FIELDPANE_FAKE_CLAUDE_CWD_MUST_NOT_BE: input.cwdMustNotBe,
+      FIELDPANE_FAKE_CLAUDE_CONFIG_DIR_MUST_BE: input.configDirMustBe,
     };
     const environment: NodeJS.ProcessEnv = {
       ...Object.fromEntries(
-        Object.entries(hostEnv).filter(([name]) => !name.startsWith("COD3_FAKE_CLAUDE_")),
+        Object.entries(hostEnv).filter(([name]) => !name.startsWith("FIELDPANE_FAKE_CLAUDE_")),
       ),
       ...Object.fromEntries(
         Object.entries(fakeClaudeEnv).filter(([, value]) => value !== undefined),
@@ -285,7 +286,7 @@ it.layer(layerClaudeTextGenerationTest)("ClaudeTextGeneration", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const logDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-claude-image-log-" });
+      const logDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-claude-image-log-" });
       const imageAttemptLog = path.join(logDir, "image-attempts.log");
       return yield* withFakeClaudeEnv(
         {

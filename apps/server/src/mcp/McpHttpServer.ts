@@ -27,7 +27,7 @@ import {
   RuntimeMode,
   OrchestrationV2LinkedSender,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import packageJson from "../../package.json" with { type: "json" };
 import { parseBearerToken } from "../auth/EnvironmentAuth.ts";
@@ -56,16 +56,18 @@ import * as McpInvocationContext from "./McpInvocationContext.ts";
 import * as McpToolAccess from "./McpToolAccess.ts";
 import * as McpToolExposure from "./McpToolExposure.ts";
 import * as McpWebhookTransport from "./McpWebhookTransport.ts";
-import { HTML_RENDER_TOOL_NAME } from "@cod3/shared/htmlRender";
-import { compactCod3McpToolOutput } from "@cod3/shared/toolOutput";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import { MCP_TOOL_EXPOSURE_HEADER } from "@cod3/provider-core/server/mcpSession";
+import { HTML_RENDER_TOOL_NAME } from "@fieldpane/shared/htmlRender";
+import { compactFieldpaneMcpToolOutput } from "@fieldpane/shared/toolOutput";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import { MCP_TOOL_EXPOSURE_HEADER } from "@fieldpane/provider-core/server/mcpSession";
 import * as OrchestratorMcpService from "./OrchestratorMcpService.ts";
 import { PreviewControlsToolkit } from "./toolkits/previewControls/tools.ts";
 import * as PreviewControlsHandlers from "./toolkits/previewControls/handlers.ts";
 import * as FeedbackHandlers from "./toolkits/feedback/handlers.ts";
 import { FeedbackToolkit } from "./toolkits/feedback/tools.ts";
 import * as Feedback from "../feedback/FeedbackService.ts";
+import * as SkillHandlers from "./toolkits/skills/handlers.ts";
+import { SkillsToolkit } from "./toolkits/skills/tools.ts";
 import { EnvironmentToolkit } from "./toolkits/environment/tools.ts";
 import * as EnvironmentHandlers from "./toolkits/environment/handlers.ts";
 import { ThemeToolkit } from "./toolkits/theme/tools.ts";
@@ -137,7 +139,7 @@ const unauthorized = (input: {
   return HttpServerResponse.jsonUnsafe(
     {
       error: "invalid_mcp_credential",
-      message: "A valid cod3 MCP credential is required.",
+      message: "A valid fieldpane MCP credential is required.",
     },
     {
       status: 401,
@@ -156,7 +158,7 @@ export class McpClientAuthenticator extends Context.Service<
       request: HttpServerRequest.HttpServerRequest,
     ) => Effect.Effect<McpInvocationContext.McpInvocationScope | undefined>;
   }
->()("cod3/mcp/McpHttpServer/McpClientAuthenticator") {}
+>()("fieldpane/mcp/McpHttpServer/McpClientAuthenticator") {}
 
 type AuthenticatedHttpEffect = Effect.Effect<
   HttpServerResponse.HttpServerResponse,
@@ -1027,22 +1029,22 @@ const registerHtmlPreview = Effect.fn("McpHttpServer.registerHtmlPreview")(funct
 const HANDOFF_TOOLS: ReadonlySet<string> = new Set([
   "delegate_task",
   "create_threads",
-  "cod3_thread_launch",
-  "cod3_thread_send",
-  "cod3_thread_send_attachments",
+  "fieldpane_thread_launch",
+  "fieldpane_thread_send",
+  "fieldpane_thread_send_attachments",
   "schedule_task",
   "run_scheduled_task_now",
 ]);
 
 /** Tool actions that hand work over with only a `{ sequence }` result; the input names the thread. */
 const INPUT_TARGET_ACTIONS: Readonly<Record<string, ReadonlySet<string>>> = {
-  cod3_queue: new Set(["edit", "promote_to_steer"]),
-  cod3_pending_request: new Set(["respond"]),
+  fieldpane_queue: new Set(["edit", "promote_to_steer"]),
+  fieldpane_pending_request: new Set(["respond"]),
 };
 
 /** Tool actions that hand work over and name the receiving thread in their result. */
 const RESULT_TARGET_ACTIONS: Readonly<Record<string, ReadonlySet<string>>> = {
-  cod3_thread_transfer: new Set(["fork", "merge_back"]),
+  fieldpane_thread_transfer: new Set(["fork", "merge_back"]),
 };
 
 const hasAction = (
@@ -1265,7 +1267,7 @@ const withToolResultCapture = Effect.fn("McpHttpServer.withToolResultCapture")(f
               }
               const output =
                 exit._tag === "Success"
-                  ? compactCod3McpToolOutput(toolName, exit.value)
+                  ? compactFieldpaneMcpToolOutput(toolName, exit.value)
                   : { isError: true };
               return output === undefined
                 ? Effect.void
@@ -1498,7 +1500,7 @@ export const layerInProcessMcpServer = McpServer.middleware<{
 
 export const layerMcpTransport = <RA, RE, RR>(registrations: Layer.Layer<RA, RE, RR>) =>
   McpServer.layerHttp({
-    name: "cod3",
+    name: "fieldpane",
     version: packageJson.version,
     path: MCP_HTTP_PATH,
     protocols: mcpProtocols,
@@ -1506,7 +1508,7 @@ export const layerMcpTransport = <RA, RE, RR>(registrations: Layer.Layer<RA, RE,
     registrations,
   }).pipe(Layer.provide(layerMcpAuthMiddleware));
 
-/** Every tool the cod3 MCP server advertises. AgentContextBudget.test.ts measures this set. */
+/** Every tool the Fieldpane MCP server advertises. AgentContextBudget.test.ts measures this set. */
 export const layerTools = Layer.mergeAll(
   layerPreviewToolkit,
   layerOrchestratorToolkit,
@@ -1514,6 +1516,7 @@ export const layerTools = Layer.mergeAll(
   layerWorkflowToolkit,
   layerAttachmentToolkit,
   layerProjectRegistration,
+  toolkitRegistration(SkillsToolkit, SkillHandlers.layer),
   layerFeedbackToolkit,
   layerEnvironmentToolkit,
   layerThemeToolkit,

@@ -2,9 +2,9 @@ import type {
   ComposerContextClipboardFragment,
   ScopedThreadRef,
   ThreadPullRequestLink,
-} from "@cod3/contracts";
-import { threadContextRecord } from "@cod3/shared/composerContextReferences";
-import { hostedThreadLink } from "@cod3/shared/threadLinks";
+} from "@fieldpane/contracts";
+import { threadContextRecord } from "@fieldpane/shared/composerContextReferences";
+import { hostedThreadLink } from "@fieldpane/shared/threadLinks";
 
 import { resolveThreadCurrentPullRequestLink } from "./threadPullRequests.ts";
 import { mFallback, msg } from "gt-i18n";
@@ -16,7 +16,7 @@ export interface ThreadReferenceCopyTarget {
   readonly value: string;
   /** What a toast or palette row shows for the copy. */
   readonly description: string;
-  /** cod3's clipboard format, which pastes a thread back into a composer as a chip. */
+  /** Fieldpane's clipboard format, which pastes a thread back into a composer as a chip. */
   readonly fragment?: ComposerContextClipboardFragment;
   readonly clipboardTarget: string;
   readonly successTitle: string;

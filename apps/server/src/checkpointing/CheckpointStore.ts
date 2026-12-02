@@ -1,4 +1,4 @@
-import { type CheckpointRef } from "@cod3/contracts";
+import { type CheckpointRef } from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -103,7 +103,7 @@ export class CheckpointStore extends Context.Service<
       input: DeleteCheckpointRefsInput,
     ) => Effect.Effect<void, CheckpointStoreError>;
   }
->()("cod3/checkpointing/CheckpointStore") {}
+>()("fieldpane/checkpointing/CheckpointStore") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

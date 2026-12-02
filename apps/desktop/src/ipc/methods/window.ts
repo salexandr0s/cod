@@ -14,11 +14,11 @@ import {
   SystemSettingsPaneSchema,
   type DesktopEnvironmentBootstrap,
   type PickedThemeFile,
-} from "@cod3/contracts";
-import { PROJECT_FAVICON_EXTENSIONS } from "@cod3/shared/projectFavicon";
-import { resolveEditorCommand } from "@cod3/shared/editor";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { isRelayTracingEnabled } from "@cod3/shared/otelEnvironment";
+} from "@fieldpane/contracts";
+import { PROJECT_FAVICON_EXTENSIONS } from "@fieldpane/shared/projectFavicon";
+import { resolveEditorCommand } from "@fieldpane/shared/editor";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { isRelayTracingEnabled } from "@fieldpane/shared/otelEnvironment";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";

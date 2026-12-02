@@ -8,8 +8,8 @@ import {
   type DesktopUpdateChannel,
   type DesktopUpdateCheckResult,
   type DesktopUpdateState,
-} from "@cod3/contracts";
-import { errorTag } from "@cod3/shared/observability";
+} from "@fieldpane/contracts";
+import { errorTag } from "@fieldpane/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -43,8 +43,8 @@ import {
   normalizeDesktopUpdateReleaseNotes,
   releaseNotesOfOfferedVersion,
 } from "./releaseNotes.ts";
-import { desktopUpdateChannelOf } from "@cod3/shared/cliRelease";
-import { compareSemverVersions } from "@cod3/shared/semver";
+import { desktopUpdateChannelOf } from "@fieldpane/shared/cliRelease";
+import { compareSemverVersions } from "@fieldpane/shared/semver";
 import {
   createInitialDesktopUpdateState,
   reduceDesktopUpdateStateOnCheckFailure,
@@ -222,7 +222,7 @@ export class DesktopUpdates extends Context.Service<
       expectedVersion: string,
     ) => Effect.Effect<DesktopPreparedUpdateInstallResult>;
   }
->()("@cod3/desktop/updates/DesktopUpdates") {}
+>()("@fieldpane/desktop/updates/DesktopUpdates") {}
 
 const {
   logInfo: logUpdaterInfo,
@@ -360,7 +360,7 @@ function getAutoUpdateDisabledReason(args: {
     return "Automatic updates are only available in packaged production builds.";
   }
   if (args.disabledByEnv) {
-    return "Automatic updates are disabled by the COD3_DISABLE_AUTO_UPDATE setting.";
+    return "Automatic updates are disabled by the FIELDPANE_DISABLE_AUTO_UPDATE setting.";
   }
   if (args.platform === "linux" && !args.appImage && !args.isDebPackage) {
     return "Automatic updates on Linux require the AppImage or the .deb package.";
@@ -1373,7 +1373,7 @@ export const make = Effect.gen(function* () {
       if (Option.isSome(channelBlockedReason(nextChannel))) {
         return yield* new DesktopUpdateChannelManagedError({
           channel: nextChannel,
-          policyMessage: policy.message ?? "Your administrator manages cod3 updates.",
+          policyMessage: policy.message ?? "Your administrator manages fieldpane updates.",
         });
       }
       // A background check holds the updater only briefly, so wait it out instead of refusing.

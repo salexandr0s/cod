@@ -5,7 +5,7 @@ import * as NodePath from "node:path";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@cod3/shared/Net";
+import * as NetService from "@fieldpane/shared/Net";
 import { assert, describe, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
@@ -15,8 +15,8 @@ import { Command } from "effect/cli";
 import { vi } from "vite-plus/test";
 
 import { cli } from "../binCli.ts";
-import { symlinksSupported } from "@cod3/shared/testing/symlinks";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import { symlinksSupported } from "@fieldpane/shared/testing/symlinks";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 
 vi.mock("node:fs", { spy: true });
 
@@ -30,7 +30,8 @@ const runCli = (args: ReadonlyArray<string>) =>
     ),
   );
 
-const makeBaseDir = () => NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cod3-theme-cli-"));
+const makeBaseDir = () =>
+  NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "fieldpane-theme-cli-"));
 
 const settingsPathFor = (baseDir: string) => NodePath.join(baseDir, "userdata", "settings.json");
 
@@ -52,7 +53,7 @@ const writeSettings = (baseDir: string, settings: Record<string, unknown>) => {
   NodeFS.writeFileSync(settingsPathFor(baseDir), `${JSON.stringify(settings, null, 2)}\n`);
 };
 
-describe("cod3 theme", () => {
+describe("fieldpane theme", () => {
   it.effect("preserves settings it does not recognise", () =>
     Effect.gen(function* () {
       const baseDir = makeBaseDir();
@@ -87,7 +88,7 @@ describe("cod3 theme", () => {
   it.effect("sets the theme of a dev server running in the default home", () =>
     Effect.gen(function* () {
       const home = makeBaseDir();
-      const devStateDir = NodePath.join(home, ".cod3", "dev");
+      const devStateDir = NodePath.join(home, ".fieldpane", "dev");
       NodeFS.mkdirSync(devStateDir, { recursive: true });
       NodeFS.writeFileSync(
         NodePath.join(devStateDir, "server-runtime.json"),
@@ -108,7 +109,7 @@ describe("cod3 theme", () => {
       );
 
       assert.equal(
-        NodeFS.existsSync(NodePath.join(home, ".cod3", "userdata", "settings.json")),
+        NodeFS.existsSync(NodePath.join(home, ".fieldpane", "userdata", "settings.json")),
         false,
       );
       if (result._tag === "Success") {

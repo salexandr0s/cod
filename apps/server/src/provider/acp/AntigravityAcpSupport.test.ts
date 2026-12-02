@@ -4,7 +4,7 @@ import {
   ANTIGRAVITY_DEFAULT_MODEL,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   type ChatAttachment,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -84,7 +84,7 @@ describe("Antigravity release gates", () => {
           ? { antigravity: { systemPrompt: { append: "<pull_request_linking/>" } } }
           : undefined,
       );
-      expect(antigravityClientInfo(version).name).toBe(ownName ? "cod3" : "zed");
+      expect(antigravityClientInfo(version).name).toBe(ownName ? "fieldpane" : "zed");
     },
   );
 });
@@ -135,7 +135,7 @@ describe("Antigravity Auto", () => {
   );
 
   it.each(["auto", "auto-accept-edits"] as const)(
-    "runs only server-qualified cod3 MCP calls unasked in %s",
+    "runs only server-qualified fieldpane MCP calls unasked in %s",
     (runtimeMode) => {
       const policy = { runtimeMode, cwd: "/workspace" };
       const request = (
@@ -146,18 +146,21 @@ describe("Antigravity Auto", () => {
         toolCall: { toolCallId: "call-1", title, kind: "execute", rawInput },
         options: [{ optionId: "allow", name: "Allow", kind: "allow_once" }],
       });
-      for (const cod3Call of [
-        request("Run mcp_cod3_cod3_thread_list?"),
-        request("MCP Tool delegate_task", { ServerName: "cod3", ToolName: "delegate_task" }),
+      for (const fieldpaneCall of [
+        request("Run mcp_fieldpane_fieldpane_thread_list?"),
+        request("MCP Tool delegate_task", { ServerName: "fieldpane", ToolName: "delegate_task" }),
       ]) {
-        expect(antigravityPermissionDisposition(policy, cod3Call)).toBe("allow");
+        expect(antigravityPermissionDisposition(policy, fieldpaneCall)).toBe("allow");
         expect(
-          antigravityPermissionDisposition({ ...policy, approvalPolicy: "on-request" }, cod3Call),
+          antigravityPermissionDisposition(
+            { ...policy, approvalPolicy: "on-request" },
+            fieldpaneCall,
+          ),
         ).toBe("ask");
         expect(
           antigravityPermissionDisposition(
             { ...policy, sandboxPolicy: { type: "readOnly" } },
-            cod3Call,
+            fieldpaneCall,
           ),
         ).toBe("deny");
       }
@@ -166,8 +169,8 @@ describe("Antigravity Auto", () => {
         request("Running preview_status"),
         request("Run mcp_github_create_issue"),
         request("MCP Tool preview_status", { ServerName: "other", ToolName: "preview_status" }),
-        request("Run mcp_cod3_preview_status", {
-          CommandLine: "Run mcp_cod3_preview_status",
+        request("Run mcp_fieldpane_preview_status", {
+          CommandLine: "Run mcp_fieldpane_preview_status",
         }),
       ]) {
         expect(antigravityPermissionDisposition(policy, otherCall)).toBe("ask");
@@ -324,7 +327,7 @@ const makeAttachmentFixture = Effect.fn("AntigravityAcpSupportTest.makeAttachmen
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const attachmentsDir = yield* fs.makeTempDirectoryScoped({
-      prefix: "cod3-antigravity-attachments-",
+      prefix: "fieldpane-antigravity-attachments-",
     });
     const write = Effect.fn("AntigravityAcpSupportTest.writeAttachment")(function* (
       attachment: ChatAttachment,

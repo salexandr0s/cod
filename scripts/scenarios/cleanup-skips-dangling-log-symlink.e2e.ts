@@ -3,8 +3,8 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import { COD3_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./cod3.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./fieldpane.ts";
 
 const decodeSettings = Schema.decodeSync(
   Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
@@ -13,10 +13,10 @@ const decodeSettings = Schema.decodeSync(
 test(
   "Cleanup removes expired rotated logs even with a dangling symlink in the log directory",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    await cod3.project("rotated-log-cleanup");
-    const settingsPath = `${COD3_HOME}/userdata/settings.json`;
-    const logFixture = `${COD3_HOME}/userdata/logs/00-cleanup-fixture`;
+  async ({ fieldpane, app, browser, screen }) => {
+    await fieldpane.project("rotated-log-cleanup");
+    const settingsPath = `${FIELDPANE_HOME}/userdata/settings.json`;
+    const logFixture = `${FIELDPANE_HOME}/userdata/logs/00-cleanup-fixture`;
     const expiredLog = `${logFixture}/server.log.1`;
     const original = await runPromise(
       Effect.flatMap(FileSystem.FileSystem, (fs) => fs.readFileString(settingsPath)),
@@ -31,7 +31,7 @@ test(
           ),
         ),
       );
-      await cod3.open("/settings/maintenance");
+      await fieldpane.open("/settings/maintenance");
       await screen.getByLabel("Delete old rotated logs in days").waitFor();
 
       const deleteNow = screen.getByRole("button", "Delete now", { exact: true });

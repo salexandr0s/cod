@@ -2,17 +2,17 @@
 // The DOM lib types the function this scenario runs in the page.
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 const LINES = ["Plan", "   Step one", "   Step two", "        Detail a", "        Detail b"];
 
 test(
   "A sent message shows the spaces typed at the start of its lines",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const project = await cod3.project("demo");
-    const thread = await cod3.thread({ project, title: "Outline", messages: ["Start"] });
-    await cod3.open(thread);
+  async ({ fieldpane, app, browser, screen }) => {
+    const project = await fieldpane.project("demo");
+    const thread = await fieldpane.thread({ project, title: "Outline", messages: ["Start"] });
+    await fieldpane.open(thread);
 
     const composer = screen.getByRole("textbox");
     for (const [index, line] of LINES.entries()) {

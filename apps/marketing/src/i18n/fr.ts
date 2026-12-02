@@ -2,13 +2,13 @@ import type { Messages } from "./en";
 
 export const fr: Messages = {
   layout: {
-    defaultTitle: "cod3",
-    defaultDescription: "cod3. Le poste de pilotage open source pour agents de codage.",
+    defaultTitle: "Fieldpane",
+    defaultDescription: "Fieldpane. Le poste de pilotage open source pour agents de codage.",
     socialImageAlt:
-      "cod3 : le poste de pilotage open source pour agents de codage, avec Claude Code, Codex, Cursor, OpenCode, Grok et Antigravity.",
-    homeLabel: "Accueil cod3",
+      "Fieldpane : le poste de pilotage open source pour agents de codage, avec Claude Code, Codex, Cursor, OpenCode, Grok et Antigravity.",
+    homeLabel: "Accueil Fieldpane",
     download: "Télécharger",
-    starsLabel: "Mettre une étoile à cod3 sur GitHub, {stars} étoiles",
+    starsLabel: "Mettre une étoile à Fieldpane sur GitHub, {stars} étoiles",
     githubStars: "{stars} étoiles sur GitHub",
     language: "Langue",
     mitLicensed: "Licence MIT",
@@ -19,8 +19,8 @@ export const fr: Messages = {
     security: "Sécurité",
   },
   home: {
-    title: "cod3 | Le poste de pilotage open source pour agents de codage",
-    description: "cod3. Le poste de pilotage open source pour agents de codage.",
+    title: "Fieldpane | Le poste de pilotage open source pour agents de codage",
+    description: "Fieldpane. Le poste de pilotage open source pour agents de codage.",
     heroTitle: ["Le poste de pilotage", "open source", "pour agents de codage."],
     heroSub:
       "Orchestrez Claude Code, Codex, Antigravity, OpenCode, Cursor et Grok depuis une seule interface. Utilisez votre propre abonnement. Forkez tout le projet.",
@@ -31,14 +31,15 @@ export const fr: Messages = {
     downloadForAndroid: "Télécharger pour Android",
     sourceLink: "Volez notre code (légalement)",
     alsoOnPhone: "Aussi sur votre téléphone :",
-    screenshotAlt: "cod3 exécutant des sous-agents Claude, Codex, Muse et Gemini dans un même fil",
+    screenshotAlt:
+      "Fieldpane exécutant des sous-agents Claude, Codex, Muse et Gemini dans un même fil",
     endorsementsTitle: "Ce que les développeurs disent du projet d’origine T3 Code",
     endorsementsSub: "Certains en ont même dit du bien sur X.",
     endorsementsLabel: "Avis de développeurs",
     readPost: "Lire le post de {handle} sur X",
     harnessTitle: "Apportez votre abonnement",
     harnessBody:
-      "cod3 ne revend pas de tokens. Branchez Claude Code, Codex, Antigravity, OpenCode, Cursor ou Grok avec les identifiants que vous avez déjà. Nous les orchestrons, vous gardez votre abonnement.",
+      "Fieldpane ne revend pas de tokens. Branchez Claude Code, Codex, Antigravity, OpenCode, Cursor ou Grok avec les identifiants que vous avez déjà. Nous les orchestrons, vous gardez votre abonnement.",
     googleSignIn: "Connexion Google",
     harnessPoints: [
       "Aucune clé revendue. Aucun quota imposé.",
@@ -46,7 +47,7 @@ export const fr: Messages = {
       "De nouveaux agents chaque semaine.",
     ],
     gitVisualLabel:
-      "Illustration du flux Git de cod3 : relire un diff, commiter et pousser les modifications, puis ouvrir une pull request.",
+      "Illustration du flux Git de Fieldpane : relire un diff, commiter et pousser les modifications, puis ouvrir une pull request.",
     prReady: "Prête",
     prCommits: "3 commits",
     viewDiff: "Voir le diff",
@@ -75,15 +76,15 @@ export const fr: Messages = {
     browseSource: "Parcourir le code",
     ctaTitle: "Vos agents méritent mieux qu'un terminal.",
     ctaSub:
-      "cod3 est gratuit, open source et rapide. Installez-le, branchez l'outil auquel vous êtes déjà abonné et laissez vos agents se mettre au travail.",
+      "Fieldpane est gratuit, open source et rapide. Installez-le, branchez l'outil auquel vous êtes déjà abonné et laissez vos agents se mettre au travail.",
     otherPlatforms: "Autres plateformes",
   },
   download: {
-    title: "Télécharger cod3 pour macOS, Windows et Linux | cod3",
+    title: "Télécharger Fieldpane pour macOS, Windows et Linux | Fieldpane",
     description:
-      "Téléchargez l'app de bureau officielle cod3 pour macOS, Windows ou Linux, ou les apps iOS et Android.",
+      "Téléchargez l'app de bureau officielle Fieldpane pour macOS, Windows ou Linux, ou les apps iOS et Android.",
     breadcrumb: "Télécharger",
-    heading: "Télécharger cod3",
+    heading: "Télécharger Fieldpane",
     channelLabel: "Canal de publication",
     stable: "Stable",
     nightly: "Nightly",

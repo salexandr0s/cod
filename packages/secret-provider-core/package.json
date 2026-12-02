@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/secret-provider-core",
+  "name": "@fieldpane/secret-provider-core",
   "private": true,
   "type": "module",
   "exports": {
@@ -21,7 +21,7 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

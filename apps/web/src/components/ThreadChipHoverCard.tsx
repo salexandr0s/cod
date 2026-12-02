@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/models";
-import { resolveProviderInstanceDisplayName } from "@cod3/client-runtime/state/provider-instance-display";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/models";
+import { resolveProviderInstanceDisplayName } from "@fieldpane/client-runtime/state/provider-instance-display";
 import { CircleAlertIcon, GitBranchIcon } from "lucide-react";
 import { useGT } from "gt-react";
 

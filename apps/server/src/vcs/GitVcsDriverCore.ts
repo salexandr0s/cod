@@ -27,7 +27,8 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import {
   GitCommandError,
   type GitCommandFailureReason,
-  COD3_PROJECT_FILE_NAME,
+  FIELDPANE_PROJECT_FILE_NAME,
+  LEGACY_PROJECT_FILE_NAME,
   type ReviewBranchCommitsInput,
   type ReviewDiffChangeType,
   type ReviewDiffFileContentsInput,
@@ -36,14 +37,14 @@ import {
   type ReviewDiffPreviewSource,
   trimAsciiWhitespace,
   type VcsRef,
-} from "@cod3/contracts";
-import { dedupeRemoteBranchesWithLocalMatches } from "@cod3/shared/git";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { compactTraceAttributes } from "@cod3/shared/observability";
-import { decodeJsonResult } from "@cod3/shared/schemaJson";
-import { resolveSpawnCommand, runsGitWithoutConsole } from "@cod3/shared/shell";
-import { parseCod3ProjectFile } from "@cod3/shared/cod3ProjectFile";
-import { resolveProjectFileBackedSetting } from "@cod3/shared/projectSettings";
+} from "@fieldpane/contracts";
+import { dedupeRemoteBranchesWithLocalMatches } from "@fieldpane/shared/git";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { compactTraceAttributes } from "@fieldpane/shared/observability";
+import { decodeJsonResult } from "@fieldpane/shared/schemaJson";
+import { resolveSpawnCommand, runsGitWithoutConsole } from "@fieldpane/shared/shell";
+import { parseFieldpaneProjectFile } from "@fieldpane/shared/fieldpaneProjectFile";
+import { resolveProjectFileBackedSetting } from "@fieldpane/shared/projectSettings";
 import { gitCommandDuration, gitCommandsTotal, withMetrics } from "../observability/Metrics.ts";
 import * as GitVcsDriver from "./GitVcsDriver.ts";
 import { removeEmptyDirectory, type RemoveEmptyDirectoryError } from "./removeEmptyDirectory.ts";
@@ -62,10 +63,10 @@ import * as ServerConfig from "../config.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 
 const DEFAULT_TIMEOUT_MS = 30_000;
-/** cod3's record of the branch, named as on the host, that a branch was cut from. */
-const branchBaseConfigKey = (branch: string) => `branch.${branch}.cod3-merge-base`;
+/** Fieldpane's record of the branch, named as on the host, that a branch was cut from. */
+const branchBaseConfigKey = (branch: string) => `branch.${branch}.fieldpane-merge-base`;
 /**
- * Where cod3 kept that record before it had a key of its own, for every host alike: the GitHub
+ * Where fieldpane kept that record before it had a key of its own, for every host alike: the GitHub
  * CLI's key, which branches cut before then still carry instead.
  */
 const legacyBranchBaseConfigKey = (branch: string) => `branch.${branch}.gh-merge-base`;
@@ -777,7 +778,7 @@ const createTrace2Monitor = Effect.fnUntraced(function* (
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const traceFilePath = yield* fs.makeTempFileScoped({
-    prefix: `cod3-git-trace2-${process.pid}-`,
+    prefix: `fieldpane-git-trace2-${process.pid}-`,
     suffix: ".json",
   });
   const hookStartByChildKey = new Map<string, { hookName: string; startedAtMs: number }>();
@@ -1436,7 +1437,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         .filter(Boolean)
         .map((name) => name.toLowerCase()),
     );
-    // A branch nested under a name (`cod3-fix/child`) blocks it as surely as one with the name.
+    // A branch nested under a name (`fieldpane-fix/child`) blocks it as surely as one with the name.
     const blockedNames = new Set(branches);
     for (const branch of branches) {
       const segments = branch.split("/");
@@ -1578,7 +1579,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     // named like Git's own quarantine so `git gc` prunes one a crash left. A dry run downloads
     // without moving refs, which must not point at objects the repository does not hold yet.
     const isolatedFetch = Effect.acquireUseRelease(
-      fileSystem.makeTempDirectory({ directory: objectsPath, prefix: "tmp_objdir-cod3-" }),
+      fileSystem.makeTempDirectory({ directory: objectsPath, prefix: "tmp_objdir-fieldpane-" }),
       Effect.fnUntraced(function* (privateObjects) {
         const objectDirectories = yield* runGitStdout(
           "GitVcsDriver.fetchRemoteForStatus.alternates",
@@ -1867,7 +1868,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     }
     const repository = yield* resolveRepositoryPaths(cwd);
     if (repository?.worktreeRoot == null) return null;
-    // The cached branch outlives a checkout made outside cod3, so it is read fresh.
+    // The cached branch outlives a checkout made outside Fieldpane, so it is read fresh.
     const currentBranch = needsCurrentBranch
       ? yield* readCurrentBranch("GitVcsDriver.review.currentBranch", cwd)
       : null;
@@ -1905,7 +1906,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       }),
     {
       capacity: 2_048,
-      // A remote added outside cod3 must show on the next status read, so only a hit is kept.
+      // A remote added outside Fieldpane must show on the next status read, so only a hit is kept.
       timeToLive: Exit.match({
         onSuccess: (exists) => (exists ? STATUS_ORIGIN_EXISTS_CACHE_TTL : Duration.zero),
         onFailure: () => Duration.zero,
@@ -2365,7 +2366,10 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     options?: { readonly allowRemoteOfCurrent?: boolean },
     trace?: { dependsOnRemoteOfCurrent: boolean; degraded: boolean },
   ) {
-    const configuredBaseRef = yield* readConfigValue(cwd, `branch.${refName}.cod3-merge-base-ref`);
+    const configuredBaseRef = yield* readConfigValue(
+      cwd,
+      `branch.${refName}.fieldpane-merge-base-ref`,
+    );
     if (
       configuredBaseRef?.startsWith("refs/heads/") ||
       configuredBaseRef?.startsWith("refs/remotes/")
@@ -3371,7 +3375,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           const physicalCwd = yield* fileSystem.realPath(cwd);
           const indexPath = path.resolve(physicalCwd, indexValue.trim());
           const directory = yield* fileSystem.makeTempDirectoryScoped({
-            prefix: "cod3-commit-index-",
+            prefix: "fieldpane-commit-index-",
           });
           const tempIndexPath = path.join(directory, "index");
           // Staging writes blobs; put them in the temp directory so a draft leaves nothing behind.
@@ -3868,10 +3872,10 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           key: branchBaseConfigKey(branch),
           value: upstream.branchName,
         });
-        if (!(yield* readConfigValue(cwd, `branch.${branch}.cod3-merge-base-ref`))) {
+        if (!(yield* readConfigValue(cwd, `branch.${branch}.fieldpane-merge-base-ref`))) {
           yield* writeConfigValue({
             cwd,
-            key: `branch.${branch}.cod3-merge-base-ref`,
+            key: `branch.${branch}.fieldpane-merge-base-ref`,
             value:
               upstream.remoteName === "."
                 ? `refs/heads/${upstream.branchName}`
@@ -4239,7 +4243,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     const omitted = pathsToAdd.length < candidates.length;
     if (pathsToAdd.length === 0 || (omitted && !allowPartial)) return { env: undefined, omitted };
 
-    const prefix = `cod3-review-index-${process.pid}-`;
+    const prefix = `fieldpane-review-index-${process.pid}-`;
     // The pathspec excludes every other entry, so an index holding only the added paths diffs
     // the same as a copy of the real one. Git reads the missing file as an empty index.
     const tempIndexPath = isolated
@@ -5240,7 +5244,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       Effect.map((trimmed) => (trimmed.length > 0 ? trimmed : null)),
     );
 
-  // Git never waits for .git/config.lock, and git run outside cod3, such as an agent's, can hold it.
+  // Git never waits for .git/config.lock, and git run outside Fieldpane, such as an agent's, can hold it.
   // Only writes that are safe to repeat retry.
   const retryWhileConfigLocked = <A>(effect: Effect.Effect<A, GitCommandError>) =>
     effect.pipe(
@@ -5628,7 +5632,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         };
       }
 
-      // Both caches outlive a checkout made outside cod3, so this checkout's branch is read
+      // Both caches outlive a checkout made outside Fieldpane, so this checkout's branch is read
       // on every call and replaces whatever the cached snapshot claims for it.
       const [snapshot, currentBranch] = yield* Effect.all(
         [
@@ -5640,7 +5644,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         { concurrency: 2 },
       );
       const { worktreeRoot } = repositoryPaths;
-      // The snapshot misses a branch created outside cod3 until it refreshes. An unborn HEAD
+      // The snapshot misses a branch created outside Fieldpane until it refreshes. An unborn HEAD
       // names a branch with no ref yet, so the ref must exist before it is listed.
       const currentBranchUnlisted =
         currentBranch !== null && !snapshot.localBranches.some((ref) => ref.name === currentBranch);
@@ -5706,23 +5710,31 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     },
   );
 
-  // A new worktree has no files yet, so cod3.json and its pattern file come from the ref itself.
+  // A new worktree has no files yet, so fieldpane.json and its pattern file come from the ref itself.
+  const readProjectConfigAtRef = (cwd: string, ref: string) => {
+    const read = (name: string) =>
+      executeGit("GitVcsDriver.createWorktree.readProjectFile", cwd, ["show", `${ref}:${name}`], {
+        allowNonZeroExit: true,
+      });
+    return read(FIELDPANE_PROJECT_FILE_NAME).pipe(
+      Effect.filterOrElse(
+        (result) => result.exitCode === 0,
+        () => read(LEGACY_PROJECT_FILE_NAME),
+      ),
+    );
+  };
+
   const readWorktreeSparsePatterns = Effect.fn("readWorktreeSparsePatterns")(function* (
     cwd: string,
     refName: string,
   ) {
     // `git show` does not read a lone - as the previous checkout either.
     const ref = refName === "-" ? "@{-1}" : refName;
-    const projectFile = yield* executeGit(
-      "GitVcsDriver.createWorktree.readProjectFile",
-      cwd,
-      ["show", `${ref}:${COD3_PROJECT_FILE_NAME}`],
-      { allowNonZeroExit: true },
-    );
+    const projectFile = yield* readProjectConfigAtRef(cwd, ref);
     if (projectFile.exitCode !== 0) return null;
-    const file = parseCod3ProjectFile(projectFile.stdout);
+    const file = parseFieldpaneProjectFile(projectFile.stdout);
     if (file === null) {
-      yield* Effect.logWarning("cod3.json is invalid; checking out the full worktree", {
+      yield* Effect.logWarning("fieldpane.json is invalid; checking out the full worktree", {
         cwd,
         ref,
       });
@@ -5744,7 +5756,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         operation: "GitVcsDriver.createWorktree",
         command: "git worktree add",
         cwd,
-        detail: `cod3.json names the sparse-checkout pattern file "${file.worktreeSparsePatternsPath}", which is not a file in ${refName}.`,
+        detail: `fieldpane.json names the sparse-checkout pattern file "${file.worktreeSparsePatternsPath}", which is not a file in ${refName}.`,
       });
     }
     return patterns.stdout;
@@ -5752,7 +5764,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
 
   // A checkout stamps most files in the second it writes the index, and Git re-reads every file
   // stamped in the index's own second or later ("racily clean") on each status, diff and add.
-  // cod3's own git calls never rewrite a worktree's index, so refresh it once.
+  // Fieldpane's own git calls never rewrite a worktree's index, so refresh it once.
   const refreshNewWorktreeIndex = Effect.fn("refreshNewWorktreeIndex")(function* (
     worktreePath: string,
   ) {
@@ -5798,7 +5810,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     // Waiting here would hold up the thread's agent, and refreshing in place later would hold the
     // index lock while its setup script and agent run Git. So refresh a copy in the background and
     // take the lock only to swap it in, unless Git holds it or the index changed since the copy.
-    const copyPath = `${indexPath}.cod3-refresh`;
+    const copyPath = `${indexPath}.fieldpane-refresh`;
     const lockPath = `${indexPath}.lock`;
     const stamp = (info: FileSystem.File.Info) =>
       `${info.size}:${Option.getOrUndefined(info.ino)}:${Option.getOrUndefined(info.mtime)?.getTime()}`;
@@ -5924,7 +5936,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       : null;
     const lockReason =
       addHelp && `${addHelp.stdout}\n${addHelp.stderr}`.includes("--reason")
-        ? `cod3-create-${yield* random.uuidV4()}`
+        ? `fieldpane-create-${yield* random.uuidV4()}`
         : undefined;
 
     if (newRefName) {
@@ -6104,19 +6116,14 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           options?.submodules ?? null,
           options?.submodules != null
             ? null
-            : // Read HEAD for the same reason: sparse patterns can leave cod3.json out too.
-              yield* executeGit(
-                "GitVcsDriver.createWorktree.readProjectFile",
-                worktreePath,
-                ["show", `HEAD:${COD3_PROJECT_FILE_NAME}`],
-                { allowNonZeroExit: true },
-              ).pipe(
+            : // Read HEAD for the same reason: sparse patterns can leave fieldpane.json out too.
+              yield* readProjectConfigAtRef(worktreePath, "HEAD").pipe(
                 Effect.flatMap((result) => {
                   if (result.exitCode !== 0) return Effect.succeed(null);
-                  const file = parseCod3ProjectFile(result.stdout);
+                  const file = parseFieldpaneProjectFile(result.stdout);
                   return file === null
                     ? Effect.logWarning(
-                        "cod3.json is invalid; initializing submodules recursively",
+                        "fieldpane.json is invalid; initializing submodules recursively",
                         {
                           worktreePath,
                         },
@@ -6128,7 +6135,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         );
     if (hasSubmodules && submoduleMode.value === "none" && progress?.onSubmodulesDisabled) {
       yield* progress.onSubmodulesDisabled({
-        source: submoduleMode.source === "cod3.json" ? "cod3.json" : "settings",
+        source: submoduleMode.source === "fieldpane.json" ? "fieldpane.json" : "settings",
       });
     }
     if (submoduleMode.value !== "none") {
@@ -6252,7 +6259,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           // The base key names a branch on the host; this one keeps the remote it came from.
           yield* writeConfigValue({
             cwd: input.cwd,
-            key: `branch.${newRefName}.cod3-merge-base-ref`,
+            key: `branch.${newRefName}.fieldpane-merge-base-ref`,
             value: base.baseRef,
           });
         }
@@ -6355,7 +6362,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         yield* executeGit(
           "GitVcsDriver.refreshCheckedOutBranch.keepPrevious",
           input.cwd,
-          ["update-ref", "refs/cod3/pre-refresh", headCommit],
+          ["update-ref", "refs/fieldpane/pre-refresh", headCommit],
           { fallbackErrorDetail: "git failed to record the previous checkout commit" },
         );
       }

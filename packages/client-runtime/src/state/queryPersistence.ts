@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -14,7 +14,7 @@ export class EnvironmentQueryStore extends Context.Reference<{
     key: string,
     payload: string,
   ) => Effect.Effect<void>;
-} | null>("@cod3/client-runtime/EnvironmentQueryStore", {
+} | null>("@fieldpane/client-runtime/EnvironmentQueryStore", {
   defaultValue: () => null,
 }) {}
 

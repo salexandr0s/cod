@@ -1,5 +1,5 @@
-import { scopeProjectRef, scopeThreadRef } from "@cod3/client-runtime/environment";
-import { type DesktopBridge, EnvironmentId, ProjectId, ThreadId } from "@cod3/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import { type DesktopBridge, EnvironmentId, ProjectId, ThreadId } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

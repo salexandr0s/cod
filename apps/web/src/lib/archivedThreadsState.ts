@@ -3,8 +3,8 @@ import {
   type ArchivedSnapshotEntry,
   createArchivedThreadSnapshotsAtomFamily,
   makeArchivedThreadsEnvironmentKey,
-} from "@cod3/client-runtime/state/threads";
-import type { EnvironmentId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/threads";
+import type { EnvironmentId } from "@fieldpane/contracts";
 
 import { orchestrationEnvironment } from "../state/orchestration";
 import { serverEnvironment } from "../state/server";

@@ -1,5 +1,5 @@
-import { imageMimeType } from "@cod3/shared/image";
-import type { EnvironmentId } from "@cod3/contracts";
+import { imageMimeType } from "@fieldpane/shared/image";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import type { FilePreviewItem } from "../components/ui/FilePreviewModal.types";
 import { isFileBackedComposerAttachment, type DraftComposerAttachment } from "./composerImages";
 import { remoteAttachmentImageSource } from "./filePreviewGallery";

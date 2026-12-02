@@ -11,7 +11,7 @@ import {
   readComposerImageThumbnail,
 } from "./imageCompression";
 
-import type { SnapShotSource } from "@cod3/contracts";
+import type { SnapShotSource } from "@fieldpane/contracts";
 import { hydrateImagesFromPersisted } from "../composerDraftStore";
 import { resizeSnapShotSource } from "./snapShotSource";
 

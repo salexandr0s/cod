@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@cod3/contracts";
+import { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({ reads: [] as Array<unknown> }));

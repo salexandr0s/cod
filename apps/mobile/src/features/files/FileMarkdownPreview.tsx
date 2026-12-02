@@ -1,8 +1,8 @@
-import { settlePromise } from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@cod3/contracts";
+import { settlePromise } from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { resolveMobileMarkdownMediaSource } from "../../lib/markdownMediaSource";
-import { getBrowseDirectoryPath } from "@cod3/client-runtime/state/projects";
-import { maskMarkdownFrontmatter } from "@cod3/shared/markdownFrontmatter";
+import { getBrowseDirectoryPath } from "@fieldpane/client-runtime/state/projects";
+import { maskMarkdownFrontmatter } from "@fieldpane/shared/markdownFrontmatter";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
 import { StackActions, useNavigation } from "@react-navigation/native";
@@ -12,7 +12,7 @@ import {
   LARGE_MARKDOWN_CHUNK_MAX_CHARS,
   splitMarkdown,
   withMarkdownDefinitions,
-} from "@cod3/shared/markdownChunks";
+} from "@fieldpane/shared/markdownChunks";
 import { NativeScrollView } from "../../native/NativeScrollViewMarker";
 import { RefreshControl } from "../../components/ui/RefreshControl";
 

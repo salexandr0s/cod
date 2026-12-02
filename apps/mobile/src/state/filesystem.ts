@@ -1,4 +1,4 @@
-import { createFilesystemEnvironmentAtoms } from "@cod3/client-runtime/state/filesystem";
+import { createFilesystemEnvironmentAtoms } from "@fieldpane/client-runtime/state/filesystem";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

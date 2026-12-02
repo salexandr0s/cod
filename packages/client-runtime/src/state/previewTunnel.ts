@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

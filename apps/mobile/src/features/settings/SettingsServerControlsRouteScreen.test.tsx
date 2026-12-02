@@ -1,4 +1,4 @@
-import { DEFAULT_SERVER_SETTINGS, type ServerSettingsPatch } from "@cod3/contracts";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettingsPatch } from "@fieldpane/contracts";
 import { AsyncResult } from "effect/reactivity";
 import type { ReactNode } from "react";
 import { act } from "react";

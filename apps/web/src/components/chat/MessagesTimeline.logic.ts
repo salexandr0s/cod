@@ -1,21 +1,24 @@
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react";
-import { worktreeSetupAgentStarted } from "@cod3/client-runtime/worktree-setup";
-import { resolveUserMessagePresentation } from "@cod3/client-runtime/user-message";
+import { worktreeSetupAgentStarted } from "@fieldpane/client-runtime/worktree-setup";
+import { resolveUserMessagePresentation } from "@fieldpane/client-runtime/user-message";
 import {
   isLiveSubagentTurnItem,
   waitingOnSubagentsLabel,
-} from "@cod3/client-runtime/state/subagentRuntime";
+} from "@fieldpane/client-runtime/state/subagentRuntime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
-import { claudeResumeCompactionAge } from "@cod3/shared/claudeCompaction";
-import { IDLE_COMPACTING_LABELS, IDLE_COMPACTION_TITLES } from "@cod3/client-runtime/user-message";
-import type { HandoffTimelineRun } from "@cod3/client-runtime/handoff";
+import { claudeResumeCompactionAge } from "@fieldpane/shared/claudeCompaction";
+import {
+  IDLE_COMPACTING_LABELS,
+  IDLE_COMPACTION_TITLES,
+} from "@fieldpane/client-runtime/user-message";
+import type { HandoffTimelineRun } from "@fieldpane/client-runtime/handoff";
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";
 import {
   commandDisplayText,
   commandProgramName,
-} from "@cod3/client-runtime/work-log/command-label";
+} from "@fieldpane/client-runtime/work-log/command-label";
 import {
   commandlessCommandLabel,
   genericCommandStatusLabel,
@@ -30,7 +33,7 @@ import {
   type ToolGroupSummaryKind,
   liveThoughtLine,
   workEntryHiddenByToolCallVisibility,
-} from "@cod3/client-runtime/work-log/presentation";
+} from "@fieldpane/client-runtime/work-log/presentation";
 import {
   deriveRevertTurnCountByUserMessageId,
   isStreamingMessageTextUpdate,
@@ -62,23 +65,23 @@ import {
   RunId,
   type ThreadId,
   type TurnItemId,
-} from "@cod3/contracts";
-import type { ThreadRunSummary } from "@cod3/client-runtime/state/shell";
-import type { ToolCallVisibility } from "@cod3/contracts/settings";
-import { resolveCod3McpToolDefinition } from "@cod3/shared/cod3McpToolPresentation";
-import { compactDynamicToolOutput } from "@cod3/shared/toolOutput";
-import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@cod3/shared/htmlRender";
-import { mcpAppReferencesEqual, type McpAppReference } from "@cod3/shared/mcpApp";
-import { formatDuration } from "@cod3/shared/orchestrationTimingCopy";
+} from "@fieldpane/contracts";
+import type { ThreadRunSummary } from "@fieldpane/client-runtime/state/shell";
+import type { ToolCallVisibility } from "@fieldpane/contracts/settings";
+import { resolveFieldpaneMcpToolDefinition } from "@fieldpane/shared/fieldpaneMcpToolPresentation";
+import { compactDynamicToolOutput } from "@fieldpane/shared/toolOutput";
+import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@fieldpane/shared/htmlRender";
+import { mcpAppReferencesEqual, type McpAppReference } from "@fieldpane/shared/mcpApp";
+import { formatDuration } from "@fieldpane/shared/orchestrationTimingCopy";
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";
 import { m, type MessageResolver } from "../../i18n/messages";
-import { collectToolFilePaths } from "@cod3/shared/toolActivity";
+import { collectToolFilePaths } from "@fieldpane/shared/toolActivity";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@cod3/shared/toolActivityCopy";
-import { isHostPath } from "@cod3/shared/path";
+} from "@fieldpane/shared/toolActivityCopy";
+import { isHostPath } from "@fieldpane/shared/path";
 
 export function timelineEntryRunId(entry: TimelineEntry): RunId | null {
   if (entry.kind === "message") {
@@ -210,7 +213,8 @@ export function workEntryDisplayLabel(
 export function threadReadTargetId(entry: Pick<WorkLogEntry, "structuredPayload">) {
   const item = entry.structuredPayload;
   if (item?.type !== "dynamic_tool") return null;
-  if (resolveCod3McpToolDefinition(item.toolName)?.summaryAction !== "thread-read") return null;
+  if (resolveFieldpaneMcpToolDefinition(item.toolName)?.summaryAction !== "thread-read")
+    return null;
   const input = item.input;
   const threadId =
     input !== null && typeof input === "object" && "threadId" in input ? input.threadId : null;
@@ -618,7 +622,7 @@ type MessagesTimelineRowContent =
       label: string;
       tokenCounts: ReturnType<typeof contextCompactionTokenCounts>;
       active: boolean;
-      /** Replaces "Context compacted" when cod3 compacted without being asked. */
+      /** Replaces "Context compacted" when Fieldpane compacted without being asked. */
       title?: string;
       /** The compaction finished, so `title` names it. */
       compacted?: true;
@@ -1420,7 +1424,7 @@ function withoutSubagentDelegationRows(entries: ReadonlyArray<TimelineEntry>) {
       item?.type !== "dynamic_tool" ||
       item.runId === null ||
       (item.status !== "running" && item.status !== "completed") ||
-      resolveCod3McpToolDefinition(item.toolName)?.summaryAction !== "delegate"
+      resolveFieldpaneMcpToolDefinition(item.toolName)?.summaryAction !== "delegate"
     )
       return true;
     const output = compactDynamicToolOutput(item.output);

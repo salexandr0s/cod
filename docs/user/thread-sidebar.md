@@ -2,7 +2,7 @@
 
 Use a new thread for a separate task. Choose **New worktree** when its code changes
 need a separate branch and working directory. Threads in the same checkout share its
-branch, so cod3 refuses a branch switch there while one of them is working.
+branch, so Fieldpane refuses a branch switch there while one of them is working.
 
 Drag the sidebar’s right edge to resize it, or focus the edge and use the Left and Right arrow keys.
 Home and End choose the minimum and maximum widths. Double-click the edge to restore the default.
@@ -10,13 +10,23 @@ Home and End choose the minimum and maximum widths. Double-click the edge to res
 ## Browse your AI configuration
 
 Open **AI configuration** (the book icon in the sidebar footer) on desktop or web.
-cod3 selects an open project named `ai-config` or `AI_Config` automatically.
+fieldpane selects an open project named `ai-config` or `AI_Config` automatically.
 Use the project picker to choose a different checkout or a copy on another machine.
 
 Search across the library by name, path, or description. Choose a section to narrow the results,
 or filter by Claude or Codex. Open a skill to read its instructions.
 When the assistants have different versions, you can switch between them in the reader.
 Use **On this page** to jump to a heading, **Skill files** for supporting material or **Show markdown source** to inspect the frontmatter.
+
+Choose **Use** beside a skill in the library or search results, or **Use in new thread** in the reader. Add optional task instructions and choose a checkout and provider. If the skill is unavailable and another provider is ready, choose **Check [provider]** to check the same checkout there. Your instructions carry over.
+
+**Open draft** puts the skill and your instructions in the composer on the selected machine. You can edit them before sending. The next launch on this device starts with your last connected checkout and reuses its provider when it matches the selected assistant and is ready.
+
+### Install a public skill
+
+Choose **Discover skills** in AI configuration or the command palette. On mobile, open **Settings → Projects**, select the checkout, and choose **Discover skills**. Search GitHub-hosted skills on skills.sh or choose a topic to browse. Open a skill and switch between **Instructions** and **Included files** to review it. Choose the destination project and provider, then select **Install skill**.
+
+Fieldpane writes the bundle into the displayed directory on the machine hosting the checkout. Providers that read the same directory can use the same copy. Open **Installed skills** to see the skills in the selected destination. Select one and choose **Remove skill** to remove that copy. Fieldpane preserves existing folders and locally edited skills.
 
 ## Start a thread
 
@@ -39,7 +49,7 @@ off **Settings → General → Use last project** to choose a project every time
 When you pick a project that is on more than one machine, the thread starts on
 a connected one if any is connected.
 
-When you change a new thread's project, cod3 stays in the current environment
+When you change a new thread's project, Fieldpane stays in the current environment
 if that project exists there. Otherwise it selects an environment that has it.
 
 ### Start without a project
@@ -52,8 +62,8 @@ list. It starts on your current machine; before sending, pick another machine
 from the machine menu to move it there. To move a draft into a project, pick the
 project in the heading.
 
-Each thread without a project works in its own folder under `~/.cod3/scratch` (the
-`scratch` folder of your cod3 data directory), named after its date, the first words
+Each thread without a project works in its own folder under `~/.fieldpane/scratch` (the
+`scratch` folder of your Fieldpane data directory), named after its date, the first words
 of its first message, and a short id, like
 `2026-09-25-convert-these-pngs-to-webp-a1b2c3d4`. Deleting a thread keeps its
 folder, so the files the agent wrote stay until you delete them. Branch, worktree, and diff controls stay hidden because
@@ -134,7 +144,7 @@ position, so using **Un-settle** returns it to the top. Pinning and snoozing pre
 position until you move it again. Thread activity does not change the order. The settled shelf
 continues to use settlement time.
 
-If dragging is unavailable for one environment, update the cod3 server running in that
+If dragging is unavailable for one environment, update the Fieldpane server running in that
 environment. Pinned and active reordering require server support. Threads from older servers keep
 their default order until the server is updated.
 
@@ -146,7 +156,7 @@ To change how titles are written, add **Thread title instructions** in **Setting
 Text generation**, under Advanced, such as a length limit or an identifier to put first. They apply to new and
 regenerated titles. Select a project to give it its own instructions.
 
-Agents connected through cod3 can use the same server-owned metadata workflow to
+Agents connected through Fieldpane can use the same server-owned metadata workflow to
 rename a thread, regenerate its title, or link and unlink a pull request. These changes
 appear on web, desktop, and mobile without requiring the originating browser to remain
 open.
@@ -170,9 +180,14 @@ cannot drag or move threads within it. Your saved order returns when you turn it
 
 ### Group threads by project (beta)
 
-Turn on **Settings → Labs → Boring sidebar (group by project)** on web and desktop to put active
-threads in a folder for each project. **Projects** includes newly added projects before their first
-thread. Home-directory projects appear under **Devices**. Pinned projects come first within each
+On web and desktop, choose **Projects view** (the folder icon in the sidebar) to group active
+threads by project. Choose **Activity view** (the pulse icon) to return to the activity list.
+You can switch views while staying in the same thread. The **Boring sidebar (group by project)**
+setting in **Settings → Labs** controls the same preference. **Projects** includes newly added
+projects before their first thread. **Devices** shows the home directory of each enabled machine,
+including machines connected over SSH.
+Choose a machine to start a thread in its home directory. If you already added that folder as a project,
+its existing name, icon, and threads appear here. Pinned projects come first within each
 section. An archived project's folder shows only while it has active threads. Click a folder to open or
 close it. Use **Collapse all folders** or **Expand all folders** beside a section name to change
 its folders together. A closed folder shows how many threads are hidden, and a dot when one of them
@@ -191,13 +206,13 @@ sending an answer or restarting the agent. Settling also closes the thread's
 terminals that wait at an idle prompt, and keeps their output. A terminal that
 runs a command, such as a dev server, stays open unless its action has **Stop this action
 when the thread settles** enabled in Settings > Projects > Actions. You can also set
-`"stopOnSettle": true` on a `cod3.json` action and import it there. Start the command through
-that action so cod3 can stop its terminal and child processes. Commands started through an
+`"stopOnSettle": true` on a `fieldpane.json` action and import it there. Start the command through
+that action so Fieldpane can stop its terminal and child processes. Commands started through an
 agent's own shell tools are managed by the provider.
 
 To reclaim disk space from settled work, turn on **Run in the thread's worktree when the
 thread settles** for one of the project's actions, or set `"runOnSettle": true` on a
-`cod3.json` script, for example `cargo clean`. It runs each time a thread in its own
+`fieldpane.json` script, for example `cargo clean`. It runs each time a thread in its own
 worktree settles, manually or automatically, even if a terminal there still runs a
 command such as a dev server. Threads in the project's main checkout skip it. Its terminal
 closes when the command succeeds and stays open when it fails.
@@ -257,10 +272,11 @@ The linked pull request participates in automatic settlement.
 
 ## Find and reference work
 
-In the web and desktop sidebar, press `/` from a thread or folder to focus search.
+In the web and desktop sidebar, click the magnifier beside **New thread**, or press
+`/` from a thread or folder, to open search.
 Use the Up and Down arrows to choose a result and Enter to open it. Results under
 **In messages** take you to the matching message. Escape clears the query. Press Escape
-with an empty search to return to the row you started from. If a project filter
+with an empty field to close search and return focus to where you started. If a project filter
 leaves you with no matches, **Search all projects** keeps your query and widens the search.
 
 Open the command palette with `Cmd/Ctrl+K` to search threads
@@ -281,7 +297,7 @@ you paste it and pastes into a composer as a thread chip (see
 [sharing a thread](./prompt-links.md#share-a-thread)). To copy the thread even
 when it has a PR, choose **Copy → Thread** from its context menu, or **Copy
 thread** from its long-press menu on mobile.
-**Thread ID** copies the bare ID for scripts and the `cod3` CLI. See
+**Thread ID** copies the bare ID for scripts and the `fieldpane` CLI. See
 [keybindings](./keybindings.md) for custom configuration.
 
 ## Inspect agent work
@@ -332,7 +348,7 @@ thread's terminals or its Claude agent started, with their ports. Not every one
 serves a web page. A server the agent started stays listed after the agent's
 turn ends.
 Select a server to open it in the browser panel. **Stop** ends the server's job
-and keeps the agent, the terminal, and cod3 running. Stop needs terminal
+and keeps the agent, the terminal, and Fieldpane running. Stop needs terminal
 access to the environment and is not available on Windows.
 
 To choose what the thread details card shows, right-click the card or open

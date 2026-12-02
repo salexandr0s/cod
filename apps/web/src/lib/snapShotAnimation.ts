@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
-import type { ScopedThreadRef, SnapShotSource } from "@cod3/contracts";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import type { ScopedThreadRef, SnapShotSource } from "@fieldpane/contracts";
 
 import type { DraftId } from "../composerDraftStore";
 import { getDesktopSnapShotBridge } from "./desktopSnapShot";

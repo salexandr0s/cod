@@ -131,7 +131,7 @@ describe("AcpRuntimeModel", () => {
     } as EffectAcpSchema.InitializeResponse);
 
     expect(response.modes).toBeUndefined();
-    expect(response._meta).toMatchObject({ cod3SessionLoadReady: "replay_idle" });
+    expect(response._meta).toMatchObject({ fieldpaneSessionLoadReady: "replay_idle" });
   });
 
   it("keeps initialize mode state whose modes have null descriptions", () => {
@@ -1035,7 +1035,7 @@ describe("AcpRuntimeModel", () => {
   it("turns future ACP content and session updates into explicit placeholders", () => {
     expect(
       acpContentBlockDisplayText({
-        type: "_cod3_unknown",
+        type: "_fieldpane_unknown",
         originalType: "chart",
         raw: { type: "chart", points: [] },
       }),
@@ -1045,7 +1045,7 @@ describe("AcpRuntimeModel", () => {
       parseSessionUpdateEvent({
         sessionId: "session-1",
         update: {
-          sessionUpdate: "_cod3_unknown",
+          sessionUpdate: "_fieldpane_unknown",
           originalSessionUpdate: "timeline_update",
           raw: { sessionUpdate: "timeline_update", entries: [] },
         },
@@ -1387,14 +1387,14 @@ describe("extractMcpToolCallIdentity", () => {
       sessionUpdate: "tool_call",
       toolCallId: "exec-f4591587-0754-4bb4-990b-f2767894ba93",
       kind: "execute",
-      title: "mcp.cod3.orchestrator_capabilities",
+      title: "mcp.fieldpane.orchestrator_capabilities",
       status: "in_progress",
-      rawInput: { server: "cod3", tool: "orchestrator_capabilities", arguments: {} },
+      rawInput: { server: "fieldpane", tool: "orchestrator_capabilities", arguments: {} },
       _meta: { is_mcp_tool_call: true },
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "cod3",
+      server: "fieldpane",
       tool: "orchestrator_capabilities",
     });
   });
@@ -1421,7 +1421,7 @@ describe("extractMcpToolCallIdentity", () => {
     });
   });
 
-  it("recovers cod3 identity from acp-mcp-call fallback commands", () => {
+  it("recovers fieldpane identity from acp-mcp-call fallback commands", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "exec-1",
@@ -1433,19 +1433,19 @@ describe("extractMcpToolCallIdentity", () => {
     expect(
       extractMcpToolCallIdentity(toolCall, {
         embeddedTerminalCommands: [
-          '/usr/bin/node /srv/cod3/bin.ts acp-mcp-call delegate_task {"task":"x"}',
+          '/usr/bin/node /srv/fieldpane/bin.ts acp-mcp-call delegate_task {"task":"x"}',
         ],
       }),
-    ).toEqual({ server: "cod3", tool: "delegate_task", input: { task: "x" } });
+    ).toEqual({ server: "fieldpane", tool: "delegate_task", input: { task: "x" } });
   });
 
-  it("recovers cod3 identity from pi-acp title-only fallback execs", () => {
+  it("recovers fieldpane identity from pi-acp title-only fallback execs", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "call_JdxnvzjHHrbvyASTLVekLYWV|fc_08f5a805a7159aa6016a7ec4afad548191",
       kind: "execute",
       title:
-        '"$COD3_ACP_MCP_NODE" "$COD3_ACP_MCP_ENTRYPOINT" acp-mcp-call orchestrator_capabilities \'{}\'',
+        '"$FIELDPANE_ACP_MCP_NODE" "$FIELDPANE_ACP_MCP_ENTRYPOINT" acp-mcp-call orchestrator_capabilities \'{}\'',
       status: "in_progress",
       rawInput: null,
       content: [
@@ -1458,18 +1458,18 @@ describe("extractMcpToolCallIdentity", () => {
 
     expect(toolCall.title).toBe("Ran command");
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "cod3",
+      server: "fieldpane",
       tool: "orchestrator_capabilities",
       input: {},
     });
   });
 
-  it("recovers cod3 identity from server-namespaced titles across titleless updates", () => {
+  it("recovers fieldpane identity from server-namespaced titles across titleless updates", () => {
     const created = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "chatcmpl-tool-b2a6142ee1a510a5",
       kind: "other",
-      title: "cod3_orchestrator_capabilities",
+      title: "fieldpane_orchestrator_capabilities",
       status: "pending",
       locations: [],
       rawInput: {},
@@ -1484,19 +1484,19 @@ describe("extractMcpToolCallIdentity", () => {
 
     expect(merged.title).toBe(created.title);
     expect(extractMcpToolCallIdentity(merged)).toEqual({
-      server: "cod3",
+      server: "fieldpane",
       tool: "orchestrator_capabilities",
     });
   });
 
-  it("recovers cod3 identity across the registry agents' naming conventions", () => {
+  it("recovers fieldpane identity across the registry agents' naming conventions", () => {
     for (const title of [
-      "cod3___delegate_task",
-      "cod3-delegate_task",
-      'mcp__cod3_code__delegate_task: {"mode":"async"}',
-      'cod3__delegate_task: {"mode":"async"}',
-      "delegate_task_cod3",
-      "cod3/delegate_task",
+      "fieldpane___delegate_task",
+      "fieldpane-delegate_task",
+      'mcp__fieldpane_code__delegate_task: {"mode":"async"}',
+      'fieldpane__delegate_task: {"mode":"async"}',
+      "delegate_task_fieldpane",
+      "fieldpane/delegate_task",
       "delegate_task",
       'delegate_task: {"mode":"async"}',
       // Kimi retitles with partial JSON and middle-truncates args over 50 characters.
@@ -1504,8 +1504,8 @@ describe("extractMcpToolCallIdentity", () => {
       'delegate_task: {"mode":"async","task":"Ru...cho child-result-42\'"}',
       // Antigravity: "Running <tool>" before agy 1.5.8, "Run mcp_<server>_<tool>" since, "?" on prompts.
       "Running delegate_task",
-      "Run mcp_cod3_delegate_task",
-      "Run mcp_cod3_delegate_task?",
+      "Run mcp_fieldpane_delegate_task",
+      "Run mcp_fieldpane_delegate_task?",
     ]) {
       const toolCall = toolCallFromUpdate({
         sessionUpdate: "tool_call",
@@ -1515,13 +1515,13 @@ describe("extractMcpToolCallIdentity", () => {
         status: "pending",
       });
       expect(extractMcpToolCallIdentity(toolCall), title).toEqual({
-        server: "cod3",
+        server: "fieldpane",
         tool: "delegate_task",
       });
     }
   });
 
-  it("recovers cod3 identity from Hermes editor-renamed MCP tool titles", () => {
+  it("recovers fieldpane identity from Hermes editor-renamed MCP tool titles", () => {
     const identityFor = (title: string) =>
       extractMcpToolCallIdentity(
         toolCallFromUpdate({
@@ -1534,8 +1534,8 @@ describe("extractMcpToolCallIdentity", () => {
         }),
       );
 
-    expect(identityFor("mcp__editor_cod3_code_f6129534__html_render")).toEqual({
-      server: "cod3",
+    expect(identityFor("mcp__editor_fieldpane_code_f6129534__html_render")).toEqual({
+      server: "fieldpane",
       tool: "html_render",
     });
     expect(identityFor("mcp__editor_github_1234abcd__html_render")).toEqual({
@@ -1544,22 +1544,22 @@ describe("extractMcpToolCallIdentity", () => {
     });
   });
 
-  it("recovers cod3 identity from Kiro's @-scoped titles", () => {
-    for (const tool of ["html_render", "cod3_thread_read", "delegate_task"]) {
+  it("recovers fieldpane identity from Kiro's @-scoped titles", () => {
+    for (const tool of ["html_render", "fieldpane_thread_read", "delegate_task"]) {
       const toolCall = toolCallFromUpdate({
         sessionUpdate: "tool_call",
         toolCallId: "kiro-1",
         kind: "other",
-        title: `@cod3/${tool}`,
+        title: `@fieldpane/${tool}`,
         status: "pending",
-        rawInput: { tool_id: `cod3::${tool}`, arguments: { threadId: "thread-1" } },
+        rawInput: { tool_id: `fieldpane::${tool}`, arguments: { threadId: "thread-1" } },
       });
-      expect(extractMcpToolCallIdentity(toolCall), tool).toEqual({ server: "cod3", tool });
+      expect(extractMcpToolCallIdentity(toolCall), tool).toEqual({ server: "fieldpane", tool });
     }
   });
 
   // regression: #33667 OMP mounts MCP tools as xd:// devices and calls them through `write`.
-  it("recovers cod3 identity from OMP xd:// device writes but not its doc reads", () => {
+  it("recovers fieldpane identity from OMP xd:// device writes but not its doc reads", () => {
     const args = {
       html: '<svg width="320" height="120"><rect width="300" height="100" fill="#4f46e5"/></svg>',
       title: "Static SVG",
@@ -1575,7 +1575,7 @@ describe("extractMcpToolCallIdentity", () => {
       title: "Rendering static SVG",
       kind: "execute",
       status: "pending",
-      rawInput: { path: "xd://mcp__cod3_code_html_render", content: JSON.stringify(args) },
+      rawInput: { path: "xd://mcp__fieldpane_code_html_render", content: JSON.stringify(args) },
     });
     const completed = mergeToolCallState(
       created,
@@ -1587,12 +1587,12 @@ describe("extractMcpToolCallIdentity", () => {
           content: [{ type: "text", text }],
           details: {
             xdev: {
-              tool: "mcp__cod3_code_html_render",
+              tool: "mcp__fieldpane_code_html_render",
               mode: "execute",
               args,
               tier: "write",
               inner: {
-                serverName: "cod3",
+                serverName: "fieldpane",
                 mcpToolName: "html_render",
                 rawContent: [{ type: "text", text }],
                 provider: "acp",
@@ -1611,16 +1611,16 @@ describe("extractMcpToolCallIdentity", () => {
       title: "Reading html_render schema",
       kind: "read",
       status: "pending",
-      rawInput: { path: "xd://mcp__cod3_code_html_render" },
+      rawInput: { path: "xd://mcp__fieldpane_code_html_render" },
     });
 
-    const expected = { server: "cod3", tool: "html_render", input: args };
+    const expected = { server: "fieldpane", tool: "html_render", input: args };
     expect(extractMcpToolCallIdentity(created), "pending write").toEqual(expected);
     expect(extractMcpToolCallIdentity(completed), "completed write").toEqual(expected);
     expect(extractMcpToolCallIdentity(docRead), "doc read").toBeUndefined();
   });
 
-  it("does not claim an agent's own tool that shares a cod3 tool name", () => {
+  it("does not claim an agent's own tool that shares a Fieldpane tool name", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "own-delegate-1",
@@ -1631,7 +1631,7 @@ describe("extractMcpToolCallIdentity", () => {
     expect(extractMcpToolCallIdentity(toolCall)).toBeUndefined();
   });
 
-  it("recovers cod3 identity from goose _meta despite LLM-rewritten titles", () => {
+  it("recovers fieldpane identity from goose _meta despite LLM-rewritten titles", () => {
     // goose titles change asynchronously; only _meta.goose.toolCall is stable.
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
@@ -1640,19 +1640,19 @@ describe("extractMcpToolCallIdentity", () => {
       status: "in_progress",
       _meta: {
         goose: {
-          toolCall: { toolName: "cod3__task_status", extensionName: "cod3" },
+          toolCall: { toolName: "fieldpane__task_status", extensionName: "fieldpane" },
           messageId: "message-1",
         },
       },
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "cod3",
+      server: "fieldpane",
       tool: "task_status",
     });
   });
 
-  it("recovers cod3 identity from qwen serverId meta regardless of prefix format", () => {
+  it("recovers fieldpane identity from qwen serverId meta regardless of prefix format", () => {
     // qwen-code 0.21.12 serverId asserts MCP origin even when tool prefixes change.
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
@@ -1660,12 +1660,16 @@ describe("extractMcpToolCallIdentity", () => {
       kind: "other",
       title: "unrelated display title",
       status: "pending",
-      _meta: { toolName: "mcp::cod3::cod3_thread_send", serverId: "cod3", provenance: "mcp" },
+      _meta: {
+        toolName: "mcp::fieldpane::fieldpane_thread_send",
+        serverId: "fieldpane",
+        provenance: "mcp",
+      },
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "cod3",
-      tool: "cod3_thread_send",
+      server: "fieldpane",
+      tool: "fieldpane_thread_send",
     });
   });
 
@@ -1706,12 +1710,12 @@ describe("extractMcpToolCallIdentity", () => {
     },
   );
 
-  it("uses the asserted server instead of a misleading cod3 title", () => {
+  it("uses the asserted server instead of a misleading fieldpane title", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "foreign-1",
       kind: "other",
-      title: "cod3_delegate_task",
+      title: "fieldpane_delegate_task",
       status: "pending",
       _meta: { toolName: "delegate_task", serverId: "other-orchestrator" },
     });
@@ -1724,9 +1728,9 @@ describe("extractMcpToolCallIdentity", () => {
 
   it("does not brand path-like or unknown-tool titles", () => {
     for (const title of [
-      "cod3/README.md",
-      "cod3_not_a_real_tool",
-      "Run mcp_cod3_not_a_real_tool",
+      "fieldpane/README.md",
+      "fieldpane_not_a_real_tool",
+      "Run mcp_fieldpane_not_a_real_tool",
       "Run manage_task",
     ]) {
       const toolCall = toolCallFromUpdate({
@@ -1780,12 +1784,12 @@ describe("embeddedTerminalIdsFromSessionUpdate", () => {
           toolCallId: "call_1",
           status: "in_progress",
           content: [
-            { type: "terminal", terminalId: "cod3-term-9" },
+            { type: "terminal", terminalId: "fieldpane-term-9" },
             { type: "content", content: { type: "text", text: "noise" } },
           ],
         },
       }),
-    ).toEqual({ toolCallId: "call_1", terminalIds: ["cod3-term-9"] });
+    ).toEqual({ toolCallId: "call_1", terminalIds: ["fieldpane-term-9"] });
     expect(
       embeddedTerminalIdsFromSessionUpdate({
         sessionId: "session-1",

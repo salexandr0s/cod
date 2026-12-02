@@ -1,4 +1,7 @@
-import type { OrchestrationV2ProjectedTurnItem, OrchestrationV2Subagent } from "@cod3/contracts";
+import type {
+  OrchestrationV2ProjectedTurnItem,
+  OrchestrationV2Subagent,
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 

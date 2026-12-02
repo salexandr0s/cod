@@ -4,7 +4,7 @@ import * as Path from "effect/Path";
 import * as Logger from "effect/Logger";
 import * as PlatformError from "effect/PlatformError";
 import { assert, expect, it } from "@effect/vitest";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
 import * as Fiber from "effect/Fiber";
@@ -64,10 +64,10 @@ it.effect.each([3, SERVICE_LAUNCHER_PROTOCOL])(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-trial-" });
-      const baseDir = path.join(root, ".cod3");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "cod3");
-      const installed = path.join(root, ".local/bin/cod3");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-trial-" });
+      const baseDir = path.join(root, ".fieldpane");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "fieldpane");
+      const installed = path.join(root, ".local/bin/fieldpane");
       for (const file of [exe("1.0.0"), exe("1.1.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -247,11 +247,12 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
-        const baseDir = path.join(root, ".cod3");
-        const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "cod3");
-        const installed = path.join(root, "custom/bin/cod3");
-        const onPath = path.join(root, "bin/cod3");
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
+        const baseDir = path.join(root, ".fieldpane");
+        const exe = (version: string) =>
+          path.join(baseDir, "runtime/versions", version, "fieldpane");
+        const installed = path.join(root, "custom/bin/fieldpane");
+        const onPath = path.join(root, "bin/fieldpane");
         for (const file of [exe("1.0.0"), exe("1.5.0"), exe("2.0.0")]) {
           yield* fs.makeDirectory(path.dirname(file), { recursive: true });
           yield* fs.writeFileString(file, "");
@@ -264,7 +265,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
         yield* ServiceLauncherClient.repointLaunchers({ baseDir, targetVersion: "2.0.0" }).pipe(
           Effect.provideService(HostProcess.Environment, {
             HOME: root,
-            COD3_INSTALL_BIN_DIR: path.dirname(installed),
+            FIELDPANE_INSTALL_BIN_DIR: path.dirname(installed),
             PATH: path.dirname(onPath),
           }),
         );
@@ -279,11 +280,11 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
-      const baseDir = path.join(root, ".cod3");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "cod3");
-      const installed = path.join(root, ".local/bin/cod3");
-      const onPath = path.join(root, "bin/cod3");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
+      const baseDir = path.join(root, ".fieldpane");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "fieldpane");
+      const installed = path.join(root, ".local/bin/fieldpane");
+      const onPath = path.join(root, "bin/fieldpane");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -333,12 +334,12 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
-      const baseDir = path.join(root, ".cod3");
-      const installed = path.join(root, ".local/bin/cod3");
-      const onPath = path.join(root, "bin/cod3");
-      const foreign = path.join(root, "other-home/runtime/versions/1.0.0/cod3");
-      const target = path.join(baseDir, "runtime/versions/2.0.0/cod3");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
+      const baseDir = path.join(root, ".fieldpane");
+      const installed = path.join(root, ".local/bin/fieldpane");
+      const onPath = path.join(root, "bin/fieldpane");
+      const foreign = path.join(root, "other-home/runtime/versions/1.0.0/fieldpane");
+      const target = path.join(baseDir, "runtime/versions/2.0.0/fieldpane");
       for (const file of [installed, foreign, target]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "user-owned file");
@@ -366,11 +367,11 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
-      const baseDir = path.join(root, ".cod3");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "cod3");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
+      const baseDir = path.join(root, ".fieldpane");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "fieldpane");
       const cwd = path.join(root, "work");
-      const inCwd = path.join(cwd, "cod3");
+      const inCwd = path.join(cwd, "fieldpane");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "", { mode: 0o755 });
@@ -395,21 +396,21 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     }).pipe(Effect.provideService(HostProcess.Platform, "linux")),
   );
 
-  it.effect("passes over a working-directory cod3 the shell cannot run", () =>
+  it.effect("passes over a working-directory fieldpane the shell cannot run", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
-      const baseDir = path.join(root, ".cod3");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "cod3");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
+      const baseDir = path.join(root, ".fieldpane");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "fieldpane");
       const cwd = path.join(root, "work");
-      const onPath = path.join(root, "bin/cod3");
+      const onPath = path.join(root, "bin/fieldpane");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "", { mode: 0o755 });
       }
-      // A directory named cod3 in the working directory, which the shell skips.
-      yield* fs.makeDirectory(path.join(cwd, "cod3"), { recursive: true });
+      // A directory named fieldpane in the working directory, which the shell skips.
+      yield* fs.makeDirectory(path.join(cwd, "fieldpane"), { recursive: true });
       yield* fs.makeDirectory(path.dirname(onPath), { recursive: true });
       yield* fs.symlink(exe("1.0.0"), onPath);
 

@@ -1,4 +1,4 @@
-import { type OrchestrationV2TurnItem } from "@cod3/contracts";
+import { type OrchestrationV2TurnItem } from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 
 export function subagentGroupTiming(

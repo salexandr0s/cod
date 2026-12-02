@@ -1,4 +1,4 @@
-import { SecretProviderId, SecretProviderKind } from "@cod3/contracts";
+import { SecretProviderId, SecretProviderKind } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

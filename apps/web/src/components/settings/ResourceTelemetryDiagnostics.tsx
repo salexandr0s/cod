@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { ProcessSignalActions } from "./ProcessSignalActions";
-import { AuthEnvironmentMaintainScope } from "@cod3/contracts";
+import { AuthEnvironmentMaintainScope } from "@fieldpane/contracts";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import {
   ActivityIcon,
@@ -27,7 +27,7 @@ import type {
   ResourceTelemetrySourceHealth,
   ResourceTelemetrySourceStatus,
   ServerProcessSignal,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { RegistryContext } from "@effect/atom-react";
@@ -35,7 +35,7 @@ import { useContext, useRef, useState, type ReactNode } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -113,8 +113,8 @@ function categoryLabel(
       return resolve(msg("Electron utility"));
     case "resource-monitor":
       return resolve(msg("Monitor"));
-    case "unknown-cod3":
-      return resolve(msg("cod3 process"));
+    case "unknown-fieldpane":
+      return resolve(msg("Fieldpane process"));
   }
 }
 
@@ -920,7 +920,7 @@ function ResourceTelemetryDiagnosticsBody({
   const signalingKeysRef = useRef<ReadonlySet<string>>(new Set());
   const [isRetrying, setIsRetrying] = useState(false);
   const snapshot = telemetry.data;
-  const allCod3 = snapshot?.groups.allCod3;
+  const allFieldpane = snapshot?.groups.allFieldpane;
 
   const signalProcess = async (process: ResourceTelemetryProcess, signal: ServerProcessSignal) => {
     const targetEnvironmentId = environmentId;
@@ -1095,7 +1095,7 @@ function ResourceTelemetryDiagnosticsBody({
           <div className="flex flex-col gap-3 border-b border-border/60 bg-linear-to-r from-muted/45 via-muted/20 to-transparent px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div>
               <div className="text-3xs font-semibold uppercase tracking-widest text-muted-foreground/70">
-                <T>cod3 system footprint</T>
+                <T>Fieldpane system footprint</T>
               </div>
               <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted-foreground">
                 <T>
@@ -1122,11 +1122,11 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<CpuIcon className="size-3.5" />}
               label={gt("Current CPU")}
-              value={allCod3 ? `${allCod3.currentCpuPercent.toFixed(1)}%` : "..."}
+              value={allFieldpane ? `${allFieldpane.currentCpuPercent.toFixed(1)}%` : "..."}
               detail={
-                allCod3
+                allFieldpane
                   ? gt("{time} observed CPU time", {
-                      time: formatCpuTime(allCod3.cpuTimeMs / 1_000, messages),
+                      time: formatCpuTime(allFieldpane.cpuTimeMs / 1_000, messages),
                     })
                   : undefined
               }
@@ -1134,11 +1134,11 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<MemoryStickIcon className="size-3.5" />}
               label={gt("Resident memory")}
-              value={allCod3 ? formatBytes(allCod3.currentRssBytes) : "..."}
+              value={allFieldpane ? formatBytes(allFieldpane.currentRssBytes) : "..."}
               detail={
-                allCod3
+                allFieldpane
                   ? gt("{bytes} combined process peaks", {
-                      bytes: formatBytes(allCod3.peakRssBytes),
+                      bytes: formatBytes(allFieldpane.peakRssBytes),
                     })
                   : undefined
               }
@@ -1146,12 +1146,12 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<ActivityIcon className="size-3.5" />}
               label={gt("Process count")}
-              value={allCod3 ? String(allCod3.processCount) : "..."}
+              value={allFieldpane ? String(allFieldpane.processCount) : "..."}
               detail={
-                allCod3
+                allFieldpane
                   ? gt("{processStarts} starts · {processExits} exits", {
-                      processStarts: allCod3.processStarts,
-                      processExits: allCod3.processExits,
+                      processStarts: allFieldpane.processStarts,
+                      processExits: allFieldpane.processExits,
                     })
                   : undefined
               }
@@ -1159,18 +1159,22 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<HardDriveIcon className="size-3.5" />}
               label={gt("Read throughput")}
-              value={allCod3 ? formatRate(allCod3.ioReadBytesPerSecond) : "..."}
-              detail={allCod3 ? `${formatBytes(allCod3.ioReadBytes)} observed` : undefined}
+              value={allFieldpane ? formatRate(allFieldpane.ioReadBytesPerSecond) : "..."}
+              detail={
+                allFieldpane ? `${formatBytes(allFieldpane.ioReadBytes)} observed` : undefined
+              }
             />
             <IconStat
               icon={<DatabaseIcon className="size-3.5" />}
               label={gt("Write throughput")}
-              value={allCod3 ? formatRate(allCod3.ioWriteBytesPerSecond) : "..."}
-              detail={allCod3 ? `${formatBytes(allCod3.ioWriteBytes)} observed` : undefined}
+              value={allFieldpane ? formatRate(allFieldpane.ioWriteBytesPerSecond) : "..."}
+              detail={
+                allFieldpane ? `${formatBytes(allFieldpane.ioWriteBytes)} observed` : undefined
+              }
               tone={
-                allCod3 && allCod3.ioWriteBytesPerSecond >= 10 * 1_024 * 1_024
+                allFieldpane && allFieldpane.ioWriteBytesPerSecond >= 10 * 1_024 * 1_024
                   ? "danger"
-                  : allCod3 && allCod3.ioWriteBytesPerSecond >= 1_024 * 1_024
+                  : allFieldpane && allFieldpane.ioWriteBytesPerSecond >= 1_024 * 1_024
                     ? "warning"
                     : "default"
               }
@@ -1435,7 +1439,7 @@ function ResourceTelemetryDiagnosticsBody({
           <div className="bg-muted/15 px-4 py-3 text-2xs leading-relaxed text-muted-foreground sm:px-5">
             <T>
               Native counters identify which process is reading or writing. These application-level
-              counters identify known cod3 operations so process spikes can be correlated with
+              counters identify known fieldpane operations so process spikes can be correlated with
               specific persistence and logging paths.
             </T>
           </div>

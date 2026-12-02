@@ -13,9 +13,9 @@ const defaultInput = {
   platform: "darwin",
   processArch: "arm64",
   appVersion: "0.0.22",
-  appPath: "/Applications/cod3.app/Contents/Resources/app.asar",
+  appPath: "/Applications/Fieldpane.app/Contents/Resources/app.asar",
   isPackaged: false,
-  resourcesPath: "/Applications/cod3.app/Contents/Resources",
+  resourcesPath: "/Applications/Fieldpane.app/Contents/Resources",
   runningUnderArm64Translation: false,
 } satisfies DesktopEnvironment.MakeDesktopEnvironmentInput;
 
@@ -68,8 +68,8 @@ describe("DesktopEnvironment", () => {
       );
       const production = yield* makeEnvironment();
 
-      assert.equal(development.stateDir, "/Users/alice/.cod3/dev");
-      assert.equal(production.stateDir, "/Users/alice/.cod3/userdata");
+      assert.equal(development.stateDir, "/Users/alice/.fieldpane/dev");
+      assert.equal(production.stateDir, "/Users/alice/.fieldpane/userdata");
     }),
   );
 });

@@ -1,5 +1,5 @@
-import { resolveProviderProbeTimeoutMs } from "@cod3/provider-core/server/snapshotProbe";
-import { parseSemver } from "@cod3/shared/semver";
+import { resolveProviderProbeTimeoutMs } from "@fieldpane/provider-core/server/snapshotProbe";
+import { parseSemver } from "@fieldpane/shared/semver";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -10,7 +10,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
-import { parseGenericCliVersion } from "@cod3/provider-core/server/snapshotProbe";
+import { parseGenericCliVersion } from "@fieldpane/provider-core/server/snapshotProbe";
 
 export interface ProbedOpenCode {
   readonly generation: "v1" | "v2";
@@ -183,7 +183,7 @@ export const probeOpenCodeRuntime = (
     ? probeOpenCodeServer(settings.serverUrl, settings.serverPassword, environment)
     : probeOpenCodeBinary(settings.binaryPath, environment);
 
-// Only 2.x is kept: 1.x can be upgraded in place while cod3 runs, and 2.x converts the shared
+// Only 2.x is kept: 1.x can be upgraded in place while Fieldpane runs, and 2.x converts the shared
 // database, so going back is unsupported.
 export const makeOpenCodeRuntimeProbe = <E>(probe: Effect.Effect<ProbedOpenCode, E>) =>
   Effect.map(

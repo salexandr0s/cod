@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test fieldpane Mobile"
+  short_description: "Test iOS and Android in fieldpane's Device panel"
+  default_prompt: "Use $test-fieldpane-mobile to verify the affected native mobile flow through fieldpane's Device panel and AgentDevice."

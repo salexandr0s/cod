@@ -1,4 +1,4 @@
-import { createPreviewTunnelUrlReader } from "@cod3/client-runtime/state/previewTunnel";
+import { createPreviewTunnelUrlReader } from "@fieldpane/client-runtime/state/previewTunnel";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { appAtomRegistry } from "./atom-registry";

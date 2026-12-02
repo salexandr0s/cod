@@ -1,13 +1,17 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { useComposerMenuState } from "../chat/useComposerMenuState";
 import { m as resolveMessage } from "../../i18n/messages";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
-import { AuthOrchestrationOperateScope } from "@cod3/contracts";
+import { AuthOrchestrationOperateScope } from "@fieldpane/contracts";
 import { useEnvironmentsWithScope } from "../../state/session";
-import { mapAtomCommandResult, settlePromise } from "@cod3/client-runtime/state/runtime";
-import { scopeProjectRef, scopeThreadRef } from "@cod3/client-runtime/environment";
-import { planProjectRemoval } from "@cod3/client-runtime/state/projects";
-import { type EnvironmentId, type SidebarProjectGroupingMode } from "@cod3/contracts";
+import { mapAtomCommandResult, settlePromise } from "@fieldpane/client-runtime/state/runtime";
+import {
+  scopedProjectKey,
+  scopeProjectRef,
+  scopeThreadRef,
+} from "@fieldpane/client-runtime/environment";
+import { planProjectRemoval } from "@fieldpane/client-runtime/state/projects";
+import { type EnvironmentId, type SidebarProjectGroupingMode } from "@fieldpane/contracts";
 import {
   checkProjectAccess,
   reportProjectFailure,
@@ -23,7 +27,7 @@ import { useComposerDraftStore } from "../../composerDraftStore";
 import { releaseProjectDraftUploads } from "../../lib/composerDraftUploads";
 import { persistClientSettingsUpdate, useClientSettings } from "../../hooks/useSettings";
 import { readLocalApi } from "../../localApi";
-import { derivePhysicalProjectKey } from "@cod3/client-runtime/state/project-grouping";
+import { derivePhysicalProjectKey } from "@fieldpane/client-runtime/state/project-grouping";
 import {
   PROJECT_GROUPING_MODE_LABELS,
   withProjectGroupingOverride,
@@ -694,6 +698,31 @@ function ProjectDetail({
         <ProjectDefaultsSettings category="project" />
         <ProjectActionsSettings />
         <ProjectRepositoriesSettings members={group.memberProjects} />
+        <SettingsSection id="project-skills" title={gt("Skills")}>
+          {group.memberProjects.map((member) => (
+            <SettingsRow
+              key={member.id + member.environmentId}
+              title={member.workspaceRoot}
+              control={
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    void navigate({
+                      to: "/ai-config",
+                      search: {
+                        discover: true,
+                        project: scopedProjectKey(scopeProjectRef(member.environmentId, member.id)),
+                      },
+                    })
+                  }
+                >
+                  {gt("Discover skills")}
+                </Button>
+              }
+            />
+          ))}
+        </SettingsSection>
         {checkoutChoices}
         <SettingsSection title={gt("Danger")}>
           <SettingsRow

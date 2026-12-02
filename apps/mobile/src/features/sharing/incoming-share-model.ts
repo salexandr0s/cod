@@ -1,14 +1,14 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@cod3/client-runtime/state/attachments";
+} from "@fieldpane/client-runtime/state/attachments";
 import {
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import type { ResolvedSharePayload, SharePayload } from "expo-sharing";
 import { msg } from "gt-react-native";

@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
@@ -8,7 +8,7 @@ import {
   sessionGrantsScope,
   type ServerSettings,
   type SessionGrantInput,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 export interface ProviderEnvironmentOptionLike {
   readonly environmentId: EnvironmentId;

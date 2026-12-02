@@ -3,12 +3,12 @@ import {
   type DesktopCaptureConfigApplied,
   type DesktopCaptureConfigPreview,
   type DesktopSnapShotState,
-} from "@cod3/contracts";
-import { parseKeybindingShortcut } from "@cod3/shared/keybindings";
+} from "@fieldpane/contracts";
+import { parseKeybindingShortcut } from "@fieldpane/shared/keybindings";
 import { FileDiff } from "@pierre/diffs/react";
 import { T, useGT, Var } from "gt-react";
 import { parseDiffFromFile } from "@pierre/diffs";
-import { settlePromise } from "@cod3/client-runtime/state/runtime";
+import { settlePromise } from "@fieldpane/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { useState } from "react";
 import { getDesktopSnapShotBridge } from "../../lib/desktopSnapShot";
@@ -225,7 +225,7 @@ export function CaptureShortcutConfig({
         <>
           <p className="text-muted-foreground">
             <T>
-              Allow cod3 to read your desktop settings. You'll review any changes here before
+              Allow Fieldpane to read your desktop settings. You'll review any changes here before
               saving.
             </T>
           </p>
@@ -247,7 +247,7 @@ export function CaptureShortcutConfig({
         <p role="status" className="text-muted-foreground">
           {state.shortcutPending
             ? gt("Connecting to your desktop…")
-            : gt("Restart cod3 to finish connecting your shortcut.")}
+            : gt("Restart Fieldpane to finish connecting your shortcut.")}
         </p>
       ) : null}
       <details className="text-xs text-muted-foreground">
@@ -274,7 +274,7 @@ export function CaptureShortcutConfig({
             </p>
             {niri ? (
               <p>
-                <T>cod3 also reads any files included by this file.</T>
+                <T>Fieldpane also reads any files included by this file.</T>
               </p>
             ) : null}
             {preview && preview.resolvedPath !== preview.path ? (
@@ -353,8 +353,8 @@ export function CaptureShortcutConfig({
           </Button>
           <p>
             <T>
-              Turn capture off in cod3 to stop it. Remove the shortcut from <Var>{desktop}</Var> to
-              free up the keys.
+              Turn capture off in Fieldpane to stop it. Remove the shortcut from{" "}
+              <Var>{desktop}</Var> to free up the keys.
             </T>
           </p>
           {state.shortcutActionRegistered === false ? (

@@ -8,9 +8,9 @@ import {
   SimlockDeviceHostConfig,
   TextGeneratorConfig,
   UsageLimitSourceConfig,
-} from "@cod3/contracts";
-import { getProviderClient } from "@cod3/client-runtime/provider-clients";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/contracts";
+import { getProviderClient } from "@fieldpane/client-runtime/provider-clients";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

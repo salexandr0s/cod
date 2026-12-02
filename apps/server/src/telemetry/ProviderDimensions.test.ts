@@ -1,4 +1,4 @@
-import { ProviderInstanceId, ThreadId, type ServerProvider } from "@cod3/contracts";
+import { ProviderInstanceId, ThreadId, type ServerProvider } from "@fieldpane/contracts";
 import { expect, it } from "@effect/vitest";
 
 import { type AgentThread, agentToolProperties, handoffSettings } from "./ProviderDimensions.ts";
@@ -40,7 +40,7 @@ const thread = (
 it("reports every model name but never instance names", () => {
   expect(
     agentToolProperties({
-      tool: "cod3_thread_send",
+      tool: "fieldpane_thread_send",
       providers,
       caller: thread("claudeAgent", "my-private-finetune"),
       targets: [thread("opencode", "ollama/acme-internal"), thread("removed-instance", "gpt-5.5")],
@@ -73,7 +73,11 @@ it("drops input strings outside the schema's literals, since rejected calls are 
     mode: "async",
   });
   expect(
-    handoffSettings("cod3_thread_launch", { workspaceStrategy: { type: "/home/me/secret" } }, {}),
+    handoffSettings(
+      "fieldpane_thread_launch",
+      { workspaceStrategy: { type: "/home/me/secret" } },
+      {},
+    ),
   ).toEqual({ targetChosen: false, workspace: "root" });
 });
 

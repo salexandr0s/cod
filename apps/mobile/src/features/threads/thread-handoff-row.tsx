@@ -1,17 +1,17 @@
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
 import {
   resolveHandoffEndpoints,
   resolveModelSwitchChange,
   type HandoffEndpoints,
-} from "@cod3/client-runtime/handoff";
-import { resolveModelShortName } from "@cod3/client-runtime/provider-clients";
+} from "@fieldpane/client-runtime/handoff";
+import { resolveModelShortName } from "@fieldpane/client-runtime/provider-clients";
 import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@cod3/client-runtime/state/provider-instance-display";
+} from "@fieldpane/client-runtime/state/provider-instance-display";
 import type {
   EnvironmentId,
   ModelSelection,
@@ -19,7 +19,7 @@ import type {
   OrchestrationV2ProjectedTurnItem,
   ProviderInstanceId,
   ServerProvider,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 import { useGT } from "gt-react-native";
 import { useMemo } from "react";

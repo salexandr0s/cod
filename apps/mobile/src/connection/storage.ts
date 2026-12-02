@@ -7,15 +7,15 @@ import {
   removeCatalogValue,
   replaceCatalogValue,
   Persistence,
-} from "@cod3/client-runtime/platform";
-import { TokenStore } from "@cod3/client-runtime/authorization";
+} from "@fieldpane/client-runtime/platform";
+import { TokenStore } from "@fieldpane/client-runtime/authorization";
 import {
   ConnectionTransientError,
   CredentialStore,
   ProfileStore,
   PullRequestRoutingPermissions,
   makePullRequestRoutingPermissions,
-} from "@cod3/client-runtime/connection";
+} from "@fieldpane/client-runtime/connection";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

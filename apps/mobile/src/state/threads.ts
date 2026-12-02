@@ -1,4 +1,4 @@
-import { createChildThreadApprovalsAtom } from "@cod3/client-runtime/state/thread-requests";
+import { createChildThreadApprovalsAtom } from "@fieldpane/client-runtime/state/thread-requests";
 import { useAtomValue } from "@effect/atom-react";
 import {
   createEnvironmentThreadDetailAtoms,
@@ -9,9 +9,9 @@ import {
   createOlderSettledThreadAtoms,
   createThreadEnvironmentAtoms,
   createThreadFamilyAtoms,
-} from "@cod3/client-runtime/state/threads";
-import { createSteadyShellAtoms } from "@cod3/client-runtime/state/shell";
-import type { EnvironmentId, ThreadId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/threads";
+import { createSteadyShellAtoms } from "@fieldpane/client-runtime/state/shell";
+import type { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 
 import { environmentCatalog } from "../connection/catalog";

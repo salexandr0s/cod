@@ -85,7 +85,7 @@ function layerEnvironmentFor(baseDir: string, env: Record<string, string | undef
       Layer.mergeAll(
         NodeServices.layer,
         NodeCrypto.layer,
-        DesktopConfig.layerTest({ COD3_HOME: baseDir, ...env }),
+        DesktopConfig.layerTest({ FIELDPANE_HOME: baseDir, ...env }),
       ),
     ),
   );
@@ -99,7 +99,7 @@ function layer(input: {
   readonly desktopSettingsLayer?: Layer.Layer<DesktopAppSettings.DesktopAppSettings>;
   readonly managedPolicyLayer?: Layer.Layer<DesktopManagedPolicy.DesktopManagedPolicy>;
 }) {
-  const env = { COD3_HOME: input.baseDir, ...input.env };
+  const env = { FIELDPANE_HOME: input.baseDir, ...input.env };
   const layerEnvironment = layerEnvironmentFor(input.baseDir, env);
   const layerNetwork = Layer.succeed(DesktopNetworkInterfaces.DesktopNetworkInterfaces, {
     read: Effect.succeed(input.networkInterfaces ?? emptyNetworkInterfaces),
@@ -136,7 +136,7 @@ const withHarness = <A, E, R>(
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "cod3-desktop-server-exposure-test-",
+      prefix: "fieldpane-desktop-server-exposure-test-",
     });
     return yield* effect.pipe(
       Effect.provide(
@@ -512,8 +512,8 @@ describe("DesktopServerExposure", () => {
         );
       }),
       {
-        COD3_DESKTOP_LAN_HOST: "100.90.1.2",
-        COD3_DESKTOP_HTTPS_ENDPOINTS: "https://public.example.test",
+        FIELDPANE_DESKTOP_LAN_HOST: "100.90.1.2",
+        FIELDPANE_DESKTOP_HTTPS_ENDPOINTS: "https://public.example.test",
       },
     ),
   );

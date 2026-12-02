@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId, ServerSettings } from "@cod3/contracts";
+import type { EnvironmentId, ProjectId, ServerSettings } from "@fieldpane/contracts";
 
 export type AutoSettleSettings = Pick<
   ServerSettings,

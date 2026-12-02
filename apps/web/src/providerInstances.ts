@@ -11,18 +11,18 @@ import {
   type ServerProviderModel,
   type ServerSettings,
   type ServerProviderState,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@cod3/client-runtime/state/provider-instance-display";
+} from "@fieldpane/client-runtime/state/provider-instance-display";
 
 export { normalizeProviderAccentColor, shouldShowInstanceBadge };
 
 /** Placeholder for untargetable drafts. Never persist or dispatch it; disable send until replaced. */
 export const NO_PROVIDER_MODEL_SELECTION: ModelSelection = {
-  instanceId: ProviderInstanceId.make("cod3_no_provider"),
+  instanceId: ProviderInstanceId.make("fieldpane_no_provider"),
   model: "",
 };
 

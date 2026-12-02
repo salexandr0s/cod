@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@fieldpane/contracts";
 
 export function scopedProjectKey(environmentId: EnvironmentId, projectId: ProjectId): string {
   return `${environmentId}:${projectId}`;

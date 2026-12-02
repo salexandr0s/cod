@@ -2,23 +2,23 @@ import {
   connectLoopbackRedirectUri,
   CONNECT_OAUTH_SCOPES,
   DEFAULT_HOSTED_APP_URL,
-} from "@cod3/shared/connectAuth";
-import { clerkFrontendApiUrlFromPublishableKey } from "@cod3/shared/relayAuth";
-import { isRelayTracingEnabled } from "@cod3/shared/otelEnvironment";
-import { normalizeSecureRelayUrl } from "@cod3/shared/relayUrl";
+} from "@fieldpane/shared/connectAuth";
+import { clerkFrontendApiUrlFromPublishableKey } from "@fieldpane/shared/relayAuth";
+import { isRelayTracingEnabled } from "@fieldpane/shared/otelEnvironment";
+import { normalizeSecureRelayUrl } from "@fieldpane/shared/relayUrl";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";
 
-declare const __COD3_BUILD_RELAY_URL__: string | undefined;
-declare const __COD3_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
-declare const __COD3_BUILD_CLERK_PUBLISHABLE_KEY__: string | undefined;
-declare const __COD3_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__: string | undefined;
-declare const __COD3_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__: string | undefined;
-declare const __COD3_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__: string | undefined;
-declare const __COD3_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__: string | undefined;
+declare const __FIELDPANE_BUILD_RELAY_URL__: string | undefined;
+declare const __FIELDPANE_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
+declare const __FIELDPANE_BUILD_CLERK_PUBLISHABLE_KEY__: string | undefined;
+declare const __FIELDPANE_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__: string | undefined;
+declare const __FIELDPANE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__: string | undefined;
+declare const __FIELDPANE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__: string | undefined;
+declare const __FIELDPANE_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__: string | undefined;
 
 const CLOUD_CLI_OAUTH_LOOPBACK_PORT = 34338;
 const CLOUD_CLI_OAUTH_SCOPES = CONNECT_OAUTH_SCOPES;
@@ -52,34 +52,34 @@ function normalizeSecureUrl(value: string): string | null {
 }
 
 const buildTimeRelayUrl =
-  typeof __COD3_BUILD_RELAY_URL__ === "undefined"
+  typeof __FIELDPANE_BUILD_RELAY_URL__ === "undefined"
     ? ""
-    : (normalizeSecureRelayUrl(__COD3_BUILD_RELAY_URL__) ?? "");
+    : (normalizeSecureRelayUrl(__FIELDPANE_BUILD_RELAY_URL__) ?? "");
 const buildTimeClerkPublishableKey = readBuildTimeValue(
-  typeof __COD3_BUILD_CLERK_PUBLISHABLE_KEY__ === "undefined"
+  typeof __FIELDPANE_BUILD_CLERK_PUBLISHABLE_KEY__ === "undefined"
     ? undefined
-    : __COD3_BUILD_CLERK_PUBLISHABLE_KEY__,
+    : __FIELDPANE_BUILD_CLERK_PUBLISHABLE_KEY__,
 );
 const buildTimeClerkCliOAuthClientId = readBuildTimeValue(
-  typeof __COD3_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__ === "undefined"
+  typeof __FIELDPANE_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__ === "undefined"
     ? undefined
-    : __COD3_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__,
+    : __FIELDPANE_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__,
 );
 const buildTimeRelayClientTracing = {
   tracesUrl: readBuildTimeValue(
-    typeof __COD3_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__ === "undefined"
+    typeof __FIELDPANE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__ === "undefined"
       ? undefined
-      : __COD3_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__,
+      : __FIELDPANE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__,
   ),
   tracesDataset: readBuildTimeValue(
-    typeof __COD3_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__ === "undefined"
+    typeof __FIELDPANE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__ === "undefined"
       ? undefined
-      : __COD3_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__,
+      : __FIELDPANE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__,
   ),
   tracesToken: readBuildTimeValue(
-    typeof __COD3_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__ === "undefined"
+    typeof __FIELDPANE_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__ === "undefined"
       ? undefined
-      : __COD3_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__,
+      : __FIELDPANE_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__,
   ),
 } as const;
 
@@ -91,9 +91,10 @@ export function resolveRelayClientTracingConfig(
     return null;
   }
 
-  const tracesUrl = env.COD3_RELAY_CLIENT_OTLP_TRACES_URL?.trim() || fallback.tracesUrl;
-  const tracesDataset = env.COD3_RELAY_CLIENT_OTLP_TRACES_DATASET?.trim() || fallback.tracesDataset;
-  const tracesToken = env.COD3_RELAY_CLIENT_OTLP_TRACES_TOKEN?.trim() || fallback.tracesToken;
+  const tracesUrl = env.FIELDPANE_RELAY_CLIENT_OTLP_TRACES_URL?.trim() || fallback.tracesUrl;
+  const tracesDataset =
+    env.FIELDPANE_RELAY_CLIENT_OTLP_TRACES_DATASET?.trim() || fallback.tracesDataset;
+  const tracesToken = env.FIELDPANE_RELAY_CLIENT_OTLP_TRACES_TOKEN?.trim() || fallback.tracesToken;
   const normalizedTracesUrl = normalizeSecureUrl(tracesUrl);
   return normalizedTracesUrl && tracesDataset && tracesToken
     ? { tracesUrl: normalizedTracesUrl, tracesDataset, tracesToken }
@@ -101,7 +102,7 @@ export function resolveRelayClientTracingConfig(
 }
 
 export function makeRelayUrlConfig(fallback = buildTimeRelayUrl) {
-  const runtimeConfig = Config.NonEmptyString("COD3_RELAY_URL");
+  const runtimeConfig = Config.NonEmptyString("FIELDPANE_RELAY_URL");
   return (fallback ? runtimeConfig.pipe(Config.withDefault(fallback)) : runtimeConfig).pipe(
     Config.mapEffect(validateRelayUrl),
   );
@@ -110,19 +111,19 @@ export function makeRelayUrlConfig(fallback = buildTimeRelayUrl) {
 export const relayUrlConfig = makeRelayUrlConfig();
 
 export const hostedAppUrlConfig = makePublicValueConfig(
-  "COD3_HOSTED_APP_URL",
+  "FIELDPANE_HOSTED_APP_URL",
   DEFAULT_HOSTED_APP_URL,
 ).pipe(Config.mapEffect(validateHostedAppUrl));
 
 const NIGHTLY_HOSTED_APP_URL = "https://nightly.app.t3.codes";
 
 /**
- * Where agent sign-ins on the cod3 Connect address are approved. A nightly build defaults to the
+ * Where agent sign-ins on the Fieldpane Connect address are approved. A nightly build defaults to the
  * nightly hosted app, which ships the same approval page; app.t3.codes serves stable.
  */
 export const agentApprovalAppUrlConfig = makePublicValueConfig(
-  "COD3_HOSTED_APP_URL",
-  typeof __COD3_BUILD_CHANNEL__ !== "undefined" && __COD3_BUILD_CHANNEL__ === "nightly"
+  "FIELDPANE_HOSTED_APP_URL",
+  typeof __FIELDPANE_BUILD_CHANNEL__ !== "undefined" && __FIELDPANE_BUILD_CHANNEL__ === "nightly"
     ? NIGHTLY_HOSTED_APP_URL
     : DEFAULT_HOSTED_APP_URL,
 ).pipe(Config.mapEffect(validateHostedAppUrl));
@@ -180,11 +181,11 @@ export function makeCloudCliOAuthConfig({
 } = {}) {
   return Config.all({
     clerkPublishableKey: makePublicValueConfig(
-      "COD3_CLERK_PUBLISHABLE_KEY",
+      "FIELDPANE_CLERK_PUBLISHABLE_KEY",
       clerkPublishableKeyFallback,
     ),
     clientId: makePublicValueConfig(
-      "COD3_CLERK_CLI_OAUTH_CLIENT_ID",
+      "FIELDPANE_CLERK_CLI_OAUTH_CLIENT_ID",
       clerkCliOAuthClientIdFallback,
     ),
   }).pipe(
@@ -218,7 +219,7 @@ export function makeCloudCliOAuthConfig({
 export const cloudCliOAuthConfig = makeCloudCliOAuthConfig();
 
 export const hasCloudPublicConfig = Boolean(
-  (normalizeSecureRelayUrl(process.env.COD3_RELAY_URL ?? "") ?? buildTimeRelayUrl) &&
-  (process.env.COD3_CLERK_PUBLISHABLE_KEY?.trim() || buildTimeClerkPublishableKey) &&
-  (process.env.COD3_CLERK_CLI_OAUTH_CLIENT_ID?.trim() || buildTimeClerkCliOAuthClientId),
+  (normalizeSecureRelayUrl(process.env.FIELDPANE_RELAY_URL ?? "") ?? buildTimeRelayUrl) &&
+  (process.env.FIELDPANE_CLERK_PUBLISHABLE_KEY?.trim() || buildTimeClerkPublishableKey) &&
+  (process.env.FIELDPANE_CLERK_CLI_OAUTH_CLIENT_ID?.trim() || buildTimeClerkCliOAuthClientId),
 );

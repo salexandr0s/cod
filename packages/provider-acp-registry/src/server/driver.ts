@@ -8,10 +8,10 @@ import {
   type CustomModelSetting,
   type ServerProvider,
   type ServerProviderModel,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { AcpRegistrySettings } from "../settings.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { createModelCapabilities } from "@cod3/shared/model";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { createModelCapabilities } from "@fieldpane/shared/model";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -27,27 +27,27 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
 import { AcpRegistryAdapterV2Driver, type AcpRegistryAdapterV2DriverEnv } from "./adapter.ts";
-import type { ProviderTextGeneration } from "@cod3/provider-core/server/textGeneration";
-import { ProviderDriverError } from "@cod3/provider-core/server/errors";
-import { makeManagedServerProvider } from "@cod3/provider-core/server/managedProvider";
-import { mergeProviderInstanceEnvironment } from "@cod3/provider-core/server/instanceEnvironment";
+import type { ProviderTextGeneration } from "@fieldpane/provider-core/server/textGeneration";
+import { ProviderDriverError } from "@fieldpane/provider-core/server/errors";
+import { makeManagedServerProvider } from "@fieldpane/provider-core/server/managedProvider";
+import { mergeProviderInstanceEnvironment } from "@fieldpane/provider-core/server/instanceEnvironment";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@cod3/provider-core/server/driver";
+} from "@fieldpane/provider-core/server/driver";
 import {
   providerModelsFromSettings,
   providerProbeEnvironment,
-} from "@cod3/provider-core/server/snapshotProbe";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@cod3/provider-core/server/maintenanceResolver";
+} from "@fieldpane/provider-core/server/snapshotProbe";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@fieldpane/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@cod3/provider-core/server/snapshotSettings";
+} from "@fieldpane/provider-core/server/snapshotSettings";
 import {
   type AcpRegistryAvailableCommands,
   type AcpRegistryConfigurationProbe,
@@ -443,7 +443,7 @@ const buildInitialAcpRegistrySnapshot = Effect.fn("AcpRegistryDriver.buildInitia
       auth: { status: "unknown" },
       message: input.settings.enabled
         ? "Checking ACP Registry agent readiness..."
-        : "ACP Registry is disabled in cod3 settings.",
+        : "ACP Registry is disabled in Fieldpane settings.",
     });
   },
 );
@@ -472,7 +472,7 @@ export function buildCheckedAcpRegistrySnapshot(
       ? `Sign in in provider settings using "${advertisedAuthMethod.name}". The login terminal runs on this environment.`
       : advertisedAuthMethod.type === "env_var" &&
           (advertisedAuthMethod.envVarNames?.length ?? 0) > 0
-        ? `Set ${advertisedAuthMethod.envVarNames!.join(", ")} under this instance's environment variables in provider settings. cod3 will detect it on the next provider refresh.`
+        ? `Set ${advertisedAuthMethod.envVarNames!.join(", ")} under this instance's environment variables in provider settings. Fieldpane will detect it on the next provider refresh.`
         : `Sign in in provider settings using "${advertisedAuthMethod.name}".`
     : undefined;
   return baseSnapshot({

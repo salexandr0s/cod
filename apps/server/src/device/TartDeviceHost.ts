@@ -5,8 +5,8 @@ import {
   TART_DEVICE_HOST_ID,
   type DevicePlatform,
   type DeviceHostSummary,
-} from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+} from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

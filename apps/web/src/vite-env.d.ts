@@ -1,6 +1,6 @@
 /// <reference types="vite-plus/client" />
 
-import type { DesktopBridge, ThreadId } from "@cod3/contracts";
+import type { DesktopBridge, ThreadId } from "@fieldpane/contracts";
 
 interface ImportMetaEnv {
   readonly VITE_HTTP_URL: string;
@@ -14,7 +14,7 @@ interface ImportMetaEnv {
   readonly VITE_RELAY_OTLP_TRACES_URL: string;
   readonly VITE_RELAY_OTLP_TRACES_DATASET: string;
   readonly VITE_RELAY_OTLP_TRACES_TOKEN: string;
-  readonly COD3_DESKTOP_UPDATE_REPOSITORY: string;
+  readonly FIELDPANE_DESKTOP_UPDATE_REPOSITORY: string;
   readonly APP_VERSION: string;
 }
 
@@ -26,7 +26,7 @@ declare global {
   interface Window {
     desktopBridge?: DesktopBridge;
     /** Dev builds only, from DevReplayHost. Agents call these from the browser console. */
-    cod3dev?: {
+    fieldpanedev?: {
       readonly replayScenarios: () => ReadonlyArray<string>;
       readonly replay: (scenario?: string) => Promise<ThreadId>;
     };

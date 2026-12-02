@@ -1,5 +1,5 @@
 /**
- * Translatable copies of the English labels in `@cod3/contracts` helpers. Same ids, same
+ * Translatable copies of the English labels in `@fieldpane/contracts` helpers. Same ids, same
  * English; apps call these instead of the contracts helpers so the text follows the UI language.
  */
 import {
@@ -13,8 +13,8 @@ import {
   type RuntimeMode,
   type WorktreeSetupStageId,
   worktreeSetupStageLabel as contractsWorktreeSetupStageLabel,
-} from "@cod3/contracts";
-import type { IdleCompactionMode } from "@cod3/contracts/settings";
+} from "@fieldpane/contracts";
+import type { IdleCompactionMode } from "@fieldpane/contracts/settings";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 
@@ -70,7 +70,7 @@ export function managedUpdatesMessage(
   organization: string,
   resolve: MFunctionType = mFallback,
 ): string {
-  return resolve(msg("{organization} manages cod3 updates.", { organization }));
+  return resolve(msg("{organization} manages Fieldpane updates.", { organization }));
 }
 
 /** @public */
@@ -79,7 +79,7 @@ export function managedNightlyDeniedMessage(
   resolve: MFunctionType = mFallback,
 ): string {
   return resolve(
-    msg("{organization} manages cod3 updates. Only stable releases can be installed.", {
+    msg("{organization} manages Fieldpane updates. Only stable releases can be installed.", {
       organization,
     }),
   );
@@ -145,7 +145,9 @@ function managedCapabilityDeniedMessage(
         }),
       );
     case "connect":
-      return resolve(msg("{organization}'s policy does not allow cod3 Connect.", { organization }));
+      return resolve(
+        msg("{organization}'s policy does not allow Fieldpane Connect.", { organization }),
+      );
     case "webhookTasks":
       return resolve(
         msg("{organization}'s policy does not allow webhook tasks.", { organization }),
@@ -200,7 +202,7 @@ const BROWSER_IMPORT_FAILURE_MESSAGES: Record<BrowserImportFailureReason, string
     "No encryption key in your Keychain. Sign in to that browser once, then retry.",
   ),
   needsFullDiskAccess: msg(
-    "Give cod3 Full Disk Access in System Settings → Privacy & Security, then retry.",
+    "Give Fieldpane Full Disk Access in System Settings → Privacy & Security, then retry.",
   ),
   browserRunning: msg("Quit the browser first so its cookie database can be read."),
   unsupportedPlatform: msg("Importing from this browser isn't possible on this platform."),

@@ -3,7 +3,7 @@ pkg/
 *.AppImage
 *.pkg.tar.zst
 .SRCINFO
-cod3-bin-*.png
-cod3-bin-*-LICENSE
-cod3-nightly-bin-*.png
-cod3-nightly-bin-*-LICENSE
+fieldpane-bin-*.png
+fieldpane-bin-*-LICENSE
+fieldpane-nightly-bin-*.png
+fieldpane-nightly-bin-*-LICENSE

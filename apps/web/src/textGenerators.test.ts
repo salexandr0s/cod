@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@cod3/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { nextTextGeneratorId, textGeneratorBrand } from "./textGenerators";

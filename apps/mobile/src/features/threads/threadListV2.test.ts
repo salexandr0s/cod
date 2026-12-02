@@ -1,9 +1,9 @@
-import { threadSearchMatchKey } from "@cod3/client-runtime/state/thread-search";
-import { createInboxReturnTracker } from "@cod3/client-runtime/state/thread-inbox";
-import { presentThreadShell } from "@cod3/client-runtime/state/models";
+import { threadSearchMatchKey } from "@fieldpane/client-runtime/state/thread-search";
+import { createInboxReturnTracker } from "@fieldpane/client-runtime/state/thread-inbox";
+import { presentThreadShell } from "@fieldpane/client-runtime/state/models";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
-import { planPinnedReorder } from "@cod3/client-runtime/state/thread-sort";
+import { planPinnedReorder } from "@fieldpane/client-runtime/state/thread-sort";
 import {
   createPendingThreadOrder,
   createThreadMovePlanner,
@@ -13,8 +13,8 @@ import {
   type PendingThreadOrder,
   type ThreadMoveAvailability,
 } from "./threadOrder";
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import { canSnooze, resolveSnoozePresets } from "@cod3/client-runtime/state/thread-settled";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import { canSnooze, resolveSnoozePresets } from "@fieldpane/client-runtime/state/thread-settled";
 import {
   CommandId,
   EnvironmentId,
@@ -25,7 +25,7 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type { MenuAction } from "@react-native-menu/menu";
 import { describe, expect, it, vi } from "vite-plus/test";
 

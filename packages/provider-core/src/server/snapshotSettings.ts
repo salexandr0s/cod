@@ -1,4 +1,4 @@
-import type { ServerSettings, ServerSettingsError } from "@cod3/contracts";
+import type { ServerSettings, ServerSettingsError } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
 import * as Stream from "effect/Stream";

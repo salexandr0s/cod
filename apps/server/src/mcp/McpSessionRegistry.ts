@@ -1,4 +1,4 @@
-import { ProviderInstanceId, ThreadId } from "@cod3/contracts";
+import { ProviderInstanceId, ThreadId } from "@fieldpane/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -11,7 +11,7 @@ import * as NetAddress from "effect/net/NetAddress";
 
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as McpInvocationContext from "./McpInvocationContext.ts";
-import * as McpProviderSession from "@cod3/provider-core/server/mcpSession";
+import * as McpProviderSession from "@fieldpane/provider-core/server/mcpSession";
 
 export interface McpCredentialRequest {
   readonly threadId: ThreadId;
@@ -40,7 +40,7 @@ export interface McpSessionRegistryShape {
 export class McpSessionRegistry extends Context.Service<
   McpSessionRegistry,
   McpSessionRegistryShape
->()("cod3/mcp/McpSessionRegistry") {}
+>()("fieldpane/mcp/McpSessionRegistry") {}
 
 interface AliveMark {
   readonly wallMs: number;

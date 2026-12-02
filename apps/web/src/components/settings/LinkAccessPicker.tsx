@@ -1,4 +1,4 @@
-import { AuthMcpClientAccess } from "@cod3/contracts";
+import { AuthMcpClientAccess } from "@fieldpane/contracts";
 import { T, useMessages } from "gt-react";
 import { useId } from "react";
 

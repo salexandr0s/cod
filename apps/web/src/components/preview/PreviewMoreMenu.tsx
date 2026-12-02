@@ -1,4 +1,4 @@
-import type { DesktopPreviewColorScheme } from "@cod3/contracts";
+import type { DesktopPreviewColorScheme } from "@fieldpane/contracts";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { Minus, MoreVertical, Plus as PlusIcon, RotateCcw } from "lucide-react";
 

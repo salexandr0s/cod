@@ -1,5 +1,5 @@
-import type { ProjectEntry } from "@cod3/contracts";
-import { normalizeSearchQuery } from "@cod3/shared/searchRanking";
+import type { ProjectEntry } from "@fieldpane/contracts";
+import { normalizeSearchQuery } from "@fieldpane/shared/searchRanking";
 
 export const PROJECT_FILE_PICKER_RESULT_LIMIT = 200;
 

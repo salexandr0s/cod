@@ -11,9 +11,9 @@ import {
   DESKTOP_APP_ACTIVATION_PROTOCOL_VERSION,
   DesktopAppActivationRequest,
   type DesktopAppActivationResponse,
-} from "@cod3/contracts";
-import { resolveDesktopAppControlAddress } from "@cod3/shared/desktopAppControl";
-import * as HostProcess from "@cod3/shared/HostProcess";
+} from "@fieldpane/contracts";
+import { resolveDesktopAppControlAddress } from "@fieldpane/shared/desktopAppControl";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -162,7 +162,7 @@ export async function startDesktopAppControlServer(input: {
       activeRequestId = parsed.requestId;
       void input.handle(parsed).then(finish, () => {
         finish(
-          invalidResponse(parsed.requestId, "cod3 could not process the desktop app request."),
+          invalidResponse(parsed.requestId, "Fieldpane could not process the desktop app request."),
         );
       });
     });
@@ -290,7 +290,7 @@ export class DesktopAppActivation extends Context.Service<
     readonly setRendererReady: (ready: boolean) => Effect.Effect<void>;
     readonly complete: (response: DesktopAppActivationResponse) => Effect.Effect<void>;
   }
->()("@cod3/desktop/app/DesktopAppActivation") {}
+>()("@fieldpane/desktop/app/DesktopAppActivation") {}
 
 const { logWarning } = makeComponentLogger("desktop-app-activation");
 

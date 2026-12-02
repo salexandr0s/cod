@@ -1,8 +1,12 @@
-import { ProviderDriverKind, type ProviderInstanceId, type ServerProvider } from "@cod3/contracts";
+import {
+  ProviderDriverKind,
+  type ProviderInstanceId,
+  type ServerProvider,
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
-import { buildServerProvider } from "@cod3/provider-core/server/snapshotProbe";
+import { buildServerProvider } from "@fieldpane/provider-core/server/snapshotProbe";
 
 export interface UnavailableProviderSnapshotInput {
   readonly driverKind: ProviderDriverKind | string;

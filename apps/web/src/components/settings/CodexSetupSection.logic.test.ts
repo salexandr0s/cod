@@ -1,4 +1,4 @@
-import type { ProviderAuthState, ProviderInstallState } from "@cod3/contracts";
+import type { ProviderAuthState, ProviderInstallState } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

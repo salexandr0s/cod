@@ -1,16 +1,16 @@
-import { getAddProjectInitialQuery } from "@cod3/client-runtime/operations/projects";
+import { getAddProjectInitialQuery } from "@fieldpane/client-runtime/operations/projects";
 import {
   filterFilesystemBrowseEntries,
   getFilesystemBrowsePath,
-} from "@cod3/client-runtime/state/filesystem";
-import { appendBrowsePathSegment } from "@cod3/client-runtime/state/projects";
+} from "@fieldpane/client-runtime/state/filesystem";
+import { appendBrowsePathSegment } from "@fieldpane/client-runtime/state/projects";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   resolveEnvironmentMachineKind,
   type EnvironmentId,
   type FilesystemBrowseEntry,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   ArrowRightIcon,
   ArrowUpIcon,
@@ -19,7 +19,7 @@ import {
   FolderIcon,
   FolderSearchIcon,
 } from "lucide-react";
-import { fileBasename } from "@cod3/shared/path";
+import { fileBasename } from "@fieldpane/shared/path";
 import { T, useGT } from "gt-react";
 import { useId, useRef, useState } from "react";
 import { create } from "zustand";
@@ -224,7 +224,7 @@ function DiscoveryFolder({
           <CircleAlertIcon />
           <AlertDescription>
             {!supported ? (
-              <T>Update cod3 on this machine to discover projects.</T>
+              <T>Update Fieldpane on this machine to discover projects.</T>
             ) : (
               <T>This connection cannot browse folders.</T>
             )}

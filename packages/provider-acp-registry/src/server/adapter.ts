@@ -20,11 +20,11 @@ import {
   makeCopilotSubagentRouting,
 } from "./copilotAcp.ts";
 import { prefersHttpMcpTransport } from "./mcpTransport.ts";
-import { defaultInstanceIdForDriver, ProviderDriverKind } from "@cod3/contracts";
-import { readCustomModelEntries } from "@cod3/shared/model";
+import { defaultInstanceIdForDriver, ProviderDriverKind } from "@fieldpane/contracts";
+import { readCustomModelEntries } from "@fieldpane/shared/model";
 import { AcpRegistrySettings } from "../settings.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@cod3/shared/nodeRuntime";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@fieldpane/shared/nodeRuntime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -37,9 +37,9 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@cod3/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@fieldpane/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
 import {
   normalizeAcpRegistryCommands,
   normalizeAcpRegistryLiveConfiguration,
@@ -47,24 +47,24 @@ import {
 } from "./probe.ts";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
-import * as AcpSessionRuntime from "@cod3/provider-acp/server/AcpSessionRuntime";
-import { makeAcpNativeLoggerFactory } from "@cod3/provider-acp/server/nativeLogging";
-import * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
-import { mergeProviderInstanceEnvironment } from "@cod3/provider-core/server/instanceEnvironment";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import { makeProviderFailure } from "@cod3/provider-core/server/failure";
+import * as AcpSessionRuntime from "@fieldpane/provider-acp/server/AcpSessionRuntime";
+import { makeAcpNativeLoggerFactory } from "@fieldpane/provider-acp/server/nativeLogging";
+import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
+import { mergeProviderInstanceEnvironment } from "@fieldpane/provider-core/server/instanceEnvironment";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import { makeProviderFailure } from "@fieldpane/provider-core/server/failure";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@cod3/provider-core/server/adapterDriver";
+} from "@fieldpane/provider-core/server/adapterDriver";
 import {
   AcpProviderCapabilitiesV2,
   makeAcpAdapterV2,
   type AcpAdapterV2ExtensionContext,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
-} from "@cod3/provider-acp/server/adapter";
+} from "@fieldpane/provider-acp/server/adapter";
 
 export const ACP_REGISTRY_PROVIDER = ProviderDriverKind.make("acpRegistry");
 export const ACP_REGISTRY_DEFAULT_INSTANCE_ID = defaultInstanceIdForDriver(ACP_REGISTRY_PROVIDER);
@@ -259,7 +259,7 @@ export const makeAcpRegistryAdapterV2 = Effect.fn("makeAcpRegistryAdapterV2")(fu
   const copilotRouting = isCopilot ? makeCopilotSubagentRouting() : undefined;
   // Copilot CLI 1.0.105 rejects stdio MCP servers from the client, and Command Code cannot
   // start the stdio bridge on Windows (it spawns MCP commands through cmd.exe, which splits
-  // the unquoted "cod3.exe" path). Both take cod3's MCP endpoint over ACP HTTP.
+  // the unquoted "fieldpane.exe" path). Both take Fieldpane's MCP endpoint over ACP HTTP.
   const useHttpMcpServers =
     copilotRouting !== undefined || prefersHttpMcpTransport(options.settings);
   const flavor: AcpAdapterV2Flavor = {

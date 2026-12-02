@@ -8,8 +8,8 @@ import {
   ServerProvider,
   WS_METHODS,
   UsageLimitSourceId,
-} from "@cod3/contracts";
-import { splitSocketFrame } from "@cod3/shared/socketFrameParts";
+} from "@fieldpane/contracts";
+import { splitSocketFrame } from "@fieldpane/shared/socketFrameParts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";

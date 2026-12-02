@@ -1,4 +1,4 @@
-import { createEnvironmentCatalogAtoms } from "@cod3/client-runtime/state/connections";
+import { createEnvironmentCatalogAtoms } from "@fieldpane/client-runtime/state/connections";
 
 import { connectionAtomRuntime } from "./runtime";
 

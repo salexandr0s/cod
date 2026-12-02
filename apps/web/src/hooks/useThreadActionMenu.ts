@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import { scopeProjectRef } from "@cod3/client-runtime/environment";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import { scopeProjectRef } from "@fieldpane/client-runtime/environment";
 import { requestCustomSnooze } from "../components/CustomSnoozeDialog";
 import { openGuestShareDialog } from "../components/chat/guestShareDialogState";
 import {
@@ -7,14 +7,14 @@ import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
-import { canSnooze, effectiveSnoozed } from "@cod3/client-runtime/state/thread-settled";
+} from "@fieldpane/client-runtime/state/runtime";
+import { canSnooze, effectiveSnoozed } from "@fieldpane/client-runtime/state/thread-settled";
 import {
   AuthOrchestrationOperateScope,
   type ScopedThreadRef,
   type ThreadId,
   type ContextMenuSource,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useRouter } from "@tanstack/react-router";
 import { msg } from "gt-react";
 
@@ -28,7 +28,7 @@ import { titleRegenerationToast } from "../components/threadTitleRegenerationToa
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { copyThreadReference } from "../lib/copyThreadReference";
 import { m } from "../i18n/messages";
-import { threadChipCopyTarget } from "@cod3/client-runtime/thread-reference";
+import { threadChipCopyTarget } from "@fieldpane/client-runtime/thread-reference";
 import { threadEnvironment } from "../state/threads";
 import { useOrchestrationCommand } from "../state/use-orchestration-command";
 import { readEnvironmentScope } from "../state/session";
@@ -45,9 +45,9 @@ import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
-} from "@cod3/client-runtime/state/project-grouping";
+} from "@fieldpane/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "../sidebarProjectGrouping";
-import { threadRuntimeCanArchive } from "@cod3/client-runtime/state/models";
+import { threadRuntimeCanArchive } from "@fieldpane/client-runtime/state/models";
 import { useCopyToClipboard } from "./useCopyToClipboard";
 import { useNewThreadHandler } from "./useHandleNewThread";
 import { useClientSettings } from "./useSettings";

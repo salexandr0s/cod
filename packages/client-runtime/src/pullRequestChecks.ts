@@ -1,4 +1,4 @@
-import type { PullRequestCheck, PullRequestChecks, PullRequestDetail } from "@cod3/contracts";
+import type { PullRequestCheck, PullRequestChecks, PullRequestDetail } from "@fieldpane/contracts";
 
 export function resolvePullRequestDetailChecks(
   detail: PullRequestDetail | null,

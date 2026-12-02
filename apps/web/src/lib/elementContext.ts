@@ -2,7 +2,7 @@ import type {
   PickedElementPayload,
   PickedElementStackFrame,
   PreviewAnnotationPayload,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 const ELEMENT_CONTEXT_HTML_PREVIEW_LIMIT = 4000;
 const ELEMENT_CONTEXT_STYLES_LIMIT = 4000;

@@ -4,8 +4,8 @@ import {
   EnvironmentId,
   ThreadId,
   type DeviceServiceState,
-} from "@cod3/contracts";
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
+} from "@fieldpane/contracts";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";

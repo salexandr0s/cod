@@ -1,4 +1,4 @@
-import { sanitizeFeatureBranchName } from "@cod3/shared/git";
+import { sanitizeFeatureBranchName } from "@fieldpane/shared/git";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { useGT } from "gt-react-native";
 import { useState } from "react";

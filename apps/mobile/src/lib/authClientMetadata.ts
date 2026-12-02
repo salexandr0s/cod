@@ -1,4 +1,4 @@
-import type { AuthClientPresentationMetadata } from "@cod3/contracts";
+import type { AuthClientPresentationMetadata } from "@fieldpane/contracts";
 import * as Device from "expo-device";
 import { Platform } from "react-native";
 
@@ -7,8 +7,8 @@ export function authClientMetadata(appVersion?: string): AuthClientPresentationM
   const deviceModel = Device.modelName?.trim();
 
   return {
-    // oxlint-disable-next-line cod3/no-untranslated-copy -- product name
-    label: "cod3 Mobile",
+    // oxlint-disable-next-line fieldpane/no-untranslated-copy -- product name
+    label: "Fieldpane Mobile",
     deviceType:
       Device.deviceType === Device.DeviceType.TABLET
         ? "tablet"

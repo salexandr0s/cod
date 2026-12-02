@@ -1,13 +1,17 @@
-import type { ArchivedSnapshotEntry } from "@cod3/client-runtime/state/threads";
+import type { ArchivedSnapshotEntry } from "@fieldpane/client-runtime/state/threads";
 import {
   scopeProject,
   scopeThreadShell,
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@cod3/client-runtime/state/shell";
-import { threadSearchSubject } from "@cod3/client-runtime/state/thread-search";
-import type { EnvironmentId } from "@cod3/contracts";
-import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@cod3/shared/paletteSearch";
+} from "@fieldpane/client-runtime/state/shell";
+import { threadSearchSubject } from "@fieldpane/client-runtime/state/thread-search";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import {
+  foldSearchQuery,
+  rankSearchItems,
+  scoreThreadSearch,
+} from "@fieldpane/shared/paletteSearch";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

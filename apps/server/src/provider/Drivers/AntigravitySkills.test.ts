@@ -5,7 +5,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
 import { discoverAntigravitySkills } from "./AntigravitySkills.ts";
-import { symlinksSupported } from "@cod3/shared/testing/symlinks";
+import { symlinksSupported } from "@fieldpane/shared/testing/symlinks";
 
 const writeSkill = Effect.fn("writeSkill")(function* (directory: string, contents: string) {
   const fileSystem = yield* FileSystem.FileSystem;
@@ -20,7 +20,7 @@ const makeWorkspace = Effect.fn("makeWorkspace")(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const temporaryDirectory = yield* fileSystem.makeTempDirectoryScoped({
-    prefix: "cod3-antigravity-skills-",
+    prefix: "fieldpane-antigravity-skills-",
   });
   return {
     cwd: path.join(temporaryDirectory, "workspace"),
@@ -101,7 +101,7 @@ it.layer(NodeServices.layer)("discoverAntigravitySkills", (it) => {
       const workspace = yield* makeWorkspace();
       const profileDirectory = path.join(
         workspace.userHome,
-        "cod3",
+        "fieldpane",
         "providers",
         "antigravity",
         "p",

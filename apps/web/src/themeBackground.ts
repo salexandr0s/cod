@@ -1,6 +1,6 @@
-import { resolveAssetUrl } from "@cod3/client-runtime/state/assets";
-import { executeAtomQuery } from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId } from "@cod3/contracts";
+import { resolveAssetUrl } from "@fieldpane/client-runtime/state/assets";
+import { executeAtomQuery } from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentId } from "@fieldpane/contracts";
 
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { assetEnvironment } from "./state/assets";

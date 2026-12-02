@@ -2,8 +2,8 @@ import type {
   PreviewAutomationResizeInput,
   PreviewViewportPresetId,
   PreviewViewportSetting,
-} from "@cod3/contracts";
-import { PREVIEW_VIEWPORT_PRESET_IDS } from "@cod3/contracts";
+} from "@fieldpane/contracts";
+import { PREVIEW_VIEWPORT_PRESET_IDS } from "@fieldpane/contracts";
 
 export interface PreviewViewportPreset {
   readonly id: PreviewViewportPresetId;

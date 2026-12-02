@@ -1,4 +1,4 @@
-import { createProviderWorkspaceSnapshotRefreshAtomFamily } from "@cod3/client-runtime/providerSkills";
+import { createProviderWorkspaceSnapshotRefreshAtomFamily } from "@fieldpane/client-runtime/providerSkills";
 
 import { serverEnvironment } from "./server";
 

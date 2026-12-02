@@ -3,7 +3,7 @@ import type {
   OrchestrationGetFullThreadDiffResult,
   OrchestrationGetTurnDiffResult,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 export type CheckpointDiffResult =
   | OrchestrationGetTurnDiffResult

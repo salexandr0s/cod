@@ -1,5 +1,5 @@
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
-import { ProjectId, type PullRequestStack, type ThreadPullRequestLink } from "@cod3/contracts";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
+import { ProjectId, type PullRequestStack, type ThreadPullRequestLink } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
   pullRequestLayerParams,

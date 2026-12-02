@@ -1,4 +1,4 @@
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -43,7 +43,7 @@ export interface SshPasswordPromptShape {
 }
 
 export class SshPasswordPrompt extends Context.Service<SshPasswordPrompt, SshPasswordPromptShape>()(
-  "@cod3/ssh/auth/SshPasswordPrompt",
+  "@fieldpane/ssh/auth/SshPasswordPrompt",
 ) {
   static readonly disabledLayer = Layer.succeed(
     SshPasswordPrompt,
@@ -63,7 +63,7 @@ export interface SshChildEnvironmentOptions {
   readonly authSecret?: string | null;
 }
 
-const SSH_ASKPASS_DIR_NAME = "cod3-ssh-askpass";
+const SSH_ASKPASS_DIR_NAME = "fieldpane-ssh-askpass";
 
 function joinSshAskpassPath(
   directory: string,
@@ -75,14 +75,14 @@ function joinSshAskpassPath(
 }
 
 const ASKPASS_POSIX_SCRIPT = `#!/bin/sh
-# Invoked by ssh via SSH_ASKPASS when cod3 re-runs ssh with a cached password
+# Invoked by ssh via SSH_ASKPASS when Fieldpane re-runs ssh with a cached password
 # from the renderer's in-app prompt. We never expose a native dialog here - if
-# COD3_SSH_AUTH_SECRET is missing, that's a caller bug and we fail loudly.
-if [ "\${COD3_SSH_AUTH_SECRET+x}" = "x" ]; then
-  printf "%s\\n" "$COD3_SSH_AUTH_SECRET"
+# FIELDPANE_SSH_AUTH_SECRET is missing, that's a caller bug and we fail loudly.
+if [ "\${FIELDPANE_SSH_AUTH_SECRET+x}" = "x" ]; then
+  printf "%s\\n" "$FIELDPANE_SSH_AUTH_SECRET"
   exit 0
 fi
-printf 'cod3 ssh-askpass invoked without COD3_SSH_AUTH_SECRET.\\n' >&2
+printf 'fieldpane ssh-askpass invoked without FIELDPANE_SSH_AUTH_SECRET.\\n' >&2
 exit 1
 `;
 
@@ -90,15 +90,15 @@ const ASKPASS_WINDOWS_LAUNCHER_SCRIPT = `@echo off\r
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0ssh-askpass.ps1" %*\r
 `;
 
-const ASKPASS_WINDOWS_SCRIPT = `# Invoked by ssh via SSH_ASKPASS (through ssh-askpass.cmd) when cod3 re-runs\r
+const ASKPASS_WINDOWS_SCRIPT = `# Invoked by ssh via SSH_ASKPASS (through ssh-askpass.cmd) when Fieldpane re-runs\r
 # ssh with a cached password from the renderer's in-app prompt. We never expose\r
-# a native dialog here - if COD3_SSH_AUTH_SECRET is missing, that's a caller bug\r
+# a native dialog here - if FIELDPANE_SSH_AUTH_SECRET is missing, that's a caller bug\r
 # and we fail loudly.\r
-if ($null -ne $env:COD3_SSH_AUTH_SECRET) {\r
-  [Console]::Out.WriteLine($env:COD3_SSH_AUTH_SECRET)\r
+if ($null -ne $env:FIELDPANE_SSH_AUTH_SECRET) {\r
+  [Console]::Out.WriteLine($env:FIELDPANE_SSH_AUTH_SECRET)\r
   exit 0\r
 }\r
-[Console]::Error.WriteLine("cod3 ssh-askpass invoked without COD3_SSH_AUTH_SECRET.")\r
+[Console]::Error.WriteLine("fieldpane ssh-askpass invoked without FIELDPANE_SSH_AUTH_SECRET.")\r
 exit 1\r
 `;
 
@@ -190,7 +190,7 @@ const ensureDefaultSshAskpassHelpers = Effect.fn("ssh/auth.ensureDefaultSshAskpa
       }
     }
     runtimeDirectory ??= yield* fs.realPath(
-      yield* fs.makeTempDirectory({ prefix: "cod3-ssh-runtime-" }),
+      yield* fs.makeTempDirectory({ prefix: "fieldpane-ssh-runtime-" }),
     );
     const launcherPath = yield* ensureSshAskpassHelpers({
       directory: path.join(runtimeDirectory, SSH_ASKPASS_DIR_NAME),
@@ -230,8 +230,10 @@ export const buildSshChildEnvironment = Effect.fn("ssh/auth.buildSshChildEnviron
     ...baseEnv,
     SSH_ASKPASS: sshAskpass,
     SSH_ASKPASS_REQUIRE: "force",
-    ...(input.authSecret === undefined ? {} : { COD3_SSH_AUTH_SECRET: input.authSecret ?? "" }),
-    ...(platform === "win32" || baseEnv.DISPLAY || hostDisplay ? {} : { DISPLAY: "cod3" }),
+    ...(input.authSecret === undefined
+      ? {}
+      : { FIELDPANE_SSH_AUTH_SECRET: input.authSecret ?? "" }),
+    ...(platform === "win32" || baseEnv.DISPLAY || hostDisplay ? {} : { DISPLAY: "fieldpane" }),
   };
 });
 

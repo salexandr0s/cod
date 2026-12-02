@@ -1,5 +1,5 @@
-import { maskMarkdownFrontmatter } from "@cod3/shared/markdownFrontmatter";
-import { LARGE_MARKDOWN_CHUNK_MAX_CHARS } from "@cod3/shared/markdownChunks";
+import { maskMarkdownFrontmatter } from "@fieldpane/shared/markdownFrontmatter";
+import { LARGE_MARKDOWN_CHUNK_MAX_CHARS } from "@fieldpane/shared/markdownChunks";
 import type { Element, Root } from "hast";
 import { useGT } from "gt-react";
 import { CheckCheckIcon, ListChecksIcon } from "lucide-react";

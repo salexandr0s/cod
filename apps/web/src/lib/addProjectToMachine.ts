@@ -1,16 +1,16 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import {
   executeAtomQuery,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
-import { scopedProjectKey } from "@cod3/client-runtime/environment";
+} from "@fieldpane/client-runtime/state/runtime";
+import { scopedProjectKey } from "@fieldpane/client-runtime/environment";
 import type {
   EnvironmentId,
   ProjectCloneSnapshot,
   ProjectId,
   ScopedProjectRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { msg } from "gt-react";
 import { create } from "zustand";
 

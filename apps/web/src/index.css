@@ -23,29 +23,29 @@ html[data-mobile-composer-route-transition="true"]::view-transition-new(root) {
   animation: none;
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-group(cod3-mobile-composer) {
+html[data-mobile-composer-route-transition="true"]::view-transition-group(fieldpane-mobile-composer) {
   animation-duration: var(--mobile-composer-transition-duration);
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-image-pair(cod3-mobile-composer) {
+html[data-mobile-composer-route-transition="true"]::view-transition-image-pair(fieldpane-mobile-composer) {
   isolation: isolate;
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-old(cod3-mobile-composer) {
-  animation: cod3-mobile-composer-old var(--mobile-composer-transition-duration) linear both;
+html[data-mobile-composer-route-transition="true"]::view-transition-old(fieldpane-mobile-composer) {
+  animation: fieldpane-mobile-composer-old var(--mobile-composer-transition-duration) linear both;
   mix-blend-mode: normal;
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-new(cod3-mobile-composer) {
-  animation: cod3-mobile-composer-new var(--mobile-composer-transition-duration) linear both;
+html[data-mobile-composer-route-transition="true"]::view-transition-new(fieldpane-mobile-composer) {
+  animation: fieldpane-mobile-composer-new var(--mobile-composer-transition-duration) linear both;
   mix-blend-mode: normal;
 }
 
 /* The expanded and compact composers have different internal layouts. Use a
    brief crossfade while their shared wrapper moves so the layout change does
    not read as a single-frame cut. */
-@keyframes cod3-mobile-composer-old {
+@keyframes fieldpane-mobile-composer-old {
   0%,
   35% {
     opacity: 1;
@@ -56,7 +56,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-new(cod3-mob
   }
 }
 
-@keyframes cod3-mobile-composer-new {
+@keyframes fieldpane-mobile-composer-new {
   0%,
   35% {
     opacity: 0;
@@ -67,17 +67,17 @@ html[data-mobile-composer-route-transition="true"]::view-transition-new(cod3-mob
   }
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-group(cod3-mobile-draft-headline) {
+html[data-mobile-composer-route-transition="true"]::view-transition-group(fieldpane-mobile-draft-headline) {
   animation-duration: var(--mobile-composer-transition-duration);
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-old(cod3-mobile-draft-headline) {
-  animation: cod3-mobile-draft-headline-exit var(--mobile-composer-transition-duration)
+html[data-mobile-composer-route-transition="true"]::view-transition-old(fieldpane-mobile-draft-headline) {
+  animation: fieldpane-mobile-draft-headline-exit var(--mobile-composer-transition-duration)
     cubic-bezier(0.4, 0, 1, 1) both;
   mix-blend-mode: normal;
 }
 
-@keyframes cod3-mobile-draft-headline-exit {
+@keyframes fieldpane-mobile-draft-headline-exit {
   from {
     opacity: 1;
     transform: translateY(0);
@@ -220,6 +220,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(cod3-mob
       var(--chat-composer-attached-seam, rgb(0 0 0 / 18%)) var(--chat-composer-attachment-overlap),
       transparent calc(var(--chat-composer-attachment-overlap) + 10px)
     );
+  --color-catalog-cover: #0c1630;
   --color-zinc-25: oklch(99.2% 0 0);
   --animate-skeleton: skeleton 2.4s infinite;
   /* Duty-cycled indicator animations: long holds with stepped ramps, so the
@@ -430,7 +431,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(cod3-mob
 }
 
 /* Paint find results without changing rendered markdown or copied text. */
-::highlight(cod3-thread-find) {
+::highlight(fieldpane-thread-find) {
   color: var(--app-theme-search-match-foreground, oklch(0.216164 0.028283 77.423));
   background-color: var(--app-theme-search-match-background, oklch(0.915 0.11 85));
 
@@ -440,7 +441,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(cod3-mob
   }
 }
 
-::highlight(cod3-thread-find-active) {
+::highlight(fieldpane-thread-find-active) {
   color: var(--app-theme-search-match-active-foreground, oklch(0.216164 0.028283 77.423));
   background-color: var(
     --app-theme-search-match-active-background,
@@ -692,18 +693,18 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(cod3-mob
 }
 
 @layer base {
-  ::highlight(cod3-assistant-citation) {
+  ::highlight(fieldpane-assistant-citation) {
     background-color: color-mix(
       in oklab,
       var(--primary) calc(var(--assistant-citation-highlight-opacity) * 100%),
       transparent
     );
   }
-  ::highlight(cod3-assistant-citation-comment) {
+  ::highlight(fieldpane-assistant-citation-comment) {
     background-color: color-mix(in oklab, var(--primary) 45%, transparent);
   }
   :root {
-    /* Keep the original cod3 artwork palettes as the defaults. Built-in
+    /* Keep the original fieldpane artwork palettes as the defaults. Built-in
        themes override them with their own pigments in the components layer. */
     --stage-art-top: oklch(0.782169 0.123386 240.226);
     --stage-art-mid: oklch(0.616111 0.195824 259.735);
@@ -779,7 +780,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(cod3-mob
   /* Each maintainer palette gives the same line art its own material: rose
      vellum, forest drafting paper, marine cyanotype, copper, and violet ink.
      These colors stay deliberately deep at the top edge so the white stage
-     wordmark and controls retain contrast in both appearance modes. */
+     icon and controls retain contrast in both appearance modes. */
   html[data-theme-id="cod3-chat"] {
     --stage-art-top: oklch(0.760675 0.141361 348.019);
     --stage-art-mid: oklch(0.588093 0.188832 353.138);

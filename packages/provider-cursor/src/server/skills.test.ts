@@ -7,7 +7,7 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import type * as Scope from "effect/Scope";
-import { symlinksSupported } from "@cod3/shared/testing/symlinks";
+import { symlinksSupported } from "@fieldpane/shared/testing/symlinks";
 
 import {
   discoverCursorSkills,

@@ -1,6 +1,6 @@
 import { copySnapshot as copySnapshotToClipboard } from "./copySnapshot";
 import { InlineAudioPreview } from "../files/InlineAudioPreview";
-import { filePreviewKind } from "@cod3/shared/filePreview";
+import { filePreviewKind } from "@fieldpane/shared/filePreview";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { findRevealRef } from "./markdownFindContext";
@@ -10,15 +10,15 @@ import {
   type ScheduledTaskId,
   type ServerProviderSkill,
   ThreadId,
-} from "@cod3/contracts";
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import { resolveUserMessagePresentation } from "@cod3/client-runtime/user-message";
+} from "@fieldpane/contracts";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import { resolveUserMessagePresentation } from "@fieldpane/client-runtime/user-message";
 import { Link } from "@tanstack/react-router";
 import { useQuietThreadShell } from "../../state/entities";
 import { useEnvironment } from "../../state/environments";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
-import { replaceComposerContextReferences } from "@cod3/shared/composerContextReferences";
+import { replaceComposerContextReferences } from "@fieldpane/shared/composerContextReferences";
 import { memo, use, useState, type ReactNode } from "react";
 import {
   createMessageAttachmentPreviewProjector,
@@ -70,12 +70,12 @@ import {
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
   encodeComposerContextFragment,
-} from "@cod3/shared/composerContextClipboard";
+} from "@fieldpane/shared/composerContextClipboard";
 import { chatMarkdownClipboardPayload } from "../../markdown-clipboard";
 import type { ChatMarkdownContextReference } from "../ChatMarkdown";
 import { cn } from "~/lib/utils";
@@ -905,9 +905,12 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
       className="group @container flex flex-col items-end gap-1"
       data-user-message-attribution={folded ? "agent" : undefined}
     >
-      {userMessage.attribution === "cod3" ? (
-        <p className="me-1 text-2xs text-muted-foreground/70" data-user-message-attribution="cod3">
-          <T>Sent by cod3</T>
+      {userMessage.attribution === "fieldpane" ? (
+        <p
+          className="me-1 text-2xs text-muted-foreground/70"
+          data-user-message-attribution="fieldpane"
+        >
+          <T>Sent by Fieldpane</T>
         </p>
       ) : null}
       {/* The row's heading already names the guest for screen readers. */}

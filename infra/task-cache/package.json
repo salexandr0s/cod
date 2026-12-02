@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/task-cache",
+  "name": "@fieldpane/task-cache",
   "private": true,
   "type": "module",
   "scripts": {

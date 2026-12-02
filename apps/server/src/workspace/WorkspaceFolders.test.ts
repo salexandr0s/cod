@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProjectId, type ProjectTrackedFolder } from "@cod3/contracts";
+import { ProjectId, type ProjectTrackedFolder } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -49,7 +49,7 @@ const layerFor = (project?: {
 const makeTempDir = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   return yield* fileSystem.realPath(
-    yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-workspace-folders-" }),
+    yield* fileSystem.makeTempDirectoryScoped({ prefix: "fieldpane-workspace-folders-" }),
   );
 });
 
@@ -163,7 +163,7 @@ it.layer(NodeServices.layer)("WorkspaceFolders", (it) => {
       // A link to a repository elsewhere is not inside the project.
       yield* fileSystem.symlink(outside, path.join(workspaceRoot, "linked"));
       yield* fileSystem.writeFileString(
-        path.join(workspaceRoot, "cod3.json"),
+        path.join(workspaceRoot, "fieldpane.json"),
         JSON.stringify({ ignoreRepositories: ["vendor/big"] }),
       );
       // The stored list is only trusted for what someone added.
@@ -193,7 +193,7 @@ it.layer(NodeServices.layer)("WorkspaceFolders", (it) => {
     }),
   );
 
-  it.effect("does not walk a project's folders when cod3.json ignores the whole project", () =>
+  it.effect("does not walk a project's folders when fieldpane.json ignores the whole project", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
@@ -202,7 +202,7 @@ it.layer(NodeServices.layer)("WorkspaceFolders", (it) => {
         yield* fileSystem.makeDirectory(path.join(workspaceRoot, folder), { recursive: true });
       }
       yield* fileSystem.writeFileString(
-        path.join(workspaceRoot, "cod3.json"),
+        path.join(workspaceRoot, "fieldpane.json"),
         JSON.stringify({ ignoreRepositories: ["."] }),
       );
       const probed: Array<string> = [];
@@ -228,6 +228,57 @@ it.layer(NodeServices.layer)("WorkspaceFolders", (it) => {
         [],
       );
     }),
+  );
+
+  it.effect(
+    "skips ignored directories during a folder scan and keeps workspace file suggestions",
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const root = yield* makeTempDir;
+        const workspaceRoot = path.join(root, "home");
+        const ignored = path.join(workspaceRoot, "Documents");
+        const outside = path.join(root, "outside");
+        yield* fs.makeDirectory(path.join(ignored, "private", ".git"), { recursive: true });
+        yield* fs.makeDirectory(path.join(workspaceRoot, "GitHub", "app", ".git"), {
+          recursive: true,
+        });
+        yield* fs.makeDirectory(outside);
+        yield* fs.writeFileString(
+          path.join(workspaceRoot, "home.code-workspace"),
+          JSON.stringify({
+            folders: [{ path: "../outside" }],
+          }),
+        );
+        const reads: string[] = [];
+        const observed = FileSystem.FileSystem.of({
+          ...fs,
+          readDirectory: (target, options) => {
+            reads.push(target);
+            return fs.readDirectory(target, options);
+          },
+        });
+        yield* Effect.gen(function* () {
+          const service = yield* WorkspaceFolders.WorkspaceFolders;
+          for (const exclusion of ["Documents", "."]) {
+            yield* fs.writeFileString(
+              path.join(workspaceRoot, "cod3.json"),
+              JSON.stringify({
+                ignoreRepositories: [exclusion],
+              }),
+            );
+            reads.length = 0;
+            const scan = yield* service.scan({ workspaceRoot });
+            assert.ok(!reads.includes(ignored));
+            assert.deepEqual(
+              scan.folders.map((folder) => folder.path),
+              exclusion === "." ? [outside] : [outside, path.join(workspaceRoot, "GitHub", "app")],
+            );
+            if (exclusion === ".") assert.deepEqual(reads, [workspaceRoot]);
+          }
+        }).pipe(Effect.provide(layerFor()), Effect.provideService(FileSystem.FileSystem, observed));
+      }),
   );
 
   it.effect("keeps the folders someone added when a project holds more than fit", () =>

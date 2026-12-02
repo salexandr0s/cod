@@ -1,7 +1,7 @@
 import { useFocusEffect } from "@react-navigation/native";
-import { isScratchProject } from "@cod3/client-runtime/state/projects";
-import { runAtomCommand } from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
+import { isScratchProject } from "@fieldpane/client-runtime/state/projects";
+import { runAtomCommand } from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
 import { AsyncResult } from "effect/reactivity";
 import { useCallback } from "react";
 

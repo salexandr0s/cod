@@ -1,4 +1,4 @@
-import { ThreadId } from "@cod3/contracts";
+import { ThreadId } from "@fieldpane/contracts";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
-import { canonicalRepositoryPath } from "@cod3/shared/git";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
+import { canonicalRepositoryPath } from "@fieldpane/shared/git";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -14,7 +14,7 @@ import {
   repositoryUrlFromPagePath,
   projectChangeRequestHost,
   remoteWebOrigin,
-} from "@cod3/source-control-core/shared/definition";
+} from "@fieldpane/source-control-core/shared/definition";
 import { icon } from "./icon.ts";
 
 const CHECKOUT_COMMAND = /^tea\s+(?:pr|pulls?)\s+(?:checkout|co)\s+(.+)$/i;

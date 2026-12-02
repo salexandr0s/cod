@@ -1,16 +1,16 @@
 {
   "fill": {
-    "solid": "srgb:0.06275,0.15294,0.16863,1.00000"
+    "solid": "srgb:0.14510,0.15686,0.14510,1.00000"
   },
   "groups": [
     {
       "layers": [
         {
           "glass": false,
-          "image-name": "text.svg",
-          "name": "cod3",
+          "image-name": "mark.svg",
+          "name": "Fieldpane",
           "position": {
-            "scale": 8,
+            "scale": 4,
             "translation-in-points": [0, 0]
           }
         }

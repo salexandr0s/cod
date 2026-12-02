@@ -3,7 +3,7 @@ import { Atom } from "effect/reactivity";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   restoreAttachmentOnlyBootstrapPrompt,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 import {
   ChatAttachmentId,
   ComposerContextId,
@@ -11,7 +11,7 @@ import {
   RunId,
   type ChatAttachment,
   type OrchestrationMessageContext,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import { appAtomRegistry } from "./atom-registry";
 import {

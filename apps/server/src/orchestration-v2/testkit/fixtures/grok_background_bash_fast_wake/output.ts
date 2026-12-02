@@ -1,4 +1,4 @@
-import type { ProviderReplayTranscript } from "@cod3/contracts";
+import type { ProviderReplayTranscript } from "@fieldpane/contracts";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import { assertGrokBackgroundBashOutput } from "../grok_background_bash/output.ts";

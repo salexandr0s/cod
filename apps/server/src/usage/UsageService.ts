@@ -9,8 +9,8 @@ import {
   type UsageSummary,
   type UsageSummaryInput,
   UsageReadError,
-} from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+} from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -27,18 +27,18 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
-import { writeFileStringAtomically } from "@cod3/shared/atomicWrite";
-import { formatMalformedUsageWarning } from "@cod3/shared/usageFormat";
+import { writeFileStringAtomically } from "@fieldpane/shared/atomicWrite";
+import { formatMalformedUsageWarning } from "@fieldpane/shared/usageFormat";
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { BUILT_IN_USAGE_DRIVERS, type BuiltInUsageReadersEnv } from "../provider/builtInDrivers.ts";
-import type { ProviderDriver } from "@cod3/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@cod3/provider-core/server/instanceEnvironment";
+import type { ProviderDriver } from "@fieldpane/provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@fieldpane/provider-core/server/instanceEnvironment";
 import type {
   ProviderUsageInstance,
   TranscriptUsageFormat,
   UsageRecord,
-} from "@cod3/provider-core/server/usage";
+} from "@fieldpane/provider-core/server/usage";
 import {
   canonicalModelFilter,
   resolveModelAliases,
@@ -167,7 +167,7 @@ export class UsageService extends Context.Service<
     readonly readSummary: (input: UsageSummaryInput) => Effect.Effect<UsageSummary, UsageReadError>;
     readonly refreshRates: Effect.Effect<UsagePricing>;
   }
->()("cod3/usage/UsageService") {}
+>()("fieldpane/usage/UsageService") {}
 
 export const make = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
@@ -226,7 +226,7 @@ export const make = Effect.gen(function* () {
       Effect.provideService(Path.Path, path),
     );
   const hostIdPath = path.join(config.baseDir, "usage-host-id");
-  const explicitHostId = hostEnvironment["COD3_HOST_ID"]?.trim();
+  const explicitHostId = hostEnvironment["FIELDPANE_HOST_ID"]?.trim();
   const hostId =
     explicitHostId ||
     (yield* fileSystem.readFileString(hostIdPath).pipe(

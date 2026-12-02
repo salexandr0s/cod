@@ -3,8 +3,8 @@ import {
   OrchestrationV2ThreadProjection,
   ProviderSessionId,
   ThreadId,
-} from "@cod3/contracts";
-import { modelSelectionsEqual } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import { modelSelectionsEqual } from "@fieldpane/shared/model";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -46,7 +46,7 @@ export interface ProviderSwitchServiceV2Shape {
 export class ProviderSwitchServiceV2 extends Context.Service<
   ProviderSwitchServiceV2,
   ProviderSwitchServiceV2Shape
->()("cod3/orchestration-v2/ProviderSwitchService/ProviderSwitchServiceV2") {}
+>()("fieldpane/orchestration-v2/ProviderSwitchService/ProviderSwitchServiceV2") {}
 
 const isLiveProviderSession = (
   session: OrchestrationV2ThreadProjection["providerSessions"][number],

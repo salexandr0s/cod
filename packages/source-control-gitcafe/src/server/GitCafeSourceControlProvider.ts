@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -10,17 +10,17 @@ import {
   SourceControlProviderError,
   TrimmedNonEmptyString,
   type ChangeRequest,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   probeSourceControlProvider,
   providerAuth,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@cod3/source-control-core/server/discovery";
-import { randomUuidV4 } from "@cod3/provider-core/server/randomUuid";
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
-import * as SourceControlProvider from "@cod3/source-control-core/server/SourceControlProvider";
-import { isSshRemoteUrl } from "@cod3/shared/sourceControl";
+} from "@fieldpane/source-control-core/server/discovery";
+import { randomUuidV4 } from "@fieldpane/provider-core/server/randomUuid";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@fieldpane/source-control-core/server/SourceControlProvider";
+import { isSshRemoteUrl } from "@fieldpane/shared/sourceControl";
 import { parsePullRequestUrl } from "../shared/definition.ts";
 
 import * as GitCafeApi from "./GitCafeApi.ts";

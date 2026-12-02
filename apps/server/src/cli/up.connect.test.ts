@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as NetService from "@cod3/shared/Net";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as NetService from "@fieldpane/shared/Net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -15,7 +15,7 @@ import packageJson from "../../package.json" with { type: "json" };
 import * as BootService from "../cloud/bootService.ts";
 import { upCommand } from "./up.ts";
 
-// cod3 Connect's flows run only in builds with its public config, and they call
+// Fieldpane Connect's flows run only in builds with its public config, and they call
 // the relay; this file swaps in the link and unlink steps.
 const events = vi.hoisted((): Array<string> => []);
 // The CLI link marker, kept in memory instead of the secret store.
@@ -58,7 +58,7 @@ vi.mock("./connect.ts", async (importOriginal) => {
 });
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))(
-  "cod3 up with cod3 Connect",
+  "fieldpane up with Fieldpane Connect",
   (it) => {
     it.effect.each([
       { label: "no link", prior: null, events: ["link", "restart", "unlink", "restart"] },
@@ -74,14 +74,14 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
         link.desired = input.prior !== null;
         link.mode = input.prior ?? "managed";
         const fs = yield* FileSystem.FileSystem;
-        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-up-connect-test-" });
-        yield* fs.writeFileString(`${baseDir}/service.env`, "COD3_LAN=false\n");
+        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-up-connect-test-" });
+        yield* fs.writeFileString(`${baseDir}/service.env`, "FIELDPANE_LAN=false\n");
         const status = {
           supported: true,
           installed: true,
           current: true,
           unitPath: "/home/me/.config/systemd/user/cod3.service",
-          logPath: "/home/me/.cod3/userdata/logs/boot-service.log",
+          logPath: "/home/me/.fieldpane/userdata/logs/boot-service.log",
         };
         vi.spyOn(BootService, "layer").mockReturnValue(
           Layer.succeed(
@@ -123,7 +123,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
             ? { desired: false, mode: "managed" }
             : { desired: true, mode: input.prior },
         );
-        expect(yield* fs.readFileString(`${baseDir}/service.env`)).toBe("COD3_LAN=false\n");
+        expect(yield* fs.readFileString(`${baseDir}/service.env`)).toBe("FIELDPANE_LAN=false\n");
       }),
     );
 
@@ -133,7 +133,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
         link.desired = false;
         link.mode = "managed";
         const fs = yield* FileSystem.FileSystem;
-        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-up-connect-test-" });
+        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-up-connect-test-" });
         vi.spyOn(BootService, "layer").mockReturnValue(
           Layer.succeed(
             BootService.BootService,
@@ -142,9 +142,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
                 supported: true,
                 installed: true,
                 current: false,
-                otherBaseDir: "/srv/cod3",
+                otherBaseDir: "/srv/fieldpane",
                 unitPath: "/home/me/.config/systemd/user/cod3.service",
-                logPath: "/home/me/.cod3/userdata/logs/boot-service.log",
+                logPath: "/home/me/.fieldpane/userdata/logs/boot-service.log",
               }),
               withStopped: (operation) => operation,
               restart: Effect.sync(() => events.push("restart")).pipe(

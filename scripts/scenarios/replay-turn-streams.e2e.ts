@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "A replayed turn streams a reply, shows its tool calls, and finishes",
   WEB,
-  async ({ cod3, app, screen }) => {
-    await cod3.project("demo", { "src/math.ts": "export const sum = 1 + 1;\n" });
-    await cod3.open();
+  async ({ fieldpane, app, screen }) => {
+    await fieldpane.project("demo", { "src/math.ts": "export const sum = 1 + 1;\n" });
+    await fieldpane.open();
 
     await screen.getByRole("textbox").fill("Give me a short tour");
     await screen.getByRole("textbox").press("Enter");

@@ -1,5 +1,5 @@
-import { runRanAfter } from "@cod3/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
+import { runRanAfter } from "@fieldpane/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
 import {
   CommandId,
   isOrchestrationV2WorkActive,
@@ -8,7 +8,7 @@ import {
   type OrchestrationV2Run,
   type RunId,
   type ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import type {
@@ -342,8 +342,8 @@ export const continueRestartedRun = Effect.fn("RestartContinuation.continueResta
             input.cause === "provider_exit"
               ? "The agent runtime exited and stopped background work"
               : note.settled
-                ? "cod3 restarted and stopped background work"
-                : "cod3 restarted and resumed this turn",
+                ? "fieldpane restarted and stopped background work"
+                : "fieldpane restarted and resumed this turn",
           detail: text,
         },
         attachments: [],

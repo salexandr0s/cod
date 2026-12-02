@@ -1,13 +1,13 @@
-import { pullRequestFilterProjects } from "@cod3/client-runtime/pull-request-project-filter";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/models";
+import { pullRequestFilterProjects } from "@fieldpane/client-runtime/pull-request-project-filter";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/models";
 import {
   ISSUE_LIST_MAX_EXCLUDED_PROJECTS,
   type EnvironmentId,
   type IssueListInput,
   type ProjectId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
-import type { IssueListTarget } from "@cod3/client-runtime/state/issues";
+import type { IssueListTarget } from "@fieldpane/client-runtime/state/issues";
 
 import type { IssuesSearch } from "./IssuesPage";
 

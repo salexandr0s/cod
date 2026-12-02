@@ -1,9 +1,12 @@
-import type { ProjectId } from "@cod3/contracts";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@cod3/contracts/settings";
-import { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@cod3/shared/pinOrderKey";
+import type { ProjectId } from "@fieldpane/contracts";
+import type {
+  SidebarProjectSortOrder,
+  SidebarThreadSortOrder,
+} from "@fieldpane/contracts/settings";
+import { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@fieldpane/shared/pinOrderKey";
 import type { EnvironmentThreadShell } from "./models.ts";
 
-export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@cod3/shared/pinOrderKey";
+export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@fieldpane/shared/pinOrderKey";
 
 export interface ThreadSortInput {
   readonly createdAt: string;

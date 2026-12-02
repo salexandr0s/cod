@@ -4,14 +4,14 @@ import type {
   WorktreeSetupStage,
   WorktreeSetupStageId,
   WorktreeSetupStageStatus,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   WORKTREE_SETUP_DETAIL_MAX_LENGTH,
   WORKTREE_SETUP_ERROR_MAX_LENGTH,
   WORKTREE_SETUP_STAGE_ORDER,
   WORKTREE_SETUP_TAIL_LINE_MAX_LENGTH,
-} from "@cod3/contracts";
-import { splitsSurrogatePair } from "@cod3/shared/assistantCitations";
+} from "@fieldpane/contracts";
+import { splitsSurrogatePair } from "@fieldpane/shared/assistantCitations";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -63,7 +63,7 @@ export class WorktreeSetupTracker extends Context.Service<
     readonly get: (threadId: ThreadId) => Effect.Effect<WorktreeSetupSnapshot | null>;
     readonly stream: (threadId: ThreadId) => Stream.Stream<WorktreeSetupSnapshot | null>;
   }
->()("cod3/project/WorktreeSetupTracker") {}
+>()("fieldpane/project/WorktreeSetupTracker") {}
 
 const TAIL_LINE_LIMIT = 4;
 

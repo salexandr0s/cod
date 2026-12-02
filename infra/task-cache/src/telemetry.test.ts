@@ -42,10 +42,20 @@ it("counts only confirmed hits, preserves their tier, and never transmits comman
 it("deduplicates shared summaries and retries delivery without credentials in queued records", async () => {
   const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cache-observer-"));
   const home = NodePath.join(root, "home");
-  const endpoint = "https://cache.example/projects/cod3";
+  const endpoint = "https://cache.example/projects/fieldpane";
   try {
-    const stopA = observeSummaries(root, endpoint, { COD3_TASK_CACHE_HOST: "test-host" }, home);
-    const stopB = observeSummaries(root, endpoint, { COD3_TASK_CACHE_HOST: "test-host" }, home);
+    const stopA = observeSummaries(
+      root,
+      endpoint,
+      { FIELDPANE_TASK_CACHE_HOST: "test-host" },
+      home,
+    );
+    const stopB = observeSummaries(
+      root,
+      endpoint,
+      { FIELDPANE_TASK_CACHE_HOST: "test-host" },
+      home,
+    );
     const version = NodePath.join(root, "node_modules/.vite/task-cache/v18");
     NodeFS.mkdirSync(version);
     NodeFS.writeFileSync(
@@ -56,7 +66,7 @@ it("deduplicates shared summaries and retries delivery without credentials in qu
     );
     stopA();
     stopB();
-    const queue = NodePath.join(home, ".cache/cod3-task-cache/telemetry");
+    const queue = NodePath.join(home, ".cache/fieldpane-task-cache/telemetry");
     const files = NodeFS.readdirSync(queue);
     expect(files).toHaveLength(1);
     const serialized = NodeFS.readFileSync(NodePath.join(queue, files[0]!), "utf8");
@@ -90,15 +100,15 @@ it("deduplicates shared summaries and retries delivery without credentials in qu
 
 it("skips unauthenticated endpoints without consuming the delivery budget", async () => {
   const home = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cache-queue-"));
-  const endpoint = "https://cache.example/projects/cod3";
+  const endpoint = "https://cache.example/projects/fieldpane";
   try {
-    const queue = NodePath.join(home, ".cache/cod3-task-cache/telemetry");
+    const queue = NodePath.join(home, ".cache/fieldpane-task-cache/telemetry");
     NodeFS.mkdirSync(queue, { recursive: true });
     const skipped = Array.from({ length: 101 }, (_, i) => `a${i}.json`);
     for (const file of skipped)
       NodeFS.writeFileSync(
         NodePath.join(queue, file),
-        JSON.stringify({ endpoint: "https://old.example/projects/cod3", event: { id: file } }),
+        JSON.stringify({ endpoint: "https://old.example/projects/fieldpane", event: { id: file } }),
       );
     NodeFS.writeFileSync(
       NodePath.join(queue, "b.json"),
@@ -135,7 +145,7 @@ it("excludes tasks that explicitly disable caching from the hit-rate denominator
 it("drops revoked credentials and continues delivering other queued endpoints", async () => {
   const home = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cache-revoked-"));
   try {
-    const queue = NodePath.join(home, ".cache/cod3-task-cache/telemetry");
+    const queue = NodePath.join(home, ".cache/fieldpane-task-cache/telemetry");
     const state = NodePath.join(home, ".config/cod3-task-cache");
     NodeFS.mkdirSync(queue, { recursive: true });
     NodeFS.mkdirSync(state, { recursive: true });
@@ -168,9 +178,9 @@ it("drops revoked credentials and continues delivering other queued endpoints", 
 
 it("delivers an event queued while the previous flusher releases its lock", async () => {
   const home = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cache-handoff-"));
-  const endpoint = "https://cache.example/projects/cod3";
+  const endpoint = "https://cache.example/projects/fieldpane";
   try {
-    const queue = NodePath.join(home, ".cache/cod3-task-cache/telemetry");
+    const queue = NodePath.join(home, ".cache/fieldpane-task-cache/telemetry");
     const state = NodePath.join(home, ".config/cod3-task-cache");
     NodeFS.mkdirSync(queue, { recursive: true });
     NodeFS.mkdirSync(state, { recursive: true });

@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@cod3/contracts";
+import type { ServerProvider } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { reuseProvidersIgnoringCheckedAt } from "./serverProviders.logic";

@@ -1,6 +1,6 @@
-import { Persistence } from "@cod3/client-runtime/platform";
-import { EnvironmentQueryStore } from "@cod3/client-runtime/state/query-persistence";
-import { EnvironmentId } from "@cod3/contracts";
+import { Persistence } from "@fieldpane/client-runtime/platform";
+import { EnvironmentQueryStore } from "@fieldpane/client-runtime/state/query-persistence";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

@@ -5,11 +5,12 @@ import type {
   ProjectId,
   ScopedProjectRef,
   ServerConfig,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 
 import type { EnvironmentProject } from "./models.ts";
 import { scopeProject } from "./models.ts";
+import { normalizeProjectPathForComparison } from "@fieldpane/shared/path";
 import { isScratchProject } from "./projects.ts";
 import { type EnvironmentCatalogState, enabledEnvironmentIds } from "./connections.ts";
 import { arrayElementsEqual, parseProjectKey, projectKey, projectRefsEqual } from "./entities.ts";
@@ -22,9 +23,10 @@ export function createEnvironmentProjectAtoms(input: {
   readonly snapshotAtom: (
     environmentId: EnvironmentId,
   ) => Atom.Atom<OrchestrationV2ShellSnapshot | null>;
+  readonly homeDirectoryAtom?: (environmentId: EnvironmentId) => Atom.Atom<string | null>;
   readonly serverConfigValueAtom?: (
     environmentId: EnvironmentId,
-  ) => Atom.Atom<Pick<ServerConfig, "scratchWorkspaceRoot"> | null>;
+  ) => Atom.Atom<Pick<ServerConfig, "scratchWorkspaceRoot" | "homeDirectory"> | null>;
 }) {
   const environmentProjectsAtom = Atom.family((environmentId: EnvironmentId) =>
     Atom.make(
@@ -62,27 +64,36 @@ export function createEnvironmentProjectAtoms(input: {
     const ref = parseProjectKey(key);
     let previousSource: OrchestrationProjectShell | null = null;
     let previousIsScratch = false;
+    let previousIsHome = false;
     let previousValue: EnvironmentProject | null = null;
     return Atom.make((get) => {
       const source = get(environmentProjectIndexAtom(ref.environmentId)).get(ref.projectId) ?? null;
-      const scratch =
+      const config = input.serverConfigValueAtom
+        ? get(input.serverConfigValueAtom(ref.environmentId))
+        : null;
+      const scratch = source !== null && isScratchProject(source, config?.scratchWorkspaceRoot);
+      const home =
+        config?.homeDirectory ??
+        (source && input.homeDirectoryAtom
+          ? get(input.homeDirectoryAtom(ref.environmentId))
+          : null);
+      const isHome =
         source !== null &&
-        isScratchProject(
-          source,
-          input.serverConfigValueAtom
-            ? get(input.serverConfigValueAtom(ref.environmentId))?.scratchWorkspaceRoot
-            : null,
-        );
-      if (source === previousSource && scratch === previousIsScratch) {
+        !!home &&
+        normalizeProjectPathForComparison(source.workspaceRoot) ===
+          normalizeProjectPathForComparison(home);
+      if (source === previousSource && scratch === previousIsScratch && isHome === previousIsHome) {
         return previousValue;
       }
       previousSource = source;
       previousIsScratch = scratch;
+      previousIsHome = isHome;
       previousValue =
         source === null
           ? null
           : {
               ...scopeProject(ref.environmentId, source),
+              ...(isHome ? { isEnvironmentHome: true as const } : {}),
               ...(scratch ? { isScratch: true as const } : {}),
             };
       return previousValue;

@@ -5,7 +5,7 @@ import type {
   PullRequestChecksState,
   PullRequestRef,
   ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 

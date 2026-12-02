@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { AuthFilesystemReadScope, AuthOrchestrationReadScope } from "@cod3/contracts";
+import { AuthFilesystemReadScope, AuthOrchestrationReadScope } from "@fieldpane/contracts";
 
 import {
   createBrowseNavigationCoordinator,
@@ -71,10 +71,10 @@ describe("filesystem read access", () => {
 
 describe("filesystem browse model", () => {
   it("derives the browse target and navigation state", () => {
-    expect(getFilesystemBrowsePath("~/projects/cod3")).toEqual({
+    expect(getFilesystemBrowsePath("~/projects/fieldpane")).toEqual({
       isBrowsing: true,
       directoryPath: "~/projects/",
-      filterQuery: "cod3",
+      filterQuery: "fieldpane",
       parentPath: "~/",
       canBrowseUp: true,
     });
@@ -115,8 +115,10 @@ describe("filesystem browse model", () => {
     });
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
-    expect(getFilesystemBrowseTabCompletion([entry("cod3"), entry("my-cod3")], "cod3")).toEqual({
-      name: "cod3",
+    expect(
+      getFilesystemBrowseTabCompletion([entry("fieldpane"), entry("my-fieldpane")], "fieldpane"),
+    ).toEqual({
+      name: "fieldpane",
       isComplete: true,
     });
     expect(
@@ -125,7 +127,7 @@ describe("filesystem browse model", () => {
         "op",
       ),
     ).toEqual({ name: "Open", isComplete: false });
-    expect(getFilesystemBrowseTabCompletion([entry("cod3")], "tcd")).toBeNull();
+    expect(getFilesystemBrowseTabCompletion([entry("fieldpane")], "tcd")).toBeNull();
   });
 
   it("matches folder names stored decomposed, as macOS Finder names them", () => {
@@ -177,7 +179,14 @@ describe("browse navigation", () => {
 });
 
 describe("browse entry filtering", () => {
-  const entries = ["my-cod3", "cod3", "cotton", "Cod3-old", ".cod3", "docs"].map((name) => ({
+  const entries = [
+    "my-fieldpane",
+    "fieldpane",
+    "cotton",
+    "Fieldpane-old",
+    ".fieldpane",
+    "docs",
+  ].map((name) => ({
     name,
     fullPath: `~/code/${name}`,
   }));
@@ -185,13 +194,13 @@ describe("browse entry filtering", () => {
     filterFilesystemBrowseEntries(entries, query).visibleEntries.map((entry) => entry.name);
 
   it("keeps every visible entry in order for an empty query", () => {
-    expect(names("")).toEqual(["my-cod3", "cod3", "cotton", "Cod3-old", "docs"]);
+    expect(names("")).toEqual(["my-fieldpane", "fieldpane", "cotton", "Fieldpane-old", "docs"]);
   });
 
   it("matches substrings and subsequences, best match first", () => {
-    expect(names("code")).toEqual(["cod3", "Cod3-old", "my-cod3"]);
-    expect(names("cod3c")).toEqual(["cod3", "Cod3-old", "my-cod3"]);
-    expect(names("tcd")).toEqual(["cod3", "Cod3-old", "my-cod3"]);
+    expect(names("code")).toEqual(["fieldpane", "Fieldpane-old", "my-fieldpane"]);
+    expect(names("fieldpanec")).toEqual(["fieldpane", "Fieldpane-old", "my-fieldpane"]);
+    expect(names("tcd")).toEqual(["fieldpane", "Fieldpane-old", "my-fieldpane"]);
     expect(names("xyz")).toEqual([]);
   });
 
@@ -207,8 +216,8 @@ describe("browse entry filtering", () => {
   });
 
   it("shows dot folders only when the query starts with a dot", () => {
-    expect(names("cod3")).not.toContain(".cod3");
-    expect(filterFilesystemBrowseEntries(entries, ".cod3")).toEqual({
+    expect(names("fieldpane")).not.toContain(".fieldpane");
+    expect(filterFilesystemBrowseEntries(entries, ".fieldpane")).toEqual({
       visibleEntries: [entries[4]],
       exactEntry: entries[4],
     });

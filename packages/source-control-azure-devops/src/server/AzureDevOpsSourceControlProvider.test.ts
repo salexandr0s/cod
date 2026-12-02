@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { SourceControlProviderKind } from "@cod3/contracts";
-import type * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@cod3/source-control-testing/TestSourceControlHost";
-import { processOutput } from "@cod3/source-control-testing/TestSourceControlHost";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
+import type * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@fieldpane/source-control-testing/TestSourceControlHost";
+import { processOutput } from "@fieldpane/source-control-testing/TestSourceControlHost";
 import { assert, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

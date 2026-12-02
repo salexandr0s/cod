@@ -1,4 +1,4 @@
-import type { RelayAgentActivityAggregateState } from "@cod3/contracts/relay";
+import type { RelayAgentActivityAggregateState } from "@fieldpane/contracts/relay";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../i18n/messages";
@@ -73,12 +73,12 @@ export function agentActivityWidgetTimeline(
   if (source.kind !== "snapshot" || !source.aggregate) {
     const props: AgentActivityProps = {
       text: agentActivityText(0, resolve),
-      title: "cod3",
+      title: "Fieldpane",
       subtitle:
         source.kind === "signed-out"
-          ? resolve(msg("Sign in to {product} to see agents", { product: "cod3 Connect" }))
+          ? resolve(msg("Sign in to {product} to see agents", { product: "Fieldpane Connect" }))
           : source.kind === "unavailable"
-            ? resolve(msg("Couldn't reach {product}", { product: "cod3 Connect" }))
+            ? resolve(msg("Couldn't reach {product}", { product: "Fieldpane Connect" }))
             : source.kind === "loading"
               ? resolve(msg("Loading agents…"))
               : resolve(msg("No active agents")),

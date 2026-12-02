@@ -1,4 +1,4 @@
-import type { ProviderUserInputAnswers, UserInputAttachments } from "@cod3/contracts";
+import type { ProviderUserInputAnswers, UserInputAttachments } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

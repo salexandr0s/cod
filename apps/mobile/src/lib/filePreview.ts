@@ -1,4 +1,4 @@
-import { filePreviewKind } from "@cod3/shared/filePreview";
+import { filePreviewKind } from "@fieldpane/shared/filePreview";
 
 export function inlineFilePreviewKind(file: { readonly name: string; readonly mimeType?: string }) {
   return filePreviewKind(file) === "audio" ? "audio" : null;

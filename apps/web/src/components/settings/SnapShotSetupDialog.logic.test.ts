@@ -1,4 +1,4 @@
-import { DEFAULT_CLIENT_SETTINGS, type DesktopSnapShotState } from "@cod3/contracts";
+import { DEFAULT_CLIENT_SETTINGS, type DesktopSnapShotState } from "@fieldpane/contracts";
 import { expect, it } from "vite-plus/test";
 import {
   captureSetupAccessReady,

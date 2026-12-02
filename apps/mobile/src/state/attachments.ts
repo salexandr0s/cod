@@ -1,10 +1,10 @@
-import { createAttachmentEnvironmentAtoms } from "@cod3/client-runtime/state/attachments";
-import type { AtomCommand } from "@cod3/client-runtime/state/runtime";
+import { createAttachmentEnvironmentAtoms } from "@fieldpane/client-runtime/state/attachments";
+import type { AtomCommand } from "@fieldpane/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,
   type EnvironmentId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";

@@ -1,6 +1,6 @@
-import { AgentScope } from "@cod3/shared/AgentScope";
-import * as KeyedLock from "@cod3/shared/KeyedLock";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
+import { AgentScope } from "@fieldpane/shared/AgentScope";
+import * as KeyedLock from "@fieldpane/shared/KeyedLock";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
 import {
   CommandId,
   isOrchestrationV2WorkActive,
@@ -21,7 +21,7 @@ import {
   type OrchestrationV2TurnItem,
   type ProviderThreadId,
   type ProviderTurnId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -54,7 +54,7 @@ import {
 import { ProviderWorkspaceMissingError } from "../provider/Errors.ts";
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
 import * as ProjectService from "../project/ProjectService.ts";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
 import * as ServerSettings from "../serverSettings.ts";
 import * as McpSessionRegistry from "../mcp/McpSessionRegistry.ts";
 import * as EffectOutbox from "./EffectOutbox.ts";
@@ -67,14 +67,14 @@ import {
   mergeRestartCancelledBackgroundWork,
 } from "./RestartBackgroundNote.ts";
 import * as CommandOutputHub from "./CommandOutputHub.ts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
 import * as ProviderEventIngestor from "./ProviderEventIngestor.ts";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
-import { makeProviderFailure } from "@cod3/provider-core/server/failure";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
+import { makeProviderFailure } from "@fieldpane/provider-core/server/failure";
 import {
   endOrphanedNativeSubagent,
   endRunlessRootTurns,
-} from "@cod3/provider-core/server/subagentProjection";
+} from "@fieldpane/provider-core/server/subagentProjection";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 
@@ -322,7 +322,7 @@ export interface ProviderSessionManagerV2Shape {
 export class ProviderSessionManagerV2 extends Context.Service<
   ProviderSessionManagerV2,
   ProviderSessionManagerV2Shape
->()("cod3/orchestration-v2/ProviderSessionManager/ProviderSessionManagerV2") {}
+>()("fieldpane/orchestration-v2/ProviderSessionManager/ProviderSessionManagerV2") {}
 
 interface LiveSessionEntry {
   readonly attachedThreadIds: ReadonlySet<ThreadId>;
@@ -739,7 +739,7 @@ export const layerWithOptions = (
         const error = new ProviderAdapter.ProviderAdapterEventStreamError({
           driver: entry.runtime.driver,
           providerSessionId: entry.runtime.providerSessionId,
-          raisedByCod3: true,
+          raisedByFieldpane: true,
           ...(detachedThreadId === undefined ? {} : { detachedThreadId }),
           cause: detail,
         });
@@ -3037,7 +3037,7 @@ export const layerWithOptions = (
                     new ProviderAdapter.ProviderAdapterEventStreamError({
                       driver: entry.runtime.driver,
                       providerSessionId: entry.runtime.providerSessionId,
-                      raisedByCod3: true,
+                      raisedByFieldpane: true,
                       cause,
                     }),
                 ),
@@ -3145,7 +3145,7 @@ export const layerWithOptions = (
                               new ProviderAdapter.ProviderAdapterEventStreamError({
                                 driver: entry.runtime.driver,
                                 providerSessionId: entry.runtime.providerSessionId,
-                                raisedByCod3: true,
+                                raisedByFieldpane: true,
                                 cause,
                               }),
                           ),
@@ -3186,7 +3186,7 @@ export const layerWithOptions = (
                       new ProviderAdapter.ProviderAdapterEventStreamError({
                         driver: entry.runtime.driver,
                         providerSessionId: entry.runtime.providerSessionId,
-                        raisedByCod3: true,
+                        raisedByFieldpane: true,
                         cause: "Provider event stream ended unexpectedly.",
                       }),
                     );

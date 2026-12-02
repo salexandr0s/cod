@@ -1,5 +1,5 @@
-import { Persistence } from "@cod3/client-runtime/platform";
-import { EnvironmentId } from "@cod3/contracts";
+import { Persistence } from "@fieldpane/client-runtime/platform";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

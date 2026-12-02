@@ -7,10 +7,10 @@ import {
   type MobileThemeVariables,
 } from "./mobileTheme";
 
-import { COD3_CHAT_THEME } from "@cod3/shared/themePalettes";
+import { FIELDPANE_CHAT_THEME } from "@fieldpane/shared/themePalettes";
 
 const MOBILE_THEME_VARIABLE_NAMES = Object.keys(
-  createMobileThemeVariables(COD3_CHAT_THEME.colors, "light"),
+  createMobileThemeVariables(FIELDPANE_CHAT_THEME.colors, "light"),
 ) as ReadonlyArray<MobileThemeVariable>;
 
 export function readDefaultMobileThemeVariables(

@@ -1,8 +1,8 @@
-import { makeThreadPullRequests } from "@cod3/source-control-core/shared/threadPullRequests";
+import { makeThreadPullRequests } from "@fieldpane/source-control-core/shared/threadPullRequests";
 
 import { sourceControlDefinitions } from "./sourceControlDefinitions.ts";
 
-export { visibleThreadPullRequests } from "@cod3/shared/threadPullRequests";
+export { visibleThreadPullRequests } from "@fieldpane/shared/threadPullRequests";
 
 export const {
   normalizeThreadPullRequestKey,

@@ -1,7 +1,7 @@
 import type {
   PullRequestReviewerCandidate,
   PullRequestReviewerCandidateList,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 // Loaded rows retain the request state updated by mutations.
 export function mergeReviewerCandidates(

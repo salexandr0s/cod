@@ -1,11 +1,11 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import { useAtomRefresh } from "@effect/atom-react";
 import {
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@cod3/client-runtime/pull-request-editing";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import type { PullRequestDetail } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/pull-request-editing";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import type { PullRequestDetail } from "@fieldpane/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { useGT } from "gt-react-native";
 import { useRef, useState } from "react";

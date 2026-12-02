@@ -1,17 +1,17 @@
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
 import {
   isActiveSubagentStatus,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
-} from "@cod3/client-runtime/state/subagentRuntime";
+} from "@fieldpane/client-runtime/state/subagentRuntime";
 import {
   ThreadId,
   type EnvironmentId,
   type OrchestrationV2Subagent,
   type ServerProvider,
-} from "@cod3/contracts";
-import { deriveSubagentElapsedMs } from "@cod3/shared/orchestrationTiming";
-import { formatDuration } from "@cod3/shared/orchestrationTimingCopy";
+} from "@fieldpane/contracts";
+import { deriveSubagentElapsedMs } from "@fieldpane/shared/orchestrationTiming";
+import { formatDuration } from "@fieldpane/shared/orchestrationTimingCopy";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useState, type ReactNode } from "react";
 import { ScrollView, View } from "react-native";
@@ -214,7 +214,7 @@ function WorkflowMemberRow(props: {
             <Text
               textRole="footnote"
               numberOfLines={1}
-              className="min-w-0 shrink font-cod3-medium text-foreground"
+              className="min-w-0 shrink font-fieldpane-medium text-foreground"
             >
               {presentation.title}
             </Text>
@@ -229,7 +229,7 @@ function WorkflowMemberRow(props: {
             <Text
               textRole="label"
               className={cn(
-                "shrink-0 font-cod3-medium",
+                "shrink-0 font-fieldpane-medium",
                 SUBAGENT_TONE_TEXT_CLASS[presentation.tone],
               )}
             >

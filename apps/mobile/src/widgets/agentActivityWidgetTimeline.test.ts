@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { EnvironmentId, ThreadId } from "@cod3/contracts";
-import type { RelayAgentActivityAggregateState } from "@cod3/contracts/relay";
+import type { EnvironmentId, ThreadId } from "@fieldpane/contracts";
+import type { RelayAgentActivityAggregateState } from "@fieldpane/contracts/relay";
 
 import {
   AGENT_ACTIVITY_WIDGET_STALE_AFTER_MS,
@@ -16,7 +16,7 @@ function row(phase: Row["phase"], status: string): Row {
   return {
     environmentId: "env-1" as EnvironmentId,
     threadId: `thread-${phase}` as ThreadId,
-    projectTitle: "cod3",
+    projectTitle: "fieldpane",
     threadTitle: `Thread ${phase}`,
     modelTitle: "GPT-5.5",
     phase,
@@ -28,7 +28,7 @@ function row(phase: Row["phase"], status: string): Row {
 
 function aggregate(activities: ReadonlyArray<Row>): RelayAgentActivityAggregateState {
   return {
-    title: "cod3",
+    title: "Fieldpane",
     subtitle: "Agent work in progress",
     activeCount: activities.length,
     updatedAt: "2026-10-18T09:59:00.000Z",

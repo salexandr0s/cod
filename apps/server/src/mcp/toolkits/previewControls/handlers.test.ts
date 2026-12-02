@@ -7,8 +7,8 @@ import {
   ProjectId,
   ProviderInstanceId,
   ThreadId,
-} from "@cod3/contracts";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
+} from "@fieldpane/contracts";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
@@ -53,7 +53,7 @@ it.effect.each([
     const manager = yield* Preview.make.pipe(
       Effect.provide(
         Layer.merge(
-          ServerConfig.layerTest(process.cwd(), { prefix: "cod3-preview-controls-" }).pipe(
+          ServerConfig.layerTest(process.cwd(), { prefix: "fieldpane-preview-controls-" }).pipe(
             Layer.provide(NodeServices.layer),
           ),
           NodeCrypto.layer,
@@ -80,10 +80,10 @@ it.effect.each([
       ),
     );
     const listed = yield* toolkit
-      .handle("cod3_preview_list", {})
+      .handle("fieldpane_preview_list", {})
       .pipe(Stream.unwrap, Stream.runCollect, Effect.provide(layerDependencies));
     const closed = yield* toolkit
-      .handle("cod3_preview_close", { tabId: tab.tabId })
+      .handle("fieldpane_preview_close", { tabId: tab.tabId })
       .pipe(Stream.unwrap, Stream.runCollect, Effect.provide(layerDependencies));
     if (projectAccess) {
       expect(listed.at(-1)?.result).toMatchObject({ sessions: [tab], nextCursor: null });

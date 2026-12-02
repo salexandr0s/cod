@@ -4,8 +4,8 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { vi } from "vite-plus/test";
 
-import { layerRemoteHttpClient } from "@cod3/client-runtime/rpc";
-import { withRelayClientTracing } from "@cod3/shared/relayTracing";
+import { layerRemoteHttpClient } from "@fieldpane/client-runtime/rpc";
+import { withRelayClientTracing } from "@fieldpane/shared/relayTracing";
 
 import * as Tracing from "./tracing";
 

@@ -1,6 +1,6 @@
 import { act, fakeTimers, render, type Screen } from "../../../test/render";
 import { RegistryProvider } from "@effect/atom-react";
-import { DEFAULT_SERVER_SETTINGS, type StorageCleanupReport } from "@cod3/contracts";
+import { DEFAULT_SERVER_SETTINGS, type StorageCleanupReport } from "@fieldpane/contracts";
 import { type ReactNode } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

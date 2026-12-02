@@ -59,10 +59,10 @@ describe("buildRuntimeInstructions", () => {
   });
 
   it("carries the feedback line of the agent feedback mode, and none while it is off", () => {
-    assert.notInclude(buildRuntimeInstructions({ harness: "Codex" }), "cod3_feedback");
+    assert.notInclude(buildRuntimeInstructions({ harness: "Codex" }), "fieldpane_feedback");
     assert.notInclude(
       buildRuntimeInstructions({ harness: "Codex", agentFeedback: "off" }),
-      "cod3_feedback",
+      "fieldpane_feedback",
     );
     for (const agentFeedback of ["on-request", "auto"] as const) {
       for (const pullRequestLinking of [true, false]) {

@@ -1,4 +1,8 @@
-import type { PullRequestActor, PullRequestMergeability, PullRequestState } from "@cod3/contracts";
+import type {
+  PullRequestActor,
+  PullRequestMergeability,
+  PullRequestState,
+} from "@fieldpane/contracts";
 import type { ReactNode } from "react";
 
 import { cn } from "~/lib/utils";

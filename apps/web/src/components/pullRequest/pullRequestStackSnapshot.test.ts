@@ -1,5 +1,5 @@
-import type { ThreadPullRequestLink } from "@cod3/contracts";
-import { ProjectId } from "@cod3/contracts";
+import type { ThreadPullRequestLink } from "@fieldpane/contracts";
+import { ProjectId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { savedPullRequestStack, pullRequestStackView } from "./pullRequestStackSnapshot";
 

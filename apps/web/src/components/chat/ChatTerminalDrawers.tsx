@@ -1,9 +1,9 @@
-import type { ResolvedKeybindingsConfig } from "@cod3/contracts";
+import type { ResolvedKeybindingsConfig } from "@fieldpane/contracts";
 import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@cod3/client-runtime/environment";
+} from "@fieldpane/client-runtime/environment";
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useComposerDraftStore } from "../../composerDraftStore";

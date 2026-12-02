@@ -1,5 +1,5 @@
-import type { ContextMenuItem, ContextMenuSource } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import type { ContextMenuItem, ContextMenuSource } from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -60,7 +60,7 @@ export class ElectronMenu extends Context.Service<
     ) => Effect.Effect<Option.Option<string>>;
     readonly popupTemplate: (input: ElectronMenuTemplateInput) => Effect.Effect<void>;
   }
->()("@cod3/desktop/electron/ElectronMenu") {}
+>()("@fieldpane/desktop/electron/ElectronMenu") {}
 
 function normalizeContextMenuItems(source: readonly ContextMenuItem[]): ContextMenuItem[] {
   const normalizedItems: ContextMenuItem[] = [];

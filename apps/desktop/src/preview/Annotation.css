@@ -1,56 +1,56 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--cod3-font-sans);
-  --font-mono: var(--cod3-font-mono);
-  --color-background: var(--cod3-background);
-  --color-foreground: var(--cod3-foreground);
-  --color-popover: var(--cod3-popover);
-  --color-popover-foreground: var(--cod3-popover-foreground);
-  --color-primary: var(--cod3-primary);
-  --color-primary-foreground: var(--cod3-primary-foreground);
-  --color-muted: var(--cod3-muted);
-  --color-muted-foreground: var(--cod3-muted-foreground);
-  --color-accent: var(--cod3-accent);
-  --color-accent-foreground: var(--cod3-accent-foreground);
-  --color-border: var(--cod3-border);
-  --color-input: var(--cod3-input);
-  --color-ring: var(--cod3-ring);
-  --radius-sm: calc(var(--cod3-radius) - 4px);
-  --radius-md: calc(var(--cod3-radius) - 2px);
-  --radius-lg: var(--cod3-radius);
-  --radius-xl: calc(var(--cod3-radius) + 4px);
-  --radius-2xl: calc(var(--cod3-radius) + 8px);
+  --font-sans: var(--fieldpane-font-sans);
+  --font-mono: var(--fieldpane-font-mono);
+  --color-background: var(--fieldpane-background);
+  --color-foreground: var(--fieldpane-foreground);
+  --color-popover: var(--fieldpane-popover);
+  --color-popover-foreground: var(--fieldpane-popover-foreground);
+  --color-primary: var(--fieldpane-primary);
+  --color-primary-foreground: var(--fieldpane-primary-foreground);
+  --color-muted: var(--fieldpane-muted);
+  --color-muted-foreground: var(--fieldpane-muted-foreground);
+  --color-accent: var(--fieldpane-accent);
+  --color-accent-foreground: var(--fieldpane-accent-foreground);
+  --color-border: var(--fieldpane-border);
+  --color-input: var(--fieldpane-input);
+  --color-ring: var(--fieldpane-ring);
+  --radius-sm: calc(var(--fieldpane-radius) - 4px);
+  --radius-md: calc(var(--fieldpane-radius) - 2px);
+  --radius-lg: var(--fieldpane-radius);
+  --radius-xl: calc(var(--fieldpane-radius) + 4px);
+  --radius-2xl: calc(var(--fieldpane-radius) + 8px);
 }
 
 :host {
-  --cod3-font-sans:
+  --fieldpane-font-sans:
     "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
     sans-serif;
-  --cod3-font-mono:
+  --fieldpane-font-mono:
     "SF Mono", "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", Menlo, monospace;
-  --cod3-radius: 0.625rem;
-  --cod3-background: white;
-  --cod3-foreground: oklch(0.269 0 0);
-  --cod3-popover: white;
-  --cod3-popover-foreground: oklch(0.269 0 0);
-  --cod3-primary: oklch(0.488 0.217 264);
-  --cod3-primary-foreground: white;
-  --cod3-destructive: oklch(0.577 0.245 27.325);
-  --cod3-muted: rgb(0 0 0 / 4%);
-  --cod3-muted-foreground: oklch(0.556 0 0);
-  --cod3-accent: rgb(0 0 0 / 4%);
-  --cod3-accent-foreground: oklch(0.269 0 0);
-  --cod3-border: rgb(0 0 0 / 8%);
-  --cod3-input: rgb(0 0 0 / 10%);
-  --cod3-ring: oklch(0.488 0.217 264);
-  color: var(--cod3-foreground);
-  font-family: var(--cod3-font-sans);
+  --fieldpane-radius: 0.625rem;
+  --fieldpane-background: white;
+  --fieldpane-foreground: oklch(0.269 0 0);
+  --fieldpane-popover: white;
+  --fieldpane-popover-foreground: oklch(0.269 0 0);
+  --fieldpane-primary: oklch(0.488 0.217 264);
+  --fieldpane-primary-foreground: white;
+  --fieldpane-destructive: oklch(0.577 0.245 27.325);
+  --fieldpane-muted: rgb(0 0 0 / 4%);
+  --fieldpane-muted-foreground: oklch(0.556 0 0);
+  --fieldpane-accent: rgb(0 0 0 / 4%);
+  --fieldpane-accent-foreground: oklch(0.269 0 0);
+  --fieldpane-border: rgb(0 0 0 / 8%);
+  --fieldpane-input: rgb(0 0 0 / 10%);
+  --fieldpane-ring: oklch(0.488 0.217 264);
+  color: var(--fieldpane-foreground);
+  font-family: var(--fieldpane-font-sans);
 }
 
 * {
   box-sizing: border-box;
-  border-color: var(--cod3-border);
+  border-color: var(--fieldpane-border);
 }
 
 button,
@@ -64,7 +64,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--cod3-ring) 72%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--fieldpane-ring) 72%, transparent);
   outline-offset: -2px;
 }
 

@@ -1,9 +1,9 @@
-import { resolveFilesystemReadAccess } from "@cod3/client-runtime/state/filesystem";
+import { resolveFilesystemReadAccess } from "@fieldpane/client-runtime/state/filesystem";
 import { useEnvironmentPresentation } from "../state/presentation";
 import { useEnvironmentQuery } from "../state/query";
 import { resolveMobileMarkdownMediaSource } from "../lib/markdownMediaSource";
-import { resolveAssetUrl } from "@cod3/client-runtime/state/assets";
-import type { EnvironmentId, ThreadId } from "@cod3/contracts";
+import { resolveAssetUrl } from "@fieldpane/client-runtime/state/assets";
+import type { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import type { MarkdownImageSourceResolver } from "./SelectableMarkdownText.types";
 import { normalizeNativeMarkdownUrl } from "../lib/markdownLinks";
 import { useCallback } from "react";

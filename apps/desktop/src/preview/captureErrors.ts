@@ -1,4 +1,4 @@
-import { PreviewCaptureFailure } from "@cod3/contracts";
+import { PreviewCaptureFailure } from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import type { PreviewManagerError } from "./Manager.ts";
 

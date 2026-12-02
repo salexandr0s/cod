@@ -1,5 +1,5 @@
-import type { ModelSelection, ProjectId, ServerProvider } from "@cod3/contracts";
-import type { UnifiedSettings } from "@cod3/contracts/settings";
+import type { ModelSelection, ProjectId, ServerProvider } from "@fieldpane/contracts";
+import type { UnifiedSettings } from "@fieldpane/contracts/settings";
 import { msg } from "gt-react";
 
 import { resolveEffectiveDefaultModelSelection } from "../../modelSelection";

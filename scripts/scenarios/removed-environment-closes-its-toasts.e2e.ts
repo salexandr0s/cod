@@ -1,20 +1,20 @@
 import { expect } from "e2e";
 
-import { COD3_HOME } from "../e2e.config.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, runPromise, test, WEB } from "./cod3.ts";
+import { makeState, runPromise, test, WEB } from "./fieldpane.ts";
 
 test(
   "Removing an environment closes the in-app notifications it raised",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    const project = await cod3.project("demo");
-    const primaryThread = await cod3.thread({
+  async ({ fieldpane, app, screen, browser }) => {
+    const project = await fieldpane.project("demo");
+    const primaryThread = await fieldpane.thread({
       project,
       title: "Finished here",
       messages: ["first"],
     });
-    const primary = makeState(COD3_HOME);
+    const primary = makeState(FIELDPANE_HOME);
     const second = makeState(SECOND_HOME);
     const server = startSecondServer(app.baseUrl ?? "");
     try {
@@ -26,7 +26,7 @@ test(
         messages: ["first"],
       });
 
-      await cod3.open("/settings/general");
+      await fieldpane.open("/settings/general");
       await screen.getByRole("switch", "In-app notifications").check();
       await app.open("/settings/connections");
       await screen.getByRole("button", "Add environment").tap();

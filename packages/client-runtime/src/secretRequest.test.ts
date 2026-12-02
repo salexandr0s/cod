@@ -4,7 +4,7 @@ import {
   SecretRequestError,
   ThreadId,
   TurnItemId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

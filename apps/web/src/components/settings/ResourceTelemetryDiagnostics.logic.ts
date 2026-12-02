@@ -1,4 +1,4 @@
-import type { ResourceTelemetryProcess, ResourceTelemetrySourceStatus } from "@cod3/contracts";
+import type { ResourceTelemetryProcess, ResourceTelemetrySourceStatus } from "@fieldpane/contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

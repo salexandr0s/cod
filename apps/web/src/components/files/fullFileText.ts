@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { splitMarkdown, type SplitMarkdown } from "@cod3/shared/markdownChunks";
+import { splitMarkdown, type SplitMarkdown } from "@fieldpane/shared/markdownChunks";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
 import * as Stream from "effect/Stream";

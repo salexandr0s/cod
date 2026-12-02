@@ -1,4 +1,4 @@
-import type { OrchestrationV2Run, OrchestrationV2ThreadProjection } from "@cod3/contracts";
+import type { OrchestrationV2Run, OrchestrationV2ThreadProjection } from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 
 export function isAutomaticCompletionRun(

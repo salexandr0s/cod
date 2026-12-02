@@ -3,7 +3,7 @@ import type {
   AuthClientPresentationMetadata,
   ClientOs,
   DesktopBridge,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 export interface BrowserIdentity {
   readonly userAgent: string;
@@ -77,8 +77,8 @@ export function clientPresentationMetadata(input: {
 }): AuthClientPresentationMetadata {
   if (input.desktopBridge !== undefined) {
     return {
-      // oxlint-disable-next-line cod3/no-untranslated-copy -- client label stored on the server
-      label: "cod3 Desktop",
+      // oxlint-disable-next-line fieldpane/no-untranslated-copy -- client label stored on the server
+      label: "Fieldpane Desktop",
       deviceType: "desktop",
       os: clientOsFromElectronPlatform(input.desktopBridge.getClientPlatform()),
       surface: "desktop",
@@ -87,8 +87,8 @@ export function clientPresentationMetadata(input: {
   }
 
   return {
-    // oxlint-disable-next-line cod3/no-untranslated-copy -- client label stored on the server
-    label: "cod3 Web",
+    // oxlint-disable-next-line fieldpane/no-untranslated-copy -- client label stored on the server
+    label: "fieldpane Web",
     deviceType: browserDeviceType(input.identity),
     os: browserClientOs(input.identity),
     surface: "web",

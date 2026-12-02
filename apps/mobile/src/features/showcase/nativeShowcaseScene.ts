@@ -26,7 +26,7 @@ interface NativeShowcaseControls {
 }
 
 function nativeShowcaseControls(): NativeShowcaseControls | null {
-  return requireOptionalNativeModule<NativeShowcaseControls>("Cod3NativeControls");
+  return requireOptionalNativeModule<NativeShowcaseControls>("FieldpaneNativeControls");
 }
 
 export function getNativeShowcasePairingUrls(): ReadonlyArray<string> {

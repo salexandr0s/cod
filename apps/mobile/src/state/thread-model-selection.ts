@@ -1,11 +1,11 @@
-import { runAtomCommand, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { runAtomCommand, squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import {
   AuthOrchestrationOperateScope,
   type EnvironmentId,
   type ModelSelection,
   type ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import { scopedThreadKey } from "../lib/scopedEntities";
 import * as Dialog from "../components/ui/Dialog";

@@ -4,7 +4,7 @@ import {
   type NavigationProp,
   type ParamListBase,
 } from "@react-navigation/native";
-import { EnvironmentId } from "@cod3/contracts";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { AtomRegistry } from "effect/reactivity";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";

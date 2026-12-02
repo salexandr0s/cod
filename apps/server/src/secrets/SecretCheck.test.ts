@@ -9,13 +9,13 @@ import {
   type SecretReference,
   SettingsSecretValue,
   type ServerProvider,
-} from "@cod3/contracts";
-import type { AnyProviderDriver, ProviderInstance } from "@cod3/provider-core/server/driver";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@cod3/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@cod3/provider-core/server/ProviderLatestVersions";
-import * as SecretResolver from "@cod3/secret-provider-core/server/SecretResolver";
-import { defineSecretProviderDriver } from "@cod3/secret-provider-core/server/driver";
-import { defineSecretProvider } from "@cod3/secret-provider-core/shared/definition";
+} from "@fieldpane/contracts";
+import type { AnyProviderDriver, ProviderInstance } from "@fieldpane/provider-core/server/driver";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@fieldpane/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@fieldpane/provider-core/server/ProviderLatestVersions";
+import * as SecretResolver from "@fieldpane/secret-provider-core/server/SecretResolver";
+import { defineSecretProviderDriver } from "@fieldpane/secret-provider-core/server/driver";
+import { defineSecretProvider } from "@fieldpane/secret-provider-core/shared/definition";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -188,7 +188,7 @@ const setup = Effect.fn("SecretCheckTest.setup")(function* (
 });
 
 const layerTest = Layer.mergeAll(
-  ServerConfig.layerTest(process.cwd(), { prefix: "cod3-secret-check-" }),
+  ServerConfig.layerTest(process.cwd(), { prefix: "fieldpane-secret-check-" }),
   ModelManifest.layerTest,
   ProviderLatestVersions.layer,
   Layer.succeed(

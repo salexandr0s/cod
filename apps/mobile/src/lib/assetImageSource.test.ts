@@ -1,4 +1,4 @@
-import { EnvironmentId, SOURCE_CONTROL_MEDIA_ASSET, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, SOURCE_CONTROL_MEDIA_ASSET, ThreadId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { assetImageCacheKey, assetImageSource } from "./assetImageSource";

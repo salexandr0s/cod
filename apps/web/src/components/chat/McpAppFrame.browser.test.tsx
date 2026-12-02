@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId, TurnItemId } from "@cod3/contracts";
+import { EnvironmentId, ThreadId, TurnItemId } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

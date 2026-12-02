@@ -1,7 +1,7 @@
 import * as QuickActions from "expo-quick-actions";
 import { Platform } from "react-native";
 import type { NavigationState } from "@react-navigation/native";
-import type { ScopedThreadRef } from "@cod3/contracts";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentCatalog } from "../../connection/catalog";

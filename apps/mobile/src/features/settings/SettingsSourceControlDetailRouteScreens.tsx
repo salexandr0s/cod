@@ -4,13 +4,13 @@ import {
   hasIssueTrackerTeams,
   issueTrackerBindings,
   issueTrackerSummary,
-} from "@cod3/client-runtime/state/issue-trackers";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/client-runtime/state/issue-trackers";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import {
   AuthSettingsWriteScope,
   type EnvironmentId,
   type SourceControlProviderKind,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { T, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";

@@ -2,7 +2,7 @@
 import * as NodeFS from "node:fs";
 import * as NodeNet from "node:net";
 
-import { COD3_CONNECT_TROUBLESHOOTING_SECTIONS } from "@cod3/contracts";
+import { FIELDPANE_CONNECT_TROUBLESHOOTING_SECTIONS } from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
@@ -106,10 +106,10 @@ describe("classifyReachability", () => {
   });
 
   it("does not point an unlinked server at a background service it may not have", () => {
-    // Desktop and `cod3 serve` run the server without a background service.
+    // Desktop and `fieldpane serve` run the server without a background service.
     const result = classifyReachability(facts({ managedTunnelConfigured: false }), checkedAt);
     expect(result).toMatchObject({ cause: "not_linked" });
-    expect(result.status === "unreachable" && result.fix).not.toContain("cod3 service");
+    expect(result.status === "unreachable" && result.fix).not.toContain("fieldpane service");
   });
 });
 
@@ -449,10 +449,10 @@ describe("ConnectReachability DNS failures", () => {
   );
 });
 
-describe("cod3 Connect troubleshooting links", () => {
+describe("Fieldpane Connect troubleshooting links", () => {
   it("each section names a heading in the user guide", () => {
     const guide = NodeFS.readFileSync(
-      new URL("../../../../docs/user/cod3-connect-troubleshooting.md", import.meta.url),
+      new URL("../../../../docs/user/fieldpane-connect-troubleshooting.md", import.meta.url),
       "utf8",
     );
     // GitHub's heading anchors: lowercase, drop punctuation, spaces become hyphens.
@@ -464,7 +464,7 @@ describe("cod3 Connect troubleshooting links", () => {
           .replace(/ /g, "-"),
       ),
     );
-    for (const section of COD3_CONNECT_TROUBLESHOOTING_SECTIONS) {
+    for (const section of FIELDPANE_CONNECT_TROUBLESHOOTING_SECTIONS) {
       expect(anchors, section).toContain(section);
     }
   });

@@ -7,14 +7,14 @@ import {
   linkBatchSummary,
   linkListState,
   runLinkBatch,
-} from "@cod3/client-runtime/link-batch";
-import { offersLinkedEnvironments } from "@cod3/client-runtime/link-request";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/link-batch";
+import { offersLinkedEnvironments } from "@fieldpane/client-runtime/link-request";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthMcpClientAccess,
   type EnvironmentId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Result from "effect/Result";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useMemo, useRef, useState } from "react";

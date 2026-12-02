@@ -1,5 +1,5 @@
 // @effect-diagnostics nodeBuiltinImport:off -- This test exercises a native child process and its Unix socket.
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
@@ -24,7 +24,7 @@ it("requires the password and port advertised by Tart on loopback", () => {
 it.skipIf(HostProcess.Platform.defaultValue() !== "darwin")(
   "revokes the bound shell command on console loss",
   async () => {
-    const dir = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "cod3-tart-test-"));
+    const dir = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "fieldpane-tart-test-"));
     const inputs: number[] = [];
     const requests: boolean[] = [];
     const connection = Promise.withResolvers<RfbServerConnection>();

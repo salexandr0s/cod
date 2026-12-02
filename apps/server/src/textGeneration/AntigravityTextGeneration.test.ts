@@ -1,7 +1,11 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
-import { ANTIGRAVITY_DEFAULT_MODEL, ProviderInstanceId, ProviderSetupError } from "@cod3/contracts";
-import { symlinksSupported } from "@cod3/shared/testing/symlinks";
+import {
+  ANTIGRAVITY_DEFAULT_MODEL,
+  ProviderInstanceId,
+  ProviderSetupError,
+} from "@fieldpane/contracts";
+import { symlinksSupported } from "@fieldpane/shared/testing/symlinks";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -16,7 +20,7 @@ import { type AcpError, AcpRequestError } from "effect-acp/errors";
 import type * as AcpSchema from "effect-acp/compat";
 import { expect } from "vite-plus/test";
 
-import type * as AcpSessionRuntime from "@cod3/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@fieldpane/provider-acp/server/AcpSessionRuntime";
 import { removeAntigravitySessionFiles } from "../provider/acp/AntigravitySessionFiles.ts";
 
 import {
@@ -64,7 +68,7 @@ const makeFixture = Effect.fn("makeAntigravityTextGenerationFixture")(function* 
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-antigravity-text-test-" });
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-antigravity-text-test-" });
   const profileDirectory = path.join(root, "profile");
   const projectDirectory = path.join(root, "project");
   const conversations = path.join(profileDirectory, "antigravity-acp", "conversations");
@@ -522,7 +526,7 @@ it.layer(NodeServices.layer)("AntigravityTextGeneration", (it) => {
         const path = yield* Path.Path;
         const target =
           kind === "symlink"
-            ? yield* fs.makeTempDirectoryScoped({ prefix: "cod3-antigravity-link-test-" })
+            ? yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-antigravity-link-test-" })
             : undefined;
         const fixture = yield* makeFixture({
           startupSkills: true,

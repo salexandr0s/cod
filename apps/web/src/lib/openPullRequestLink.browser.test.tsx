@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
-import { scopeThreadRef, scopedThreadKey } from "@cod3/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
+import { scopeThreadRef, scopedThreadKey } from "@fieldpane/client-runtime/environment";
 import { AsyncResult } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
@@ -28,7 +28,7 @@ vi.mock("../state/server", async (original) => {
   };
 });
 
-import { DEFAULT_CLIENT_SETTINGS } from "@cod3/contracts/settings";
+import { DEFAULT_CLIENT_SETTINGS } from "@fieldpane/contracts/settings";
 import { __setClientSettingsForTests } from "../hooks/useSettings";
 import { ToastProvider } from "../components/ui/toast";
 import { AppAtomRegistryProvider } from "../rpc/atomRegistry";

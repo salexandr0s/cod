@@ -1,9 +1,15 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { contextMenuSourceOf } from "../../contextMenuSource";
-import { formatFilePathForClipboard, type MediaActionId } from "@cod3/client-runtime/media-actions";
-import { mediaReferenceFileName, type MediaReference } from "@cod3/client-runtime/media-reference";
-import { resolveAssetUrl } from "@cod3/client-runtime/state/assets";
-import { settlePromise, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+import {
+  formatFilePathForClipboard,
+  type MediaActionId,
+} from "@fieldpane/client-runtime/media-actions";
+import {
+  mediaReferenceFileName,
+  type MediaReference,
+} from "@fieldpane/client-runtime/media-reference";
+import { resolveAssetUrl } from "@fieldpane/client-runtime/state/assets";
+import { settlePromise, squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import {
   AuthFilesystemReadScope,
   type AssetResource,
@@ -12,7 +18,7 @@ import {
   sessionGrantsScope,
   type SessionGrantInput,
   type ContextMenuSource,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";
 import { useRef, useState, type ReactElement } from "react";

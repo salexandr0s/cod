@@ -33,19 +33,19 @@ import {
   type ThreadId,
   isRuntimeModeAbove,
   type TurnTokenUsage,
-} from "@cod3/contracts";
-import { AgentScope, AgentScopeThreadId } from "@cod3/shared/AgentScope";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { HTML_RENDER_TOOL_NAME } from "@cod3/shared/htmlRender";
-import { modelSelectionsEqual } from "@cod3/shared/model";
-import { type SelfInvocation, selfInvocationArgs } from "@cod3/shared/nodeRuntime";
-import { resolveCod3McpToolId } from "@cod3/shared/cod3McpToolPresentation";
+} from "@fieldpane/contracts";
+import { AgentScope, AgentScopeThreadId } from "@fieldpane/shared/AgentScope";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { HTML_RENDER_TOOL_NAME } from "@fieldpane/shared/htmlRender";
+import { modelSelectionsEqual } from "@fieldpane/shared/model";
+import { type SelfInvocation, selfInvocationArgs } from "@fieldpane/shared/nodeRuntime";
+import { resolveFieldpaneMcpToolId } from "@fieldpane/shared/fieldpaneMcpToolPresentation";
 import {
   compactDynamicToolOutput,
-  compactCod3McpToolOutput,
+  compactFieldpaneMcpToolOutput,
   htmlRenderFromToolItem,
   mcpToolResultOutput,
-} from "@cod3/shared/toolOutput";
+} from "@fieldpane/shared/toolOutput";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -72,13 +72,13 @@ import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import { formatReadToolLabel, formatSearchToolLabel } from "@cod3/shared/toolActivity";
-import { isWorkspaceImagePreviewPath } from "@cod3/shared/mediaPreview";
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
+import { formatReadToolLabel, formatSearchToolLabel } from "@fieldpane/shared/toolActivity";
+import { isWorkspaceImagePreviewPath } from "@fieldpane/shared/mediaPreview";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
 import { makeAcpMcpOverAcpBridge, type AcpMcpOverAcpBridge } from "./mcpOverAcpBridge.ts";
-import { mcpToolPresentation } from "@cod3/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@cod3/provider-core/server/mcpSession";
+import { mcpToolPresentation } from "@fieldpane/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@fieldpane/provider-core/server/mcpSession";
 import {
   applyAcpAgentTerminalUpdate,
   MAX_AGENT_TERMINAL_OUTPUT_CHARS,
@@ -118,29 +118,32 @@ import {
 } from "./sessionConfig.ts";
 import * as AcpSessionRuntime from "./AcpSessionRuntime.ts";
 import {
-  cod3AcpPromptWithInstructions,
-  type Cod3AcpInstructionState,
-} from "@cod3/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@cod3/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import type * as ProviderContinuationRequests from "@cod3/provider-core/server/ProviderContinuationRequests";
+  fieldpaneAcpPromptWithInstructions,
+  type FieldpaneAcpInstructionState,
+} from "@fieldpane/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@fieldpane/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import type * as ProviderContinuationRequests from "@fieldpane/provider-core/server/ProviderContinuationRequests";
 import {
   type BackgroundWork,
   type BackgroundWorkReport,
   backgroundWorkNotification,
-} from "@cod3/provider-core/server/notification";
-import { makeProviderFailure, makeProviderRetryTurnItem } from "@cod3/provider-core/server/failure";
-import { acpSelectionTransition } from "@cod3/provider-core/server/selectionTransition";
+} from "@fieldpane/provider-core/server/notification";
+import {
+  makeProviderFailure,
+  makeProviderRetryTurnItem,
+} from "@fieldpane/provider-core/server/failure";
+import { acpSelectionTransition } from "@fieldpane/provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@cod3/provider-core/server/attachmentPrompt";
+} from "@fieldpane/provider-core/server/attachmentPrompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@cod3/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
+} from "@fieldpane/provider-core/server/subagentProjection";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
 
 export const ACP_PROTOCOL = "acp.ndjson-jsonrpc" as const;
 
@@ -430,7 +433,7 @@ export interface AcpAdapterV2Flavor {
   >;
   readonly requiresSignIn?: (cause: unknown) => boolean;
   /**
-   * Runs before attachment paths, cod3 instructions and native slash-command detection,
+   * Runs before attachment paths, fieldpane instructions and native slash-command detection,
    * so a rewrite can turn the user's text into a native command.
    */
   readonly rewriteUserText?: (
@@ -444,7 +447,7 @@ export interface AcpAdapterV2Flavor {
     EffectAcpSchema.InitializeRequest["clientCapabilities"]
   >["_meta"];
   readonly mcpOverHttp?: boolean;
-  /** The agent has no tool search of its own, so cod3 lists optional tools on demand. */
+  /** The agent has no tool search of its own, so fieldpane lists optional tools on demand. */
   readonly deferMcpTools?: boolean;
   readonly normalizeSessionUpdate?: (
     notification: EffectAcpSchema.SessionNotification,
@@ -546,7 +549,7 @@ export interface AcpAdapterV2Flavor {
         ) => EffectAcpSchema.RequestPermissionResponse | undefined;
       }
     | undefined;
-  /** Grok Auto asks only about classifier refusals; cod3 policy must not auto-approve them. */
+  /** Grok Auto asks only about classifier refusals; fieldpane policy must not auto-approve them. */
   readonly permissionDisposition?: (
     policy: ProviderAdapter.ProviderAdapterV2RuntimePolicy,
     request: EffectAcpSchema.RequestPermissionRequest,
@@ -554,7 +557,7 @@ export interface AcpAdapterV2Flavor {
   readonly approvalOptions?: (
     request: EffectAcpSchema.RequestPermissionRequest,
   ) => ReadonlyArray<ProviderApprovalOption>;
-  /** Options cod3 may answer with; the rest (e.g. Devin's bypass-permissions plan exit) are never sent. */
+  /** Options Fieldpane may answer with; the rest (e.g. Devin's bypass-permissions plan exit) are never sent. */
   readonly answerablePermissionOptions?: (
     request: EffectAcpSchema.RequestPermissionRequest,
   ) => ReadonlyArray<EffectAcpSchema.PermissionOption>;
@@ -734,7 +737,7 @@ export interface AcpAdapterV2Flavor {
    */
   readonly supportsImagePrompts?: boolean;
   /**
-   * True when this session's native system prompt carries cod3's PR-linking instructions, so
+   * True when this session's native system prompt carries Fieldpane's PR-linking instructions, so
    * turns omit them. Must use the same negotiated check that sent them on session setup.
    */
   readonly sessionCarriesPullRequestLinking?: (
@@ -1051,11 +1054,11 @@ const ACP_MCP_CALL_LAUNCHER = [
   "@echo off",
   "setlocal EnableExtensions DisableDelayedExpansion",
   'set "ELECTRON_RUN_AS_NODE=1"',
-  "if not defined COD3_ACP_MCP_ENTRYPOINT goto packaged",
-  '"%COD3_ACP_MCP_NODE%" "%COD3_ACP_MCP_ENTRYPOINT%" acp-mcp-call %*',
+  "if not defined FIELDPANE_ACP_MCP_ENTRYPOINT goto packaged",
+  '"%FIELDPANE_ACP_MCP_NODE%" "%FIELDPANE_ACP_MCP_ENTRYPOINT%" acp-mcp-call %*',
   "exit /b %errorlevel%",
   ":packaged",
-  '"%COD3_ACP_MCP_NODE%" acp-mcp-call %*',
+  '"%FIELDPANE_ACP_MCP_NODE%" acp-mcp-call %*',
   "",
 ].join("\r\n");
 
@@ -1091,23 +1094,23 @@ function acpMcpContext(
   return {
     servers: [
       {
-        name: "cod3",
+        name: "fieldpane",
         command: self.command,
         args: [...selfInvocationArgs(self, ["acp-mcp-bridge"])],
         env: [
           { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-          { name: "COD3_ACP_MCP_ENDPOINT", value: session.endpoint },
-          { name: "COD3_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
+          { name: "FIELDPANE_ACP_MCP_ENDPOINT", value: session.endpoint },
+          { name: "FIELDPANE_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
         ],
       },
     ],
-    acpServers: [{ type: "acp", name: "cod3", serverId: "cod3" }],
+    acpServers: [{ type: "acp", name: "fieldpane", serverId: "fieldpane" }],
     httpServers:
       mcpOverHttp === true
         ? [
             {
               type: "http",
-              name: "cod3",
+              name: "fieldpane",
               url: session.endpoint,
               headers: [
                 { name: "Authorization", value: session.authorizationHeader },
@@ -1122,15 +1125,15 @@ function acpMcpContext(
     authorization: session.authorizationHeader,
     processEnvironment: {
       // The thread id every process the agent starts inherits, so a tool run
-      // from its shell can find its cod3 thread. Claude and Codex sessions set
+      // from its shell can find its Fieldpane thread. Claude and Codex sessions set
       // the same variable (PortScanner.AGENT_THREAD_ENV; a string literal here
       // because this package cannot reach apps/server).
-      COD3_THREAD_ID: session.threadId,
-      COD3_ACP_MCP_ENDPOINT: session.endpoint,
-      COD3_ACP_MCP_AUTHORIZATION: session.authorizationHeader,
-      COD3_ACP_MCP_NODE: self.command,
-      ...(self.entrypoint === undefined ? {} : { COD3_ACP_MCP_ENTRYPOINT: self.entrypoint }),
-      ...(callLauncher === undefined ? {} : { COD3_ACP_MCP_CALL: callLauncher }),
+      FIELDPANE_THREAD_ID: session.threadId,
+      FIELDPANE_ACP_MCP_ENDPOINT: session.endpoint,
+      FIELDPANE_ACP_MCP_AUTHORIZATION: session.authorizationHeader,
+      FIELDPANE_ACP_MCP_NODE: self.command,
+      ...(self.entrypoint === undefined ? {} : { FIELDPANE_ACP_MCP_ENTRYPOINT: self.entrypoint }),
+      ...(callLauncher === undefined ? {} : { FIELDPANE_ACP_MCP_CALL: callLauncher }),
     },
   };
 }
@@ -1711,7 +1714,7 @@ interface ActiveAcpTurn {
   contextUsage: ThreadTokenUsageSnapshot | null;
   nativeMetadata: OrchestrationV2ProviderThreadNativeMetadata | null;
   readonly tools: Map<string, AcpToolCallState & { readonly backgroundCommandTaskId?: string }>;
-  /** Confirmed cod3 MCP tool outputs keyed by `${toolCallId}\0${tool}\0${inputHash}`. */
+  /** Confirmed fieldpane MCP tool outputs keyed by `${toolCallId}\0${tool}\0${inputHash}`. */
   readonly claimedToolResults: Map<string, unknown>;
   /** `${toolCallId}\0${tool}\0${inputHash}` keys that already drained a recorded MCP result. */
   readonly drainedToolResultKeys: Set<string>;
@@ -2378,14 +2381,16 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
         const configuredRuntimeMode = yield* Ref.make<
           ProviderAdapter.ProviderAdapterV2RuntimePolicy["runtimeMode"] | null
         >(null);
-        const promptInstructionStates = yield* Ref.make(new Map<string, Cod3AcpInstructionState>());
+        const promptInstructionStates = yield* Ref.make(
+          new Map<string, FieldpaneAcpInstructionState>(),
+        );
         const promptRuntimeInstructions = yield* Ref.make(new Map<string, string>());
         const deliveredAppContext = yield* Ref.make(new Map<string, ReadonlyMap<string, string>>());
         // Unique markers keep delayed prompt completions from clearing later compactions.
         const compactionMarkers = yield* Ref.make(new Map<string, symbol>());
         // ACP may patch a completed compaction again; each compaction id marks its session once.
         const completedCompactionIds = yield* Ref.make(new Set<string>());
-        // The next prompt in a compacted session resends cod3's instructions and runtime notes.
+        // The next prompt in a compacted session resends Fieldpane's instructions and runtime notes.
         // Only root sessions get prompts, so a marker on a child session is never read.
         const markSessionCompacted = Effect.fn("AcpAdapterV2.markSessionCompacted")(function* (
           sessionId: string,
@@ -2927,7 +2932,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
               elicitation: { form: {}, ...(flavor.onUrlElicitation ? { url: {} } : {}) },
               ...(flavor.clientCapabilitiesMeta ? { _meta: flavor.clientCapabilitiesMeta } : {}),
             },
-            clientInfo: { name: "cod3", version: "0.0.0" },
+            clientInfo: { name: "fieldpane", version: "0.0.0" },
             onTermination: (error) =>
               Effect.sync(() => agentRequests.clear()).pipe(Effect.andThen(onTermination(error))),
             ...(promptInactivityTimeoutMillis === undefined
@@ -4805,18 +4810,18 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
             const input =
               mcpIdentity.input ?? unknownRecord(rawInputRecord?.arguments) ?? rawInputRecord ?? {};
             let output = rawOutput === undefined ? undefined : acpMcpToolCallOutput(rawOutput);
-            const resolvedCod3Tool = resolveCod3McpToolId(toolName);
-            const isHtmlRender = resolvedCod3Tool === HTML_RENDER_TOOL_NAME;
+            const resolvedFieldpaneTool = resolveFieldpaneMcpToolId(toolName);
+            const isHtmlRender = resolvedFieldpaneTool === HTML_RENDER_TOOL_NAME;
             const isError =
               compactDynamicToolOutput(output)?.isError === true ||
               compactDynamicToolOutput(rawOutputRecord?.result)?.isError === true;
             const callInputKey =
-              resolvedCod3Tool !== null && !isHtmlRender
-                ? `${toolCall.toolCallId}\0${resolvedCod3Tool}\0${McpProviderSessions.hashToolInput(input)}`
+              resolvedFieldpaneTool !== null && !isHtmlRender
+                ? `${toolCall.toolCallId}\0${resolvedFieldpaneTool}\0${McpProviderSessions.hashToolInput(input)}`
                 : undefined;
             if (
               status === "completed" &&
-              resolvedCod3Tool !== null &&
+              resolvedFieldpaneTool !== null &&
               callInputKey !== undefined &&
               isError
             ) {
@@ -4840,10 +4845,10 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
               context.claimedToolResults.set(callInputKey, output);
             }
             if (
-              resolvedCod3Tool !== null &&
+              resolvedFieldpaneTool !== null &&
               (status === "failed" || (status === "completed" && isError))
             ) {
-              // A failed call may have completed on cod3's MCP server before the provider lost its result.
+              // A failed call may have completed on Fieldpane's MCP server before the provider lost its result.
               if (isHtmlRender) {
                 if (previous?.status !== "failed" && previous?.status !== "completed") {
                   yield* mcpSessions.takeHtmlRender(
@@ -4853,7 +4858,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                   );
                 }
               } else if (callInputKey !== undefined) {
-                const reportedError = compactCod3McpToolOutput(resolvedCod3Tool, output);
+                const reportedError = compactFieldpaneMcpToolOutput(resolvedFieldpaneTool, output);
                 context.blockedInputRecoveryKeys.add(callInputKey);
                 // Only drain when the failed call reported an explicit output to match;
                 // a bare failure without output must not consume a sibling's cached record.
@@ -4863,7 +4868,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                 ) {
                   const drained = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedCod3Tool,
+                    resolvedFieldpaneTool,
                     input,
                     reportedError,
                   );
@@ -4894,11 +4899,11 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
             }
             if (
               status === "completed" &&
-              resolvedCod3Tool !== null &&
+              resolvedFieldpaneTool !== null &&
               callInputKey !== undefined &&
               !isError
             ) {
-              const reportedOutput = compactCod3McpToolOutput(resolvedCod3Tool, output);
+              const reportedOutput = compactFieldpaneMcpToolOutput(resolvedFieldpaneTool, output);
               // ACP runtimes may omit or summarize MCP results, including across repeated or
               // interleaved in_progress updates. Claims are keyed by (callId, tool, inputHash).
               const claimedOutput = context.claimedToolResults.get(callInputKey);
@@ -4907,7 +4912,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                 if (!context.drainedToolResultKeys.has(callInputKey)) {
                   const drained = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedCod3Tool,
+                    resolvedFieldpaneTool,
                     input,
                     reportedOutput,
                   );
@@ -4926,7 +4931,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                   context.attemptedInputRecoveryKeys.add(callInputKey);
                   recoveredOutput = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedCod3Tool,
+                    resolvedFieldpaneTool,
                     input,
                     undefined,
                   );
@@ -6817,7 +6822,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
           const waiting = turnAttached;
           turnAttached = yield* Deferred.make<boolean>();
           yield* Deferred.succeed(waiting, false);
-          // session/cancel does not end the agent's MCP calls; cod3 runs them, so it stops them.
+          // session/cancel does not end the agent's MCP calls; Fieldpane runs them, so it stops them.
           if (options.stopMcpCalls && runtimeMcpBridge !== undefined) {
             yield* runtimeMcpBridge.stopCalls;
           }
@@ -7322,8 +7327,8 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
               Effect.fail(
                 EffectAcpErrors.AcpRequestError.internalError(
                   disposition === "ask"
-                    ? `The active cod3 runtime policy requires approval for ${operation}. Request permission with session/request_permission before retrying.`
-                    : `The active cod3 runtime policy does not allow ${operation}.`,
+                    ? `The active fieldpane runtime policy requires approval for ${operation}. Request permission with session/request_permission before retrying.`
+                    : `The active fieldpane runtime policy does not allow ${operation}.`,
                 ),
               ),
             ),
@@ -9099,7 +9104,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                 recorded?.failure ??
                   makeProviderFailure({
                     class: "provider_error",
-                    message: `${flavor.runtimeHarness ?? driver} sent nothing for ${minutes} ${minutes === 1 ? "minute" : "minutes"}, so cod3 stopped the turn and restarted the agent. Send a message to continue.`,
+                    message: `${flavor.runtimeHarness ?? driver} sent nothing for ${minutes} ${minutes === 1 ? "minute" : "minutes"}, so fieldpane stopped the turn and restarted the agent. Send a message to continue.`,
                   }),
                 recorded === undefined
                   ? undefined
@@ -9222,9 +9227,9 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
           const mcpSession = yield* mcpSessions.read(turnInput.threadId);
           const instructionState = {
             interactionMode: turnInput.runtimePolicy.interactionMode,
-            hasCod3Mcp: mcpSession !== undefined,
+            hasFieldpaneMcp: mcpSession !== undefined,
             hasDeviceTools: mcpSession?.capabilities?.has("device") === true,
-          } satisfies Cod3AcpInstructionState;
+          } satisfies FieldpaneAcpInstructionState;
           const userText =
             flavor.rewriteUserText === undefined
               ? turnInput.message.text
@@ -9257,7 +9262,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
             deliveredContext,
             isNativeSlashCommand,
           );
-          const text = cod3AcpPromptWithInstructions({
+          const text = fieldpaneAcpPromptWithInstructions({
             prompt: messageText,
             state: instructionState,
             ...(previousInstructionState === undefined || compactionMarker !== undefined
@@ -9266,7 +9271,9 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
           });
           const sessionSetup = yield* Ref.get(activeSessionSetup);
           const runtimeInstructions = buildRuntimeInstructions({
-            agentFeedback: instructionState.hasCod3Mcp ? (turnInput.agentFeedback ?? "off") : "off",
+            agentFeedback: instructionState.hasFieldpaneMcp
+              ? (turnInput.agentFeedback ?? "off")
+              : "off",
             harness: flavor.runtimeHarness ?? driver,
             model: turnInput.modelSelection.model,
             runtimePolicy: turnInput.runtimePolicy,
@@ -9320,7 +9327,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
           yield* Ref.set(activeSessionSetup, null);
           yield* Ref.set(activeSelection, null);
           yield* Ref.set(activeInteractionMode, null);
-          // A failed prompt may have been dropped, so the fresh runtime sends cod3's notes again.
+          // A failed prompt may have been dropped, so the fresh runtime sends Fieldpane's notes again.
           yield* Ref.set(promptInstructionStates, new Map());
           yield* Ref.set(promptRuntimeInstructions, new Map());
           yield* Ref.set(deliveredAppContext, new Map());

@@ -23,7 +23,7 @@ export async function bindGuestLauncher(
   source: () => Promise<string>,
 ) {
   guest.check();
-  const socketDir = await NodeFSP.mkdtemp("/tmp/cod3-mac-");
+  const socketDir = await NodeFSP.mkdtemp("/tmp/fieldpane-mac-");
   const socket = NodePath.join(socketDir, "guest.sock");
   const binding = new AbortController();
   const server = NodeHttp.createServer(async (request, response) => {
@@ -106,7 +106,7 @@ export async function bindGuestLauncher(
         'case "$command" in',
         "launch)",
         '  [[ $# == 1 && -d "$1" && -f "$1/Contents/Info.plist" && "$1" == *.app ]] || { echo "Use launch /path/to/App.app" >&2; exit 2; }',
-        "  archive=$(/usr/bin/mktemp -t cod3-mac-app)",
+        "  archive=$(/usr/bin/mktemp -t fieldpane-mac-app)",
         "  trap '/bin/rm \"$archive\"' EXIT",
         '  /usr/bin/tar -cf "$archive" -C "$1" .',
         '  call -X POST --upload-file "$archive" -H "X-Bundle-Name: $(printf %s "${1##*/}" | /usr/bin/base64 | /usr/bin/tr -d \'\\n\')" http://localhost/launch ;;',

@@ -1,12 +1,12 @@
 import { T, useGT, useMessages } from "gt-react-native";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { cloudSpeechDisclosure } from "@cod3/shared/speechCopy";
-import { setCloudSpeechKey } from "@cod3/client-runtime/voice-input";
-import { hasFeatureFlag } from "@cod3/client-runtime/state/server";
+import { cloudSpeechDisclosure } from "@fieldpane/shared/speechCopy";
+import { setCloudSpeechKey } from "@fieldpane/client-runtime/voice-input";
+import { hasFeatureFlag } from "@fieldpane/client-runtime/state/server";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@cod3/client-runtime/secret-request";
+} from "@fieldpane/client-runtime/secret-request";
 import {
   AuthSettingsWriteScope,
   CLOUD_SPEECH_LABELS,
@@ -19,7 +19,7 @@ import {
   type SecretProviderId,
   type SettingsSecretValue,
   type VoiceTranscriptionDestination,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";
 import { type ReactNode, useState } from "react";

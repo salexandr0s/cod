@@ -1,5 +1,5 @@
-import { createEnvironmentProjectAtoms } from "@cod3/client-runtime/state/projects";
-import { createProjectEnvironmentAtoms } from "@cod3/client-runtime/state/projects";
+import { createEnvironmentProjectAtoms } from "@fieldpane/client-runtime/state/projects";
+import { createProjectEnvironmentAtoms } from "@fieldpane/client-runtime/state/projects";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";

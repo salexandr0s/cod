@@ -19,9 +19,9 @@ import * as ExternalLauncher from "../process/externalLauncher.ts";
 import * as CliTokenManager from "./CliTokenManager.ts";
 
 const TEST_ENV = {
-  COD3_CLERK_PUBLISHABLE_KEY: "pk_test_Y2xlcmsuZXhhbXBsZS50ZXN0JA==",
-  COD3_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_client_test",
-  COD3_HOSTED_APP_URL: "https://hosted.example.test",
+  FIELDPANE_CLERK_PUBLISHABLE_KEY: "pk_test_Y2xlcmsuZXhhbXBsZS50ZXN0JA==",
+  FIELDPANE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_client_test",
+  FIELDPANE_HOSTED_APP_URL: "https://hosted.example.test",
 };
 
 interface RecordedTokenRequest {
@@ -227,7 +227,7 @@ it.effect.each([
       const error = yield* manager.getExisting.pipe(Effect.flip);
       assert.instanceOf(error, CliTokenManager.CloudCliCredentialRefreshError);
       assert.equal(error.requiresLogin, requiresLogin);
-      assert.equal(error.message.includes("cod3 connect login"), requiresLogin);
+      assert.equal(error.message.includes("fieldpane connect login"), requiresLogin);
       assert.equal(error.message.includes("OAuth error: invalid_grant"), diagnostic);
       assert.notInclude(error.message, "private");
       assert.equal(error.message.includes("OAuth error:"), diagnostic);

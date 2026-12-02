@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@cod3/contracts";
+import type { PreviewAnnotationPayload } from "@fieldpane/contracts";
 
 import { dataUrlToFile } from "./imageCompression";
 

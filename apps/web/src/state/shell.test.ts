@@ -2,10 +2,13 @@ import {
   AVAILABLE_CONNECTION_STATE,
   BearerConnectionTarget,
   PrimaryConnectionTarget,
-} from "@cod3/client-runtime/connection";
-import type { EnvironmentCatalogState } from "@cod3/client-runtime/state/connections";
-import { EMPTY_SHELL_STATE, type EnvironmentShellState } from "@cod3/client-runtime/state/shell";
-import { EnvironmentId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/connection";
+import type { EnvironmentCatalogState } from "@fieldpane/client-runtime/state/connections";
+import {
+  EMPTY_SHELL_STATE,
+  type EnvironmentShellState,
+} from "@fieldpane/client-runtime/state/shell";
+import { EnvironmentId } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";

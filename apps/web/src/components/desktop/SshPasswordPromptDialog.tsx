@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import { settlePromise } from "@cod3/client-runtime/state/runtime";
-import type { DesktopSshPasswordPromptRequest } from "@cod3/contracts";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import { settlePromise } from "@fieldpane/client-runtime/state/runtime";
+import type { DesktopSshPasswordPromptRequest } from "@fieldpane/contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import { msg, T, useGT, Var } from "gt-react";
@@ -177,8 +177,8 @@ function ActiveSshPasswordPrompt({
               <code>
                 <Var>{target}</Var>
               </code>
-              . cod3 passes your response to the local SSH process and keeps it in memory to reuse
-              for this host. cod3 does not write it to disk.
+              . fieldpane passes your response to the local SSH process and keeps it in memory to
+              reuse for this host. Fieldpane does not write it to disk.
             </T>
           </DialogDescription>
         </DialogHeader>

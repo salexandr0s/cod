@@ -1,4 +1,4 @@
-import type { ToolLifecycleItemType } from "@cod3/contracts";
+import type { ToolLifecycleItemType } from "@fieldpane/contracts";
 
 function asRecord(value: unknown): Record<string, unknown> | undefined {
   return value !== null && typeof value === "object" && !Array.isArray(value)

@@ -1,7 +1,11 @@
 import { m } from "../i18n/messages";
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import { AuthOrchestrationOperateScope, type EditorId, type EnvironmentId } from "@cod3/contracts";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import {
+  AuthOrchestrationOperateScope,
+  type EditorId,
+  type EnvironmentId,
+} from "@fieldpane/contracts";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react";
 
 import { useOpenInPreferredEditor } from "../editorPreferences";

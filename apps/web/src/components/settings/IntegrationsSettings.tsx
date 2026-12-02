@@ -1,4 +1,4 @@
-import { managedCapabilityDenial } from "@cod3/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@fieldpane/client-runtime/contract-labels";
 import { DeviceHostUpdates } from "../device/DeviceHostUpdates";
 import { DeviceToolVersions } from "../device/DeviceToolVersions";
 import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
@@ -35,10 +35,10 @@ import {
   type BrowserImportSource,
   type PreviewAppearancePreference,
   type PreviewViewportSetting,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { usePrimaryManagedPolicy } from "~/state/managedPolicy";
-import { isValidSearchUrlTemplate } from "@cod3/shared/preview";
-import { PREVIEW_VIEWPORT_PRESETS } from "@cod3/shared/previewViewport";
+import { isValidSearchUrlTemplate } from "@fieldpane/shared/preview";
+import { PREVIEW_VIEWPORT_PRESETS } from "@fieldpane/shared/previewViewport";
 import { MoreVertical, Plus as PlusIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import { useRef, useState } from "react";
@@ -56,7 +56,7 @@ import { useAtomCommand } from "~/state/use-atom-command";
 import { formatEnvironmentQueryError } from "~/state/query";
 import { previewEnvironment } from "~/state/preview";
 import { useServerConfigs } from "~/state/entities";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import {
   AgentDeviceSetupStatus,
   DeviceHubSetupStatus,
@@ -692,7 +692,7 @@ function BrowserRecordingFrameRateSetting({ disabled }: { readonly disabled: boo
 
 const LINK_TARGET_LABELS: Readonly<Record<BrowserLinkTarget, string>> = {
   system: msg("Your default browser"),
-  app: "cod3",
+  app: "Fieldpane",
 };
 
 function BrowserLinkTargetSetting({ disabled }: { readonly disabled: boolean }) {
@@ -843,12 +843,12 @@ export function PullRequestLinksOpenInAppSetting() {
     <SettingsRow
       {...searchableSetting("pull-request-links-open-in-app")}
       description={gt(
-        "Clicking a pull request link opens it in cod3. Turn off to open pull request links like any other link, on your git host.",
+        "Clicking a pull request link opens it in Fieldpane. Turn off to open pull request links like any other link, on your git host.",
       )}
       resetAction={
         openInApp ? null : (
           <SettingResetButton
-            ariaLabel={gt("Reset open pull requests in cod3 to default")}
+            ariaLabel={gt("Reset open pull requests in Fieldpane to default")}
             onClick={() => updateSettings({ pullRequestLinksOpenInApp: true })}
           />
         )
@@ -859,7 +859,7 @@ export function PullRequestLinksOpenInAppSetting() {
           onCheckedChange={(checked) =>
             updateSettings({ pullRequestLinksOpenInApp: Boolean(checked) })
           }
-          aria-label={gt("Open pull requests in cod3")}
+          aria-label={gt("Open pull requests in Fieldpane")}
         />
       }
     />

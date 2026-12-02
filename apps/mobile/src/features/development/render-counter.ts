@@ -18,7 +18,7 @@ interface HookSlot {
 }
 interface DevToolsHook {
   onCommitFiberRoot?: (id: unknown, root: { current: Fiber }, ...rest: unknown[]) => unknown;
-  __cod3RenderCounter?: true;
+  __fieldpaneRenderCounter?: true;
 }
 interface RenderCounterState {
   on: boolean;
@@ -99,8 +99,8 @@ function install(state: RenderCounterState) {
     setTimeout(() => install(state), 50);
     return;
   }
-  if (hook.__cod3RenderCounter) return;
-  hook.__cod3RenderCounter = true;
+  if (hook.__fieldpaneRenderCounter) return;
+  hook.__fieldpaneRenderCounter = true;
   const original = hook.onCommitFiberRoot.bind(hook);
 
   const visit = (fiber: Fiber | null, parentName: string) => {
@@ -136,25 +136,25 @@ const sorted = (map: Map<string, number>) =>
 install(state);
 
 Object.assign(globalThis, {
-  __cod3RenderCounterOpen(url: string) {
+  __fieldpaneRenderCounterOpen(url: string) {
     const { Linking } = require("react-native") as typeof import("react-native");
     void Linking.openURL(url);
     return true;
   },
   /** Restarts the JS app on Home; deferred so the inspector call can reply first. */
-  __cod3RenderCounterReload() {
+  __fieldpaneRenderCounterReload() {
     const { DevSettings } = require("react-native") as typeof import("react-native");
     setTimeout(() => DevSettings.reload(), 100);
     return true;
   },
-  __cod3RenderCounterStart() {
+  __fieldpaneRenderCounterStart() {
     state.commits = 0;
     state.counts = new Map();
     state.causes = new Map();
     state.on = true;
     return true;
   },
-  __cod3RenderCounterStop(): RenderCounterReport {
+  __fieldpaneRenderCounterStop(): RenderCounterReport {
     state.on = false;
     const components = sorted(state.counts);
     return {

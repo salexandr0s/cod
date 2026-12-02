@@ -19,7 +19,7 @@ import * as Sink from "effect/Sink";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
-import { fromYaml } from "@cod3/shared/schemaYaml";
+import { fromYaml } from "@fieldpane/shared/schemaYaml";
 
 import {
   buildDesktopBundles,
@@ -72,8 +72,8 @@ import {
   ReleasePackageManifestError,
   releasePackageFiles,
 } from "./update-release-package-versions.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { symlinksSupported } from "@cod3/shared/testing/symlinks";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { symlinksSupported } from "@fieldpane/shared/testing/symlinks";
 
 const encodeModuleUrl = Schema.encodeEffect(Schema.fromJsonString(Schema.String));
 const decodePackageVersion = Schema.decodeUnknownEffect(
@@ -93,7 +93,7 @@ const makeLinuxCliArchiveFixture = Effect.fn("test.makeLinuxCliArchiveFixture")(
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const contentRoot = path.join(input.root, "content");
   const members = [
-    `${input.stem}/cod3`,
+    `${input.stem}/fieldpane`,
     `${input.stem}/client/index.html`,
     `${input.stem}/node_modules/node-pty/package.json`,
     `${input.stem}/node_modules/node-pty/build/Release/pty.node`,
@@ -145,7 +145,7 @@ const makeWindowsPayloadFixture = Effect.fn("test.makeWindowsPayloadFixture")(fu
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const tempDir = yield* fs.makeTempDirectoryScoped({
-    prefix: "cod3-windows-payload-test-",
+    prefix: "fieldpane-windows-payload-test-",
   });
   const sourceDir = path.join(tempDir, "server-source");
   const serverEntryPath = path.join(sourceDir, "apps/server/dist/bin.mjs");
@@ -170,10 +170,10 @@ const makeWindowsPayloadFixture = Effect.fn("test.makeWindowsPayloadFixture")(fu
     );
   }
   yield* fs.writeFileString(
-    path.join(resourcesDir, "resource-monitor/cod3-resource-monitor.exe"),
+    path.join(resourcesDir, "resource-monitor/fieldpane-resource-monitor.exe"),
     "monitor",
   );
-  const appExecutableName = "cod3.exe";
+  const appExecutableName = "fieldpane.exe";
   yield* fs.writeFileString(path.join(packagedAppDir, appExecutableName), "electron");
   yield* fs.writeFileString(path.join(packagedAppDir, "chrome_crashpad_handler.exe"), "crashpad");
 
@@ -184,7 +184,7 @@ const makeWindowsPayloadFixture = Effect.fn("test.makeWindowsPayloadFixture")(fu
         ? yield* makeLinuxCliArchiveFixture({
             root: path.join(tempDir, "wsl-runtime"),
             stem: "apps",
-            omitMembers: ["apps/cod3", "apps/client/index.html"],
+            omitMembers: ["apps/fieldpane", "apps/client/index.html"],
             extraMembers: ["apps/server/dist/bin.mjs", "node_modules/node-pty/package.json"],
           })
         : yield* makeLinuxCliArchiveFixture({
@@ -224,7 +224,7 @@ const makePackagedAppFixture = Effect.fn("test.makePackagedAppFixture")(function
 }) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-mac-payload-test-" });
+  const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-mac-payload-test-" });
   const sourceDir = path.join(tempDir, "app-source");
   const serverEntryPath = path.join(sourceDir, "apps/server/dist/bin.mjs");
   yield* fs.makeDirectory(path.dirname(serverEntryPath), { recursive: true });
@@ -233,7 +233,7 @@ const makePackagedAppFixture = Effect.fn("test.makePackagedAppFixture")(function
   const stageDistDir = path.join(tempDir, "dist");
   const resourcesDir = path.join(
     stageDistDir,
-    input.resourcesPath ?? "mac-arm64/cod3.app/Contents/Resources",
+    input.resourcesPath ?? "mac-arm64/Fieldpane.app/Contents/Resources",
   );
   yield* fs.makeDirectory(resourcesDir, { recursive: true });
   yield* Effect.promise(() =>
@@ -247,7 +247,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-concurrent-build-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-concurrent-build-" });
       yield* fs.writeFileString(
         path.join(root, "package.json"),
         '{ "scripts": { "build:desktop": "node build.cjs" } }',
@@ -324,7 +324,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-interrupted-build-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-interrupted-build-" });
       const original = '{ "version": "0.0.42", "private": true }\n';
       for (const relativePath of releasePackageFiles) {
         const filePath = path.join(root, relativePath);
@@ -389,7 +389,9 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-desktop-build-version-" });
+        const root = yield* fs.makeTempDirectoryScoped({
+          prefix: "fieldpane-desktop-build-version-",
+        });
         const packageJson = `{
           "name": "desktop-version-fixture",
           "version": "0.0.42",
@@ -466,7 +468,9 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-manifest-restore-failure-" });
+      const root = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-manifest-restore-failure-",
+      });
       yield* fs.writeFileString(
         path.join(root, "package.json"),
         `{
@@ -541,14 +545,14 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         {
           provider: "github",
           owner: "pingdotgg",
-          repo: "cod3",
+          repo: "fieldpane",
           releaseType: "release",
         },
       ]);
     }).pipe(
       Effect.provide(
         ConfigProvider.layer(
-          ConfigProvider.fromEnv({ env: { GITHUB_REPOSITORY: "pingdotgg/cod3" } }),
+          ConfigProvider.fromEnv({ env: { GITHUB_REPOSITORY: "pingdotgg/fieldpane" } }),
         ),
       ),
     ),
@@ -569,7 +573,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       assert.nestedPropertyVal(
         linux,
         "linux.desktop.entry.StartupWMClass",
-        "io.github.salexandr0s.Cod3",
+        "io.github.salexandr0s.Fieldpane",
       );
     }),
   );
@@ -590,7 +594,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     }).pipe(
       Effect.provide(
         ConfigProvider.layer(
-          ConfigProvider.fromEnv({ env: { GITHUB_REPOSITORY: "pingdotgg/cod3" } }),
+          ConfigProvider.fromEnv({ env: { GITHUB_REPOSITORY: "pingdotgg/fieldpane" } }),
         ),
       ),
     ),
@@ -695,7 +699,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-cursor-helpers-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-cursor-helpers-" });
         const nodeModules = path.join(root, "node_modules");
         const destination = path.join(root, "resources/node_modules/@cursor");
         const cursorDirectory = symlinksSupported
@@ -772,7 +776,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const tempDir = yield* fs.makeTempDirectoryScoped({
-          prefix: "cod3-windows-architecture-test-",
+          prefix: "fieldpane-windows-architecture-test-",
         });
         const sourceDir = path.join(tempDir, "server");
         const nativeFiles = [
@@ -834,7 +838,9 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-windows-preflight-" });
+        const tempDir = yield* fs.makeTempDirectoryScoped({
+          prefix: "fieldpane-windows-preflight-",
+        });
         const pythonPath = path.join(tempDir, "python.exe");
         yield* fs.writeFileString(pythonPath, "python");
         const spawner = Layer.succeed(
@@ -876,7 +882,9 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-windows-preflight-" });
+        const tempDir = yield* fs.makeTempDirectoryScoped({
+          prefix: "fieldpane-windows-preflight-",
+        });
         const pythonPath = path.join(tempDir, "python.exe");
         yield* fs.writeFileString(pythonPath, "python");
         const commands: string[] = [];
@@ -900,7 +908,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
                 ConfigProvider.fromEnv({
                   env: {
                     npm_config_python: pythonPath,
-                    COD3_DESKTOP_REUSE_RESOURCE_MONITOR: "true",
+                    FIELDPANE_DESKTOP_REUSE_RESOURCE_MONITOR: "true",
                   },
                 }),
               ),
@@ -918,7 +926,9 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-python2-preflight-" });
+        const tempDir = yield* fs.makeTempDirectoryScoped({
+          prefix: "fieldpane-python2-preflight-",
+        });
         const pythonPath = path.join(tempDir, "python");
         yield* fs.writeFileString(pythonPath, "python2");
         const spawner = Layer.succeed(
@@ -946,7 +956,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
               spawner,
               ConfigProvider.layer(
                 ConfigProvider.fromEnv({
-                  env: { COD3_DESKTOP_REUSE_RESOURCE_MONITOR: "true" },
+                  env: { FIELDPANE_DESKTOP_REUSE_RESOURCE_MONITOR: "true" },
                 }),
               ),
             ),
@@ -960,7 +970,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     ),
   );
 
-  // The fixture's cod3.exe is a text placeholder, not an executable. These
+  // The fixture's fieldpane.exe is a text placeholder, not an executable. These
   // cases reach the native-load probe, so pin only that host-platform check to
   // Linux. Host-native paths and the real Windows tar/archive checks still run.
   it.effect("validates every ASAR-unpacked native in the packaged Windows payload", () =>
@@ -1353,7 +1363,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         yield* fs.writeFileString(nativePath, "native-binary");
         const resourceMonitorPath = path.join(
           fixture.packagedAppDir,
-          "resources/resource-monitor/cod3-resource-monitor.exe",
+          "resources/resource-monitor/fieldpane-resource-monitor.exe",
         );
         yield* fs.remove(resourceMonitorPath);
         yield* fs.makeDirectory(resourceMonitorPath);
@@ -1367,7 +1377,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         assert.instanceOf(resourceMonitorError, WindowsPackagedPayloadValidationError);
         assert.equal(resourceMonitorError.reason, "resource-monitor-missing");
         assert.deepStrictEqual(resourceMonitorError.missingFiles, [
-          "resource-monitor/cod3-resource-monitor.exe",
+          "resource-monitor/fieldpane-resource-monitor.exe",
         ]);
       }),
     ),
@@ -1398,7 +1408,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         const path = yield* Path.Path;
         const fixture = yield* makeWindowsPayloadFixture({
           copyUnpackedNatives: true,
-          serverEntrySource: 'import "cod3-deliberately-missing-package";\n',
+          serverEntrySource: 'import "fieldpane-deliberately-missing-package";\n',
         });
         const error = yield* verifyPackagedBundleIsSelfContained({
           asarPath: path.join(fixture.packagedAppDir, "resources", WINDOWS_SERVER_ASAR_RESOURCE),
@@ -1406,7 +1416,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         }).pipe(Effect.flip);
 
         assert.instanceOf(error, BundleNotSelfContainedError);
-        assert.include(error.output, "cod3-deliberately-missing-package");
+        assert.include(error.output, "fieldpane-deliberately-missing-package");
       }),
     ),
   );
@@ -1415,14 +1425,14 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     Effect.scoped(
       Effect.gen(function* () {
         const fixture = yield* makePackagedAppFixture({
-          serverEntrySource: 'import "cod3-deliberately-missing-package";\n',
+          serverEntrySource: 'import "fieldpane-deliberately-missing-package";\n',
         });
         const error = yield* validateMacPackagedPayload({
           stageDistDir: fixture.stageDistDir,
         }).pipe(Effect.flip);
 
         assert.instanceOf(error, BundleNotSelfContainedError);
-        assert.include(error.output, "cod3-deliberately-missing-package");
+        assert.include(error.output, "fieldpane-deliberately-missing-package");
       }),
     ),
   );
@@ -1451,7 +1461,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     ).pipe(
       Effect.provide(
         ConfigProvider.layer(
-          ConfigProvider.fromEnv({ env: { COD3_DESKTOP_UNTRUSTED_BUNDLE: "true" } }),
+          ConfigProvider.fromEnv({ env: { FIELDPANE_DESKTOP_UNTRUSTED_BUNDLE: "true" } }),
         ),
       ),
     ),
@@ -1492,7 +1502,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const stageDistDir = yield* fs.makeTempDirectoryScoped({
-          prefix: "cod3-mac-payload-test-",
+          prefix: "fieldpane-mac-payload-test-",
         });
         const error = yield* validateMacPackagedPayload({ stageDistDir }).pipe(Effect.flip);
 
@@ -1506,9 +1516,9 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const stageDistDir = yield* fs.makeTempDirectoryScoped({
-          prefix: "cod3-mac-payload-test-",
+          prefix: "fieldpane-mac-payload-test-",
         });
-        yield* fs.makeDirectory(`${stageDistDir}/mac-arm64/cod3.app/Contents/Resources`, {
+        yield* fs.makeDirectory(`${stageDistDir}/mac-arm64/Fieldpane.app/Contents/Resources`, {
           recursive: true,
         });
         const error = yield* validateMacPackagedPayload({ stageDistDir }).pipe(Effect.flip);
@@ -1524,16 +1534,16 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         const fs = yield* FileSystem.FileSystem;
         const fixture = yield* makePackagedAppFixture({
           resourcesPath: "linux-arm64-unpacked/resources",
-          serverEntrySource: 'import "cod3-deliberately-missing-package";\n',
+          serverEntrySource: 'import "fieldpane-deliberately-missing-package";\n',
         });
         const error = yield* validateLinuxPackagedPayload({
           stageDistDir: fixture.stageDistDir,
         }).pipe(Effect.flip);
         assert.instanceOf(error, BundleNotSelfContainedError);
-        assert.include(error.output, "cod3-deliberately-missing-package");
+        assert.include(error.output, "fieldpane-deliberately-missing-package");
 
         const emptyStage = yield* fs.makeTempDirectoryScoped({
-          prefix: "cod3-linux-payload-test-",
+          prefix: "fieldpane-linux-payload-test-",
         });
         const missing = yield* validateLinuxPackagedPayload({ stageDistDir: emptyStage }).pipe(
           Effect.flip,
@@ -1548,7 +1558,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       Effect.gen(function* () {
         const fixture = yield* makeWindowsPayloadFixture({
           copyUnpackedNatives: true,
-          serverEntrySource: 'import "cod3-deliberately-missing-package";\n',
+          serverEntrySource: 'import "fieldpane-deliberately-missing-package";\n',
         });
         yield* validateWindowsPackagedPayload({
           stageDistDir: fixture.stageDistDir,
@@ -1569,24 +1579,24 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
 
   it("derives macOS passkey signing configuration from the Clerk publishable key", () => {
     const configuration = resolveMacPasskeySigningConfiguration({
-      COD3_APPLE_TEAM_ID: "abc1234567",
-      COD3_MACOS_PROVISIONING_PROFILE: "/tmp/cod3.provisionprofile",
-      COD3_CLERK_PUBLISHABLE_KEY: `pk_test_${btoa("example.clerk.accounts.dev$")}`,
+      FIELDPANE_APPLE_TEAM_ID: "abc1234567",
+      FIELDPANE_MACOS_PROVISIONING_PROFILE: "/tmp/fieldpane.provisionprofile",
+      FIELDPANE_CLERK_PUBLISHABLE_KEY: `pk_test_${btoa("example.clerk.accounts.dev$")}`,
     });
 
     assert.deepStrictEqual(configuration, {
       appId: "io.github.salexandr0s.cod3",
       teamId: "ABC1234567",
       rpDomains: ["example.clerk.accounts.dev"],
-      provisioningProfilePath: "/tmp/cod3.provisionprofile",
+      provisioningProfilePath: "/tmp/fieldpane.provisionprofile",
     });
   });
 
   it("normalizes explicit macOS passkey RP domains and renders required entitlements", () => {
     const configuration = resolveMacPasskeySigningConfiguration({
-      COD3_APPLE_TEAM_ID: "ABC1234567",
-      COD3_MACOS_PROVISIONING_PROFILE: "/tmp/cod3.provisionprofile",
-      COD3_CLERK_PASSKEY_RP_DOMAINS:
+      FIELDPANE_APPLE_TEAM_ID: "ABC1234567",
+      FIELDPANE_MACOS_PROVISIONING_PROFILE: "/tmp/fieldpane.provisionprofile",
+      FIELDPANE_CLERK_PASSKEY_RP_DOMAINS:
         " Clerk.Example.com,example.clerk.accounts.dev,clerk.example.com ",
     });
     const entitlements = renderMacPasskeyEntitlements(configuration, {
@@ -1690,21 +1700,21 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     };
 
     const missingProfileError = captureError({
-      COD3_APPLE_TEAM_ID: "ABC1234567",
-      COD3_CLERK_PASSKEY_RP_DOMAINS: "example.clerk.accounts.dev",
+      FIELDPANE_APPLE_TEAM_ID: "ABC1234567",
+      FIELDPANE_CLERK_PASSKEY_RP_DOMAINS: "example.clerk.accounts.dev",
     });
     assert.instanceOf(missingProfileError, MissingMacPasskeyProvisioningProfileError);
     assert.equal(
       missingProfileError.message,
-      "COD3_MACOS_PROVISIONING_PROFILE must point to an Associated Domains provisioning profile.",
+      "FIELDPANE_MACOS_PROVISIONING_PROFILE must point to an Associated Domains provisioning profile.",
     );
 
     const unsafeDomain =
       "https://domain-user:domain-secret@example.clerk.accounts.dev/path?token=query-secret";
     const invalidDomainError = captureError({
-      COD3_APPLE_TEAM_ID: "ABC1234567",
-      COD3_MACOS_PROVISIONING_PROFILE: "/tmp/cod3.provisionprofile",
-      COD3_CLERK_PASSKEY_RP_DOMAINS: unsafeDomain,
+      FIELDPANE_APPLE_TEAM_ID: "ABC1234567",
+      FIELDPANE_MACOS_PROVISIONING_PROFILE: "/tmp/fieldpane.provisionprofile",
+      FIELDPANE_CLERK_PASSKEY_RP_DOMAINS: unsafeDomain,
     });
     assert.instanceOf(invalidDomainError, InvalidMacPasskeyRpDomainError);
     assert.equal(invalidDomainError.reason, "scheme-not-allowed");
@@ -1720,20 +1730,20 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     assert.throws(
       () =>
         resolveMacPasskeySigningConfiguration({
-          COD3_APPLE_TEAM_ID: "ABC1234567",
-          COD3_MACOS_PROVISIONING_PROFILE: "/tmp/cod3.provisionprofile",
-          COD3_CLERK_PASSKEY_RP_DOMAINS: "example.clerk.accounts.dev:8443",
+          FIELDPANE_APPLE_TEAM_ID: "ABC1234567",
+          FIELDPANE_MACOS_PROVISIONING_PROFILE: "/tmp/fieldpane.provisionprofile",
+          FIELDPANE_CLERK_PASSKEY_RP_DOMAINS: "example.clerk.accounts.dev:8443",
         }),
       /Invalid passkey RP domain/u,
     );
     const invalidPublishableKeyError = captureError({
-      COD3_APPLE_TEAM_ID: "ABC1234567",
-      COD3_MACOS_PROVISIONING_PROFILE: "/tmp/cod3.provisionprofile",
-      COD3_CLERK_PUBLISHABLE_KEY: "pk_test_%",
+      FIELDPANE_APPLE_TEAM_ID: "ABC1234567",
+      FIELDPANE_MACOS_PROVISIONING_PROFILE: "/tmp/fieldpane.provisionprofile",
+      FIELDPANE_CLERK_PUBLISHABLE_KEY: "pk_test_%",
     });
     assert.instanceOf(invalidPublishableKeyError, InvalidMacPasskeyPublishableKeyError);
     assert.ok(invalidPublishableKeyError.cause);
-    assert.equal(invalidPublishableKeyError.message, "COD3_CLERK_PUBLISHABLE_KEY is invalid.");
+    assert.equal(invalidPublishableKeyError.message, "FIELDPANE_CLERK_PUBLISHABLE_KEY is invalid.");
     assert.notProperty(invalidPublishableKeyError, "publishableKey");
     assert.notInclude(invalidPublishableKeyError.message, "pk_test_%");
   });
@@ -1758,7 +1768,10 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         );
 
       const onWindows = yield* signedWinConfig("win32");
-      assert.equal((onWindows.azureSignOptions as Record<string, unknown>).publisherName, "cod3");
+      assert.equal(
+        (onWindows.azureSignOptions as Record<string, unknown>).publisherName,
+        "fieldpane",
+      );
       assert.notProperty(onWindows, "signtoolOptions");
 
       const onLinux = yield* signedWinConfig("linux");
@@ -1766,13 +1779,13 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       const signtoolOptions = onLinux.signtoolOptions as Record<string, unknown>;
       assert.match(signtoolOptions.sign as string, /scripts[\\/]lib[\\/]windows-jsign\.ts$/);
       assert.deepStrictEqual(signtoolOptions.signingHashAlgorithms, ["sha256"]);
-      assert.deepStrictEqual(signtoolOptions.publisherName, ["cod3"]);
+      assert.deepStrictEqual(signtoolOptions.publisherName, ["fieldpane"]);
     }).pipe(
       Effect.provide(
         ConfigProvider.layer(
           ConfigProvider.fromEnv({
             env: {
-              AZURE_TRUSTED_SIGNING_PUBLISHER_NAME: "cod3",
+              AZURE_TRUSTED_SIGNING_PUBLISHER_NAME: "fieldpane",
               AZURE_TRUSTED_SIGNING_ENDPOINT: "https://eus.codesigning.azure.net/",
               AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME: "profile",
               AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: "account",
@@ -1786,9 +1799,9 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
   it("parses Windows bsdtar member listings with CRLF line endings", () => {
     assert.deepStrictEqual(
       parseWslRuntimeArchiveMembers(
-        "./cod3-1.2.3-linux-x64/cod3\r\ncod3-1.2.3-linux-x64/client/\r\n",
+        "./fieldpane-1.2.3-linux-x64/fieldpane\r\nfieldpane-1.2.3-linux-x64/client/\r\n",
       ),
-      ["cod3-1.2.3-linux-x64/cod3", "cod3-1.2.3-linux-x64/client"],
+      ["fieldpane-1.2.3-linux-x64/fieldpane", "fieldpane-1.2.3-linux-x64/client"],
     );
   });
 
@@ -1797,10 +1810,10 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-wsl-runtime-stage-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-wsl-runtime-stage-" });
         const sourceArchivePath = yield* makeLinuxCliArchiveFixture({
           root,
-          stem: "cod3-1.2.3-linux-x64",
+          stem: "fieldpane-1.2.3-linux-x64",
         });
         const stageAppDir = path.join(root, "app");
         const archivePath = path.join(stageAppDir, WSL_RUNTIME_ARCHIVE_EXTRA_RESOURCE.from);
@@ -1865,11 +1878,11 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
           ConfigProvider.layer(
             ConfigProvider.fromEnv({
               env: {
-                COD3_DESKTOP_SKIP_BUILD: "true",
-                COD3_DESKTOP_KEEP_STAGE: "true",
-                COD3_DESKTOP_SIGNED: "true",
-                COD3_DESKTOP_VERBOSE: "true",
-                COD3_DESKTOP_MOCK_UPDATES: "true",
+                FIELDPANE_DESKTOP_SKIP_BUILD: "true",
+                FIELDPANE_DESKTOP_KEEP_STAGE: "true",
+                FIELDPANE_DESKTOP_SIGNED: "true",
+                FIELDPANE_DESKTOP_VERBOSE: "true",
+                FIELDPANE_DESKTOP_MOCK_UPDATES: "true",
               },
             }),
           ),
@@ -1897,7 +1910,7 @@ it.effect.skipIf(!symlinksSupported)("rebases packaged links into the isolated t
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-copy-symlinks-" });
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-copy-symlinks-" });
     const source = path.join(root, "source");
     const destination = path.join(root, "destination");
     const packageDir = path.join(source, "node_modules/.pnpm/example@1/node_modules/example");
@@ -1942,10 +1955,10 @@ it.effect("preserves packaged app directories from the dir target", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-dir-artifact-" });
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-dir-artifact-" });
     const stage = path.join(root, "stage");
     const output = path.join(root, "output");
-    const app = path.join("mac-arm64", "cod3.app", "Contents");
+    const app = path.join("mac-arm64", "Fieldpane.app", "Contents");
     yield* fs.makeDirectory(path.join(stage, app), { recursive: true });
     yield* fs.writeFileString(path.join(stage, app, "Info.plist"), "built-app");
     yield* fs.writeFileString(path.join(stage, "builder-debug.yml"), "debug");
@@ -1972,10 +1985,10 @@ it.effect.skipIf(!symlinksSupported)("preserves relative links when replacing di
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-dir-artifact-links-" });
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-dir-artifact-links-" });
     const stage = path.join(root, "stage");
     const output = path.join(root, "output");
-    const app = path.join("mac-arm64", "cod3.app", "Contents");
+    const app = path.join("mac-arm64", "Fieldpane.app", "Contents");
     yield* fs.makeDirectory(path.join(stage, app), { recursive: true });
     yield* fs.writeFileString(path.join(stage, app, "Info.plist"), "built-app");
     yield* fs.symlink("Info.plist", path.join(stage, app, "Current"));

@@ -1,5 +1,11 @@
 import { assert, it } from "@effect/vitest";
-import { CheckpointScopeId, CommandId, GitCommandError, RunId, ThreadId } from "@cod3/contracts";
+import {
+  CheckpointScopeId,
+  CommandId,
+  GitCommandError,
+  RunId,
+  ThreadId,
+} from "@fieldpane/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

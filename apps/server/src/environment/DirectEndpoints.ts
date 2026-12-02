@@ -1,9 +1,9 @@
-import type { ServerDirectEndpoint } from "@cod3/contracts";
+import type { ServerDirectEndpoint } from "@fieldpane/contracts";
 import {
   buildTailscaleHttpsBaseUrl,
   probeTailscaleHttpsEndpoint,
   readTailscaleStatus,
-} from "@cod3/tailscale";
+} from "@fieldpane/tailscale";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -15,8 +15,12 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as NodeNet from "node:net";
 import * as NodeOS from "node:os";
 
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { formatHostForUrl, isTailnetHost, isWildcardHost } from "@cod3/shared/hostClassification";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import {
+  formatHostForUrl,
+  isTailnetHost,
+  isWildcardHost,
+} from "@fieldpane/shared/hostClassification";
 
 import * as ServerConfig from "../config.ts";
 import * as ServerEnvironment from "./ServerEnvironment.ts";
@@ -38,7 +42,7 @@ export class DirectEndpoints extends Context.Service<
     readonly resolveAvailable: () => Effect.Effect<ReadonlyArray<ServerDirectEndpoint>>;
     readonly resolve: () => Effect.Effect<ReadonlyArray<ServerDirectEndpoint>>;
   }
->()("cod3/environment/DirectEndpoints") {}
+>()("fieldpane/environment/DirectEndpoints") {}
 
 // Credentials travel over HTTP; public IPs leak them and hostnames can resolve differently per client.
 // Wildcard binds stay IPv4: the private-network listener check accepts only IPv4 peers.

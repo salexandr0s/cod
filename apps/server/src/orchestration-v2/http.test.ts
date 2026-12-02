@@ -15,9 +15,9 @@ import {
   OrchestrationV2ThreadTranscript,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { expect, it } from "@effect/vitest";
-import { threadTranscriptHeader } from "@cod3/shared/threadTranscript";
+import { threadTranscriptHeader } from "@fieldpane/shared/threadTranscript";
 import * as Effect from "effect/Effect";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

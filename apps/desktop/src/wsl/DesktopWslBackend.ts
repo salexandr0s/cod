@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
 
-import * as NetService from "@cod3/shared/Net";
+import * as NetService from "@fieldpane/shared/Net";
 
 import * as DesktopObservability from "../app/DesktopObservability.ts";
 import * as DesktopBackendConfiguration from "../backend/DesktopBackendConfiguration.ts";
@@ -25,7 +25,7 @@ export class DesktopWslBackend extends Context.Service<
     readonly reconcile: Effect.Effect<void>;
     readonly lastPreflightError: Effect.Effect<Option.Option<string>>;
   }
->()("@cod3/desktop/wsl/DesktopWslBackend") {}
+>()("@fieldpane/desktop/wsl/DesktopWslBackend") {}
 
 const { logInfo: logWslBackendInfo, logWarning: logWslBackendWarning } =
   DesktopObservability.makeComponentLogger("desktop-wsl-backend");
@@ -128,7 +128,7 @@ export const layer = Layer.effect(
                 Ref.set(
                   preflightErrorRef,
                   Option.some(
-                    "Another cod3 server is using this distro's cod3 home, or an older background service is set up for it. Stop that server or pair with it, or try `cod3 update` in the distro. If the older launcher cannot update, run `cod3 service uninstall` and optionally reinstall with `cod3 service install` from a current CLI in the distro. Use `npx cod3@latest` if `cod3` is missing or outdated, and pass `--base-dir` with the service's cod3 home to each command.",
+                    "Another Fieldpane server is using this distro's Fieldpane home, or an older background service is set up for it. Stop that server or pair with it, or try `fieldpane update` in the distro. If the older launcher cannot update, run `fieldpane service uninstall` and optionally reinstall with `fieldpane service install` from a current CLI in the distro. Use `npx fieldpane@latest` if `fieldpane` is missing or outdated, and pass `--base-dir` with the service's Fieldpane home to each command.",
                   ),
                 ),
               ),

@@ -1,9 +1,9 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
-import type { ChangeRequestProjectIdentity } from "@cod3/source-control-core/shared/definition";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
+import type { ChangeRequestProjectIdentity } from "@fieldpane/source-control-core/shared/definition";
 import {
   makeSourceControlDefinitionRegistry,
   recognizeRemoteWith,
-} from "@cod3/source-control-core/shared/definition";
+} from "@fieldpane/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";
@@ -12,15 +12,17 @@ const parse = (url: string) => definition.parseChangeRequestUrl(new URL(url));
 
 describe("Azure DevOps change request URLs", () => {
   it("reads both hosted URL forms", () => {
-    expect(parse("https://dev.azure.com/acme/platform/_git/cod3/pullrequest/17")).toEqual({
+    expect(parse("https://dev.azure.com/acme/platform/_git/fieldpane/pullrequest/17")).toEqual({
       host: "dev.azure.com",
-      repository: "acme/platform/_git/cod3",
+      repository: "acme/platform/_git/fieldpane",
       number: 17,
-      repositoryUrl: "https://dev.azure.com/acme/platform/_git/cod3",
+      repositoryUrl: "https://dev.azure.com/acme/platform/_git/fieldpane",
     });
-    expect(parse("https://acme.visualstudio.com/platform/_git/cod3/pullrequest/17")).toMatchObject({
+    expect(
+      parse("https://acme.visualstudio.com/platform/_git/fieldpane/pullrequest/17"),
+    ).toMatchObject({
       host: "acme.visualstudio.com",
-      repository: "platform/_git/cod3",
+      repository: "platform/_git/fieldpane",
       number: 17,
     });
   });
@@ -137,12 +139,12 @@ describe("Azure DevOps repository keys", () => {
 
   it("gives a repository the same key over SSH as over HTTPS", () => {
     for (const remote of [
-      "git@ssh.dev.azure.com:v3/Cod3Tools/Platform/Cod3",
-      "ssh://git@ssh.dev.azure.com:22/v3/Cod3Tools/Platform/Cod3",
-      "https://Cod3Tools@dev.azure.com/Cod3Tools/Platform/_git/Cod3",
+      "git@ssh.dev.azure.com:v3/FieldpaneTools/Platform/Fieldpane",
+      "ssh://git@ssh.dev.azure.com:22/v3/FieldpaneTools/Platform/Fieldpane",
+      "https://FieldpaneTools@dev.azure.com/FieldpaneTools/Platform/_git/Fieldpane",
     ]) {
       expect(registry.repositoryKeyFromRemote(remote), remote).toBe(
-        "dev.azure.io/github/salexandr0s/platform/_git/cod3",
+        "dev.azure.io/github/salexandr0s/platform/_git/fieldpane",
       );
     }
   });
@@ -208,11 +210,11 @@ describe("Azure DevOps repository keys", () => {
 
   it("keeps the organization in the host for the legacy visualstudio.com remotes", () => {
     for (const remote of [
-      "Cod3Tools@vs-ssh.visualstudio.com:v3/Cod3Tools/Platform/Cod3",
-      "https://Cod3Tools.visualstudio.com/Platform/_git/Cod3",
+      "FieldpaneTools@vs-ssh.visualstudio.com:v3/FieldpaneTools/Platform/Fieldpane",
+      "https://FieldpaneTools.visualstudio.com/Platform/_git/Fieldpane",
     ]) {
       expect(registry.repositoryKeyFromRemote(remote), remote).toBe(
-        "cod3tools.visualstudio.com/platform/_git/cod3",
+        "fieldpanetools.visualstudio.com/platform/_git/fieldpane",
       );
     }
   });

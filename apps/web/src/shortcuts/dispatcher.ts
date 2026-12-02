@@ -1,4 +1,4 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@cod3/contracts";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@fieldpane/contracts";
 
 import { resolveShortcutCommand, type ShortcutMatchContext } from "../keybindings";
 import { isEditableFocused } from "../lib/editableFocus";

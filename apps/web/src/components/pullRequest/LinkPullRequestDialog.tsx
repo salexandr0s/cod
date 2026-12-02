@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import type { ScopedThreadRef } from "@cod3/contracts";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
 import {
   pullRequestLinkProject,
   resolveLinkPullRequestInput,
-} from "@cod3/client-runtime/pull-request-link-input";
+} from "@fieldpane/client-runtime/pull-request-link-input";
 import { useAtomValue } from "@effect/atom-react";
-import { settlePromise, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import { msg, T, useGT } from "gt-react";
 import { useRef, useState } from "react";
 import { m } from "~/i18n/messages";

@@ -1,12 +1,12 @@
-import { type AntigravitySettings, UsageReadError } from "@cod3/contracts";
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
+import { type AntigravitySettings, UsageReadError } from "@fieldpane/contracts";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
 import type {
   ProviderUsageInstance,
   ProviderUsageReader,
   ProviderUsageScan,
-} from "@cod3/provider-core/server/usage";
-import * as HostProcess from "@cod3/shared/HostProcess";
+} from "@fieldpane/provider-core/server/usage";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
@@ -29,7 +29,7 @@ export class AntigravityUsage extends Context.Service<
       readonly windowStartMs: number;
     }) => Effect.Effect<ReadonlyArray<ProviderUsageScan>, UsageReadError>;
   }
->()("cod3/provider/Drivers/AntigravityUsage") {}
+>()("fieldpane/provider/Drivers/AntigravityUsage") {}
 
 const make = Effect.gen(function* () {
   const digest = yield* Digest.Digest;

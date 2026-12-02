@@ -6,13 +6,13 @@ import type {
   ProviderDriverKind,
   ProviderInstanceId,
   OrchestrationV2Subagent,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   resolveSubagentMetadata,
   subagentDetailPreview,
-} from "@cod3/client-runtime/state/subagent-display";
-import { readSelectedEffortValue } from "@cod3/client-runtime/state/thread-execution";
-import { resolveSelectableModel } from "@cod3/shared/model";
+} from "@fieldpane/client-runtime/state/subagent-display";
+import { readSelectedEffortValue } from "@fieldpane/client-runtime/state/thread-execution";
+import { resolveSelectableModel } from "@fieldpane/shared/model";
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
 import { useGT, useMessages } from "gt-react";
 import type { ReactNode } from "react";

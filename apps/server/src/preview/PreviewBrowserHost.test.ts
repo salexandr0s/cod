@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
@@ -60,9 +60,9 @@ const diagnose = (input: {
     version: input.version ?? LOADER_ERROR,
   });
   return PreviewBrowserHost.diagnoseLaunchFailure({
-    executable: "/home/me/.cod3/tools/chrome-headless-shell/linux64/154/chrome-headless-shell",
+    executable: "/home/me/.fieldpane/tools/chrome-headless-shell/linux64/154/chrome-headless-shell",
     output: input.output,
-    setupCommand: "sudo cod3 browser setup",
+    setupCommand: "sudo fieldpane browser setup",
   }).pipe(
     Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
     Effect.provideService(HostProcess.Platform, input.platform),
@@ -81,10 +81,10 @@ describe("diagnoseLaunchFailure", () => {
         ldd: "",
       });
       expect(error).toBeInstanceOf(PreviewBrowserHost.PreviewBrowserRootError);
-      expect(error?.message).toContain("cod3 server is running as root");
-      expect(error?.message).toContain("cod3 server's environment and restart the server");
-      expect(error?.message).toContain("COD3_SERVER_BROWSER_SANDBOX=0 cod3 serve");
-      expect(error?.message).toContain("Environment=COD3_SERVER_BROWSER_SANDBOX=0");
+      expect(error?.message).toContain("fieldpane server is running as root");
+      expect(error?.message).toContain("fieldpane server's environment and restart the server");
+      expect(error?.message).toContain("FIELDPANE_SERVER_BROWSER_SANDBOX=0 fieldpane serve");
+      expect(error?.message).toContain("Environment=FIELDPANE_SERVER_BROWSER_SANDBOX=0");
       expect(error?.message).toContain("this disables Chrome's sandbox");
       expect(commands).toEqual([]);
     }),
@@ -98,7 +98,7 @@ describe("diagnoseLaunchFailure", () => {
         ldd: "",
       });
       expect(error).toBeInstanceOf(PreviewBrowserHost.PreviewBrowserSandboxError);
-      expect(error?.message).toContain("Run `sudo cod3 browser setup` on the host");
+      expect(error?.message).toContain("Run `sudo fieldpane browser setup` on the host");
     }),
   );
 
@@ -113,7 +113,7 @@ describe("diagnoseLaunchFailure", () => {
         _tag: "PreviewBrowserLibrariesError",
         libraries: ["libglib-2.0.so.0", "libnss3.so", "libX11.so.6"],
       });
-      expect(error?.message).toContain("Run `sudo cod3 browser setup` on the host");
+      expect(error?.message).toContain("Run `sudo fieldpane browser setup` on the host");
     }),
   );
 

@@ -1,11 +1,11 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import { useGT } from "gt-react-native";
-import type { SourceControlSignInPrompt } from "@cod3/contracts";
+import type { SourceControlSignInPrompt } from "@fieldpane/contracts";
 import {
   readHostCredentialSettings,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
-} from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/client-runtime/source-control-clients";
 import * as Cause from "effect/Cause";
 import * as Clipboard from "expo-clipboard";
 import { useRef, useState } from "react";
@@ -26,7 +26,7 @@ const failureMessage = (cause: Cause.Cause<unknown>) => {
 
 const openUrl = (url: string) => void tryOpenExternalUrl(url, "provider-auth");
 
-/** Signs an environment in through a forge's own app, such as cod3 for GitHub. */
+/** Signs an environment in through a forge's own app, such as Fieldpane for GitHub. */
 export function AppSignInRow(props: {
   readonly environment: SettingsTarget;
   readonly label: string;

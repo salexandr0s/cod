@@ -1,4 +1,4 @@
-import type { IssueListEntry } from "@cod3/contracts";
+import type { IssueListEntry } from "@fieldpane/contracts";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 

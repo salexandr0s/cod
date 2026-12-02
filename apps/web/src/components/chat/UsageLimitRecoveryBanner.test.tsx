@@ -1,5 +1,5 @@
-import { RunId } from "@cod3/contracts";
-import type { TimestampFormat } from "@cod3/contracts/settings";
+import { RunId } from "@fieldpane/contracts";
+import type { TimestampFormat } from "@fieldpane/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { usageLimitRecoveryBannerItem } from "./UsageLimitRecoveryBanner";

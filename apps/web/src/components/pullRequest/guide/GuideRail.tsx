@@ -1,11 +1,11 @@
-import type { PullRequestReviewGuideStop } from "@cod3/contracts";
+import type { PullRequestReviewGuideStop } from "@fieldpane/contracts";
 import { T, useGT, useMessages } from "gt-react";
 import { CheckIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";
 
 import { Badge } from "../../ui/badge";
-import { stopSubline } from "@cod3/client-runtime/review-guide-tour";
+import { stopSubline } from "@fieldpane/client-runtime/review-guide-tour";
 
 export function GuideRail({
   stops,

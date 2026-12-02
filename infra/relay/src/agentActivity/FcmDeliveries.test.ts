@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
-import type { RelayAgentActivityState } from "@cod3/contracts/relay";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
+import type { RelayAgentActivityState } from "@fieldpane/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeCryptoLayer from "@effect/platform-node/NodeCrypto";
 import * as Effect from "effect/Effect";
@@ -558,7 +558,7 @@ describe("Android delivery routing", () => {
     );
     const data = fitFcmData({
       ...androidActivityData(aggregate),
-      cod3_kind: "agent_activity",
+      fieldpane_kind: "agent_activity",
       device_id: "d".repeat(128),
       user_id: "u".repeat(128),
       updated_at: "1788780000000",

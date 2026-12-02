@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@cod3/contracts";
+import type { DesktopBridge } from "@fieldpane/contracts";
 
 export const DESKTOP_PASTE_AS_TEXT_EVENT = "cod3:paste-as-text";
 

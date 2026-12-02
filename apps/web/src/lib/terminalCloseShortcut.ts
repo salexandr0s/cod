@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@cod3/contracts";
+import type { ResolvedKeybindingsConfig } from "@fieldpane/contracts";
 
 import { isTerminalCloseShortcut, type ShortcutEventLike } from "../keybindings";
 

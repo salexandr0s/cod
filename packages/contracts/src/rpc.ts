@@ -41,6 +41,7 @@ import {
   ChatGptHandoffInput,
   ChatGptHandoffState,
 } from "./providerSetup.ts";
+import * as SkillCatalog from "./skillCatalog.ts";
 import * as Schema from "effect/Schema";
 import * as Rpc from "effect/rpc/Rpc";
 import * as RpcGroup from "effect/rpc/RpcGroup";
@@ -610,6 +611,10 @@ export const WS_METHODS = {
   serverUpdateSettings: "server.updateSettings",
   serverDiscoverSourceControl: "server.discoverSourceControl",
   serverCheckSecretSource: "server.checkSecretSource",
+  skillCatalogSearch: "skillCatalog.search",
+  skillCatalogPreview: "skillCatalog.preview",
+  skillCatalogInstalled: "skillCatalog.installed",
+  skillCatalogChange: "skillCatalog.change",
   serverSearchAcpRegistry: "server.searchAcpRegistry",
   serverPrepareAcpRegistryAgent: "server.prepareAcpRegistryAgent",
   serverUninstallAcpRegistryManagedBinary: "server.uninstallAcpRegistryManagedBinary",
@@ -1042,6 +1047,30 @@ const WsServerCheckSecretSourceRpc = Rpc.make(WS_METHODS.serverCheckSecretSource
   payload: Schema.Struct({ source: SecretReference }),
   success: SecretSourceCheckResult,
   error: EnvironmentAuthorizationError,
+});
+
+const WsSkillCatalogSearchRpc = Rpc.make(WS_METHODS.skillCatalogSearch, {
+  payload: SkillCatalog.SkillCatalogQuery,
+  success: Schema.Array(SkillCatalog.SkillCatalogEntry),
+  error: Schema.Union([SkillCatalog.SkillCatalogError, EnvironmentAuthorizationError]),
+});
+
+const WsSkillCatalogPreviewRpc = Rpc.make(WS_METHODS.skillCatalogPreview, {
+  payload: SkillCatalog.SkillCatalogKey,
+  success: SkillCatalog.SkillCatalogPreview,
+  error: Schema.Union([SkillCatalog.SkillCatalogError, EnvironmentAuthorizationError]),
+});
+
+const WsSkillCatalogInstalledRpc = Rpc.make(WS_METHODS.skillCatalogInstalled, {
+  payload: SkillCatalog.SkillCatalogTarget,
+  success: Schema.Array(SkillCatalog.SkillCatalogKey),
+  error: Schema.Union([SkillCatalog.SkillCatalogError, EnvironmentAuthorizationError]),
+});
+
+const WsSkillCatalogChangeRpc = Rpc.make(WS_METHODS.skillCatalogChange, {
+  payload: SkillCatalog.SkillCatalogChange,
+  success: Schema.Void,
+  error: Schema.Union([SkillCatalog.SkillCatalogError, EnvironmentAuthorizationError]),
 });
 
 const WsServerSearchAcpRegistryRpc = Rpc.make(WS_METHODS.serverSearchAcpRegistry, {
@@ -2462,7 +2491,7 @@ const WsSubscribeResourceTelemetryRpc = Rpc.make(WS_METHODS.subscribeResourceTel
 });
 
 export class RpcScopeAuthorization extends RpcMiddleware.Service<RpcScopeAuthorization>()(
-  "cod3/contracts/RpcScopeAuthorization",
+  "fieldpane/contracts/RpcScopeAuthorization",
   { error: EnvironmentAuthorizationError },
 ) {}
 
@@ -2525,6 +2554,10 @@ export const WsRpcGroup = RpcGroup.make(
   WsPeerLinksPairLinkRpc,
   WsServerDiscoverSourceControlRpc,
   WsServerCheckSecretSourceRpc,
+  WsSkillCatalogSearchRpc,
+  WsSkillCatalogPreviewRpc,
+  WsSkillCatalogInstalledRpc,
+  WsSkillCatalogChangeRpc,
   WsServerSearchAcpRegistryRpc,
   WsServerPrepareAcpRegistryAgentRpc,
   WsServerUninstallAcpRegistryManagedBinaryRpc,

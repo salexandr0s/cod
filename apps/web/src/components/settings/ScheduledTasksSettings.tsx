@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import { managedCapabilityDenial } from "@cod3/client-runtime/contract-labels";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import { managedCapabilityDenial } from "@fieldpane/client-runtime/contract-labels";
 import { useAtomValue } from "@effect/atom-react";
-import { connectionStatusTitle } from "@cod3/client-runtime/connection";
+import { connectionStatusTitle } from "@fieldpane/client-runtime/connection";
 import { AsyncResult } from "effect/reactivity";
 import {
   ChevronDownIcon,
@@ -27,7 +27,7 @@ import type {
   ScheduledTaskUpsertInput,
   ScheduledTaskWebhookDeliverySummary,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   DEFAULT_WEBHOOK_PROMPT,
   emptyWebhookFilterDraft,
@@ -35,9 +35,9 @@ import {
   removeWebhookFilterDraft,
   WEBHOOK_FILTER_OPS,
   type WebhookFilterDraft,
-} from "@cod3/client-runtime/scheduled-task-webhook";
-import { scheduleTimeZoneLabel } from "@cod3/client-runtime/scheduled-task-time-zone";
-import { scheduledTaskWorktreeBaseRef } from "@cod3/client-runtime/scheduled-task-worktree";
+} from "@fieldpane/client-runtime/scheduled-task-webhook";
+import { scheduleTimeZoneLabel } from "@fieldpane/client-runtime/scheduled-task-time-zone";
+import { scheduledTaskWorktreeBaseRef } from "@fieldpane/client-runtime/scheduled-task-worktree";
 import {
   MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
   MAX_WEBHOOK_FILTERS,
@@ -45,11 +45,11 @@ import {
   ProviderInstanceId,
   resolveEnvironmentMachineKind,
   scheduledTaskThreadMode,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { msg, T, useGT, useLocale, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -59,7 +59,7 @@ import { getCustomModelOptionsByInstance } from "../../modelSelection";
 import { providerInstanceEntriesFor } from "../../providerInstances";
 import { usePrimaryCloudLinkState } from "../../cloud/cloudLinkState";
 import { requestConfirmDialog } from "../../confirmDialog";
-import { webhookAddress } from "@cod3/client-runtime/webhook-address";
+import { webhookAddress } from "@fieldpane/client-runtime/webhook-address";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { useNowMinute } from "../../hooks/useNowMinute";
@@ -75,7 +75,7 @@ import {
   useVisibleThreadShells,
 } from "../../state/entities";
 import { buildThreadRouteParams } from "../../threadRoutes";
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";
 import { usePaginatedBranches, useThreadSearch } from "../../state/queries";
 import { formatEnvironmentQueryError, useEnvironmentQuery } from "../../state/query";
@@ -85,8 +85,8 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { WorktreeBaseBranchPicker } from "../WorktreeBaseBranchPicker";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { ConnectionStatusDot, connectionPhaseDotClassName } from "../ConnectionStatusDot";
-import { AuthOrchestrationOperateScope, clampManagedRuntimeMode } from "@cod3/contracts";
-import { resolvePastedPath } from "@cod3/shared/path";
+import { AuthOrchestrationOperateScope, clampManagedRuntimeMode } from "@fieldpane/contracts";
+import { resolvePastedPath } from "@fieldpane/shared/path";
 import { useManagedPolicy } from "~/state/managedPolicy";
 import { ManagedNotice } from "../ManagedPolicy";
 import { readEnvironmentScope } from "~/state/session";
@@ -304,7 +304,7 @@ function WebhookFiltersField({
               <div className="grid min-w-0 flex-1 grid-cols-1">
                 <Input
                   aria-label={gt("Filter {number} value", { number: index + 1 })}
-                  // oxlint-disable-next-line cod3/no-untranslated-copy -- webhook action values, matched literally
+                  // oxlint-disable-next-line fieldpane/no-untranslated-copy -- webhook action values, matched literally
                   placeholder={filter.op === "in" ? "opened, reopened" : "opened"}
                   value={filter.value}
                   onChange={(event) => update(index, { value: event.target.value })}
@@ -1655,7 +1655,7 @@ function ScheduledTaskEditorForm({
       reportFailure(
         gt("Once is not available here"),
         gt(
-          "This environment runs an older cod3. Update it to schedule a one-time task, or pick another schedule.",
+          "This environment runs an older Fieldpane. Update it to schedule a one-time task, or pick another schedule.",
         ),
       );
       return;

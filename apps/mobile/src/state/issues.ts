@@ -4,9 +4,9 @@ import {
   createMergedIssueListAtoms,
   type IssueCandidatesTarget,
   type IssueListTarget,
-} from "@cod3/client-runtime/state/issues";
+} from "@fieldpane/client-runtime/state/issues";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentId } from "@fieldpane/contracts";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { appAtomRegistry } from "./atom-registry";

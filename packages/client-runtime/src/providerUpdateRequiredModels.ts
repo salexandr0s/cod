@@ -1,5 +1,5 @@
-import { PROVIDER_DISPLAY_NAMES, type ServerProvider } from "@cod3/contracts";
-import { compareSemverVersions, parseSemver } from "@cod3/shared/semver";
+import { PROVIDER_DISPLAY_NAMES, type ServerProvider } from "@fieldpane/contracts";
+import { compareSemverVersions, parseSemver } from "@fieldpane/shared/semver";
 import { mFallback, msg } from "gt-i18n";
 import { formatConjunctionList } from "./listFormat.ts";
 import type { MFunctionType } from "gt-i18n/types";

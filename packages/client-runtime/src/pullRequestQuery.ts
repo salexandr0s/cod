@@ -1,4 +1,4 @@
-import type { PullRequestListFilters } from "@cod3/contracts";
+import type { PullRequestListFilters } from "@fieldpane/contracts";
 
 const REVIEW_VALUES: Record<string, PullRequestListFilters["review"]> = {
   approved: "approved",

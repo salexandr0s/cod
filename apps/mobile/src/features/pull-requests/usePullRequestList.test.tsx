@@ -3,7 +3,7 @@ import {
   EnvironmentId,
   type PullRequestListInput,
   type PullRequestListResult,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { AtomRegistry } from "effect/reactivity";
 import { act, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";

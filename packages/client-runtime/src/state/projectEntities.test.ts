@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, type ServerConfig } from "@cod3/contracts";
+import { EnvironmentId, ProjectId, type ServerConfig } from "@fieldpane/contracts";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
@@ -26,7 +26,9 @@ function makeHarness(withConfig = true) {
     }),
   );
   const configAtom = Atom.family((_environmentId: EnvironmentId) =>
-    Atom.make<(Pick<ServerConfig, "scratchWorkspaceRoot"> & { revision?: number }) | null>(null),
+    Atom.make<
+      (Pick<ServerConfig, "scratchWorkspaceRoot" | "homeDirectory"> & { revision?: number }) | null
+    >(null),
   );
   const catalogValueAtom = Atom.make({
     isReady: true,
@@ -116,6 +118,14 @@ describe("project scratch identity", () => {
 
       registry.set(configAtom(environmentId), null);
       expect(registry.get(projects.projectsAtom).every((project) => !project.isScratch)).toBe(true);
+
+      registry.set(configAtom(remoteEnvironmentId), { homeDirectory: "/repo/" });
+      const homes = registry
+        .get(projects.projectsAtom)
+        .filter((project) => project.isEnvironmentHome);
+      expect(homes.map((project) => [project.environmentId, project.workspaceRoot])).toEqual([
+        [remoteEnvironmentId, "/repo"],
+      ]);
     } finally {
       registry.dispose();
     }

@@ -8,14 +8,18 @@ import type {
   EnvironmentThreadStructure,
   ThreadStructure,
   ThreadStructureVisibleTurnItem,
-} from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/client-runtime/state/shell";
 import {
   EMPTY_THREAD_HISTORY_META,
   type EnvironmentThreadStatus,
   type ThreadHistoryMeta,
-} from "@cod3/client-runtime/state/threads";
-import { arrayElementsEqual, parseThreadKey, threadKey } from "@cod3/client-runtime/state/entities";
-import type { ScopedProjectRef, ScopedThreadRef } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/threads";
+import {
+  arrayElementsEqual,
+  parseThreadKey,
+  threadKey,
+} from "@fieldpane/client-runtime/state/entities";
+import type { ScopedProjectRef, ScopedThreadRef } from "@fieldpane/contracts";
 import type {
   EnvironmentId,
   OrchestrationV2ProjectedTurnItem,
@@ -24,8 +28,8 @@ import type {
   NodeId,
   ThreadId,
   TurnItemId,
-} from "@cod3/contracts";
-import type { ThreadCheckpointSummary } from "@cod3/client-runtime/state/thread-checkpoints";
+} from "@fieldpane/contracts";
+import type { ThreadCheckpointSummary } from "@fieldpane/client-runtime/state/thread-checkpoints";
 import { Atom } from "effect/reactivity";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentProjects } from "./projects";
@@ -550,7 +554,7 @@ export function readResponseSubagents(
           }),
         )
         ?.title.trim() ||
-      // oxlint-disable-next-line cod3/no-untranslated-copy -- subagent title stored in the reply record sent to the agent
+      // oxlint-disable-next-line fieldpane/no-untranslated-copy -- subagent title stored in the reply record sent to the agent
       "Agent",
   }));
 }

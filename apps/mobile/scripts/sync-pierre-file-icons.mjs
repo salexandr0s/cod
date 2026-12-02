@@ -14,10 +14,12 @@ const webIconSource = NodeFS.readFileSync(
   NodePath.join(repositoryRoot, "apps/web/src/pierre-icons.ts"),
   "utf8",
 );
-const customSprite = webIconSource.match(/const COD3_FILE_ICON_SPRITE = `([\s\S]*?)`;/)?.[1];
+const customSprite = webIconSource.match(/const FIELDPANE_FILE_ICON_SPRITE = `([\s\S]*?)`;/)?.[1];
 
 if (!customSprite) {
-  throw new Error("Could not read the cod3 Pierre icon sprite from apps/web/src/pierre-icons.ts");
+  throw new Error(
+    "Could not read the Fieldpane Pierre icon sprite from apps/web/src/pierre-icons.ts",
+  );
 }
 
 const colors = {
@@ -78,9 +80,9 @@ const colors = {
 };
 
 const customIcons = {
-  agents: "cod3-file-icon-agents",
-  pnpm: "cod3-file-icon-pnpm",
-  video: "cod3-file-icon-video",
+  agents: "fieldpane-file-icon-agents",
+  pnpm: "fieldpane-file-icon-pnpm",
+  video: "fieldpane-file-icon-video",
 };
 
 function symbolFromSprite(sprite, id) {

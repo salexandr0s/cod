@@ -1,4 +1,4 @@
-import { AuthDiagnosticsReadScope, AuthOrchestrationReadScope } from "@cod3/contracts";
+import { AuthDiagnosticsReadScope, AuthOrchestrationReadScope } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveUsageAccess } from "./usageAccess.ts";

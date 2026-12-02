@@ -1,8 +1,8 @@
-import { WS_METHODS } from "@cod3/contracts";
+import { WS_METHODS } from "@fieldpane/contracts";
 import {
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

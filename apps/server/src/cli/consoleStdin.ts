@@ -2,7 +2,7 @@
 import * as NodeFS from "node:fs";
 import * as NodeTty from "node:tty";
 
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 
 /**
  * Electron's Windows launcher has no stdin; Node substitutes a non-console NUL device.
@@ -18,7 +18,7 @@ function needsConsoleStdin(input: {
   return (
     input.platform === "win32" &&
     // Set only by the launcher (DesktopCliShim), never for the desktop backend.
-    input.env.COD3_DESKTOP_CLI_LAUNCHER === "1" &&
+    input.env.FIELDPANE_DESKTOP_CLI_LAUNCHER === "1" &&
     input.stdinMissing &&
     input.stdoutIsConsole
   );
@@ -40,8 +40,8 @@ export function attachConsoleStdin(): number | undefined {
     stdinMissing: isMissingInput(0),
     stdoutIsConsole: NodeTty.isatty(1),
   });
-  // The launcher marker must not propagate to child shells or cod3 processes.
-  delete process.env.COD3_DESKTOP_CLI_LAUNCHER;
+  // The launcher marker must not propagate to child shells or Fieldpane processes.
+  delete process.env.FIELDPANE_DESKTOP_CLI_LAUNCHER;
   if (!needed) return undefined;
   let fd: number;
   try {

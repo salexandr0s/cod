@@ -1,5 +1,5 @@
-import { TrimmedNonEmptyString } from "@cod3/contracts";
-import { compareSemverVersions, parseSemver } from "@cod3/shared/semver";
+import { TrimmedNonEmptyString } from "@fieldpane/contracts";
+import { compareSemverVersions, parseSemver } from "@fieldpane/shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

@@ -1,14 +1,14 @@
 import { HOSTED_APP_CHANNEL } from "~/branding";
 import { isElectron } from "~/env";
 import { isMacPlatform, isWindowsPlatform, normalizeSearchText } from "~/lib/utils";
-import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@cod3/contracts";
-import type { EnvironmentId } from "@cod3/contracts";
-import type { EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
+import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@fieldpane/contracts";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import type { EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
 import {
   sourceControlClients,
   type SourceControlDefinition,
-} from "@cod3/client-runtime/source-control-clients";
-import { DEFAULT_KEYBINDINGS } from "@cod3/shared/keybindings";
+} from "@fieldpane/client-runtime/source-control-clients";
+import { DEFAULT_KEYBINDINGS } from "@fieldpane/shared/keybindings";
 import * as Schema from "effect/Schema";
 import { decodeMsg, msg, useMessages } from "gt-react";
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearanceFonts";
@@ -394,6 +394,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("reasoning effort thinking bars graph word label level composer")],
   },
   {
+    id: "pets",
+    title: msg("Pets"),
+    to: "/settings/appearance",
+    searchTerms: [msg("Draw a pet")],
+  },
+  {
     id: "math-rendering",
     title: msg("Render math"),
     to: "/settings/appearance",
@@ -547,7 +553,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     title: msg("Guest links"),
     to: "/settings/labs",
     scope: "environment",
-    searchTerms: [msg("beta share guest invite link teammate watch cod3 connect tunnel")],
+    searchTerms: [msg("beta share guest invite link teammate watch Fieldpane connect tunnel")],
   },
   {
     id: "linked-environments-beta",
@@ -883,7 +889,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     title: msg("Submodules"),
     to: "/settings/worktrees",
     scope: "project-defaults",
-    searchTerms: [msg("git submodule init recursive top-level none worktree cod3.json")],
+    searchTerms: [msg("git submodule init recursive top-level none worktree fieldpane.json")],
   },
   {
     id: "start-from-origin",
@@ -966,7 +972,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "cli-command",
-    title: msg("cod3 command"),
+    title: msg("Fieldpane command"),
     to: "/settings/about",
     searchTerms: [msg("cli terminal shell path install command line")],
     desktopOnly: true,
@@ -1011,7 +1017,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     scope: "environment-defaults",
     agentFeedbackOnly: true,
     searchTerms: [
-      msg("report bug problem cod3 team send feedback agents tools automatic when i ask"),
+      msg("report bug problem Fieldpane team send feedback agents tools automatic when i ask"),
     ],
   },
   {
@@ -1211,7 +1217,7 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "pull-request-links-open-in-app",
-    title: msg("Open pull requests in cod3"),
+    title: msg("Open pull requests in Fieldpane"),
     to: "/settings/diffs",
     searchTerms: [
       `pr commit links ${SOURCE_CONTROL_HOST_LABELS} browser external click default pull request view panel`,
@@ -1342,7 +1348,9 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "project-actions",
     title: msg("Actions"),
     to: "/settings/projects",
-    searchTerms: [msg("commands scripts setup run dev server checkout worktree cod3.json import")],
+    searchTerms: [
+      msg("commands scripts setup run dev server checkout worktree fieldpane.json import"),
+    ],
   },
   {
     id: "project-repositories",
@@ -1396,12 +1404,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     wslAvailableOnly: true,
   },
   {
-    id: "cod3-connect",
+    id: "fieldpane-connect",
     localEnvironmentOnly: true,
-    title: msg("cod3 Connect"),
+    title: msg("Fieldpane Connect"),
     to: "/settings/access",
     targetId: "connections-environment",
-    searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit cod3 chat")],
+    searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit Fieldpane chat")],
     desktopOnly: true,
     cloudOnly: true,
   },
@@ -1411,7 +1419,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [
-      msg("cod3 connect devices approve deny trust revoke pairing code security account"),
+      msg("fieldpane connect devices approve deny trust revoke pairing code security account"),
     ],
     cloudOnly: true,
     managedTunnelOnly: true,
@@ -1422,7 +1430,7 @@ export const SETTINGS_SEARCH_ITEMS = [
     title: msg("Hold webhooks while offline"),
     to: "/settings/access",
     targetId: "connections-environment",
-    searchTerms: [msg("webhook automations offline queue mailbox cod3 connect")],
+    searchTerms: [msg("webhook automations offline queue mailbox Fieldpane connect")],
     cloudOnly: true,
     managedTunnelOnly: true,
   },
@@ -1466,7 +1474,9 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "remote-environments",
     title: msg("Environments"),
     to: "/settings/connections",
-    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved cod3 connect")],
+    searchTerms: [
+      msg("add pair backend host code ssh config agent tunnel saved Fieldpane connect"),
+    ],
   },
   {
     id: "load-balancing",

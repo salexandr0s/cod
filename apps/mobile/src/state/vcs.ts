@@ -1,4 +1,7 @@
-import { createVcsActionManager, createVcsEnvironmentAtoms } from "@cod3/client-runtime/state/vcs";
+import {
+  createVcsActionManager,
+  createVcsEnvironmentAtoms,
+} from "@fieldpane/client-runtime/state/vcs";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

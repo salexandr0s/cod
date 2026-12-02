@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope, type EnvironmentId } from "@cod3/contracts";
+import { AuthOrchestrationOperateScope, type EnvironmentId } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {
   attachmentUploadError,
   createAttachmentUploadRegistry,
-} from "@cod3/client-runtime/state/attachment-uploads";
-import { verifyPersistedAttachmentUpload } from "@cod3/client-runtime/state/attachments";
+} from "@fieldpane/client-runtime/state/attachment-uploads";
+import { verifyPersistedAttachmentUpload } from "@fieldpane/client-runtime/state/attachments";
 import { Atom } from "effect/reactivity";
 
 import { uploadComposerAttachment } from "../lib/attachmentUpload";

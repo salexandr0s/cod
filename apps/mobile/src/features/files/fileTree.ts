@@ -1,4 +1,4 @@
-import type { ProjectEntry } from "@cod3/contracts";
+import type { ProjectEntry } from "@fieldpane/contracts";
 
 export interface FileTreeNode {
   readonly path: string;

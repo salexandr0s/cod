@@ -5,9 +5,9 @@ import {
   MessageId,
   ThreadId,
   TurnItemId,
-} from "@cod3/contracts";
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import { threadContextRecord } from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/contracts";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import { threadContextRecord } from "@fieldpane/shared/composerContextReferences";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import {
   DraftId,

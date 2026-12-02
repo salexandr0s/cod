@@ -9,8 +9,8 @@ import {
   type PreviewAdjustInput,
   type PreviewSessionSnapshot,
   type PreviewViewportSetting,
-} from "@cod3/contracts";
-import { PREVIEW_VIEWPORT_PRESETS } from "@cod3/shared/previewViewport";
+} from "@fieldpane/contracts";
+import { PREVIEW_VIEWPORT_PRESETS } from "@fieldpane/shared/previewViewport";
 import { msg, useGT, useMessages } from "gt-react-native";
 
 import { ControlPill } from "../../components/ui/ControlPill";

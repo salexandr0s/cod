@@ -1,4 +1,4 @@
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { Platform, Share } from "react-native";
 import { copyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 

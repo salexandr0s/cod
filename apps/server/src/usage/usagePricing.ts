@@ -3,9 +3,9 @@ import type {
   UsageCostSource,
   UsageModelPriceOverride,
   UsageTokenTotals,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
-import type { UsageRecord, UsageSpeed } from "@cod3/provider-core/server/usage";
+import type { UsageRecord, UsageSpeed } from "@fieldpane/provider-core/server/usage";
 
 export interface TokenRates {
   readonly inputCostPerToken: number;

@@ -17,7 +17,7 @@ import {
   ProviderInteractionMode,
   RuntimeMode,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -104,7 +104,7 @@ const layerTest = McpHttpServer.layerPreviewToolkit.pipe(
   Layer.provideMerge(McpToolAccessTestkit.liveThreadsLayer),
   Layer.provideMerge(PreviewAutomationBroker.layer),
   Layer.provideMerge(
-    ServerConfig.layerTest(process.cwd(), { prefix: "cod3-mcp-http-server-test-" }),
+    ServerConfig.layerTest(process.cwd(), { prefix: "fieldpane-mcp-http-server-test-" }),
   ),
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
 );
@@ -278,7 +278,9 @@ it.effect.each([
             }),
           ),
           Layer.provide(Layer.mock(ProjectService.ProjectService)({})),
-          Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "cod3-device-mcp-test-" })),
+          Layer.provide(
+            ServerConfig.layerTest(process.cwd(), { prefix: "fieldpane-device-mcp-test-" }),
+          ),
           Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
         ),
       ),
@@ -304,14 +306,14 @@ it.effect("rejects a metadata-only response when the screenshot is saved", () =>
 const layerRecordingTools = (calls: Array<unknown>) => {
   const RecordingToolkit = Toolkit.make(
     OrchestratorToolkit.tools.delegate_task,
-    OrchestratorToolkit.tools.cod3_thread_list,
-    OrchestratorToolkit.tools.cod3_thread_read,
-    OrchestratorToolkit.tools.cod3_thread_wait,
-    ProjectToolkit.tools.cod3_project_list,
-    ProjectToolkit.tools.cod3_project_update,
-    ThreadToolkit.tools.cod3_queue,
-    PreviewControlsToolkit.tools.cod3_preview_list,
-    ProjectToolkit.tools.cod3_thread_launch,
+    OrchestratorToolkit.tools.fieldpane_thread_list,
+    OrchestratorToolkit.tools.fieldpane_thread_read,
+    OrchestratorToolkit.tools.fieldpane_thread_wait,
+    ProjectToolkit.tools.fieldpane_project_list,
+    ProjectToolkit.tools.fieldpane_project_update,
+    ThreadToolkit.tools.fieldpane_queue,
+    PreviewControlsToolkit.tools.fieldpane_preview_list,
+    ProjectToolkit.tools.fieldpane_thread_launch,
   );
   const record = McpToolAccess.reads((params: unknown) =>
     Effect.sync(() => calls.push(params)).pipe(
@@ -324,14 +326,14 @@ const layerRecordingTools = (calls: Array<unknown>) => {
     RecordingToolkit,
     McpToolAccess.toLayer(RecordingToolkit, {
       delegate_task: record,
-      cod3_thread_list: record,
-      cod3_thread_read: record,
-      cod3_thread_wait: record,
-      cod3_project_list: record,
-      cod3_project_update: record,
-      cod3_queue: record,
-      cod3_preview_list: record,
-      cod3_thread_launch: record,
+      fieldpane_thread_list: record,
+      fieldpane_thread_read: record,
+      fieldpane_thread_wait: record,
+      fieldpane_project_list: record,
+      fieldpane_project_update: record,
+      fieldpane_queue: record,
+      fieldpane_preview_list: record,
+      fieldpane_thread_launch: record,
     }),
   ).pipe(
     Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
@@ -350,7 +352,7 @@ const layerRecordingTools = (calls: Array<unknown>) => {
         Layer.mock(ServerSettings.ServerSettingsService)({}),
         Layer.mock(DocumentText.DocumentText)({}),
         Layer.mock(ProviderRegistry.ProviderRegistry)({}),
-        ServerConfig.layerTest(process.cwd(), { prefix: "cod3-mcp-http-server-test-" }),
+        ServerConfig.layerTest(process.cwd(), { prefix: "fieldpane-mcp-http-server-test-" }),
         NodeCrypto.layer,
       ),
     ),
@@ -663,11 +665,11 @@ it.effect("decodes null optional arguments the way it decodes omitted ones", () 
   const calls: Array<unknown> = [];
   return Effect.gen(function* () {
     const thread = { threadId: "thread-null-arguments" };
-    yield* callTool("cod3_thread_read", thread);
-    yield* callTool("cod3_thread_read", { ...thread, afterPosition: null, view: null });
+    yield* callTool("fieldpane_thread_read", thread);
+    yield* callTool("fieldpane_thread_read", { ...thread, afterPosition: null, view: null });
     yield* callTool("delegate_task", { task: "Inspect", target: {} });
     yield* callTool("delegate_task", { task: "Inspect", title: null, target: { model: null } });
-    yield* callTool("cod3_project_update", { projectId: "project-1", projectIcon: null });
+    yield* callTool("fieldpane_project_update", { projectId: "project-1", projectIcon: null });
 
     expect(calls).toHaveLength(5);
     expect(calls[1]).toEqual(calls[0]);
@@ -708,10 +710,10 @@ it.effect("rejects arguments a tool does not declare instead of dropping them", 
   const calls: Array<unknown> = [];
   return Effect.gen(function* () {
     const launch = yield* Effect.flip(
-      callTool("cod3_thread_launch", { title: "Repro", scratch: true, prompt: "say hi" }),
+      callTool("fieldpane_thread_launch", { title: "Repro", scratch: true, prompt: "say hi" }),
     );
     const wait = yield* Effect.flip(
-      callTool("cod3_thread_wait", { threadId: "thread-excess-arguments", timeout: 5_000 }),
+      callTool("fieldpane_thread_wait", { threadId: "thread-excess-arguments", timeout: 5_000 }),
     );
 
     expect(calls).toEqual([]);
@@ -724,7 +726,7 @@ it.effect("accepts a nested key the merged advertised schema shows", () => {
   const calls: Array<unknown> = [];
   return Effect.gen(function* () {
     yield* Effect.exit(
-      callTool("cod3_thread_launch", {
+      callTool("fieldpane_thread_launch", {
         title: "Root",
         projectId: "project-1",
         message: "say hi",
@@ -737,25 +739,30 @@ it.effect("accepts a nested key the merged advertised schema shows", () => {
 });
 
 it.effect(
-  "clamps cod3_thread_read page sizes above their maximum instead of rejecting the call",
+  "clamps fieldpane_thread_read page sizes above their maximum instead of rejecting the call",
   () => {
     const calls: Array<unknown> = [];
     return Effect.gen(function* () {
       const thread = { threadId: "thread-clamped-arguments" };
       // Codex never shows the model these bounds, so an over-large page must still read.
-      yield* callTool("cod3_thread_read", {
+      yield* callTool("fieldpane_thread_read", {
         ...thread,
         limit: 150,
         runLimit: 80,
         maxCharsPerItem: 60_000,
       });
-      yield* callTool("cod3_thread_read", {
+      yield* callTool("fieldpane_thread_read", {
         ...thread,
         limit: 100,
         runLimit: 50,
         maxCharsPerItem: 20_000,
       });
-      yield* callTool("cod3_thread_read", { ...thread, limit: 7, runLimit: 1, maxCharsPerItem: 1 });
+      yield* callTool("fieldpane_thread_read", {
+        ...thread,
+        limit: 7,
+        runLimit: 1,
+        maxCharsPerItem: 1,
+      });
 
       expect(calls).toEqual([
         { ...thread, limit: 100, runLimit: 50, maxCharsPerItem: 20_000 },
@@ -767,12 +774,12 @@ it.effect(
 );
 
 it.effect.each(["limit", "runLimit", "maxCharsPerItem"])(
-  "still rejects a cod3_thread_read %s below its minimum",
+  "still rejects a fieldpane_thread_read %s below its minimum",
   (field) => {
     const calls: Array<unknown> = [];
     return Effect.gen(function* () {
       // Zero is a different request than one item, so it fails rather than answering another question.
-      const rejected = yield* callTool("cod3_thread_read", {
+      const rejected = yield* callTool("fieldpane_thread_read", {
         threadId: "thread-below-minimum",
         [field]: 0,
       }).pipe(Effect.flip);
@@ -784,10 +791,10 @@ it.effect.each(["limit", "runLimit", "maxCharsPerItem"])(
 );
 
 const clampedListLimits = [
-  { tool: "cod3_thread_list", input: { allProjects: true }, maximum: 100 },
-  { tool: "cod3_project_list", input: {}, maximum: 100 },
-  { tool: "cod3_queue", input: { action: "list" }, maximum: 100 },
-  { tool: "cod3_preview_list", input: {}, maximum: 50 },
+  { tool: "fieldpane_thread_list", input: { allProjects: true }, maximum: 100 },
+  { tool: "fieldpane_project_list", input: {}, maximum: 100 },
+  { tool: "fieldpane_queue", input: { action: "list" }, maximum: 100 },
+  { tool: "fieldpane_preview_list", input: {}, maximum: 50 },
 ];
 
 it.effect.each(clampedListLimits)(
@@ -810,7 +817,7 @@ it("keeps cross-tool routing out of the delegate_task description", () => {
   const description = OrchestratorToolkit.tools.delegate_task.description ?? "";
   expect(description).toContain("Start one child agent with only `task`");
   // Review rounds, follow-ups, and polling are routed in the system text.
-  expect(description).not.toContain("cod3_thread_send");
+  expect(description).not.toContain("fieldpane_thread_send");
   expect(description).not.toContain("Do not poll");
   expect(description).not.toContain("Prefer native");
 });
@@ -852,7 +859,7 @@ it.effect("bounds large ARIA trees without dropping every server locator", () =>
     Effect.gen(function* () {
       const accessibilityTree = Array.from(
         { length: 2_000 },
-        (_, index) => `- button "删除 ${index}" [ref=cod3-snapshot-e${index}]`,
+        (_, index) => `- button "删除 ${index}" [ref=fieldpane-snapshot-e${index}]`,
       ).join("\n");
       const visibleText = Array.from({ length: 700 }, (_, index) => `Row ${index} value`).join(
         "\n",
@@ -869,7 +876,7 @@ it.effect("bounds large ARIA trees without dropping every server locator", () =>
         visibleText: string;
       };
       expect(metadata.visibleText.slice(0, 1_000)).toBe(visibleText.slice(0, 1_000));
-      expect(metadata.accessibilityTree).toContain("[ref=cod3-snapshot-e0]");
+      expect(metadata.accessibilityTree).toContain("[ref=fieldpane-snapshot-e0]");
       expect(metadata.accessibilityTree.length).toBeLessThan(accessibilityTree.length);
       const body = result.content[1];
       expect(Buffer.byteLength(body?.type === "text" ? body.text : "", "utf8")).toBeLessThanOrEqual(
@@ -966,7 +973,7 @@ it.effect("bounds page text made of wide characters before dropping locators", (
     Effect.gen(function* () {
       const accessibilityTree = Array.from(
         { length: 20 },
-        (_, i) => `- button "Button ${i}" [ref=cod3-1-e${i}]`,
+        (_, i) => `- button "Button ${i}" [ref=fieldpane-1-e${i}]`,
       ).join("\n");
       yield* serveSnapshots("mcp-wide-text-client", {
         ...snapshotResult,
@@ -1288,7 +1295,7 @@ it.effect("admits provider and OAuth client credentials and points only clients 
         ),
         Layer.provide(ServerHttp.layerBrowserApiCors),
         Layer.provide(
-          ServerConfig.layerTest(process.cwd(), { prefix: "cod3-mcp-origin-test-" }).pipe(
+          ServerConfig.layerTest(process.cwd(), { prefix: "fieldpane-mcp-origin-test-" }).pipe(
             Layer.provide(NodeServices.layer),
           ),
         ),
@@ -1415,7 +1422,9 @@ it.effect("accepts case-insensitive MCP bearer schemes and diagnoses rejected cr
     Layer.provide(ServerSecretStore.layer),
     Layer.provide(ManagedPolicy.layerTest()),
     Layer.provideMerge(ServerEnvironment.layerIdentity),
-    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "cod3-mcp-auth-header-test-" })),
+    Layer.provide(
+      ServerConfig.layerTest(process.cwd(), { prefix: "fieldpane-mcp-auth-header-test-" }),
+    ),
     Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
   );
   return Effect.scoped(
@@ -1537,7 +1546,7 @@ it.effect("gives outside clients an upload URL on the origin their request reach
           AssetSigner.layer.pipe(
             Layer.provideMerge(ServerSecretStore.layer),
             Layer.provideMerge(
-              ServerConfig.layerTest(process.cwd(), { prefix: "cod3-mcp-upload-" }),
+              ServerConfig.layerTest(process.cwd(), { prefix: "fieldpane-mcp-upload-" }),
             ),
             Layer.provideMerge(DocumentText.layer),
             Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
@@ -1574,7 +1583,7 @@ it.effect("gives outside clients an upload URL on the origin their request reach
                 id: 2,
                 method: "tools/call",
                 params: {
-                  name: "cod3_attachment_prepare_upload",
+                  name: "fieldpane_attachment_prepare_upload",
                   arguments: {
                     upload: {
                       type: "image",
@@ -1742,7 +1751,7 @@ it.effect("offers agent feedback tools only while the setting is on, to every cl
         capabilities: new Set(["orchestration"]),
         issuedAt: 1,
       };
-      // Any OAuth client can register under the label `cod3 feedback` signs in with.
+      // Any OAuth client can register under the label `fieldpane feedback` signs in with.
       const cliScope: McpInvocationContext.McpInvocationScope = {
         environmentId,
         requestNamespace: "cliToken",
@@ -1828,29 +1837,29 @@ it.effect("offers agent feedback tools only while the setting is on, to every cl
       // Only provider sessions can search.
       const found = rpc("agentToken", "tools/call", {
         name: "tool_search",
-        arguments: { query: "cod3_feedback feedback report" },
+        arguments: { query: "fieldpane_feedback feedback report" },
       }).pipe(
         Effect.map((body) => body.result?.structuredContent?.tools?.map((tool) => tool.name)),
       );
       const report = (token: string) =>
         rpc(token, "tools/call", {
-          name: "cod3_feedback",
+          name: "fieldpane_feedback",
           arguments: { kind: "bug", subject: "", expected: "a", actual: "b", workaround: "" },
         });
 
       expect(yield* found).toEqual([]);
       for (const token of ["agentToken", "cliToken"]) {
         expect(yield* listed(token)).toEqual([]);
-        // `cod3 feedback` turns exactly this answer into the Labs message.
+        // `fieldpane feedback` turns exactly this answer into the Labs message.
         expect(yield* report(token)).toMatchObject({
-          error: { code: -32602, message: "Tool 'cod3_feedback' not found" },
+          error: { code: -32602, message: "Tool 'fieldpane_feedback' not found" },
         });
       }
 
       yield* settings.updateSettings({ agentFeedback: { mode: "on-request" } });
-      expect(yield* found).toEqual(expect.arrayContaining(["cod3_feedback"]));
+      expect(yield* found).toEqual(expect.arrayContaining(["fieldpane_feedback"]));
       for (const token of ["agentToken", "cliToken"]) {
-        expect(yield* listed(token)).toEqual(["cod3_feedback"]);
+        expect(yield* listed(token)).toEqual(["fieldpane_feedback"]);
       }
     }),
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),
@@ -1988,7 +1997,7 @@ it.effect(
           environmentId,
           requestNamespace: "client:linked",
           thread: undefined,
-          client: { sessionId: "linked", label: "cod3 · laptop", access: "auto" },
+          client: { sessionId: "linked", label: "fieldpane · laptop", access: "auto" },
           capabilities: new Set(["orchestration"]),
           issuedAt: 1,
         };
@@ -2185,7 +2194,7 @@ it.effect("lists optional tools to a deferring client only after tool_search loa
           const headers = {
             accept: "application/json, text/event-stream",
             authorization: `Bearer ${token}`,
-            ...(deferred ? { "cod3-tool-exposure": "deferred" } : {}),
+            ...(deferred ? { "fieldpane-tool-exposure": "deferred" } : {}),
           };
           const initialize = yield* httpClient.post("/mcp", {
             headers,

@@ -1,6 +1,6 @@
-// cod3-apple-speech available                      -> {"value":"en-US,fr-FR,..."}
-// cod3-apple-speech prepare <locale>               -> {"value":"en-US"}  (resolved locale)
-// cod3-apple-speech transcribe <locale> <wav-path> -> {"value":"..."}    (transcript)
+// fieldpane-apple-speech available                      -> {"value":"en-US,fr-FR,..."}
+// fieldpane-apple-speech prepare <locale>               -> {"value":"en-US"}  (resolved locale)
+// fieldpane-apple-speech transcribe <locale> <wav-path> -> {"value":"..."}    (transcript)
 // Exit codes are consumed by AppleSpeech.ts; failures print one message line to stderr.
 
 import Foundation

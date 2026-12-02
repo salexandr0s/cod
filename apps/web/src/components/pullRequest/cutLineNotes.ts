@@ -1,6 +1,6 @@
-import { cutLineNoteStart } from "@cod3/shared/diffCutLines";
+import { cutLineNoteStart } from "@fieldpane/shared/diffCutLines";
 
-const HIGHLIGHT_NAME = "cod3-cut-line-note";
+const HIGHLIGHT_NAME = "fieldpane-cut-line-note";
 
 /**
  * Goes in the diff's shadow root, where the highlighted text lives. A file with cut lines cannot

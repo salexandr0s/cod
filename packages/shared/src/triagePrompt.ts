@@ -1,4 +1,4 @@
-import { TRIAGE_PROMPT_FILE_NAME } from "@cod3/contracts";
+import { TRIAGE_PROMPT_FILE_NAME } from "@fieldpane/contracts";
 
 const PLAYBOOK_LINK_START = `[${TRIAGE_PROMPT_FILE_NAME}](`;
 

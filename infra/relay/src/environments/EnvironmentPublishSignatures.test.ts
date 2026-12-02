@@ -6,9 +6,9 @@ import type {
   RelayAgentActivityPublishProofPayload,
   RelayAgentActivityPublishRequest,
   RelayAgentActivityState,
-} from "@cod3/contracts/relay";
-import { RELAY_ACTIVITY_PUBLISH_TYP } from "@cod3/shared/relayJwt";
-import { stableStringify } from "@cod3/shared/relaySigning";
+} from "@fieldpane/contracts/relay";
+import { RELAY_ACTIVITY_PUBLISH_TYP } from "@fieldpane/shared/relayJwt";
+import { stableStringify } from "@fieldpane/shared/relaySigning";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -37,7 +37,7 @@ const config = RelayConfiguration.RelayConfiguration.of({
   apnsDeliveryJobSigningSecret: Redacted.make("job-secret"),
   clerkSecretKey: Redacted.make("clerk-secret"),
   clerkPublishableKey: "pk_test_test",
-  clerkJwtAudience: "cod3-relay",
+  clerkJwtAudience: "fieldpane-relay",
   cloudMintPrivateKey: Redacted.make(keyPair.privateKey),
   cloudMintPublicKey: keyPair.publicKey,
   managedEndpointBaseDomain: undefined,

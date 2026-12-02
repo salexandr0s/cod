@@ -16,7 +16,7 @@ import {
   ThreadId,
   WsRpcGroup,
   type OrchestrationV2ThreadProjection,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Console from "effect/Console";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -87,7 +87,9 @@ const connectInspector = Effect.fn("measure.connectInspector")(function* (metro:
     .pipe(Effect.flatMap(HttpClientResponse.schemaBodyJson(InspectorTargets)));
   const target = targets.find((entry) => entry.appId.startsWith("io.github.salexandr0s.cod3"));
   if (!target)
-    return yield* new MeasureError({ message: `No cod3 app is attached to Metro at ${metro}.` });
+    return yield* new MeasureError({
+      message: `No fieldpane app is attached to Metro at ${metro}.`,
+    });
   // Expo closes inspector sockets unless Origin matches Metro's advertised URL; pass that URL as --metro.
   const socket = yield* Socket.makeWebSocket(target.webSocketDebuggerUrl, {
     headers: { origin: new URL(metro).origin },
@@ -222,7 +224,7 @@ const measureStreamReply = Effect.fn("measure.streamReply")(function* (
   );
   if (Option.isNone(route))
     yield* evaluate(
-      `__cod3RenderCounterOpen(${encodeJson(`${options.scheme}://threads/${environmentId}/${threadId}`)})`,
+      `__fieldpaneRenderCounterOpen(${encodeJson(`${options.scheme}://threads/${environmentId}/${threadId}`)})`,
     );
   const projectionOf = (item: { kind: string; projection?: OrchestrationV2ThreadProjection }) =>
     item.kind === "snapshot" && item.projection
@@ -236,9 +238,11 @@ const measureStreamReply = Effect.fn("measure.streamReply")(function* (
   );
   if (Option.isNone(streaming))
     return yield* new MeasureError({ message: `Run ${run}: the reply never started streaming.` });
-  yield* evaluate("__cod3RenderCounterStart()");
+  yield* evaluate("__fieldpaneRenderCounterStart()");
   yield* Effect.sleep(`${options.windowSeconds} seconds`);
-  const report = yield* decodeReport(yield* evaluate("JSON.stringify(__cod3RenderCounterStop())"));
+  const report = yield* decodeReport(
+    yield* evaluate("JSON.stringify(__fieldpaneRenderCounterStop())"),
+  );
   // An in-view streaming thread must commit; out-of-view streaming may commit nothing.
   if (report.commits === 0 && Option.isNone(route))
     return yield* new MeasureError({
@@ -249,7 +253,7 @@ const measureStreamReply = Effect.fn("measure.streamReply")(function* (
 }, Effect.scoped);
 
 const appLink = (options: Options, route: string) =>
-  `__cod3RenderCounterOpen(${encodeJson(`${options.scheme}://${route.replace(/^\//, "")}`)})`;
+  `__fieldpaneRenderCounterOpen(${encodeJson(`${options.scheme}://${route.replace(/^\//, "")}`)})`;
 
 const reloadAndOpen = Effect.fn("measure.reloadAndOpen")(function* (
   options: Options,
@@ -258,7 +262,7 @@ const reloadAndOpen = Effect.fn("measure.reloadAndOpen")(function* (
   // A link to an already-open screen only refocuses it, so each run starts from a reload.
   yield* Effect.scoped(
     Effect.flatMap(connectInspector(options.metro), (evaluate) =>
-      evaluate("__cod3RenderCounterReload()"),
+      evaluate("__fieldpaneRenderCounterReload()"),
     ),
   );
   yield* Effect.sleep("15 seconds");
@@ -278,15 +282,17 @@ const measureRouteOpen = Effect.fn("measure.routeOpen")(function* (
 ) {
   yield* Effect.scoped(
     Effect.flatMap(connectInspector(options.metro), (evaluate) =>
-      evaluate("__cod3RenderCounterReload()"),
+      evaluate("__fieldpaneRenderCounterReload()"),
     ),
   );
   yield* Effect.sleep("15 seconds");
   const evaluate = yield* connectInspector(options.metro);
-  yield* evaluate("__cod3RenderCounterStart()");
+  yield* evaluate("__fieldpaneRenderCounterStart()");
   yield* evaluate(appLink(options, route));
   yield* Effect.sleep(`${options.windowSeconds} seconds`);
-  const report = yield* decodeReport(yield* evaluate("JSON.stringify(__cod3RenderCounterStop())"));
+  const report = yield* decodeReport(
+    yield* evaluate("JSON.stringify(__fieldpaneRenderCounterStop())"),
+  );
   if (report.commits === 0)
     return yield* new MeasureError({
       message: `Run ${run}: no React commits in the window. Check that ${route} is a valid app path.`,
@@ -338,11 +344,11 @@ const command = Command.make(
   "measure-renders",
   {
     server: Flag.String("server").pipe(
-      Flag.withDescription("cod3 server origin the app is paired with."),
+      Flag.withDescription("fieldpane server origin the app is paired with."),
       Flag.withDefault(""),
     ),
     token: Flag.String("token").pipe(
-      Flag.withDescription("Bearer token from `cod3 auth session issue --token-only`."),
+      Flag.withDescription("Bearer token from `fieldpane auth session issue --token-only`."),
       Flag.withDefault(""),
     ),
     route: Flag.String("route").pipe(
@@ -352,7 +358,7 @@ const command = Command.make(
       Flag.optional,
     ),
     metro: Flag.String("metro").pipe(Flag.withDefault("http://127.0.0.1:8081")),
-    scheme: Flag.String("scheme").pipe(Flag.withDefault("cod3-dev")),
+    scheme: Flag.String("scheme").pipe(Flag.withDefault("fieldpane-dev")),
     runs: Flag.Int("runs").pipe(Flag.withDefault(3)),
     window: Flag.Int("window").pipe(
       Flag.withDescription("Seconds to record; defaults to 12 for a reply and 6 for --route."),

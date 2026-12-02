@@ -5,8 +5,8 @@ import {
   RelayConnectionTarget,
   SshConnectionProfile,
   SshConnectionTarget,
-} from "@cod3/client-runtime/connection";
-import { buildRemoteOpenUrl, EnvironmentId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/connection";
+import { buildRemoteOpenUrl, EnvironmentId } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -80,9 +80,9 @@ describe("resolveRemoteOpenState", () => {
     ).toEqual({ mode: "local-exec" });
   });
 
-  it("keeps exec behavior for the environment that owns the desktop's cod3 home", () => {
+  it("keeps exec behavior for the environment that owns the desktop's Fieldpane home", () => {
     // With Local environment off, a background service on this machine can own the
-    // desktop's home and still be reached through cod3 Connect.
+    // desktop's home and still be reached through Fieldpane Connect.
     expect(
       resolveRemoteOpenState({
         target: new RelayConnectionTarget({ environmentId, label: "sol" }),

@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@cod3/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@fieldpane/provider-core/server/snapshotProbe";
 // One OpenCode 2 process serves all directories; share it across instance threads.
 import type { OpenCodeClient } from "@opencode/client/effect";
 import * as Context from "effect/Context";
@@ -32,11 +32,11 @@ export class OpenCode2Server extends Context.Service<
     /** Drops a configured server's verified connection, so the next use reads its version again. */
     readonly forget: Effect.Effect<void>;
   }
->()("@cod3/provider-opencode/server/v2/OpenCode2Server") {}
+>()("@fieldpane/provider-opencode/server/v2/OpenCode2Server") {}
 
 /**
  * OpenCode 2 always requires one and prints a generated one to stdout
- * otherwise, so cod3 supplies its own and keeps it in memory.
+ * otherwise, so fieldpane supplies its own and keeps it in memory.
  */
 const generatePassword = Effect.gen(function* () {
   const random = yield* SecureRandom.SecureRandom;

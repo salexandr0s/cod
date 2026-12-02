@@ -1,4 +1,4 @@
-import { threadPullRequestKeyOf } from "@cod3/client-runtime/thread-pull-requests";
+import { threadPullRequestKeyOf } from "@fieldpane/client-runtime/thread-pull-requests";
 import * as Dialog from "../../components/ui/Dialog";
 import type {
   EnvironmentId,
@@ -6,22 +6,22 @@ import type {
   ServerProvider,
   ThreadId,
   ThreadPullRequestLink,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   type ComposerEnvironmentCandidate,
   matchComposerEnvironmentItems,
   matchComposerThreadItems,
-} from "@cod3/client-runtime/composerThreadItems";
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/models";
+} from "@fieldpane/client-runtime/composerThreadItems";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/models";
 
 const EMPTY_THREAD_SHELLS: ReadonlyArray<EnvironmentThreadShell> = [];
 const EMPTY_ENVIRONMENTS: ReadonlyArray<ComposerEnvironmentCandidate> = [];
 const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
-import { COMPOSER_CONTEXT_MAX_RECORDS } from "@cod3/contracts";
+import { COMPOSER_CONTEXT_MAX_RECORDS } from "@fieldpane/contracts";
 import {
   formatComposerContextReference,
   threadContextRecord,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 import { environmentComposerContext, pullRequestComposerContext } from "../../lib/composerContext";
 import { uuidv4 } from "../../lib/uuid";
 import {
@@ -29,18 +29,18 @@ import {
   setComposerDraftContext,
   useComposerDraftSelection,
 } from "../../state/use-composer-drafts";
-import { USAGE_LIMITS_COMMAND } from "@cod3/shared/usageLimits";
+import { USAGE_LIMITS_COMMAND } from "@fieldpane/shared/usageLimits";
 import {
   detectComposerTrigger,
   replaceTextRange,
   serializeComposerFileLink,
   type ComposerTrigger,
-} from "@cod3/shared/composerTrigger";
+} from "@fieldpane/shared/composerTrigger";
 import {
   insertRankedSearchResult,
   normalizeSearchQuery,
   scoreQueryMatch,
-} from "@cod3/shared/searchRanking";
+} from "@fieldpane/shared/searchRanking";
 import {
   dedupeProviderSkillsByName,
   getProviderSkillsForSlashMenu,
@@ -48,11 +48,11 @@ import {
   isProviderSkillUserInvocable,
   resolveProviderSkillsForCwd,
   resolveProviderSlashCommandsForCwd,
-} from "@cod3/client-runtime/providerSkills";
+} from "@fieldpane/client-runtime/providerSkills";
 import {
   formatComposerModelMention,
   rankComposerModelMentions,
-} from "@cod3/client-runtime/composer-model-mentions";
+} from "@fieldpane/client-runtime/composer-model-mentions";
 import { useAtomRefresh } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { msg, useGT, useMessages } from "gt-react-native";
@@ -112,7 +112,7 @@ export function buildComposerSlashCommandItems(
     readonly hasThread: boolean;
     readonly hasCompactableConversation?: boolean;
     readonly offersUsageLimits?: boolean;
-    /** cod3's `/clear` replaces the provider's, which would clear a session cod3 still treats as live. */
+    /** Fieldpane's `/clear` replaces the provider's, which would clear a session fieldpane still treats as live. */
     readonly offersFreshSession?: boolean;
     readonly offersSideChat?: boolean;
     readonly selectedProviderStatus: Pick<ServerProvider, "driver" | "slashCommands"> | null;
@@ -132,7 +132,7 @@ export function buildComposerSlashCommandItems(
       ]
     : [];
 
-  // Providers expand commands only at the start of a message. cod3 commands
+  // Providers expand commands only at the start of a message. Fieldpane commands
   // change local state and do not have this restriction, except `/clear`.
   if (!input.atMessageStart) return items;
   if (input.offersSideChat) {
@@ -333,7 +333,7 @@ export function useComposerCommandMenu({
   );
   // Every draft change rechecks a stale snapshot, including drafts written by
   // another surface (a prompt link) that never move the editor selection.
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- refreshes the provider workspace snapshot atom whenever the draft text changes from any surface
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- refreshes the provider workspace snapshot atom whenever the draft text changes from any surface
   useEffect(() => {
     refreshWorkspaceSnapshot();
   }, [

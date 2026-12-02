@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@cod3/contracts";
+import type { ServerProviderSkill } from "@fieldpane/contracts";
 
 /**
  * Claude expands one skill per message only when `/name` starts the text block.

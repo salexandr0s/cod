@@ -119,7 +119,7 @@ describe("workspaceRelativeFilePath", () => {
   // regression: #9309 POSIX paths compare case-sensitively, Windows paths do not
   it.each([
     ["/Repo/Project/src/main.ts", "/repo/project", null],
-    ["C:/USERS/mike/cod3/main.ts", "c:/users/MIKE/cod3", "main.ts"],
+    ["C:/USERS/mike/fieldpane/main.ts", "c:/users/MIKE/fieldpane", "main.ts"],
     ["/repo/project-two/a.ts", "/repo/project", null],
     // regression: #16354 a `..` that leaves the root is a host path, not a workspace path
     ["/repo/project/../other/notes.md", "/repo/project", null],

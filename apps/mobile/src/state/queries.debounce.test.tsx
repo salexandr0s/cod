@@ -1,6 +1,6 @@
-import { AuthFilesystemReadScope, EnvironmentId } from "@cod3/contracts";
+import { AuthFilesystemReadScope, EnvironmentId } from "@fieldpane/contracts";
 import { RegistryContext } from "@effect/atom-react";
-import type { VcsRefTarget } from "@cod3/client-runtime/state/vcs";
+import type { VcsRefTarget } from "@fieldpane/client-runtime/state/vcs";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { act, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";

@@ -5,7 +5,7 @@ import {
   type OrchestrationSearchThreadsResult,
   type OrchestrationV2SearchThreadsInput,
   type OrchestrationV2ThreadShell,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { expect, it } from "vite-plus/test";

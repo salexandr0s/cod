@@ -1,9 +1,9 @@
-import { markdownMathRanges } from "@cod3/shared/markdownMath";
-import { createAssistantTextSelector } from "@cod3/shared/assistantCitations";
+import { markdownMathRanges } from "@fieldpane/shared/markdownMath";
+import { createAssistantTextSelector } from "@fieldpane/shared/assistantCitations";
 import {
   splitCodexArtifactTemplateMarkdown,
   renderCodexInlineDirectivesAsMarkdown,
-} from "@cod3/shared/codexMarkdownDirectives";
+} from "@fieldpane/shared/codexMarkdownDirectives";
 import { splitMarkdownDetails } from "./markdownDetails";
 import {
   markdownReferenceDefinitions,

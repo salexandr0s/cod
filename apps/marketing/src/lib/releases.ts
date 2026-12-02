@@ -22,7 +22,7 @@ export interface Release {
 }
 
 function cacheKey(channel: ReleaseChannel) {
-  return `cod3-${channel}-release`;
+  return `fieldpane-${channel}-release`;
 }
 
 async function fetchJson<T>(url: string): Promise<T> {

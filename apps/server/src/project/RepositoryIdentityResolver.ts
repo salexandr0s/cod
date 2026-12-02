@@ -1,8 +1,8 @@
-import type { RepositoryIdentity, SourceControlProviderError } from "@cod3/contracts";
-import { parseGitRemoteHost } from "@cod3/source-control-core/shared/definition";
-import { repositoryPathFromRemoteUrl } from "@cod3/source-control-core/server/SourceControlProvider";
-import { canonicalRepositoryPath, normalizeGitRemoteUrl } from "@cod3/shared/git";
-import { isSshRemoteUrl } from "@cod3/shared/sourceControl";
+import type { RepositoryIdentity, SourceControlProviderError } from "@fieldpane/contracts";
+import { parseGitRemoteHost } from "@fieldpane/source-control-core/shared/definition";
+import { repositoryPathFromRemoteUrl } from "@fieldpane/source-control-core/server/SourceControlProvider";
+import { canonicalRepositoryPath, normalizeGitRemoteUrl } from "@fieldpane/shared/git";
+import { isSshRemoteUrl } from "@fieldpane/shared/sourceControl";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
@@ -16,7 +16,7 @@ import * as Path from "effect/Path";
 import * as ProcessRunner from "../processRunner.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { explicitBareRepositoryEnv, unsetInheritedRepositoryEnv } from "../vcs/VcsProcess.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 
 const DEFAULT_REPOSITORY_IDENTITY_CACHE_CAPACITY = 512;
 // Minute-by-minute sweeps need cached hits; clone, publish and PR discovery force refresh.
@@ -38,7 +38,7 @@ export class RepositoryIdentityResolver extends Context.Service<
       options?: { readonly refresh?: boolean },
     ) => Effect.Effect<RepositoryIdentity | null>;
   }
->()("cod3/project/RepositoryIdentityResolver") {}
+>()("fieldpane/project/RepositoryIdentityResolver") {}
 
 // Local paths such as GitButler's gb-local=. would give unrelated repos the same identity.
 function isLocalRemoteUrl(url: string): boolean {

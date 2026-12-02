@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { EnvironmentId } from "@cod3/contracts";
+import { EnvironmentId } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 
 import { environmentCatalog } from "../../connection/catalog";
@@ -39,7 +39,7 @@ export function usePullRequestDiffHighlightFiles(
   const { environmentId, projectId, repository, number, host, commit } = params;
   const cache = createPullRequestDiffHighlightCache();
   return useMemo(() => {
-    if (process.env.EXPO_PUBLIC_COD3_DIFF_TRACE === "1") {
+    if (process.env.EXPO_PUBLIC_FIELDPANE_DIFF_TRACE === "1") {
       const catalog = appAtomRegistry.get(environmentCatalog.catalogValueAtom);
       const entry = catalog.entries.get(EnvironmentId.make(environmentId));
       const profile = entry && Option.getOrUndefined(entry.profile);

@@ -1,4 +1,4 @@
-import { isListedThreadLineage, isWebhookDedupeTemplate } from "@cod3/contracts";
+import { isListedThreadLineage, isWebhookDedupeTemplate } from "@fieldpane/contracts";
 import {
   EnvironmentId,
   MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
@@ -14,23 +14,23 @@ import {
   type ProviderInteractionMode,
   type ServerSettings,
   type ThreadId,
-} from "@cod3/contracts";
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/models";
+} from "@fieldpane/contracts";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/models";
 import {
   parseMaxDeliveryAge,
   parseWebhookFilterDrafts,
   webhookFilterDrafts,
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
-} from "@cod3/client-runtime/scheduled-task-webhook";
-import { scheduleTimeZoneLabel } from "@cod3/client-runtime/scheduled-task-time-zone";
-import type { TimestampFormat } from "@cod3/contracts/settings";
+} from "@fieldpane/client-runtime/scheduled-task-webhook";
+import { scheduleTimeZoneLabel } from "@fieldpane/client-runtime/scheduled-task-time-zone";
+import type { TimestampFormat } from "@fieldpane/contracts/settings";
 import { msg } from "gt-react";
 
 import {
   resolveProjectSettings,
   type LegacyProjectSettingsFields,
-} from "@cod3/shared/projectSettings";
+} from "@fieldpane/shared/projectSettings";
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
 import type { ProviderInstanceEntry } from "../../providerInstances";
 import { formatDateTimeTimestamp, formatTimeOfDay } from "../../timestampFormat";

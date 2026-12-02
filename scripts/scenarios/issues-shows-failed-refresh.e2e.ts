@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
-import type { IssueDetail, IssueRef } from "@cod3/contracts";
+import type { IssueDetail, IssueRef } from "@fieldpane/contracts";
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "A failed issue refresh tells the reader what went wrong",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    await cod3.project("demo");
+  async ({ fieldpane, app, browser, screen }) => {
+    await fieldpane.project("demo");
     await browser.addInitScript(() => {
       let rateLimited = false;
       Object.assign(window, {
@@ -102,7 +102,7 @@ test(
       };
     });
 
-    await cod3.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
+    await fieldpane.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
     await screen.getByText("Issue before the rate limit", { exact: true }).waitFor();
     await browser.evaluate(() => {
       (window as unknown as { armIssueRefreshFailure: () => void }).armIssueRefreshFailure();

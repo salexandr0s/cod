@@ -1,4 +1,4 @@
-import type { DeviceHostSummary, DevicePlatform } from "@cod3/contracts";
+import type { DeviceHostSummary, DevicePlatform } from "@fieldpane/contracts";
 import {
   Camera,
   ChevronLeft,

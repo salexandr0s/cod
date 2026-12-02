@@ -1,4 +1,4 @@
-import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@cod3/contracts";
+import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@fieldpane/contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

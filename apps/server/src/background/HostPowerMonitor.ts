@@ -1,4 +1,4 @@
-import type { HostPowerSnapshot } from "@cod3/contracts";
+import type { HostPowerSnapshot } from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -17,7 +17,7 @@ export class HostPowerMonitor extends Context.Service<
     readonly report: (snapshot: HostPowerSnapshot) => Effect.Effect<void>;
     readonly streamChanges: Stream.Stream<HostPowerSnapshot>;
   }
->()("cod3/background/HostPowerMonitor") {}
+>()("fieldpane/background/HostPowerMonitor") {}
 
 const makeUnknownSnapshot = (
   source: HostPowerSnapshot["source"],

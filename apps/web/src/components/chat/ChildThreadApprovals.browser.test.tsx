@@ -1,5 +1,5 @@
-import type { ChildThreadApproval } from "@cod3/client-runtime/state/thread-requests";
-import { EnvironmentId, RuntimeRequestId, ThreadId } from "@cod3/contracts";
+import type { ChildThreadApproval } from "@fieldpane/client-runtime/state/thread-requests";
+import { EnvironmentId, RuntimeRequestId, ThreadId } from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";

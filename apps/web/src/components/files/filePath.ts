@@ -1,5 +1,5 @@
-import type { ProjectEntry } from "@cod3/contracts";
-import { isWindowsAbsolutePath, isHostPath } from "@cod3/shared/path";
+import type { ProjectEntry } from "@fieldpane/contracts";
+import { isWindowsAbsolutePath, isHostPath } from "@fieldpane/shared/path";
 
 export interface FileBreadcrumb {
   label: string;

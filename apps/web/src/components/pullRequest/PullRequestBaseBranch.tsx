@@ -1,4 +1,4 @@
-import type { PullRequestUpdateMethod } from "@cod3/contracts";
+import type { PullRequestUpdateMethod } from "@fieldpane/contracts";
 import { T, useGT } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import type { ReactNode } from "react";

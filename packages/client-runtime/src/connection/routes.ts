@@ -3,8 +3,8 @@ import {
   isPrivateNetworkHost,
   isSharedAddressSpaceHost,
   isTailnetHost,
-} from "@cod3/shared/hostClassification";
-import type { DesktopSshEnvironmentTarget } from "@cod3/contracts";
+} from "@fieldpane/shared/hostClassification";
+import type { DesktopSshEnvironmentTarget } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 
 import {
@@ -188,13 +188,13 @@ function routeAddressKey(route: ConnectionRoute): string | null {
   }
 }
 
-const COD3_CONNECT_NAME = "cod3 Connect";
+const FIELDPANE_CONNECT_NAME = "Fieldpane Connect";
 
 /** The route's label in English. Display sites use `connectionRouteLabelText`. */
 export function connectionRouteLabel(route: ConnectionRoute): string {
   switch (connectionRouteKind(route)) {
     case "relay":
-      return COD3_CONNECT_NAME;
+      return FIELDPANE_CONNECT_NAME;
     case "loopback":
       return msg("This device");
     case "lan":
@@ -270,8 +270,8 @@ export function mergeLearnedRoutes(input: {
   const authorization =
     active._tag === "RelayConnectionTarget" ||
     (activeProfile?._tag === "BearerConnectionProfile" &&
-      activeProfile.authorization === "cod3-connect")
-      ? ("cod3-connect" as const)
+      activeProfile.authorization === "fieldpane-connect")
+      ? ("fieldpane-connect" as const)
       : undefined;
   const sharedCredential =
     authorization === undefined && active._tag === "BearerConnectionTarget"
@@ -388,7 +388,10 @@ export function sendsTokenInClear(
   tailscale?: boolean,
 ): boolean {
   const profile = Option.getOrNull(route.profile);
-  if (profile?._tag !== "BearerConnectionProfile" || profile.authorization === "cod3-connect") {
+  if (
+    profile?._tag !== "BearerConnectionProfile" ||
+    profile.authorization === "fieldpane-connect"
+  ) {
     return false;
   }
   if ((tailscale ?? profile.network === "tailscale") || !profile.httpBaseUrl.startsWith("http:")) {
@@ -456,7 +459,7 @@ export function isLearned(route: ConnectionRoute): boolean {
 
 /**
  * A learned route borrows the credential of the route it was learned over, so
- * it cannot outlive that route: removing cod3 Connect also removes routes learned
+ * it cannot outlive that route: removing Fieldpane Connect also removes routes learned
  * through it, and removing a paired address removes routes that borrow its
  * token.
  */
@@ -470,7 +473,10 @@ export function routesAfterRemoving(
     if (route === removed) return false;
     if (!isLearned(route)) return true;
     const profile = Option.getOrNull(route.profile);
-    if (profile?._tag === "BearerConnectionProfile" && profile.authorization === "cod3-connect") {
+    if (
+      profile?._tag === "BearerConnectionProfile" &&
+      profile.authorization === "fieldpane-connect"
+    ) {
       return removed.target._tag !== "RelayConnectionTarget";
     }
     return credentialConnectionId(connectionRouteId(route.target)) !== removedId;

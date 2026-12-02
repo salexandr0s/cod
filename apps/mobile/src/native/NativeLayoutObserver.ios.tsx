@@ -9,10 +9,10 @@ interface ObserverProps extends ViewProps {
 function resolveObserver() {
   try {
     const module = requireOptionalNativeModule<{
-      readonly ViewPrototypes?: { readonly Cod3NativeControls_LayoutMetrics?: unknown };
-    }>("Cod3NativeControls");
-    if (!module?.ViewPrototypes?.Cod3NativeControls_LayoutMetrics) return null;
-    return requireNativeView<ObserverProps>("Cod3NativeControls", "LayoutMetrics");
+      readonly ViewPrototypes?: { readonly FieldpaneNativeControls_LayoutMetrics?: unknown };
+    }>("FieldpaneNativeControls");
+    if (!module?.ViewPrototypes?.FieldpaneNativeControls_LayoutMetrics) return null;
+    return requireNativeView<ObserverProps>("FieldpaneNativeControls", "LayoutMetrics");
   } catch {
     return null;
   }

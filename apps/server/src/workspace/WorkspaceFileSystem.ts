@@ -10,10 +10,10 @@ import type {
   ProjectReadFileResult,
   ProjectWriteFileInput,
   ProjectWriteFileResult,
-} from "@cod3/contracts";
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { isNetworkPath } from "@cod3/shared/path";
+} from "@fieldpane/contracts";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { isNetworkPath } from "@fieldpane/shared/path";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -133,7 +133,7 @@ export class WorkspaceFileSystem extends Context.Service<
       | KnownWorkspaces.UnknownWorkspaceError
     >;
   }
->()("cod3/workspace/WorkspaceFileSystem") {}
+>()("fieldpane/workspace/WorkspaceFileSystem") {}
 
 const UTF8_BOM = "\uFEFF";
 

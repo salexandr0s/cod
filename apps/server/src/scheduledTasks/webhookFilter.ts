@@ -1,4 +1,4 @@
-import type { ScheduledTaskWebhookFilter } from "@cod3/contracts";
+import type { ScheduledTaskWebhookFilter } from "@fieldpane/contracts";
 
 import { webhookExpressionResolver, type WebhookRequest } from "./webhookTemplate.ts";
 

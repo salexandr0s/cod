@@ -3,7 +3,7 @@ import {
   MessageId,
   ProviderInstanceId,
   type OrchestrationV2ThreadProjection,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { modelSwitchSince } from "./modelSwitch.ts";

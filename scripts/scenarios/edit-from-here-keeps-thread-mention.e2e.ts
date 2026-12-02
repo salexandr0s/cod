@@ -1,15 +1,15 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "Edit from here puts a sent message back with its thread mention",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    const project = await cod3.project("demo");
-    await cod3.thread({ project, title: "Release notes", messages: ["Draft the notes"] });
-    const thread = await cod3.thread({ project, title: "Review work", messages: ["Start"] });
-    await cod3.open(thread);
+  async ({ fieldpane, app, screen, browser }) => {
+    const project = await fieldpane.project("demo");
+    await fieldpane.thread({ project, title: "Release notes", messages: ["Draft the notes"] });
+    const thread = await fieldpane.thread({ project, title: "Review work", messages: ["Start"] });
+    await fieldpane.open(thread);
 
     const composer = screen.getByRole("textbox");
     await composer.pressSequentially("Review @Release");

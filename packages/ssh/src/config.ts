@@ -1,4 +1,4 @@
-import type { DesktopDiscoveredSshHost } from "@cod3/contracts";
+import type { DesktopDiscoveredSshHost } from "@fieldpane/contracts";
 
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";

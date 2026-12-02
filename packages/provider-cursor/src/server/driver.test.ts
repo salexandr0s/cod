@@ -12,7 +12,7 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
@@ -25,15 +25,18 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Deferred from "effect/Deferred";
 
-import { DEFAULT_HANDOFF_TOKEN_CAP, handoffBudget } from "@cod3/provider-core/server/handoffBudget";
-import * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
-import * as TestProviderHost from "@cod3/provider-testing/TestProviderHost";
+import {
+  DEFAULT_HANDOFF_TOKEN_CAP,
+  handoffBudget,
+} from "@fieldpane/provider-core/server/handoffBudget";
+import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
+import * as TestProviderHost from "@fieldpane/provider-testing/TestProviderHost";
 import { CursorDriver } from "./driver.ts";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import * as CursorSdk from "./CursorSdk.ts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
 import { loadCursorSdk } from "./sdk.ts";
 
 const { Cursor } = loadCursorSdk();
@@ -88,7 +91,7 @@ it.layer(layerTest)("CursorDriver", (it) => {
               Response.json(
                 request.url.endsWith("/v1/me")
                   ? {
-                      apiKeyName: "cod3",
+                      apiKeyName: "fieldpane",
                       createdAt: "2026-01-01T00:00:00.000Z",
                       userEmail: "cursor@example.com",
                     }
@@ -198,7 +201,7 @@ it.layer(layerTest)("CursorDriver", (it) => {
               Response.json(
                 failUser
                   ? { error: { message: "Cursor is unreachable" } }
-                  : { apiKeyName: "cod3", createdAt: "2026-01-01T00:00:00.000Z" },
+                  : { apiKeyName: "fieldpane", createdAt: "2026-01-01T00:00:00.000Z" },
                 { status: failUser ? 503 : 200 },
               ),
             );

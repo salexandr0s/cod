@@ -1,4 +1,4 @@
-import { AuthProvidersManageScope } from "@cod3/contracts";
+import { AuthProvidersManageScope } from "@fieldpane/contracts";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { useAtomValue } from "@effect/atom-react";
 import {
@@ -6,10 +6,10 @@ import {
   ProviderInstanceId,
   type EnvironmentId,
   type ServerProvider,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { T, useGT } from "gt-react";
 import { useState, type ReactNode } from "react";
-import { usesChatGptSharing } from "@cod3/shared/usageLimits";
+import { usesChatGptSharing } from "@fieldpane/shared/usageLimits";
 
 import { useEnvironmentSettings } from "../../hooks/useSettings";
 import { randomUUID } from "../../lib/utils";

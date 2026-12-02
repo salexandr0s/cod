@@ -8,8 +8,8 @@ import {
   type WorkflowBeat,
   type WorkflowFeedRow,
   type WorkflowRunNode,
-} from "@cod3/client-runtime/workflows";
-import type { WorkflowQuestion } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/workflows";
+import type { WorkflowQuestion } from "@fieldpane/contracts";
 import { useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -170,7 +170,7 @@ function TimelineRow(props: {
           numberOfLines={1}
           className={cn(
             "max-w-[60%] text-sm",
-            live ? "font-cod3-medium text-foreground" : "text-foreground-secondary",
+            live ? "font-fieldpane-medium text-foreground" : "text-foreground-secondary",
           )}
         >
           {props.name}

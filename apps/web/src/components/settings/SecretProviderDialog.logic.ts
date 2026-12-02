@@ -3,13 +3,13 @@ import {
   SecretProviderKind,
   SecretProviderLabel,
   type SecretProviderConfig,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   definition as onePassword,
   OnePasswordSecretProviderConfig,
   type OnePasswordAccount,
-} from "@cod3/secret-provider-onepassword/shared/definition";
-import { definition as protonPass } from "@cod3/secret-provider-protonpass/shared/definition";
+} from "@fieldpane/secret-provider-onepassword/shared/definition";
+import { definition as protonPass } from "@fieldpane/secret-provider-protonpass/shared/definition";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";

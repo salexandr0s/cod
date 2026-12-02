@@ -7,9 +7,9 @@ import {
   issuePicksFor,
   issueWriteAfterPicks,
   noIssuePicks,
-} from "@cod3/client-runtime/issue-selection";
-import { isSelected, toggleSelection } from "@cod3/client-runtime/pull-request-selection";
-import type { IssueAssigneeCandidate } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/issue-selection";
+import { isSelected, toggleSelection } from "@fieldpane/client-runtime/pull-request-selection";
+import type { IssueAssigneeCandidate } from "@fieldpane/contracts";
 import { msg, useGT } from "gt-react-native";
 import { useEffect, useState } from "react";
 
@@ -51,7 +51,7 @@ export function IssueAssigneesScreen({ route }: StaticScreenProps<IssueParams>) 
   const candidates = (result.data?.assignees ?? []).filter((candidate) =>
     `${candidate.login} ${candidate.name ?? ""}`.toLowerCase().includes(needle),
   );
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- picks are sent when the sheet leaves the navigation stack, however it is dismissed
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- picks are sent when the sheet leaves the navigation stack, however it is dismissed
   useEffect(
     () =>
       navigation.addListener("beforeRemove", () => {

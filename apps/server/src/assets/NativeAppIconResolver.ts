@@ -1,5 +1,5 @@
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
-import type { NativeAppIconReference } from "@cod3/contracts";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
+import type { NativeAppIconReference } from "@fieldpane/contracts";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Digest from "effect/crypto/Digest";
@@ -17,7 +17,7 @@ import * as PlatformError from "effect/PlatformError";
 import * as Semaphore from "effect/Semaphore";
 import * as Hex from "effect/encoding/Hex";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 
 import * as ServerConfig from "../config.ts";
 
@@ -31,7 +31,7 @@ export class NativeAppIconResolver extends Context.Service<
   {
     readonly resolve: (app: NativeAppIconReference) => Effect.Effect<string | null>;
   }
->()("cod3/assets/NativeAppIconResolver") {}
+>()("fieldpane/assets/NativeAppIconResolver") {}
 
 function appCacheKey(app: NativeAppIconReference): string {
   return JSON.stringify(app);

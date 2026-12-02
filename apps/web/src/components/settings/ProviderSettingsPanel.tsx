@@ -4,20 +4,20 @@ import {
   AuthSettingsWriteScope,
   AuthProvidersManageScope,
   AuthOrchestrationReadScope,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useEnvironmentScope, readEnvironmentScope } from "../../state/session";
 import { useAtomValue } from "@effect/atom-react";
-import { connectionErrorText, connectionStatusTitle } from "@cod3/client-runtime/connection";
+import { connectionErrorText, connectionStatusTitle } from "@fieldpane/client-runtime/connection";
 import {
   errorDisplayMessage,
   safeErrorLogAttributes,
   thrownErrorMessage,
-} from "@cod3/client-runtime/errors";
+} from "@fieldpane/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import {
   defaultInstanceIdForDriver,
   type EnvironmentId,
@@ -31,12 +31,12 @@ import {
   resolveEnvironmentMachineKind,
   resolveProjectProviderInstanceEnabled,
   resolveProviderInstanceEnabled,
-} from "@cod3/contracts";
-import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@cod3/contracts/settings";
+} from "@fieldpane/contracts";
+import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@fieldpane/contracts/settings";
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
-} from "@cod3/shared/backgroundActivitySettings";
+} from "@fieldpane/shared/backgroundActivitySettings";
 import * as Arr from "effect/Array";
 import * as Duration from "effect/Duration";
 import * as Result from "effect/Result";
@@ -222,7 +222,7 @@ function ProviderLastChecked({ environmentId }: { environmentId: EnvironmentId }
   );
 }
 
-const COD3_CONNECT_NAME = "cod3 Connect";
+const FIELDPANE_CONNECT_NAME = "Fieldpane Connect";
 
 function providerEnvironmentDetail(
   environment: EnvironmentPresentation,
@@ -230,7 +230,7 @@ function providerEnvironmentDetail(
 ): string {
   if (environment.entry.target._tag === "PrimaryConnectionTarget")
     return resolve(msg("Primary device"));
-  if (environment.relayManaged) return COD3_CONNECT_NAME;
+  if (environment.relayManaged) return FIELDPANE_CONNECT_NAME;
   if (environment.entry.target._tag === "SshConnectionTarget") return "SSH";
   if (isDesktopLocalConnectionTarget(environment.entry.target)) return resolve(msg("Local device"));
   return environment.displayUrl ?? resolve(msg("Remote device"));

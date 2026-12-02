@@ -28,13 +28,13 @@ config.resolver = {
       : config.resolver?.blockList
         ? [config.resolver.blockList]
         : []),
-    new RegExp(`${escapedWorkspaceRoot}[/\\\\]\\.cod3[/\\\\].*`),
+    new RegExp(`${escapedWorkspaceRoot}[/\\\\]\\.fieldpane[/\\\\].*`),
   ],
   extraNodeModules: {
     ...config.resolver?.extraNodeModules,
-    "@cod3/mobile-third-party-licenses": generatedLicenseModuleRoot,
-    "@cod3/mobile-device-stream": generatedDeviceStreamRoot,
-    "@cod3/mobile-preview-stream": generatedPreviewStreamRoot,
+    "@fieldpane/mobile-third-party-licenses": generatedLicenseModuleRoot,
+    "@fieldpane/mobile-device-stream": generatedDeviceStreamRoot,
+    "@fieldpane/mobile-preview-stream": generatedPreviewStreamRoot,
   },
 };
 

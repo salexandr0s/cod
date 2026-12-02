@@ -1,6 +1,6 @@
-import type { EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
-import { EnvironmentId, type KeybindingRule, type ServerConfig } from "@cod3/contracts";
-import { compileResolvedKeybindingsConfig } from "@cod3/shared/keybindings";
+import type { EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
+import { EnvironmentId, type KeybindingRule, type ServerConfig } from "@fieldpane/contracts";
+import { compileResolvedKeybindingsConfig } from "@fieldpane/shared/keybindings";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 

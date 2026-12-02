@@ -1,5 +1,5 @@
-import { noIssuePicks } from "@cod3/client-runtime/issue-selection";
-import type { IssueAssigneeCandidate, IssueLabelCandidate } from "@cod3/contracts";
+import { noIssuePicks } from "@fieldpane/client-runtime/issue-selection";
+import type { IssueAssigneeCandidate, IssueLabelCandidate } from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 
 // Outside the sheets: a sheet is gone before its write lands, and one reopened in between must

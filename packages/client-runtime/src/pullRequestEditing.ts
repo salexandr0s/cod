@@ -2,7 +2,7 @@ import type {
   PullRequestComment,
   PullRequestDetail,
   PullRequestReviewThread,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 type EditingSubject = Pick<
   PullRequestDetail,

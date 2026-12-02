@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as NetService from "@cod3/shared/Net";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as NetService from "@fieldpane/shared/Net";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -25,7 +25,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))((it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const statePath = (yield* Path.Path).join(
-        yield* fs.makeTempDirectoryScoped({ prefix: "cod3-policy-show-" }),
+        yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-policy-show-" }),
         "server-runtime.json",
       );
       const loaded = (organization: string) =>
@@ -46,14 +46,14 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))((it) => {
           return yield* describeRunningServer(statePath, current);
         });
 
-      assert.include(yield* describeRunningServer(statePath, installed), "No cod3 server");
+      assert.include(yield* describeRunningServer(statePath, installed), "No Fieldpane server");
       assert.include(yield* running(installed), "loaded this policy.");
       assert.include(
         yield* running(yield* loaded("Other Corp")),
         "loaded Other Corp's policy from /etc/cod3/policy.json",
       );
-      assert.include(yield* running(null), "loaded no policy. Restart cod3");
-      assert.include(yield* running(installed, null), "Restart cod3 to apply");
+      assert.include(yield* running(null), "loaded no policy. Restart Fieldpane");
+      assert.include(yield* running(installed, null), "Restart Fieldpane to apply");
       assert.include(yield* running(null, null), "runs without a policy, as installed");
       assert.include(yield* running(undefined), "does not report which policy it loaded");
     }),
@@ -63,7 +63,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))((it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-policy-templates-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-policy-templates-" });
       yield* fs.writeFileString(
         path.join(home, "policy.json"),
         JSON.stringify({ schemaVersion: 1, organization: "Tilde Corp" }),
@@ -80,7 +80,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))((it) => {
       );
 
       assert.include(
-        yield* fs.readFileString(path.join(home, "macos", "cod3.mobileconfig")),
+        yield* fs.readFileString(path.join(home, "macos", "fieldpane.mobileconfig")),
         "Tilde Corp",
       );
     }),

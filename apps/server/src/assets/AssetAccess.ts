@@ -1,4 +1,4 @@
-import type { AssetResource } from "@cod3/contracts";
+import type { AssetResource } from "@fieldpane/contracts";
 import {
   AssetAttachmentNotFoundError,
   AssetSourceControlMediaUrlValidationError,
@@ -18,23 +18,29 @@ import {
   NativeAppIconReference,
   TurnItemId,
   EnvironmentThemeId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   hostPreviewMimeTypeFromExtension,
   isWorkspaceAudioPreviewPath,
   isWorkspacePreviewEntryPath,
   isWorkspaceVideoPreviewPath,
   WORKSPACE_BROWSER_PREVIEW_EXTENSIONS,
-} from "@cod3/shared/filePreview";
+} from "@fieldpane/shared/filePreview";
 import {
   IMAGE_DIMENSIONS_HEADER_BYTES,
   readImageDimensions,
   type ImageDimensions,
-} from "@cod3/shared/imageDimensions";
-import { MCP_APP_MAX_HTML_BYTES } from "@cod3/shared/mcpApp";
-import { isProjectFaviconPath, PROJECT_FAVICON_FALLBACK_MARKER } from "@cod3/shared/projectFavicon";
-import { isNetworkPath } from "@cod3/shared/path";
-import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@cod3/shared/toolOutput";
+} from "@fieldpane/shared/imageDimensions";
+import { MCP_APP_MAX_HTML_BYTES } from "@fieldpane/shared/mcpApp";
+import {
+  isProjectFaviconPath,
+  PROJECT_FAVICON_FALLBACK_MARKER,
+} from "@fieldpane/shared/projectFavicon";
+import { isNetworkPath } from "@fieldpane/shared/path";
+import {
+  MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
+  toolOutputImages,
+} from "@fieldpane/shared/toolOutput";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
@@ -52,7 +58,7 @@ import { parseAttachmentFileExtension, resolveAttachmentPathById } from "../atta
 import * as ServerConfig from "../config.ts";
 import { findThemeBackground } from "../environmentTheme.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
 import * as ProjectFaviconResolver from "../project/ProjectFaviconResolver.ts";
 import { isWithinRoot } from "../workspace/KnownWorkspaces.ts";
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
@@ -67,7 +73,7 @@ import {
   type OpenMediaFile,
 } from "./MediaFile.ts";
 import * as WorkspacePreviewRevisions from "./WorkspacePreviewRevisions.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 
 export const ASSET_ROUTE_PREFIX = "/api/assets";
 

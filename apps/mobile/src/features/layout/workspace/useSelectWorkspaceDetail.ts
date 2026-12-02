@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { useNavigation } from "@react-navigation/native";
 import { useAdaptiveWorkspaceLayout } from "../adaptive-workspace-context";
 import { startOpeningEnvironmentThread } from "../../../state/threads";

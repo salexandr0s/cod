@@ -5,8 +5,8 @@ import {
   duoHoldOrientation,
   type DuoCommand,
   type DuoControlState,
-} from "@cod3/client-runtime/device/duo-control";
-import type { DeviceScreenSize } from "@cod3/client-runtime/device/stream";
+} from "@fieldpane/client-runtime/device/duo-control";
+import type { DeviceScreenSize } from "@fieldpane/client-runtime/device/stream";
 import { DeviceDuoGlyph } from "./DeviceDuoGlyph";
 import { Button } from "~/components/ui/button";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";

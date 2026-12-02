@@ -5,10 +5,10 @@ import {
   formatConnectReachable,
   type RelayClientInstallProgressEvent,
   type RelayClientInstallProgressStage,
-} from "@cod3/contracts";
-import { RelayOkResponse } from "@cod3/contracts/relay";
-import * as RelayClient from "@cod3/shared/relayClient";
-import { withRelayClientTracing } from "@cod3/shared/relayTracing";
+} from "@fieldpane/contracts";
+import { RelayOkResponse } from "@fieldpane/contracts/relay";
+import * as RelayClient from "@fieldpane/shared/relayClient";
+import { withRelayClientTracing } from "@fieldpane/shared/relayTracing";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
@@ -93,7 +93,7 @@ function formatDeviceAuthorizationPrompt(
 ): string {
   const minutes = Math.max(1, Math.round(Duration.toMinutes(prompt.expiresIn)));
   return [
-    "Sign in to cod3 Connect. Open on any device:",
+    "Sign in to Fieldpane Connect. Open on any device:",
     `  ${prompt.verificationUriComplete ?? prompt.verificationUri}`,
     `Code: ${prompt.userCode}`,
     `Waiting for approval. Expires in ${minutes} min. Ctrl+C cancels.`,
@@ -118,7 +118,9 @@ const authorizeCli = Effect.fn("cloud.cli.authorize")(function* (options: {
   const existing = yield* tokens.getExisting.pipe(
     Effect.catchTags({
       CloudCliCredentialRefreshError: () =>
-        Console.log("cod3 Connect sign-in expired. Sign in again.").pipe(Effect.as(Option.none())),
+        Console.log("Fieldpane Connect sign-in expired. Sign in again.").pipe(
+          Effect.as(Option.none()),
+        ),
     }),
   );
   if (Option.isSome(existing)) {
@@ -194,7 +196,7 @@ function formatCloudStatus(
   }
 
   const provisioned = status.revoked
-    ? "removed from cod3 Connect"
+    ? "removed from Fieldpane Connect"
     : status.linked
       ? "provisioned"
       : status.desired && status.authenticated
@@ -206,17 +208,17 @@ function formatCloudStatus(
     status.desired && status.linked && !status.revoked
       ? undefined
       : !status.authenticated
-        ? `Run \`${commands.link}\` to authorize and enable cod3 Connect.`
+        ? `Run \`${commands.link}\` to authorize and enable Fieldpane Connect.`
         : status.revoked
           ? `Run \`${commands.link}\` to link this environment again.`
           : !status.desired
-            ? `Run \`${commands.link}\` to enable cod3 Connect.`
+            ? `Run \`${commands.link}\` to enable Fieldpane Connect.`
             : publishOnly
-              ? "Start cod3 to provision the environment link."
-              : "Start cod3 to provision the environment link and launch its managed tunnel.";
+              ? "Start Fieldpane to provision the environment link."
+              : "Start Fieldpane to provision the environment link and launch its managed tunnel.";
 
   return [
-    "cod3 Connect",
+    "Fieldpane Connect",
     `  Exposure: ${publishOnly ? "publish-only" : status.desired ? "enabled" : "disabled"}`,
     `  Authorization: ${status.authenticated ? "stored credential" : "missing"}`,
     `  Environment link: ${provisioned}`,
@@ -228,7 +230,7 @@ function formatCloudStatus(
       : publishOnly
         ? [
             "",
-            "This link only publishes agent activity. Remote access through cod3 Connect is off, so other devices need their own route to this machine, such as LAN or Tailscale.",
+            "This link only publishes agent activity. Remote access through Fieldpane Connect is off, so other devices need their own route to this machine, such as LAN or Tailscale.",
           ]
         : status.reachability === null
           ? [
@@ -250,7 +252,7 @@ const CLOUD_CLI_LIVE_SERVER_TIMEOUT = Duration.seconds(5);
 const confirmRelayClientInstall = (version: string) =>
   Prompt.run(
     Prompt.Confirm({
-      message: `The cod3 relay client is required for cod3 Connect. Download and install version ${version}?`,
+      message: `The Fieldpane relay client is required for Fieldpane Connect. Download and install version ${version}?`,
       initial: false,
     }),
   );
@@ -333,7 +335,7 @@ const CLOUD_CLI_REACHABILITY_TIMEOUT = Duration.seconds(30);
 const CLOUD_CLI_REACHABILITY_WAIT = Duration.seconds(60);
 const CLOUD_CLI_REACHABILITY_RETRY = Duration.seconds(5);
 
-/** Asks the running server to check cod3 Connect now. `null` when no server answers. */
+/** Asks the running server to check Fieldpane Connect now. `null` when no server answers. */
 const checkLiveReachability = Effect.fn("cloud.cli.check_live_reachability")(function* () {
   const config = yield* ServerConfig.ServerConfig;
   const runtimeState = yield* readLiveServerRuntimeState(config.serverRuntimeStatePath);
@@ -361,18 +363,18 @@ function formatAlertBox(text: string): string {
 }
 
 /**
- * Waits for the server that `cod3 connect` just started to prove other devices
+ * Waits for the server that `fieldpane connect` just started to prove other devices
  * can reach it, so a broken tunnel fails setup instead of looking green.
  */
 export const waitForReachability = Effect.fn("cloud.cli.wait_for_reachability")(function* () {
-  yield* Console.log("Checking cod3 Connect...");
+  yield* Console.log("Checking Fieldpane Connect...");
   const deadline =
     (yield* Clock.currentTimeMillis) + Duration.toMillis(CLOUD_CLI_REACHABILITY_WAIT);
   let last: EnvironmentConnectReachability | null = null;
   while (true) {
     last = (yield* checkLiveReachability()) ?? last;
     if (last?.status === "reachable") {
-      yield* Console.log("✓ cod3 Connect is reachable.");
+      yield* Console.log("✓ Fieldpane Connect is reachable.");
       return;
     }
     if ((yield* Clock.currentTimeMillis) >= deadline) break;
@@ -381,7 +383,7 @@ export const waitForReachability = Effect.fn("cloud.cli.wait_for_reachability")(
   yield* Console.error(
     formatAlertBox(
       last === null
-        ? "✕ Could not check cod3 Connect\n  The cod3 server on this machine did not answer.\n  Fix: run `cod3 service status`, then `cod3 connect status`."
+        ? "✕ Could not check Fieldpane Connect\n  The Fieldpane server on this machine did not answer.\n  Fix: run `fieldpane service status`, then `fieldpane connect status`."
         : formatReachabilityFailure(last),
     ),
   );
@@ -402,7 +404,7 @@ const logCloudDisconnectFailure = (
   clearAuthorization: boolean,
   cause: Cause.Cause<unknown>,
 ) =>
-  Effect.logWarning("cod3 Connect disconnect operation failed.").pipe(
+  Effect.logWarning("Fieldpane Connect disconnect operation failed.").pipe(
     Effect.annotateLogs({
       operation,
       clearAuthorization,
@@ -438,7 +440,7 @@ const unlinkRelayEnvironment = Effect.fn("cloud.cli.unlink_relay_environment")(f
 /**
  * Prints the local disconnect outcome, then whether the relay record was revoked.
  * A missing CLI login or a failed relay DELETE leaves that record registered, so
- * those outcomes warn to deregister it from the cod3 Connect account page.
+ * those outcomes warn to deregister it from the Fieldpane Connect account page.
  */
 const reportCloudDisconnectResults = Effect.fn("cloud.cli.report_disconnect_results")(
   function* (input: {
@@ -453,14 +455,14 @@ const reportCloudDisconnectResults = Effect.fn("cloud.cli.report_disconnect_resu
         input.liveResult.cause,
       );
       yield* Console.warn(
-        "cod3 Connect is disabled, but the running server could not stop its tunnel.\nRestart that server to stop the connector.",
+        "Fieldpane Connect is disabled, but the running server could not stop its tunnel.\nRestart that server to stop the connector.",
       );
     } else {
-      yield* Console.log("cod3 Connect is disabled locally.");
+      yield* Console.log("Fieldpane Connect is disabled locally.");
       // A killed server cannot stop the connector it started, and nothing adopts it on restart.
       if (input.liveResult.status === "server-gone") {
         yield* Console.warn(
-          "The server that ran cod3 Connect is gone, but its cloudflared process may still be running.\nStop that process if it is.",
+          "The server that ran Fieldpane Connect is gone, but its cloudflared process may still be running.\nStop that process if it is.",
         );
       }
     }
@@ -474,11 +476,11 @@ const reportCloudDisconnectResults = Effect.fn("cloud.cli.report_disconnect_resu
       yield* Console.warn(
         input.clearAuthorization
           ? "Could not revoke the relay-side environment record before signing out.\nThe stored CLI authorization was still removed locally."
-          : "Could not revoke the relay-side environment record yet.\nRun `cod3 connect unlink` again when the relay is reachable, or deregister it from the cod3 Connect page of your cod3 account.",
+          : "Could not revoke the relay-side environment record yet.\nRun `fieldpane connect unlink` again when the relay is reachable, or deregister it from the Fieldpane Connect page of your Fieldpane account.",
       );
     } else if (input.relayResult.value.status === "not-authenticated") {
       yield* Console.warn(
-        "The relay-side environment record was not revoked.\nDeregister it from the cod3 Connect page of your cod3 account, or run `cod3 connect login` and retry.",
+        "The relay-side environment record was not revoked.\nDeregister it from the Fieldpane Connect page of your Fieldpane account, or run `fieldpane connect login` and retry.",
       );
     } else if (input.relayResult.value.status === "revoked") {
       yield* Console.log("Revoked the relay-side environment record.");
@@ -507,7 +509,7 @@ export const disconnectCloud = Effect.fn("cloud.cli.disconnect")(function* (opti
 
   if (options.clearAuthorization) {
     yield* Console.log(
-      "Signed out of cod3 Connect locally.\nThe background service is managed separately with `cod3 service`.",
+      "Signed out of Fieldpane Connect locally.\nThe background service is managed separately with `fieldpane service`.",
     );
   }
   return liveResult;
@@ -574,7 +576,7 @@ function formatRelayClientReady(version: string): string {
 const linkEnvironmentForConnect = Effect.fn("cloud.cli.link_environment")(function* (options: {
   readonly headless: boolean;
   readonly publishOnly?: boolean;
-  /** For `cod3 up`, where the user already chose cod3 Connect: install it quietly, without asking. */
+  /** For `fieldpane up`, where the user already chose Fieldpane Connect: install it quietly, without asking. */
   readonly installRelayClient?: boolean;
 }) {
   const publishOnly = options.publishOnly ?? false;
@@ -586,12 +588,12 @@ const linkEnvironmentForConnect = Effect.fn("cloud.cli.link_environment")(functi
       options.installRelayClient === true
         ? (event) =>
             event.type === "progress" && event.stage === "downloading"
-              ? Console.log("Installing the cod3 Connect relay client...")
+              ? Console.log("Installing the Fieldpane Connect relay client...")
               : Effect.void
         : reportRelayClientInstallProgress,
     );
     if (Option.isNone(installed)) {
-      yield* Console.log("cod3 Connect setup cancelled. The relay client was not installed.");
+      yield* Console.log("Fieldpane Connect setup cancelled. The relay client was not installed.");
       return null;
     }
     if (options.installRelayClient !== true) {
@@ -602,7 +604,7 @@ const linkEnvironmentForConnect = Effect.fn("cloud.cli.link_environment")(functi
   const identity = yield* authorizeCli(options);
   yield* CliState.setCliDesiredCloudLink(true, publishOnly ? "publish_only" : "managed");
   if (yield* CliState.dropRevokedCloudLink) {
-    yield* Console.log("Replacing the link cod3 Connect revoked.");
+    yield* Console.log("Replacing the link Fieldpane Connect revoked.");
   }
   if (publishOnly) {
     const secrets = yield* ServerSecretStore.ServerSecretStore;
@@ -616,13 +618,13 @@ const connectLoginCommand = Command.make("login", {
   ...projectLocationFlags,
   headless: headlessFlag,
 }).pipe(
-  Command.withDescription("Authorize the cod3 Connect CLI without enabling remote access."),
+  Command.withDescription("Authorize the Fieldpane Connect CLI without enabling remote access."),
   Command.withHandler((flags) =>
     runCloudCommand(
       flags,
       Effect.gen(function* () {
         yield* requireConnectAllowed;
-        yield* Console.log("cod3 Connect\n");
+        yield* Console.log("Fieldpane Connect\n");
         const identity = yield* authorizeCli(flags);
         yield* Console.log(`✓ Signed in${connectedAs(identity)}`);
       }),
@@ -640,19 +642,19 @@ const connectLinkCommand = Command.make("link", {
     Flag.withDefault(false),
   ),
 }).pipe(
-  Command.withDescription("Authorize this environment for cod3 Connect on next start."),
+  Command.withDescription("Authorize this environment for Fieldpane Connect on next start."),
   Command.withHandler((flags) =>
     runCloudCommand(
       flags,
       Effect.gen(function* () {
         yield* requireConnectAllowed;
-        yield* Console.log("cod3 Connect\n");
+        yield* Console.log("Fieldpane Connect\n");
         const linked = yield* linkEnvironmentForConnect(flags);
         if (linked) {
           const serveCommand = yield* resolveHostCliHint("serve", flags.baseDir);
           yield* Console.log(
             flags.publishOnly
-              ? `✓ Authorized${connectedAs(linked.identity)}\n\nNext\n  Start cod3 to publish agent activity (no managed tunnel).`
+              ? `✓ Authorized${connectedAs(linked.identity)}\n\nNext\n  Start Fieldpane to publish agent activity (no managed tunnel).`
               : `✓ Authorized${connectedAs(linked.identity)}\n\nNext\n  Start the server with \`${serveCommand}\` to make this machine reachable.`,
           );
         }
@@ -666,7 +668,7 @@ const connectStatusCommand = Command.make("status", {
   json: jsonFlag,
 }).pipe(
   Command.withDescription(
-    "Show cod3 Connect setup and check that other devices can reach this machine.",
+    "Show Fieldpane Connect setup and check that other devices can reach this machine.",
   ),
   Command.withHandler((flags) =>
     runCloudCommand(
@@ -763,7 +765,7 @@ const connectPublishCommand = Command.make("publish", {
           const linkedNow = Option.isSome(yield* secrets.get(CLOUD_LINKED_USER_ID));
           if (!linkedNow && (yield* CliState.readCliDesiredLinkMode) === "publish_only") {
             yield* CliState.setCliDesiredCloudLink(false);
-            yield* Console.log("Cancelled the pending publish-only cod3 Connect link.");
+            yield* Console.log("Cancelled the pending publish-only Fieldpane Connect link.");
           }
           yield* Console.log("Publishing agent activity disabled.");
           return;
@@ -785,13 +787,13 @@ const connectPublishCommand = Command.make("publish", {
         // A desired managed link already covers publishing and must not be downgraded.
         if (yield* CliState.readCliDesiredCloudLink) {
           yield* Console.log(
-            "A cod3 Connect link is already pending. Start cod3 to finish provisioning it; publishing starts once it links.",
+            "A Fieldpane Connect link is already pending. Start Fieldpane to finish provisioning it; publishing starts once it links.",
           );
           return;
         }
         yield* CliState.setCliDesiredCloudLink(true, "publish_only");
         yield* Console.log(
-          "Restart cod3 to finish authorizing this environment to publish (no managed tunnel is created).",
+          "Restart Fieldpane to finish authorizing this environment to publish (no managed tunnel is created).",
         );
       }),
     ),
@@ -801,7 +803,7 @@ const connectPublishCommand = Command.make("publish", {
 const connectUnlinkCommand = Command.make("unlink", {
   ...projectLocationFlags,
 }).pipe(
-  Command.withDescription("Disable cod3 Connect while retaining the stored authorization."),
+  Command.withDescription("Disable Fieldpane Connect while retaining the stored authorization."),
   Command.withHandler((flags) =>
     runCloudCommand(flags, disconnectCloud({ clearAuthorization: false })),
   ),
@@ -810,13 +812,13 @@ const connectUnlinkCommand = Command.make("unlink", {
 const connectLogoutCommand = Command.make("logout", {
   ...projectLocationFlags,
 }).pipe(
-  Command.withDescription("Disable cod3 Connect and clear the stored CLI authorization."),
+  Command.withDescription("Disable Fieldpane Connect and clear the stored CLI authorization."),
   Command.withHandler((flags) =>
     runCloudCommand(flags, disconnectCloud({ clearAuthorization: true })),
   ),
 );
 
-// `cod3 connect` itself is `cod3 up --connect`, in up.ts.
+// `fieldpane connect` itself is `fieldpane up --connect`, in up.ts.
 export const connectSubcommands = [
   connectLoginCommand,
   connectLinkCommand,

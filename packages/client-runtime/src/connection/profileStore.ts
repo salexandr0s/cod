@@ -14,7 +14,7 @@ export class ConnectionProfileStore extends Context.Service<
     readonly put: (profile: ConnectionProfile) => Effect.Effect<void, ConnectionAttemptError>;
     readonly remove: (connectionId: string) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@cod3/client-runtime/connection/profileStore/ConnectionProfileStore") {}
+>()("@fieldpane/client-runtime/connection/profileStore/ConnectionProfileStore") {}
 
 export const make = (service: ConnectionProfileStore["Service"]) =>
   ConnectionProfileStore.of(service);

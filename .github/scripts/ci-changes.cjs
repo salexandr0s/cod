@@ -21,26 +21,32 @@ const RUNS_EVERYTHING = [
 // Includes cross-package reads absent from package.json dependencies.
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
-  [/^scripts\/lib\//, ["@cod3/desktop", "@cod3/mobile", "@cod3/web", "cod3"]],
+  [/^scripts\/lib\//, ["@fieldpane/desktop", "@fieldpane/mobile", "@fieldpane/web", "fieldpane"]],
   // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
-  [/^apps\/desktop\/gnome-extension\//, ["@cod3/scripts"]],
-  [/^native\/browser-secret\//, ["@cod3/desktop"]],
-  [/^native\/kde-snap-shot\//, ["@cod3/desktop"]],
-  [/^native\/libghostty-vt\//, ["@cod3/web"]],
+  [/^apps\/desktop\/gnome-extension\//, ["@fieldpane/scripts"]],
+  [/^native\/browser-secret\//, ["@fieldpane/desktop"]],
+  [/^native\/kde-snap-shot\//, ["@fieldpane/desktop"]],
+  [/^native\/libghostty-vt\//, ["@fieldpane/web"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
-  [/^docs\/user\/cod3-connect-troubleshooting\.md$/, ["cod3"]],
+  [/^docs\/user\/fieldpane-connect-troubleshooting\.md$/, ["fieldpane"]],
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 
 // These tests read other packages without declaring dependencies.
 const TEST_ONLY_DEPS = {
   // Evals import the server's source to test its real model-facing text.
-  "@cod3/evals": ["cod3"],
-  "@cod3/provider-pi": ["@cod3/client-runtime"],
-  "@cod3/scripts": ["@cod3/desktop", "@cod3/mobile", "@cod3/web", "cod3", "@cod3/provider-cursor"],
+  "@fieldpane/evals": ["fieldpane"],
+  "@fieldpane/provider-pi": ["@fieldpane/client-runtime"],
+  "@fieldpane/scripts": [
+    "@fieldpane/desktop",
+    "@fieldpane/mobile",
+    "@fieldpane/web",
+    "fieldpane",
+    "@fieldpane/provider-cursor",
+  ],
 };
 // The server bundles the web build without importing it.
-const BUILD_ONLY_DEPS = { cod3: ["@cod3/web"] };
+const BUILD_ONLY_DEPS = { fieldpane: ["@fieldpane/web"] };
 
 const MOBILE_NATIVE =
   /^apps\/mobile\/.*\.(swift|kt|kts)$|^apps\/mobile\/(\.swiftlint\.yml|detekt\.yml|\.editorconfig|Brewfile)$|^scripts\/mobile-native-static-check\.ts$|^package\.json$|^\.github\/workflows\/ci\.yml$|^\.github\/scripts\/ci-changes\.cjs$|^\.github\/actions\/ci-changes\//;
@@ -60,7 +66,7 @@ const DESKTOP_LAUNCH = [
   /^scripts\/(smoke-desktop-app\.ts|fixtures\/desktop-launch\/)/,
 ];
 
-const OWN_TEST_JOB = new Set(["cod3", "@cod3/web", "@cod3/monorepo"]);
+const OWN_TEST_JOB = new Set(["fieldpane", "@fieldpane/web", "@fieldpane/monorepo"]);
 
 function readWorkspace() {
   const patterns = [];
@@ -109,7 +115,7 @@ function ownersOf(file, packages) {
   if (path.posix.basename(file) === "package.json") return null;
   if (RUNS_EVERYTHING.some((pattern) => pattern.test(file))) return null;
   // scripts/build-desktop-artifact.test.ts reads the crates' sources.
-  if (RUST.test(file)) return ["@cod3/scripts", ...extra];
+  if (RUST.test(file)) return ["@fieldpane/scripts", ...extra];
 
   const owner = packages
     .filter((pkg) => file.startsWith(`${pkg.dir}/`))
@@ -150,7 +156,7 @@ function decide(files, packages, full) {
         }
       }
     }
-    scriptsChanged = affected.has("@cod3/scripts");
+    scriptsChanged = affected.has("@fieldpane/scripts");
     for (const [name, deps] of Object.entries(TEST_ONLY_DEPS)) {
       if (deps.some((dep) => affected.has(dep))) affected.add(name);
     }
@@ -170,13 +176,14 @@ function decide(files, packages, full) {
     affected: [...affected].sort(),
     outputs: {
       typecheck: affected.size > 0,
-      build: has("@cod3/desktop") || has("cod3") || has("@cod3/web") || desktopLaunch,
+      build:
+        has("@fieldpane/desktop") || has("fieldpane") || has("@fieldpane/web") || desktopLaunch,
       desktop_launch: desktopLaunch,
       test: tested.length > 0,
       // Empty means every package the Test job covers.
       test_packages: everything ? "" : tested.map((pkg) => pkg.name).join(" "),
-      test_web: has("@cod3/web"),
-      test_server: has("cod3"),
+      test_web: has("@fieldpane/web"),
+      test_server: has("fieldpane"),
       rust: everything || rust,
       release_smoke: scriptsChanged,
       mobile_native: files === null || files.some((file) => MOBILE_NATIVE.test(file)),

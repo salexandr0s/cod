@@ -1,5 +1,5 @@
-import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@cod3/contracts";
-import { supportedSecretProviderKinds } from "@cod3/client-runtime/secret-request";
+import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@fieldpane/contracts";
+import { supportedSecretProviderKinds } from "@fieldpane/client-runtime/secret-request";
 import { KeyRoundIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
@@ -42,7 +42,7 @@ export function SecretsSettingsPanel() {
         <SettingsSection {...setting("secret-providers")}>
           <p className="px-4 py-3 text-sm text-muted-foreground">
             <T>
-              Update cod3 on <Var>{environment.label}</Var> to manage its secret providers.
+              Update Fieldpane on <Var>{environment.label}</Var> to manage its secret providers.
             </T>
           </p>
         </SettingsSection>

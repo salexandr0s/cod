@@ -2,18 +2,18 @@ import {
   EMPTY_SHELL_STATE,
   type EnvironmentShellState,
   type EnvironmentShellSummary,
-} from "@cod3/client-runtime/state/shell";
-import type { MarkedText } from "@cod3/client-runtime/errors";
-import type { EnvironmentId, ServerConfig } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/shell";
+import type { MarkedText } from "@fieldpane/client-runtime/errors";
+import type { EnvironmentId, ServerConfig } from "@fieldpane/contracts";
 
 import {
   type EnvironmentConnectionPhase,
   type NetworkStatus,
-} from "@cod3/client-runtime/connection";
+} from "@fieldpane/client-runtime/connection";
 
-import type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@cod3/client-runtime/state/presentation";
+import type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@fieldpane/client-runtime/state/presentation";
 
-export type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@cod3/client-runtime/state/presentation";
+export type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@fieldpane/client-runtime/state/presentation";
 
 export interface WorkspaceConnectionState {
   readonly isLoadingConnections: boolean;

@@ -15,7 +15,7 @@ const ready: ShowcaseReadinessInput = {
   orientationSettled: true,
   themeApplied: true,
   agentActivityStaged: false,
-  themeId: "cod3",
+  themeId: "fieldpane",
   renderSignal: null,
   renderReports: 0,
 };
@@ -31,7 +31,7 @@ describe("showcaseSceneOnScreen", () => {
 
 describe("isShowcaseThemeApplied", () => {
   it("waits for the launch request when no theme is requested", () => {
-    const themeIds = { light: "cod3", dark: "cod3" } as const;
+    const themeIds = { light: "fieldpane", dark: "fieldpane" } as const;
     expect(
       isShowcaseThemeApplied({ launchRequestRead: false, requestedTheme: null, themeIds }),
     ).toBe(false);
@@ -44,8 +44,8 @@ describe("isShowcaseThemeApplied", () => {
     expect(
       isShowcaseThemeApplied({
         launchRequestRead: true,
-        requestedTheme: "cod3",
-        themeIds: { light: "cod3", dark: "material-you" },
+        requestedTheme: "fieldpane",
+        themeIds: { light: "fieldpane", dark: "material-you" },
       }),
     ).toBe(false);
   });
@@ -79,7 +79,7 @@ describe("showcaseReadinessKey", () => {
         renderSignal: { scene: "review", themeId: "material-you" },
       }),
     ).toBeNull();
-    const drawn = { ...review, renderSignal: { scene: "review", themeId: "cod3" } } as const;
+    const drawn = { ...review, renderSignal: { scene: "review", themeId: "fieldpane" } } as const;
     const firstDraw = showcaseReadinessKey({ ...drawn, renderReports: 1 });
     expect(firstDraw).not.toBeNull();
     expect(showcaseReadinessKey({ ...drawn, renderReports: 2 })).not.toBe(firstDraw);

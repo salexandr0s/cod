@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["FieldpanePreviewTunnelModule"] },
+  "android": { "modules": ["expo.modules.fieldpanepreviewtunnel.FieldpanePreviewTunnelModule"] }
+}

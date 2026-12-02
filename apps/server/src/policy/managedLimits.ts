@@ -4,7 +4,11 @@
  *
  * @module managedLimits
  */
-import type { ManagedPolicyClient, ManagedPolicyDocument, ServerAuthPolicy } from "@cod3/contracts";
+import type {
+  ManagedPolicyClient,
+  ManagedPolicyDocument,
+  ServerAuthPolicy,
+} from "@fieldpane/contracts";
 import {
   disableTailscaleServe,
   disableTailscaleServeTcp,
@@ -13,12 +17,12 @@ import {
   readTailscaleStatus,
   type TailscaleServeRoute,
   type TailscaleStderrDiagnostic,
-} from "@cod3/tailscale";
+} from "@fieldpane/tailscale";
 import * as Effect from "effect/Effect";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 
-import * as NetService from "@cod3/shared/Net";
+import * as NetService from "@fieldpane/shared/Net";
 
 import { loopbackBindAddress } from "../auth/utils.ts";
 
@@ -28,7 +32,7 @@ export class ManagedPolicyRefusedError extends Schema.TaggedError<ManagedPolicyR
   "ManagedPolicyRefusedError",
   {
     organization: Schema.String,
-    /** What the policy does not allow, for example "cod3 Connect". */
+    /** What the policy does not allow, for example "Fieldpane Connect". */
     action: Schema.String,
     /** What that means for this request, for example "so the server cannot listen on 0.0.0.0". */
     detail: Schema.optionalKey(Schema.String),
@@ -68,7 +72,7 @@ export function allowsAuthPolicy(policy: PolicyDocument, authPolicy: ServerAuthP
 export const allowsRemoteClients = (policy: PolicyDocument) =>
   allowsAuthPolicy(policy, "remote-reachable");
 
-/** cod3 Connect is a way for remote clients in, so a policy without `remote` turns it off too. */
+/** Fieldpane Connect is a way for remote clients in, so a policy without `remote` turns it off too. */
 export const allowsConnect = (policy: PolicyDocument) =>
   policy.document?.limits?.connect !== false && allowsRemoteClients(policy);
 
@@ -79,7 +83,7 @@ const refuse = (policy: PolicyDocument, action: string, detail?: string) =>
     ...(detail === undefined ? {} : { detail }),
   });
 
-export const refuseConnect = (policy: PolicyDocument) => refuse(policy, "cod3 Connect");
+export const refuseConnect = (policy: PolicyDocument) => refuse(policy, "Fieldpane Connect");
 
 // Node throws ENOTDIR, outside the spawner's error mapping, when PATH ends in a file.
 const isMissingCli = (cause: unknown) =>
@@ -96,7 +100,7 @@ const NOTHING_TO_CLOSE: ReadonlySet<TailscaleStderrDiagnostic | undefined> = new
 
 /**
  * Turns off the Tailscale Serve routes that forward to the server at `target`, such as one
- * `cod3 pair --tailscale` left from before the policy, and keeps every other route. Runs before the
+ * `fieldpane pair --tailscale` left from before the policy, and keeps every other route. Runs before the
  * server binds, and fails unless a fresh read shows no route here, since `off` can exit 0 and
  * leave it. Without the CLI, or with Tailscale down or logged out, nothing forwards.
  */
@@ -218,7 +222,7 @@ export const checkServerReachability = Effect.fn("managedLimits.checkServerReach
       refuseRemoteClients(
         policy,
         input.privateNetworkOnly === true
-          ? "so the background service cannot listen on private networks; set COD3_HOST=127.0.0.1 in its service.env"
+          ? "so the background service cannot listen on private networks; set FIELDPANE_HOST=127.0.0.1 in its service.env"
           : `so the server cannot listen on ${input.host === "" ? "every interface" : (input.host ?? "this host")}`,
       );
     if (!allowsAuthPolicy(policy, input.authPolicy)) {

@@ -34,8 +34,8 @@ const layerEnvironment = (input: {
       Layer.mergeAll(
         NodeServices.layer,
         DesktopConfig.layerTest({
-          COD3_HOME: input.baseDir,
-          COD3_MODE: "desktop",
+          FIELDPANE_HOME: input.baseDir,
+          FIELDPANE_MODE: "desktop",
         }),
       ),
     ),
@@ -45,7 +45,7 @@ const withTempDir = <A, E, R>(run: (tempDir: string) => Effect.Effect<A, E, R>) 
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const tempDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "cod3-wsl-server-tree-test-",
+      prefix: "fieldpane-wsl-server-tree-test-",
     });
     return yield* run(tempDir);
   });
@@ -130,7 +130,7 @@ describe("DesktopWslServerTree", () => {
         const dep = yield* fileSystem.exists(path.join(root, "node_modules/effect/package.json"));
         assert.isTrue(dep);
         const marker = yield* fileSystem.readFileString(
-          path.join(root, "cod3-wsl-server-tree.json"),
+          path.join(root, "fieldpane-wsl-server-tree.json"),
         );
         assert.include(marker, '"version":"1.2.3"');
       }),

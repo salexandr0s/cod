@@ -1,7 +1,7 @@
 import {
   RelayManagedEndpointOrigin,
   RelayManagedEndpointRuntimeConfig,
-} from "@cod3/contracts/relay";
+} from "@fieldpane/contracts/relay";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

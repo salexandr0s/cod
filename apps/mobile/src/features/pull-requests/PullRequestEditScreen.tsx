@@ -1,10 +1,10 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
-import type { PullRequestComment } from "@cod3/contracts";
+import type { PullRequestComment } from "@fieldpane/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { useGT } from "gt-react-native";
 import { useRef, useState } from "react";

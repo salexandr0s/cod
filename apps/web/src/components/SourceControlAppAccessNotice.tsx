@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import {
   readHostCredentialSettings,
   sourceControlClients,
-} from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/client-runtime/source-control-clients";
 import { ExternalLinkIcon } from "lucide-react";
 import { T, Var } from "gt-react";
 
@@ -10,7 +10,7 @@ import { useEnvironmentSettings } from "../hooks/useSettings";
 import { cn } from "../lib/utils";
 import { useEnvironmentQuery } from "../state/query";
 import { sourceControlEnvironment } from "../state/sourceControl";
-import { Cod3AppIcon } from "./Cod3AppIcon";
+import { FieldpaneAppIcon } from "./FieldpaneAppIcon";
 import { InlineButton } from "./ui/button";
 
 /**
@@ -52,7 +52,7 @@ export function SourceControlAppAccessNotice(props: {
         props.className,
       )}
     >
-      <Cod3AppIcon className="size-4 shrink-0" />
+      <FieldpaneAppIcon className="size-4 shrink-0" />
       <p className="min-w-0 flex-1">
         <T>
           <Var>{appSignIn.appName}</Var> isn't installed on{" "}

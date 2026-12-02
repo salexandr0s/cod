@@ -1,16 +1,16 @@
 /**
  * Records an fx ACP replay transcript through the real orchestrator and FxAdapterV2.
- * Run from apps/server with fx on PATH (or COD3_FX_BIN), signed in under HOME:
+ * Run from apps/server with fx on PATH (or FIELDPANE_FX_BIN), signed in under HOME:
  *   node scripts/record-fx-acp-replay-fixture.ts --scenario simple
  * fx 0.0.14+ saves each recorded mode as the default in ~/.fx/settings.json; restore it after.
  */
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderInstanceId, type ProviderReplayEntry } from "@cod3/contracts";
-import { FxSettings } from "@cod3/provider-fx/settings";
-import { FX_DRIVER_KIND, makeFxAcpRuntime, makeFxAdapterV2 } from "@cod3/provider-fx/testing";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { resolveSelfInvocation } from "@cod3/shared/nodeRuntime";
+import { ProviderInstanceId, type ProviderReplayEntry } from "@fieldpane/contracts";
+import { FxSettings } from "@fieldpane/provider-fx/settings";
+import { FX_DRIVER_KIND, makeFxAcpRuntime, makeFxAdapterV2 } from "@fieldpane/provider-fx/testing";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { resolveSelfInvocation } from "@fieldpane/shared/nodeRuntime";
 import * as Clock from "effect/Clock";
 import * as Console from "effect/Console";
 import * as Config from "effect/Config";
@@ -22,12 +22,12 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 
-import { ACP_PROTOCOL } from "@cod3/provider-acp/server/adapter";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import type * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
-import { buildRuntimeInstructions } from "@cod3/provider-core/server/runtimeInstructions";
-import * as TestProviderHost from "@cod3/provider-testing/TestProviderHost";
-import { checkpointWorkspace } from "@cod3/provider-testing/replayWorkspace";
+import { ACP_PROTOCOL } from "@fieldpane/provider-acp/server/adapter";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import type * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
+import { buildRuntimeInstructions } from "@fieldpane/provider-core/server/runtimeInstructions";
+import * as TestProviderHost from "@fieldpane/provider-testing/TestProviderHost";
+import { checkpointWorkspace } from "@fieldpane/provider-testing/replayWorkspace";
 import * as ProviderAdapterRegistry from "../src/orchestration-v2/ProviderAdapterRegistry.ts";
 import { provideDeterministicTestRuntime } from "../src/orchestration-v2/testkit/DeterministicRuntime.ts";
 import { ORCHESTRATOR_REPLAY_FIXTURES } from "../src/orchestration-v2/testkit/fixtures/index.ts";
@@ -41,7 +41,8 @@ const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 const decodeJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
 const HOME_PLACEHOLDER = "/home/fx-replay";
 const FX_INSTANCE_ID = ProviderInstanceId.make("fx");
-const COD3_INSTRUCTIONS_BODY = /<cod3_code_instructions>\n[\s\S]*?\n<\/cod3_code_instructions>/u;
+const FIELDPANE_INSTRUCTIONS_BODY =
+  /<fieldpane_code_instructions>\n[\s\S]*?\n<\/fieldpane_code_instructions>/u;
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/giu;
 const TOKEN = /\b(?:sk-|gho_|ghp_|xai-|vercel_)[A-Za-z0-9_-]{8,}\b/gu;
 
@@ -132,7 +133,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   readonly droppedFrames: number;
 } {
   const entries: Array<ProviderReplayEntry> = [];
-  const cod3Requests = new Map<string, string>();
+  const fieldpaneRequests = new Map<string, string>();
   const agentRequests = new Map<string, string>();
   let droppedFrames = 0;
   for (const { direction, message } of wire) {
@@ -140,7 +141,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
     if (typeof message.method === "string") {
       const isRequest = message.id !== undefined && message.id !== null;
       if (isRequest) {
-        (direction === "outgoing" ? cod3Requests : agentRequests).set(
+        (direction === "outgoing" ? fieldpaneRequests : agentRequests).set(
           String(message.id),
           message.method,
         );
@@ -157,7 +158,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
       });
       continue;
     }
-    const pending = direction === "outgoing" ? agentRequests : cod3Requests;
+    const pending = direction === "outgoing" ? agentRequests : fieldpaneRequests;
     const method = pending.get(String(message.id));
     if (method === undefined) {
       droppedFrames += 1;
@@ -178,7 +179,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   return { entries, droppedFrames };
 }
 
-/** Replaces cod3-owned request content. User prompt text, clientCapabilities, and _meta stay. */
+/** Replaces fieldpane-owned request content. User prompt text, clientCapabilities, and _meta stay. */
 function normalizeOutboundFrame(frame: Record<string, unknown>, runtimeInstructions: string) {
   const params = isRecord(frame.params) ? frame.params : undefined;
   if (params === undefined) return frame;
@@ -213,8 +214,8 @@ function normalizeOutboundFrame(frame: Record<string, unknown>, runtimeInstructi
               ? {
                   ...part,
                   text: part.text.replace(
-                    COD3_INSTRUCTIONS_BODY,
-                    "<cod3_code_instructions>\n<any>\n</cod3_code_instructions>",
+                    FIELDPANE_INSTRUCTIONS_BODY,
+                    "<fieldpane_code_instructions>\n<any>\n</fieldpane_code_instructions>",
                   ),
                 }
               : part,
@@ -326,7 +327,10 @@ function normalizeEntries(input: {
 const DEFAULT_FX_SETTINGS = Schema.decodeSync(FxSettings)({});
 
 const RecorderEnv = Config.all({
-  COD3_FX_BIN: Config.String("COD3_FX_BIN").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  FIELDPANE_FX_BIN: Config.String("FIELDPANE_FX_BIN").pipe(
+    Config.option,
+    Config.map(Option.getOrUndefined),
+  ),
   HOME: Config.String("HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
   USER: Config.String("USER").pipe(Config.option, Config.map(Option.getOrUndefined)),
   AI_GATEWAY_API_KEY: Config.String("AI_GATEWAY_API_KEY").pipe(
@@ -374,7 +378,7 @@ const recordScenario = Effect.fn("recordFxScenario")(function* (fixtureName: str
   };
 
   const tee = makeWireTee();
-  const settings = { ...DEFAULT_FX_SETTINGS, binaryPath: recorderEnv.COD3_FX_BIN ?? "fx" };
+  const settings = { ...DEFAULT_FX_SETTINGS, binaryPath: recorderEnv.FIELDPANE_FX_BIN ?? "fx" };
   const layerRegistry = ProviderAdapterRegistry.layerFromAdaptersEffect(
     Effect.gen(function* () {
       const environment = yield* HostProcess.Environment;
@@ -480,7 +484,7 @@ const recordScenario = Effect.fn("recordFxScenario")(function* (fixtureName: str
       generatedBy: "live-fx-recorder",
       fxVersion: initializeAgent.version ?? "unknown",
       normalization:
-        "Session ids are fx-session-NN, the workspace is <workspace>, HOME is /home/fx-replay and the recording user is fx-replay. cod3-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. User skill names, emails and token-shaped strings are removed. Timestamps are kept as recorded.",
+        "Session ids are fx-session-NN, the workspace is <workspace>, HOME is /home/fx-replay and the recording user is fx-replay. fieldpane-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. User skill names, emails and token-shaped strings are removed. Timestamps are kept as recorded.",
       droppedFrames,
     },
     entries: [

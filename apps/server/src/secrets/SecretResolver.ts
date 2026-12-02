@@ -1,5 +1,5 @@
-import * as SecretResolverCore from "@cod3/secret-provider-core/server/SecretResolver";
-import type { ServerSettings } from "@cod3/contracts";
+import * as SecretResolverCore from "@fieldpane/secret-provider-core/server/SecretResolver";
+import type { ServerSettings } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

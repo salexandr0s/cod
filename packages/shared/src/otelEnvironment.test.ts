@@ -10,11 +10,11 @@ const load = (env: Record<string, string>) =>
   OtelEnvironment.load.pipe(Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnv({ env }))));
 
 const SPEC_OFF =
-  "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set COD3_OTEL_SDK_DISABLED=false to export anyway";
-const COD3_OFF =
-  "COD3_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it";
+  "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set FIELDPANE_OTEL_SDK_DISABLED=false to export anyway";
+const FIELDPANE_OFF =
+  "FIELDPANE_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it";
 const specIgnored = (value: string) =>
-  `OTEL_SDK_DISABLED=${value} was read as false; the OpenTelemetry specification recognizes only the string true, so use OTEL_SDK_DISABLED=true or COD3_OTEL_SDK_DISABLED to say it any other way`;
+  `OTEL_SDK_DISABLED=${value} was read as false; the OpenTelemetry specification recognizes only the string true, so use OTEL_SDK_DISABLED=true or FIELDPANE_OTEL_SDK_DISABLED to say it any other way`;
 
 describe("OtelEnvironment", () => {
   it.effect.each([
@@ -26,18 +26,26 @@ describe("OtelEnvironment", () => {
       disabled: false,
       warnings: [specIgnored("1")],
     },
-    { name: "cod3 1", env: { COD3_OTEL_SDK_DISABLED: "1" }, disabled: true, warnings: [COD3_OFF] },
     {
-      name: "cod3 false overrides spec true",
-      env: { COD3_OTEL_SDK_DISABLED: "false", OTEL_SDK_DISABLED: "true" },
+      name: "fieldpane 1",
+      env: { FIELDPANE_OTEL_SDK_DISABLED: "1" },
+      disabled: true,
+      warnings: [FIELDPANE_OFF],
+    },
+    {
+      name: "fieldpane false overrides spec true",
+      env: { FIELDPANE_OTEL_SDK_DISABLED: "false", OTEL_SDK_DISABLED: "true" },
       disabled: false,
       warnings: [],
     },
     {
-      name: "unreadable cod3 warns and falls through",
-      env: { COD3_OTEL_SDK_DISABLED: "maybe", OTEL_SDK_DISABLED: "true" },
+      name: "unreadable fieldpane warns and falls through",
+      env: { FIELDPANE_OTEL_SDK_DISABLED: "maybe", OTEL_SDK_DISABLED: "true" },
       disabled: true,
-      warnings: ["COD3_OTEL_SDK_DISABLED=maybe is not a yes or a no and was ignored", SPEC_OFF],
+      warnings: [
+        "FIELDPANE_OTEL_SDK_DISABLED=maybe is not a yes or a no and was ignored",
+        SPEC_OFF,
+      ],
     },
   ])("$name", ({ env, disabled, warnings }) =>
     Effect.gen(function* () {
@@ -142,13 +150,13 @@ describe("OtelEnvironment", () => {
       {
         name: "the kill switch wins outright over a valid endpoint",
         env: {
-          COD3_OTEL_SDK_DISABLED: "true",
+          FIELDPANE_OTEL_SDK_DISABLED: "true",
           OTEL_EXPORTER_OTLP_ENDPOINT: "https://collector:4318/base",
         },
         traces: "Unset",
         metrics: "Unset",
         logs: "Unset",
-        warnings: [COD3_OFF],
+        warnings: [FIELDPANE_OFF],
       },
       {
         name: "an exporter of none turns off only its signal",
@@ -239,9 +247,9 @@ describe("OtelEnvironment", () => {
   );
 
   describe("resolveSignalEndpoint", () => {
-    const cod3Export = {
+    const fieldpaneExport = {
       protocol: "http/json",
-      headers: { "x-key": "cod3" },
+      headers: { "x-key": "fieldpane" },
       exportIntervalMs: 5_000,
     } as const;
     const withLogs = (logs: OtelEnvironment.OtelSignal, disabled = false) => ({
@@ -257,20 +265,20 @@ describe("OtelEnvironment", () => {
     });
     it.each([
       {
-        name: "COD3_OTLP_*_URL wins over a signal the OTEL variables turned off",
+        name: "FIELDPANE_OTLP_*_URL wins over a signal the OTEL variables turned off",
         otel: withLogs(OtelEnvironment.OtelSignal.Off()),
-        cod3Url: "http://cod3:4318/v1/logs",
+        fieldpaneUrl: "http://fieldpane:4318/v1/logs",
         expected: {
-          url: "http://cod3:4318/v1/logs",
-          export: cod3Export,
+          url: "http://fieldpane:4318/v1/logs",
+          export: fieldpaneExport,
           source: "environment" as const,
-          variable: "COD3_OTLP_LOGS_URL",
+          variable: "FIELDPANE_OTLP_LOGS_URL",
         },
       },
       {
         name: "an OTEL endpoint brings its headers and protocol over the fallback",
         otel: withLogs(otelExport),
-        cod3Url: " ",
+        fieldpaneUrl: " ",
         expected: {
           url: "http://otel:4318/v1/logs",
           export: {
@@ -285,47 +293,47 @@ describe("OtelEnvironment", () => {
       {
         name: "a signal the OTEL variables turned off does not fall through",
         otel: withLogs(OtelEnvironment.OtelSignal.Off()),
-        cod3Url: undefined,
+        fieldpaneUrl: undefined,
         expected: undefined,
       },
       {
         name: "an unset signal takes the first non-blank fallback",
         otel: withLogs(OtelEnvironment.OtelSignal.Unset()),
-        cod3Url: undefined,
+        fieldpaneUrl: undefined,
         expected: {
           url: "http://settings:4318/v1/logs",
-          export: cod3Export,
+          export: fieldpaneExport,
           source: "settings" as const,
         },
       },
       {
         name: "a desktop bootstrap URL that differs from the setting wins as the desktop's own",
         otel: withLogs(OtelEnvironment.OtelSignal.Unset()),
-        cod3Url: undefined,
+        fieldpaneUrl: undefined,
         bootstrapUrl: "http://desktop:4318/v1/logs",
         expected: {
           url: "http://desktop:4318/v1/logs",
-          export: cod3Export,
+          export: fieldpaneExport,
           source: "bootstrap" as const,
         },
       },
       {
         name: "a desktop bootstrap URL that forwards the setting counts as the setting",
         otel: withLogs(OtelEnvironment.OtelSignal.Unset()),
-        cod3Url: undefined,
+        fieldpaneUrl: undefined,
         bootstrapUrl: " http://settings:4318/v1/logs ",
         expected: {
           url: "http://settings:4318/v1/logs",
-          export: cod3Export,
+          export: fieldpaneExport,
           source: "settings" as const,
         },
       },
-    ])("$name", ({ otel, cod3Url, bootstrapUrl = "", expected }) => {
+    ])("$name", ({ otel, fieldpaneUrl, bootstrapUrl = "", expected }) => {
       assert.deepStrictEqual(
         OtelEnvironment.resolveSignalEndpoint(
           otel,
           "logs",
-          { url: cod3Url, export: cod3Export },
+          { url: fieldpaneUrl, export: fieldpaneExport },
           { bootstrapUrl, settingsUrl: "http://settings:4318/v1/logs" },
         ),
         expected,
@@ -336,19 +344,19 @@ describe("OtelEnvironment", () => {
   it.effect("an exporter of none keeps the Settings endpoint from re-enabling its signal", () =>
     Effect.gen(function* () {
       const otel = yield* load({ OTEL_LOGS_EXPORTER: "none" });
-      const cod3 = {
+      const fieldpane = {
         url: undefined,
         export: { protocol: "http/json", headers: undefined, exportIntervalMs: 10_000 },
       } as const;
       assert.strictEqual(
-        OtelEnvironment.resolveSignalEndpoint(otel, "logs", cod3, {
+        OtelEnvironment.resolveSignalEndpoint(otel, "logs", fieldpane, {
           bootstrapUrl: undefined,
           settingsUrl: "http://settings:4318/v1/logs",
         }),
         undefined,
       );
       assert.strictEqual(
-        OtelEnvironment.resolveSignalEndpoint(otel, "traces", cod3, {
+        OtelEnvironment.resolveSignalEndpoint(otel, "traces", fieldpane, {
           bootstrapUrl: undefined,
           settingsUrl: "http://settings:4318/v1/traces",
         })?.url,
@@ -367,7 +375,7 @@ describe("OtelEnvironment", () => {
           ConfigProvider.fromEnv({ env: { OTEL_RESOURCE_ATTRIBUTES: raw } }),
         );
         const otel = yield* OtelEnvironment.load.pipe(Effect.provide(layerEnv));
-        const resource = yield* OtlpResource.fromConfig({ serviceName: "cod3" }).pipe(
+        const resource = yield* OtlpResource.fromConfig({ serviceName: "fieldpane" }).pipe(
           Effect.provide(
             Layer.provide(
               OtelEnvironment.layerResourceAttributes(otel.resourceAttributes),
@@ -387,19 +395,19 @@ describe("OtelEnvironment", () => {
 });
 
 describe("isRelayTracingEnabled", () => {
-  it("defaults on and respects the COD3 SDK override of the standard kill switch", () => {
+  it("defaults on and respects the FIELDPANE SDK override of the standard kill switch", () => {
     assert.isTrue(OtelEnvironment.isRelayTracingEnabled({}));
     assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ OTEL_SDK_DISABLED: "true" }));
     assert.isTrue(
       OtelEnvironment.isRelayTracingEnabled({
         OTEL_SDK_DISABLED: "true",
-        COD3_OTEL_SDK_DISABLED: "false",
+        FIELDPANE_OTEL_SDK_DISABLED: "false",
       }),
     );
     assert.isFalse(
       OtelEnvironment.isRelayTracingEnabled({
         OTEL_SDK_DISABLED: "false",
-        COD3_OTEL_SDK_DISABLED: "true",
+        FIELDPANE_OTEL_SDK_DISABLED: "true",
       }),
     );
   });
@@ -407,8 +415,8 @@ describe("isRelayTracingEnabled", () => {
   it.effect("product opt-out beats SDK enable without disabling user-configured tracing", () =>
     Effect.gen(function* () {
       const env = {
-        COD3_TELEMETRY_ENABLED: "false",
-        COD3_OTEL_SDK_DISABLED: "false",
+        FIELDPANE_TELEMETRY_ENABLED: "false",
+        FIELDPANE_OTEL_SDK_DISABLED: "false",
         OTEL_SDK_DISABLED: "true",
         OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "https://user.example.test/v1/traces",
       };

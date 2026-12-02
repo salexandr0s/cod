@@ -12,11 +12,11 @@ import {
   type ProjectUpdatePayload,
   type ProjectSnapshot,
   type ThreadId,
-} from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as KeyedLock from "@cod3/shared/KeyedLock";
+} from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as KeyedLock from "@fieldpane/shared/KeyedLock";
 import * as Clock from "effect/Clock";
-import { isWslSharePath } from "@cod3/shared/path";
+import { isWslSharePath } from "@fieldpane/shared/path";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -30,7 +30,7 @@ import * as Schema from "effect/Schema";
 
 import { withCommandMetrics } from "../observability/Metrics.ts";
 import * as EventSink from "../orchestration-v2/EventSink.ts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
 import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/LegacyV1ThreadImporter.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import {
@@ -195,7 +195,7 @@ export class ProjectService extends Context.Service<
       readonly projectIds?: ReadonlyArray<ProjectId>;
     }) => Effect.Effect<ReadonlyArray<OrchestrationProjectShell>, ProjectOperationError>;
   }
->()("cod3/project/ProjectService") {}
+>()("fieldpane/project/ProjectService") {}
 
 const FOLDER_SYNC_INTERVAL_MS = 30_000;
 

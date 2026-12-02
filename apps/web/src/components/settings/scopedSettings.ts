@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import {
   ClientSettingsSchema,
   type ClientSettingsPatch,
@@ -12,17 +12,17 @@ import {
   type ProjectScopedServerSettingKey,
   type ProjectSettingsOverrides,
   ServerSettings,
-  type Cod3ProjectFile,
+  type FieldpaneProjectFile,
   type ServerSettingsPatch,
-} from "@cod3/contracts";
-import type { EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
+} from "@fieldpane/contracts";
+import type { EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
   resolveWorktreeCleanup,
   type ProjectSettingSource,
-} from "@cod3/shared/projectSettings";
-import { applyServerSettingsPatch } from "@cod3/shared/serverSettings";
+} from "@fieldpane/shared/projectSettings";
+import { applyServerSettingsPatch } from "@fieldpane/shared/serverSettings";
 import * as Equal from "effect/Equal";
 import * as Cause from "effect/Cause";
 import { Atom } from "effect/reactivity";
@@ -154,7 +154,7 @@ export function resolveScopedSettingsTargets(
   scope: ResolvedSettingsScope,
   connectedEnvironments: readonly ScopedSettingsEnvironment[],
   // A member absent here has no file tier yet; null is a missing or invalid file.
-  projectFiles?: ReadonlyMap<string, Cod3ProjectFile | null>,
+  projectFiles?: ReadonlyMap<string, FieldpaneProjectFile | null>,
 ): readonly ScopedSettingsTarget[] {
   const byId = new Map(
     connectedEnvironments.map((environment) => [environment.environmentId, environment]),
@@ -233,8 +233,8 @@ export function scopedSettingsSource(
     ? "mixed"
     : sources.has("project")
       ? "project"
-      : sources.has("cod3.json")
-        ? "cod3.json"
+      : sources.has("fieldpane.json")
+        ? "fieldpane.json"
         : "environment";
 }
 
@@ -674,7 +674,9 @@ async function persistScopedSettingsPlan(
       return [
         {
           ...environment,
-          message: m(msg("This environment does not support this setting. Update cod3 on it.")),
+          message: m(
+            msg("This environment does not support this setting. Update Fieldpane on it."),
+          ),
         },
       ];
     }

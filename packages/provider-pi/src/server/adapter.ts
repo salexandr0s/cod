@@ -1,9 +1,9 @@
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as NodeUtil from "node:util";
-import { AgentScope } from "@cod3/shared/AgentScope";
-import { getModelSelectionStringOptionValue } from "@cod3/shared/model";
-import { readToolOutputImage } from "@cod3/shared/toolOutput";
-import { isWorkspaceImagePreviewPath } from "@cod3/shared/filePreview";
+import { AgentScope } from "@fieldpane/shared/AgentScope";
+import { getModelSelectionStringOptionValue } from "@fieldpane/shared/model";
+import { readToolOutputImage } from "@fieldpane/shared/toolOutput";
+import { isWorkspaceImagePreviewPath } from "@fieldpane/shared/filePreview";
 import * as Predicate from "effect/Predicate";
 import {
   ProviderDriverKind,
@@ -25,7 +25,7 @@ import {
   type ProviderInstanceId,
   type MessageId,
   type OrchestrationV2ProviderTurnTokenUsage,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { PiSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -44,22 +44,25 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
-import { providerMessageTextWithAttachmentPaths } from "@cod3/provider-core/server/attachmentPrompt";
-import { mcpToolPresentation } from "@cod3/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
+import { providerMessageTextWithAttachmentPaths } from "@fieldpane/provider-core/server/attachmentPrompt";
+import { mcpToolPresentation } from "@fieldpane/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
 import { parsePiCompactCommand, type PiCompactCommand } from "./commands.ts";
-import { mergeProviderInstanceEnvironment } from "@cod3/provider-core/server/instanceEnvironment";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@cod3/provider-core/server/ProviderContinuationRequests";
+import { mergeProviderInstanceEnvironment } from "@fieldpane/provider-core/server/instanceEnvironment";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@fieldpane/provider-core/server/ProviderContinuationRequests";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@cod3/provider-core/server/adapterDriver";
-import { makeProviderFailure, makeProviderRetryTurnItem } from "@cod3/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@cod3/provider-core/server/selectionTransition";
+} from "@fieldpane/provider-core/server/adapterDriver";
+import {
+  makeProviderFailure,
+  makeProviderRetryTurnItem,
+} from "@fieldpane/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@fieldpane/provider-core/server/selectionTransition";
 import {
   findReportedPiModel,
   makePiRpcConnection,
@@ -73,10 +76,10 @@ import {
 } from "./rpc.ts";
 import {
   buildPiRpcLaunch,
-  materializePiCod3McpExtension,
+  materializePiFieldpaneMcpExtension,
   resolvePiLaunchArgs,
 } from "./mcpInjection.ts";
-import { PI_FILE_CHANGE_TOOLS, PI_COD3_SERVICE_TIER_COMMAND } from "./mcpExtensionSource.ts";
+import { PI_FILE_CHANGE_TOOLS, PI_FIELDPANE_SERVICE_TIER_COMMAND } from "./mcpExtensionSource.ts";
 import { PI_STANDARD_SERVICE_TIER } from "./modelCapabilities.ts";
 
 export const PI_PROVIDER = ProviderDriverKind.make("pi");
@@ -95,7 +98,7 @@ const MAX_EXTENSION_STATUSES = 32;
 const MAX_EXTENSION_STATUS_KEY_LENGTH = 256;
 const MAX_EXTENSION_STATUS_TEXT_LENGTH = 4096;
 const PI_UNSOLICITED_ACTIVITY_ERROR =
-  "Pi started agent work outside an active cod3 turn. The session was stopped to prevent invisible tool execution.";
+  "Pi started agent work outside an active fieldpane turn. The session was stopped to prevent invisible tool execution.";
 const SETTLE_PROBE_MAX_ATTEMPTS = 3;
 const SETTLE_PROBE_RETRY_DELAY = Duration.millis(100);
 
@@ -509,7 +512,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
         );
       // Always inject the permission hook even without MCP credentials; otherwise Supervised becomes unrestricted.
       const extensionPath = yield* provideCacheFs(
-        materializePiCod3McpExtension(host.paths.providerStatusCacheDir),
+        materializePiFieldpaneMcpExtension(host.paths.providerStatusCacheDir),
       );
       const resolvedLaunchArgs = resolvePiLaunchArgs(options.settings.launchArgs);
       if (!resolvedLaunchArgs.ok) {
@@ -542,7 +545,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           const launch = buildPiRpcLaunch({
             launchArgs: resolvedLaunchArgs.args,
             // PortScanner.AGENT_THREAD_ENV, as a literal because this package cannot reach apps/server.
-            environment: { ...options.environment, COD3_THREAD_ID: input.threadId },
+            environment: { ...options.environment, FIELDPANE_THREAD_ID: input.threadId },
             mcpSession,
             extensionPath,
             sessionPath,
@@ -568,7 +571,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             cwd,
             env: launch.env,
           });
-          // Its tools carry COD3_THREAD_ID, so port discovery must scan while Pi runs.
+          // Its tools carry FIELDPANE_THREAD_ID, so port discovery must scan while Pi runs.
           const trackAgent = host.trackAgent;
           if (trackAgent !== undefined) {
             yield* Effect.acquireRelease(Effect.sync(trackAgent), (release) =>
@@ -721,7 +724,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           heldPrompts.push(prompt);
           return;
         }
-        const id = `cod3-prompt-${nextPromptId++}`;
+        const id = `fieldpane-prompt-${nextPromptId++}`;
         yield* connection.send({ ...prompt.record, id });
         pendingPromptResponsesDrained ??= yield* Deferred.make<
           void,
@@ -951,7 +954,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             // RPC responses bypass the pump. Reset after all earlier native notifications.
             if (
               !(yield* Queue.offer(connection.events, {
-                type: "cod3.extension_status_reset",
+                type: "fieldpane.extension_status_reset",
                 reset,
               }))
             )
@@ -1972,7 +1975,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           ).pipe(
             Effect.andThen(
               Queue.offer(connection.events, {
-                type: "cod3.ui_request_expired",
+                type: "fieldpane.ui_request_expired",
                 requestId: String(requestId),
                 pending,
               }),
@@ -2211,7 +2214,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           Effect.matchEffect({
             onSuccess: (data) =>
               Queue.offer(connection.events, {
-                type: "cod3.settle_probe",
+                type: "fieldpane.settle_probe",
                 providerTurnId,
                 settleAfterAgentActivity,
                 settleProbeGeneration,
@@ -2221,7 +2224,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             // Failed probes must reach the pump; command-only turns emit no agent events to settle them.
             onFailure: () =>
               Queue.offer(connection.events, {
-                type: "cod3.settle_probe",
+                type: "fieldpane.settle_probe",
                 providerTurnId,
                 settleAfterAgentActivity,
                 settleProbeGeneration,
@@ -2243,7 +2246,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
       });
 
       const handleSessionEvent = Effect.fnUntraced(function* (event: PiRpcRecord) {
-        if (event["type"] === "cod3.extension_status_reset") {
+        if (event["type"] === "fieldpane.extension_status_reset") {
           const reset = extensionStatusReset;
           if (reset !== null && event["reset"] === reset) {
             reset.previous = sessionEntity.extensionStatuses ?? [];
@@ -2266,7 +2269,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           threadState?.activeTurn === null &&
           pendingWake !== null &&
           !interactiveUiRequest &&
-          !String(event["type"]).startsWith("cod3.") &&
+          !String(event["type"]).startsWith("fieldpane.") &&
           event["type"] !== "response"
         ) {
           pendingWake.events.push(event);
@@ -2733,7 +2736,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             }
             return;
           }
-          case "cod3.ui_request_expired": {
+          case "fieldpane.ui_request_expired": {
             const requestId = recordString(event, "requestId");
             if (requestId === undefined) return;
             const pending = pendingPrompts.get(requestId);
@@ -2742,18 +2745,18 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
             yield* cancelPrompt(pending, yield* DateTime.now);
             return;
           }
-          case "cod3.flush_extension_errors": {
+          case "fieldpane.flush_extension_errors": {
             for (const extensionError of outOfTurnExtensionErrors.splice(0)) {
               yield* emitExtensionError(extensionError);
             }
             return;
           }
-          case "cod3.rollback_barrier": {
+          case "fieldpane.rollback_barrier": {
             if (rollbackBarrier !== null && event["barrier"] === rollbackBarrier)
               yield* Deferred.succeed(rollbackBarrier, undefined);
             return;
           }
-          case "cod3.settle_probe": {
+          case "fieldpane.settle_probe": {
             const data = event["data"];
             const probeFailed = event["probeFailed"] === true;
             const settleAfterAgentActivity = event["settleAfterAgentActivity"] === true;
@@ -3308,12 +3311,12 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
           serviceTierMayBeSet = true;
           const result = yield* request({
             type: "prompt",
-            message: `/${PI_COD3_SERVICE_TIER_COMMAND} ${serviceTier ?? ""}`.trimEnd(),
+            message: `/${PI_FIELDPANE_SERVICE_TIER_COMMAND} ${serviceTier ?? ""}`.trimEnd(),
           });
           // Pi before 0.99 acknowledges a handled extension command without a disposition.
           const disposition = recordString(result, "disposition");
           if (disposition !== undefined && disposition !== "handled") {
-            return yield* protocolError("cod3's Pi extension did not apply the service tier");
+            return yield* protocolError("Fieldpane's Pi extension did not apply the service tier");
           }
           serviceTierMayBeSet = serviceTier !== null;
         }
@@ -3572,7 +3575,9 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
                   yield* finalizeTurn(state);
                 }
                 if (outOfTurnExtensionErrors.length > 0) {
-                  yield* Queue.offer(connection.events, { type: "cod3.flush_extension_errors" });
+                  yield* Queue.offer(connection.events, {
+                    type: "fieldpane.flush_extension_errors",
+                  });
                 }
                 return null;
               }).pipe(
@@ -3964,7 +3969,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
                   const leafId = recordString(entriesData, "leafId") ?? null;
                   // RPC responses bypass the pump; drain prior native events before replacing their binding.
                   const queued = yield* Queue.offer(connection.events, {
-                    type: "cod3.rollback_barrier",
+                    type: "fieldpane.rollback_barrier",
                     barrier,
                   });
                   if (!queued) return yield* protocolError("Pi transport closed during rollback");
@@ -4282,7 +4287,7 @@ function piForkEntry<E>(
 }
 
 /**
- * Pi shares the server clock. An adopted wake can precede its cod3 turn, so search from the target
+ * Pi shares the server clock. An adopted wake can precede its fieldpane turn, so search from the target
  * turn's end through the boundary turn's end. A boundary turn still running has no end yet, so
  * the window stays open through the tree read. At thread start, use the earlier of thread
  * creation and turn start to include adopted wakes while preserving inherited session history.
@@ -4416,7 +4421,7 @@ const rpivField = (input: unknown, key: string) =>
   recordString(input, key)?.replace(/\r\n/g, "\n").replace(/\r/g, "");
 
 const rpivOptionLine = (option: unknown, index: number) =>
-  // oxlint-disable-next-line cod3/no-em-dash-copy -- Matches the extension's option line format.
+  // oxlint-disable-next-line fieldpane/no-em-dash-copy -- Matches the extension's option line format.
   `${index + 1}. ${rpivField(option, "label")} — ${rpivField(option, "description")}`;
 
 /** The extension folds option previews into the select title, the only place clients show them. */

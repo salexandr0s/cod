@@ -1,16 +1,16 @@
 import {
   managedNightlyDeniedMessage,
   managedUpdatesDenial,
-} from "@cod3/client-runtime/contract-labels";
-import type { ServerUpdateState } from "@cod3/client-runtime/state/server";
+} from "@fieldpane/client-runtime/contract-labels";
+import type { ServerUpdateState } from "@fieldpane/client-runtime/state/server";
 import {
   type DesktopUpdateChannel,
   type EnvironmentId,
   type ServerConfig,
   type ServerSelfUpdateCapability,
-} from "@cod3/contracts";
-import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@cod3/shared/cliRelease";
-import { compareSemverVersions } from "@cod3/shared/semver";
+} from "@fieldpane/contracts";
+import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@fieldpane/shared/cliRelease";
+import { compareSemverVersions } from "@fieldpane/shared/semver";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";
@@ -383,7 +383,7 @@ export function collectChannelSwitchTargets(
       skip(
         resolve(
           msg("run `{command}` there", {
-            command: `cod3 update --channel ${release.channel === "nightly" ? "nightly" : "stable"} --allow-downgrade`,
+            command: `fieldpane update --channel ${release.channel === "nightly" ? "nightly" : "stable"} --allow-downgrade`,
           }),
         ),
       );

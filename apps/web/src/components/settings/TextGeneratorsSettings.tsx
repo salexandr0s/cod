@@ -6,8 +6,8 @@ import {
   type ServerProvider,
   TextGeneratorConfig,
   type TextGeneratorModel,
-} from "@cod3/contracts";
-import { pickModelSelection } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import { pickModelSelection } from "@fieldpane/shared/model";
 import { AsyncResult } from "effect/reactivity";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

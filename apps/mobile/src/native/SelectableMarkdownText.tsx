@@ -1,8 +1,8 @@
 import { Platform } from "react-native";
 import { useState } from "react";
 import { useGT } from "gt-react-native";
-import type { AssistantCitation } from "@cod3/contracts";
-import { parseAssistantCitationHref } from "@cod3/shared/assistantCitations";
+import type { AssistantCitation } from "@fieldpane/contracts";
+import { parseAssistantCitationHref } from "@fieldpane/shared/assistantCitations";
 import { AssistantCitationSheet } from "../components/AssistantCitationSheet";
 import { copyTextWithHaptic } from "../lib/copyTextWithHaptic";
 import type { SelectableMarkdownTextProps } from "./SelectableMarkdownText.types";

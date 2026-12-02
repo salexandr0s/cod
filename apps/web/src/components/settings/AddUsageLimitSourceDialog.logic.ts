@@ -1,4 +1,4 @@
-import { type UnifiedSettings, UsageLimitSourceId } from "@cod3/contracts";
+import { type UnifiedSettings, UsageLimitSourceId } from "@fieldpane/contracts";
 
 export function sourceIdFromUrl(
   url: string,

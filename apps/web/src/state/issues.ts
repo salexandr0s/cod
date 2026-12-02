@@ -5,10 +5,10 @@ import {
   type IssueCandidatesTarget,
   type IssueListTarget,
   type MergedIssueList,
-} from "@cod3/client-runtime/state/issues";
+} from "@fieldpane/client-runtime/state/issues";
 import { useAtomValue } from "@effect/atom-react";
-import { selectEnvironmentQueryData } from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId, IssueState, ThreadIssueLink } from "@cod3/contracts";
+import { selectEnvironmentQueryData } from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentId, IssueState, ThreadIssueLink } from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 
 import { connectionAtomRuntime } from "../connection/runtime";

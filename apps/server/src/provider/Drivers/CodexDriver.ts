@@ -1,5 +1,5 @@
-import { resolveProviderProbeTimeoutMs } from "@cod3/provider-core/server/snapshotProbe";
-import { CodexSettings, ProviderDriverKind } from "@cod3/contracts";
+import { resolveProviderProbeTimeoutMs } from "@fieldpane/provider-core/server/snapshotProbe";
+import { CodexSettings, ProviderDriverKind } from "@fieldpane/contracts";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import type * as Signature from "effect/crypto/Signature";
@@ -15,11 +15,11 @@ import { ChildProcessSpawner } from "effect/process";
 
 import type * as CodexUsageHistory from "../../usage/CodexUsageHistory.ts";
 import { makeCodexTextGeneration } from "../../textGeneration/CodexTextGeneration.ts";
-import * as ProviderLatestVersions from "@cod3/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@fieldpane/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
 import * as ServerConfig from "../../config.ts";
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
-import * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
+import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
 import {
   createCodexAdapterV2,
   type CodexAdapterV2DriverEnv,
@@ -33,24 +33,24 @@ import {
   withCodexAppServerClient,
 } from "../CodexProvider.ts";
 import { resolveCodexLaunchArgs } from "../codexLaunchArgs.ts";
-import { makeManagedServerProvider } from "@cod3/provider-core/server/managedProvider";
-import * as ModelCatalog from "@cod3/provider-core/server/ModelCatalog";
+import { makeManagedServerProvider } from "@fieldpane/provider-core/server/managedProvider";
+import * as ModelCatalog from "@fieldpane/provider-core/server/ModelCatalog";
 import { applyCodexModelCatalog } from "../codexModelCatalog.ts";
-import type { ProviderDriver, ProviderInstance } from "@cod3/provider-core/server/driver";
-import { withInstanceIdentity } from "@cod3/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@cod3/provider-core/server/instanceEnvironment";
+import type { ProviderDriver, ProviderInstance } from "@fieldpane/provider-core/server/driver";
+import { withInstanceIdentity } from "@fieldpane/provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@fieldpane/provider-core/server/instanceEnvironment";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   makeCachedProviderMaintenanceResolution,
   makePackageManagedProviderMaintenanceResolver,
   resolveProviderMaintenanceCapabilitiesEffect,
   type ProviderMaintenanceCapabilities,
-} from "@cod3/provider-core/server/maintenanceResolver";
+} from "@fieldpane/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@cod3/provider-core/server/snapshotSettings";
+} from "@fieldpane/provider-core/server/snapshotSettings";
 import {
   codexContinuationIdentity,
   codexHomeLaunchArgs,
@@ -63,7 +63,7 @@ import * as CodexInstallation from "../CodexInstallation.ts";
 import * as CodexManagedTokenBroker from "../CodexManagedTokenBroker.ts";
 import * as ServerSecretStore from "../../auth/ServerSecretStore.ts";
 import * as ServerEnvironment from "../../environment/ServerEnvironment.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 const decodeCodexSettings = Schema.decodeSync(CodexSettings);
 
 const DRIVER_KIND = ProviderDriverKind.make("codex");
@@ -403,7 +403,7 @@ export const CodexDriver: ProviderDriver<
           ),
         );
 
-    // `codex login` and `codex logout` rewrite auth.json outside cod3.
+    // `codex login` and `codex logout` rewrite auth.json outside Fieldpane.
     if (effectiveConfig.enabled) {
       yield* fileSystem.watch(accountKey).pipe(
         Stream.filter((event) => pathService.basename(event.path) === "auth.json"),

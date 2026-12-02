@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@cod3/contracts";
+import { OrchestratorMcpFailure } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 
@@ -22,10 +22,10 @@ const shared = {
 };
 
 export const FeedbackToolkit = Toolkit.make(
-  Tool.make("cod3_feedback", {
+  Tool.make("fieldpane_feedback", {
     ...shared,
     description:
-      "Send feedback to the cod3 team: a cod3 tool or `cod3` command that misbehaved, a confusing instruction, a missing capability, or anything about cod3 the user asks you to send. Not the user's own code. Use your own words; never quote the user's messages, code, files, or names. A report the user asks for opens a card where they approve it and choose whether to include the conversation of the `turns` you set, so call this when asked without asking first, and never paste the conversation into it.",
+      "Send feedback to the Fieldpane team: a Fieldpane tool or `fieldpane` command that misbehaved, a confusing instruction, a missing capability, or anything about Fieldpane the user asks you to send. Not the user's own code. Use your own words; never quote the user's messages, code, files, or names. A report the user asks for opens a card where they approve it and choose whether to include the conversation of the `turns` you set, so call this when asked without asking first, and never paste the conversation into it.",
     parameters: FeedbackInput,
     success: Schema.Union([FeedbackSubmitResult, FeedbackAwaitingApproval]),
   })

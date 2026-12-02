@@ -1,5 +1,5 @@
-import { EnvironmentId, type PersistedSavedEnvironmentRecord } from "@cod3/contracts";
-import { fromLenientJson } from "@cod3/shared/schemaJson";
+import { EnvironmentId, type PersistedSavedEnvironmentRecord } from "@fieldpane/contracts";
+import { fromLenientJson } from "@fieldpane/shared/schemaJson";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Base64 from "effect/encoding/Base64";
@@ -142,7 +142,7 @@ export class DesktopSavedEnvironments extends Context.Service<
       environmentId: string,
     ) => Effect.Effect<Option.Option<string>, DesktopSavedEnvironmentsGetSecretError>;
   }
->()("@cod3/desktop/settings/DesktopSavedEnvironments") {}
+>()("@fieldpane/desktop/settings/DesktopSavedEnvironments") {}
 
 function toPersistedSavedEnvironmentRecord(
   record: PersistedSavedEnvironmentStorageRecord,

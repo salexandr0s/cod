@@ -11,14 +11,14 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { resolveSpawnCommand } from "@cod3/shared/shell";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { resolveSpawnCommand } from "@fieldpane/shared/shell";
 import {
   MAX_TOOL_OUTPUT_IMAGES,
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
-} from "@cod3/shared/toolOutput";
+} from "@fieldpane/shared/toolOutput";
 
-import { signalProcessGroup } from "@cod3/provider-core/server/processGroup";
+import { signalProcessGroup } from "@fieldpane/provider-core/server/processGroup";
 
 export class PiRpcError extends Schema.TaggedError<PiRpcError>()("PiRpcError", {
   operation: Schema.String,
@@ -440,7 +440,7 @@ export const makePiRpcConnection = Effect.fnUntraced(function* (options: PiRpcSp
     record: PiRpcRecord,
     timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
   ): Effect.fn.Return<unknown, PiRpcError | PiRpcTimeoutError> {
-    const id = `cod3-${nextRequestId++}`;
+    const id = `fieldpane-${nextRequestId++}`;
     const deferred = yield* Deferred.make<unknown, PiRpcError>();
     pendingRequests.set(id, { deferred });
     yield* send({ ...record, id }).pipe(

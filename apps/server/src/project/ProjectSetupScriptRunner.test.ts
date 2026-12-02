@@ -7,8 +7,8 @@ import {
   type TerminalEvent,
   type TerminalOpenInput,
   type TerminalSessionSnapshot,
-} from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+} from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -31,7 +31,7 @@ const event = { threadId, terminalId, sequence: 1, createdAt: "2026-01-01T00:00:
 const openSnapshot = (history: string): TerminalSessionSnapshot => ({
   threadId,
   terminalId,
-  cwd: "/repo/.cod3/worktrees/feature",
+  cwd: "/repo/.fieldpane/worktrees/feature",
   worktreePath: null,
   status: "running",
   pid: 123,
@@ -90,7 +90,7 @@ const makeHarness = Effect.fn(function* (options: {
   );
   const start = runner.runForThread({
     threadId,
-    worktreePath: "/repo/.cod3/worktrees/feature",
+    worktreePath: "/repo/.fieldpane/worktrees/feature",
     observeCompletion: { onOutputLine: (line) => Queue.offer(outputLines, line) },
     project: {
       id: ProjectId.make("project-1"),
@@ -129,7 +129,7 @@ describe("ProjectSetupScriptRunner", () => {
   it.effect("keeps setup scripts independent of the interactive shell preference", () =>
     Effect.gen(function* () {
       const { opens } = yield* setup();
-      expect(opens[0]?.env?.COD3_TERMINAL_SHELL).toBe("");
+      expect(opens[0]?.env?.FIELDPANE_TERMINAL_SHELL).toBe("");
     }),
   );
 
@@ -155,16 +155,16 @@ describe("ProjectSetupScriptRunner", () => {
       expect(yield* Queue.size(writes)).toBe(0);
       yield* emit({ ...event, type: "output", data: "> \x1b[?2004h" });
       const written = yield* Queue.take(writes);
-      const sentinel = written.match(/__COD3_SETUP_DONE___[0-9a-f]{32}:/)?.[0];
+      const sentinel = written.match(/__FIELDPANE_SETUP_DONE___[0-9a-f]{32}:/)?.[0];
       expect(sentinel).toBeDefined();
       expect(written).toBe(
         ` ${[
           "$env.LAST_EXIT_CODE = 0",
-          "let __cod3f = try { mktemp --tmpdir-path $env.COD3_WORKTREE_PATH --suffix .nu .cod3-setup-XXXXXXXX } catch {|e| print -e $e.msg; null }",
-          `if $__cod3f == null { $env.LAST_EXIT_CODE = 1 } else { try { [$"rm --permanent ($__cod3f | to nuon)" "${escaped}"] | str join (char newline) | save --force --raw $__cod3f; ^$nu.current-exe --login --commands $"cd $env.COD3_WORKTREE_PATH; source ($__cod3f | to nuon)" } catch {|e| if $e != null and $e.exit_code? == null { print -e $e.msg }; if $env.LAST_EXIT_CODE == 0 { $env.LAST_EXIT_CODE = 1 } } }`,
-          "let __cod3c = $env.LAST_EXIT_CODE",
-          "try { if $__cod3f != null and ($__cod3f | path exists) { rm --permanent $__cod3f } } catch {|e| print -e $e.msg }",
-          `print $"\\n${sentinel}($__cod3c)"`,
+          "let __fieldpanef = try { mktemp --tmpdir-path $env.FIELDPANE_WORKTREE_PATH --suffix .nu .fieldpane-setup-XXXXXXXX } catch {|e| print -e $e.msg; null }",
+          `if $__fieldpanef == null { $env.LAST_EXIT_CODE = 1 } else { try { [$"rm --permanent ($__fieldpanef | to nuon)" "${escaped}"] | str join (char newline) | save --force --raw $__fieldpanef; ^$nu.current-exe --login --commands $"cd $env.FIELDPANE_WORKTREE_PATH; source ($__fieldpanef | to nuon)" } catch {|e| if $e != null and $e.exit_code? == null { print -e $e.msg }; if $env.LAST_EXIT_CODE == 0 { $env.LAST_EXIT_CODE = 1 } } }`,
+          "let __fieldpanec = $env.LAST_EXIT_CODE",
+          "try { if $__fieldpanef != null and ($__fieldpanef | path exists) { rm --permanent $__fieldpanef } } catch {|e| print -e $e.msg }",
+          `print $"\\n${sentinel}($__fieldpanec)"`,
         ].join("; ")}\r`,
       );
     }),

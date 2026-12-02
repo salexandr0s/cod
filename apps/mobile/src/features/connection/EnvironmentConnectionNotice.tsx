@@ -6,7 +6,7 @@ import {
   connectionErrorText,
   type EnvironmentConnectionPhase,
   type EnvironmentConnectionPresentation,
-} from "@cod3/client-runtime/connection";
+} from "@fieldpane/client-runtime/connection";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { View } from "react-native";
 
@@ -119,7 +119,7 @@ export function EnvironmentConnectionNotice(props: {
           />
         )}
 
-        <Text className="text-center text-lg font-cod3-bold text-foreground">
+        <Text className="text-center text-lg font-fieldpane-bold text-foreground">
           {noticeTitle(
             props.connection.phase,
             props.environmentLabel,

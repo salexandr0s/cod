@@ -1,20 +1,20 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { SourceControlProviderError, type ChangeRequest } from "@cod3/contracts";
+import { SourceControlProviderError, type ChangeRequest } from "@fieldpane/contracts";
 
 import * as AzureDevOpsChangeRequestTemplate from "./azureDevOpsChangeRequestTemplate.ts";
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
 import * as AzureDevOpsCli from "./AzureDevOpsCli.ts";
 import type { NormalizedAzureDevOpsPullRequestRecord } from "./azureDevOpsPullRequests.ts";
-import * as SourceControlProvider from "@cod3/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@fieldpane/source-control-core/server/SourceControlProvider";
 import {
   combinedAuthOutput,
   firstSafeAuthLine,
   providerAuth,
   type SourceControlAuthProbeInput,
   type SourceControlCliDiscoverySpec,
-} from "@cod3/source-control-core/server/discovery";
+} from "@fieldpane/source-control-core/server/discovery";
 
 function parseAzureAuth(input: SourceControlAuthProbeInput) {
   const account = input.stdout.trim().split(/\r?\n/)[0]?.trim();
@@ -72,7 +72,7 @@ function repositoryNameFromRemote(remoteUrl: string): string | null {
   return name.startsWith("@") ? null : name;
 }
 
-/** The remote cod3 selected, which scopes `az` instead of the checkout's primary remote. */
+/** The remote fieldpane selected, which scopes `az` instead of the checkout's primary remote. */
 const remoteOf = (input: { readonly context?: { readonly remoteUrl: string } | undefined }) =>
   input.context === undefined ? {} : { remoteUrl: input.context.remoteUrl };
 

@@ -3,8 +3,8 @@ import {
   EnvironmentId,
   type RelayClientInstallProgressEvent,
   WS_METHODS,
-} from "@cod3/contracts";
-import { RelayWebClientId } from "@cod3/contracts/relay";
+} from "@fieldpane/contracts";
+import { RelayWebClientId } from "@fieldpane/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -19,11 +19,11 @@ import {
   BearerConnectionTarget,
   PrimaryConnectionTarget,
   EnvironmentSupervisor,
-} from "@cod3/client-runtime/connection";
-import { type RpcSession } from "@cod3/client-runtime/rpc";
-import { EnvironmentRegistry } from "@cod3/client-runtime/connection";
-import { ManagedRelay } from "@cod3/client-runtime/relay";
-import { layerRemoteHttpClient } from "@cod3/client-runtime/rpc";
+} from "@fieldpane/client-runtime/connection";
+import { type RpcSession } from "@fieldpane/client-runtime/rpc";
+import { EnvironmentRegistry } from "@fieldpane/client-runtime/connection";
+import { ManagedRelay } from "@fieldpane/client-runtime/relay";
+import { layerRemoteHttpClient } from "@fieldpane/client-runtime/rpc";
 import { __resetDesktopPrimaryAuthForTests } from "../environments/primary/desktopAuth";
 
 import { readCloudLinkState, unlinkEnvironmentFromCloud } from "./linkEnvironment";
@@ -188,7 +188,7 @@ function withServices<A, E>(
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.stubEnv("VITE_COD3_RELAY_URL", "https://relay.example.test");
+  vi.stubEnv("VITE_FIELDPANE_RELAY_URL", "https://relay.example.test");
   relayClientInstallDialog.requestConfirmation.mockResolvedValue(true);
 });
 
@@ -279,7 +279,7 @@ describe("web cloud link environment client", () => {
       expect(error).toMatchObject({
         _tag: "CloudEnvironmentLinkError",
         message:
-          "Disconnected locally, but cod3 Connect did not confirm it removed this environment: Relay encountered an internal error (upstream_unavailable).",
+          "Disconnected locally, but Fieldpane Connect did not confirm it removed this environment: Relay encountered an internal error (upstream_unavailable).",
         traceId: "trace-unlink",
       });
     }),

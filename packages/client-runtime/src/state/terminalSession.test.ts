@@ -5,7 +5,7 @@ import {
   retainedTerminalHistory,
   TerminalSessionSnapshot,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import {
   applyTerminalAttachStreamEvent,

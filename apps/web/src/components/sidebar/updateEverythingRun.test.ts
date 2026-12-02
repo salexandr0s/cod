@@ -1,5 +1,5 @@
-import { AVAILABLE_CONNECTION_STATE } from "@cod3/client-runtime/connection";
-import { EnvironmentId, type ServerConfig } from "@cod3/contracts";
+import { AVAILABLE_CONNECTION_STATE } from "@fieldpane/client-runtime/connection";
+import { EnvironmentId, type ServerConfig } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";

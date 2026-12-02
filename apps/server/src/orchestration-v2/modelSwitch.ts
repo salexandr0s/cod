@@ -3,9 +3,9 @@ import {
   type ModelSelection,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@cod3/contracts";
-import { modelSelectionsEqual } from "@cod3/shared/model";
-import { runRanAfter } from "@cod3/shared/orchestrationV2ThreadError";
+} from "@fieldpane/contracts";
+import { modelSelectionsEqual } from "@fieldpane/shared/model";
+import { runRanAfter } from "@fieldpane/shared/orchestrationV2ThreadError";
 
 /**
  * Clients hide pending queued messages, fold async answers into their question, and replace

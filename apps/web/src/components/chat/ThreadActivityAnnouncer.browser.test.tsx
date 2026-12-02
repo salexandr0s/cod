@@ -1,4 +1,4 @@
-import { MessageId, RunId } from "@cod3/contracts";
+import { MessageId, RunId } from "@fieldpane/contracts";
 import { type ComponentProps } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -129,9 +129,9 @@ describe("ThreadActivityAnnouncer", () => {
 
     expect(heard).toEqual([
       ["Working", ""],
-      ["Working", "cod3: Checking the repo"],
-      ["Needs approval", "cod3: Checking the repo"],
-      ["Needs approval", "cod3: Checking the repo"],
+      ["Working", "fieldpane: Checking the repo"],
+      ["Needs approval", "fieldpane: Checking the repo"],
+      ["Needs approval", "fieldpane: Checking the repo"],
       ["Needs approval", "Running rg"],
     ]);
   });
@@ -151,7 +151,7 @@ describe("ThreadActivityAnnouncer", () => {
       }),
     );
 
-    await expect.element(detail).toHaveTextContent("cod3: Checking the repo. Needs approval");
+    await expect.element(detail).toHaveTextContent("fieldpane: Checking the repo. Needs approval");
     await expect.element(status).toHaveTextContent("Working");
   });
 });

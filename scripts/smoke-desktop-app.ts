@@ -1,7 +1,9 @@
 // @effect-diagnostics nodeBuiltinImport:off globalConsole:off
-// Launches a packaged desktop app against a seeded cod3 home, opens a thread, and checks its
+// Launches a packaged desktop app against a seeded Fieldpane home, opens a thread, and checks its
 // messages render. Release jobs run it so a build whose backend or bundle cannot start fails
 // before it is published.
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as Effect from "effect/Effect";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
@@ -31,29 +33,35 @@ if (!executable)
   );
 const artifactsDir = NodePath.resolve(values["artifacts-dir"] ?? "desktop-launch-check");
 
-const home = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cod3-desktop-launch-"));
-const cod3Home = NodePath.join(home, "cod3");
-NodeFS.mkdirSync(NodePath.join(cod3Home, "userdata"), { recursive: true });
-NodeFS.copyFileSync(FIXTURE_DB, NodePath.join(cod3Home, "userdata/statev2.sqlite"));
+const home = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "fieldpane-desktop-launch-"));
+const fieldpaneHome = NodePath.join(home, "fieldpane");
+NodeFS.mkdirSync(NodePath.join(fieldpaneHome, "userdata"), { recursive: true });
+NodeFS.copyFileSync(FIXTURE_DB, NodePath.join(fieldpaneHome, "userdata/statev2.sqlite"));
 // The real shell must never receive a launcher pointing into this temporary home.
-NodeFS.writeFileSync(NodePath.join(cod3Home, "userdata/cli-command-first-launch"), "");
+NodeFS.writeFileSync(NodePath.join(fieldpaneHome, "userdata/cli-command-first-launch"), "");
 
+const profile = NodePath.join(home, "electron-profile");
+const mac = Effect.runSync(HostProcess.Platform) === "darwin";
 let step = "launching the app";
 let app: ElectronApplication | undefined;
 try {
   app = await _electron.launch({
     executablePath: executable,
     // Linux CI runners do not allow the Chromium sandbox's user namespaces.
-    args: [...(values.app ? [NodePath.resolve(values.app)] : []), "--no-sandbox"],
-    // HOME stays real: on macOS a fake HOME has no login keychain, and safeStorage blocks the
-    // main process on a keychain dialog. macOS keeps its Electron profile in the runner's HOME.
+    args: [
+      ...(values.app ? [NodePath.resolve(values.app)] : []),
+      `--user-data-dir=${profile}`,
+      ...(mac ? ["--use-mock-keychain"] : []),
+      "--no-sandbox",
+    ],
+    // Keep the macOS login home intact. Both the Chromium profile and server state are disposable.
     env: {
       ...process.env,
       XDG_CONFIG_HOME: NodePath.join(home, ".config"),
       XDG_DATA_HOME: NodePath.join(home, ".local/share"),
-      COD3_HOME: cod3Home,
-      COD3_TELEMETRY_ENABLED: "false",
-      COD3_DISABLE_AUTO_UPDATE: "true",
+      FIELDPANE_HOME: fieldpaneHome,
+      FIELDPANE_TELEMETRY_ENABLED: "false",
+      FIELDPANE_DISABLE_AUTO_UPDATE: "true",
     },
     timeout: STEP_TIMEOUT_MS,
   });
@@ -61,6 +69,17 @@ try {
   // thread wait below fails either way and its screenshot shows the startup error.
   step = "waiting for the first window";
   const page = await app.firstWindow({ timeout: STEP_TIMEOUT_MS });
+  const { actualProfile, runtimeName, mockKeychain } = await app.evaluate(({ app }) => ({
+    actualProfile: app.getPath("userData"),
+    runtimeName: app.getName(),
+    mockKeychain: app.commandLine.hasSwitch("use-mock-keychain"),
+  }));
+  if (!/^Fieldpane(?: |$)/.test(runtimeName))
+    throw new Error(`Unexpected desktop name: ${runtimeName}`);
+  if (mac && !mockKeychain) throw new Error("The test keychain is disabled.");
+  if (NodeFS.realpathSync(actualProfile) !== NodeFS.realpathSync(profile)) {
+    throw new Error("The app did not use the isolated test profile.");
+  }
   try {
     step = `finding "${THREAD_TITLE}" in the sidebar`;
     const thread = page.locator("li[data-thread-item]", { hasText: THREAD_TITLE });
@@ -75,12 +94,14 @@ try {
       .catch(() => {});
     throw error;
   }
-  console.log("Desktop launch check passed: the app opened and showed the seeded thread.");
+  console.log(
+    `Desktop launch check passed: ${runtimeName} opened the seeded thread in the isolated profile.`,
+  );
 } catch (error) {
   console.error(`Desktop launch check failed while ${step}.`);
   NodeFS.mkdirSync(artifactsDir, { recursive: true });
   console.error(error instanceof Error ? error.message : error);
-  const logs = NodePath.join(cod3Home, "userdata/logs");
+  const logs = NodePath.join(fieldpaneHome, "userdata/logs");
   if (NodeFS.existsSync(logs)) {
     NodeFS.cpSync(logs, NodePath.join(artifactsDir, "logs"), { recursive: true });
     const serverLog = NodePath.join(logs, "server-child.log");

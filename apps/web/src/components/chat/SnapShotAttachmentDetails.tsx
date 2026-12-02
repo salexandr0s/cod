@@ -1,4 +1,4 @@
-import type { SnapShotSource } from "@cod3/contracts";
+import type { SnapShotSource } from "@fieldpane/contracts";
 import { T, useGT } from "gt-react";
 import { CheckIcon, CopyIcon, ImageIcon, TextIcon } from "lucide-react";
 import { Suspense, useRef, useState } from "react";

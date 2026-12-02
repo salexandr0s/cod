@@ -2,14 +2,14 @@ import type { Root, RootContent } from "mdast";
 import { unified, type Processor } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
-import { remarkKeepWindowsProsePaths } from "@cod3/shared/markdownWindowsPaths";
+import { remarkKeepWindowsProsePaths } from "@fieldpane/shared/markdownWindowsPaths";
 import {
   absoluteFilePathMatches,
   inlineCodeFilePathCandidate,
   parseMarkdownFileLink,
-} from "@cod3/shared/markdownLinks";
-import { isWindowsAbsolutePath } from "@cod3/shared/path";
-import { hasRightToLeftLetter, textDirection } from "@cod3/shared/textDirection";
+} from "@fieldpane/shared/markdownLinks";
+import { isWindowsAbsolutePath } from "@fieldpane/shared/path";
+import { hasRightToLeftLetter, textDirection } from "@fieldpane/shared/textDirection";
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(remarkKeepWindowsProsePaths);
 export type MarkdownNode = Root | RootContent;
@@ -462,7 +462,7 @@ interface DestinationToken {
 }
 
 /**
- * Markdown reads `C:\work\.cod3` as `C:\work.cod3`. Web keeps authored Windows destinations
+ * Markdown reads `C:\work\.fieldpane` as `C:\work.fieldpane`. Web keeps authored Windows destinations
  * literally (see `remarkKeepWindowsPaths` in shared), so escape their backslashes to give
  * both parsers here the same path. `\&` stays an escape, as `markdownWithHtml` emits it.
  * Expects authored Markdown: already escaped output would be escaped twice.

@@ -1,5 +1,6 @@
-// @effect-diagnostics nodeBuiltinImport:off globalTimers:off globalDate:off - This host-side fixture creates an isolated local cod3 environment.
+// @effect-diagnostics nodeBuiltinImport:off globalTimers:off globalDate:off - This host-side fixture creates an isolated local Fieldpane environment.
 import * as NodeChildProcess from "node:child_process";
+import * as NodeFS from "node:fs";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 import * as NodeSqlite from "node:sqlite";
@@ -7,7 +8,7 @@ import * as NodeUtil from "node:util";
 
 const execFile = NodeUtil.promisify(NodeChildProcess.execFile);
 
-const SHOWCASE_PROJECT_ID = "cod3";
+const SHOWCASE_PROJECT_ID = "fieldpane";
 const SHOWCASE_THREAD_ID = "remote-command-center";
 
 export const SHOWCASE_SCENES = [
@@ -39,7 +40,7 @@ const PROJECT_SCRIPTS = JSON.stringify([
 ]);
 
 const SHOWCASE_TERMINAL_PROMPT =
-  "\u001b[1;32m→\u001b[0m \u001b[1;36mcod3\u001b[0m \u001b[1;34mgit:(\u001b[1;31mfeat/remote-command-center\u001b[1;34m)\u001b[0m \u001b[1;33m✗\u001b[0m ";
+  "\u001b[1;32m→\u001b[0m \u001b[1;36mfieldpane\u001b[0m \u001b[1;34mgit:(\u001b[1;31mfeat/remote-command-center\u001b[1;34m)\u001b[0m \u001b[1;33m✗\u001b[0m ";
 
 const SHOWCASE_TERMINAL_BUFFER = [
   `${SHOWCASE_TERMINAL_PROMPT}vpr dev`,
@@ -48,7 +49,7 @@ const SHOWCASE_TERMINAL_BUFFER = [
   "",
   "  \u001b[32m→\u001b[0m  \u001b[2mLocal:\u001b[0m    \u001b[4;36mhttp://127.0.0.1:5173/\u001b[0m",
   "  \u001b[32m→\u001b[0m  \u001b[2mNetwork:\u001b[0m  \u001b[4;36mhttp://192.168.1.24:5173/\u001b[0m",
-  "  \u001b[32m→\u001b[0m  \u001b[2mProject:\u001b[0m  \u001b[1mcod3\u001b[0m \u001b[2m(~/Code/cod3)\u001b[0m",
+  "  \u001b[32m→\u001b[0m  \u001b[2mProject:\u001b[0m  \u001b[1mfieldpane\u001b[0m \u001b[2m(~/Code/fieldpane)\u001b[0m",
   "",
   "  \u001b[32m✓ 612 passed\u001b[0m   \u001b[33m△ 2 warnings\u001b[0m   \u001b[31m✗ 0 failed\u001b[0m",
   "",
@@ -83,11 +84,7 @@ export function RemoteHandoffCard(props: { machine: string; latencyMs: number })
 `;
 
 const PROJECT_FAVICONS = {
-  cod3: `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="26" fill="#10272B"/>
-  <path fill="#F8EEDC" fill-rule="evenodd" d="M36 35H23a5.5 5.5 0 0 0-5.5 5.5v13A5.5 5.5 0 0 0 23 59h13a1.5 1.5 0 0 0 1.5-1.5v-4a1.5 1.5 0 0 0-1.5-1.5H25a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h11a1.5 1.5 0 0 0 1.5-1.5v-4A1.5 1.5 0 0 0 36 35ZM46 35h11a5.5 5.5 0 0 1 5.5 5.5v13A5.5 5.5 0 0 1 57 59H46a5.5 5.5 0 0 1-5.5-5.5v-13A5.5 5.5 0 0 1 46 35Zm2.5 7a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1ZM81 25.5h4a1.5 1.5 0 0 1 1.5 1.5v26.5A5.5 5.5 0 0 1 81 59H70a5.5 5.5 0 0 1-5.5-5.5v-13A5.5 5.5 0 0 1 70 35h9.5v-8a1.5 1.5 0 0 1 1.5-1.5ZM72.5 42a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1ZM91 28h13a6.5 6.5 0 0 1 6.5 6.5V39a5 5 0 0 1-2.5 4.5 5 5 0 0 1 2.5 4.5v4.5A6.5 6.5 0 0 1 104 59H91a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 91 52h11a1.5 1.5 0 0 0 1.5-1.5v-3A1.5 1.5 0 0 0 102 46h-6a1.5 1.5 0 0 1-1.5-1.5v-3A1.5 1.5 0 0 1 96 40h6a1.5 1.5 0 0 0 1.5-1.5v-2A1.5 1.5 0 0 0 102 35H91a1.5 1.5 0 0 1-1.5-1.5v-4A1.5 1.5 0 0 1 91 28Z"/>
-  <path fill="#5FE7C3" fill-rule="evenodd" d="M17.3 71.5h5.2q.9 0 1.5.7l9.5 10.2h6l5.9-12q.4-.8 1.3-.8H51q1.4 0 .8 1.3l-5.7 11.5h9.7l5.9-12q.4-.8 1.3-.8h4.4q1.4 0 .8 1.3l-5.7 11.5h9.3l5.9-12q.4-.8 1.3-.8h4.4q1.4 0 .8 1.3l-5.7 11.5H85l3.2-9.9q.3-1 1.5-1h7q.9 0 1.7.5l13 9.1q1.5 1.1-.2 1.9l-12 5.4 8.7 3.7q1.2.5 0 1.3l-10.2 5.8q-.7.4-1.6.4h-6q-1 0-1.4-1.1L85 88h-7.4l5.1 11.1q.6 1.3-.8 1.3h-4.4q-.8 0-1.2-.8L70.9 88h-9.4l5.2 11.1q.6 1.3-.8 1.3h-4.4q-.9 0-1.3-.8L54.8 88h-9l5.6 11.1q.6 1.3-.8 1.3h-4.3q-.9 0-1.3-.8L39.3 88h-5.9l-9.5 10.7q-.6.6-1.4.6h-5.2q-1.6 0-.7-1.4L26.5 85l-9.9-12.1q-1-1.4.7-1.4ZM101 80a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"/>
-</svg>`,
+  fieldpane: NodeFS.readFileSync(new URL("../assets/prod/logo.svg", import.meta.url), "utf8"),
   react: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="15" fill="#20232a"/>
   <g fill="none" stroke="#61dafb" stroke-width="2.8"><ellipse cx="32" cy="32" rx="25" ry="9"/><ellipse cx="32" cy="32" rx="25" ry="9" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="25" ry="9" transform="rotate(120 32 32)"/></g>
@@ -105,11 +102,11 @@ const PROJECT_FAVICONS = {
 
 export const SHOWCASE_PROJECTS = [
   {
-    id: "cod3",
-    title: "cod3",
-    directory: "cod3",
+    id: "fieldpane",
+    title: "Fieldpane",
+    directory: "fieldpane",
     repositoryUrl: "https://github.com/salexandr0s/cod.git",
-    favicon: PROJECT_FAVICONS.cod3,
+    favicon: PROJECT_FAVICONS.fieldpane,
   },
   {
     id: "react",
@@ -131,7 +128,7 @@ export const SHOWCASE_ENVIRONMENTS = [
   {
     id: "moonbase-terminal",
     label: "Moonbase Terminal",
-    projectIds: ["cod3"],
+    projectIds: ["fieldpane"],
   },
   {
     id: "suspense-station",
@@ -148,18 +145,18 @@ export const SHOWCASE_ENVIRONMENTS = [
 export const SHOWCASE_THREADS = [
   {
     id: SHOWCASE_THREAD_ID,
-    projectId: "cod3",
+    projectId: "fieldpane",
     title: "Make remote coding feel local ✦",
     branch: "feat/remote-command-center",
     minutesAgo: 3,
     request:
-      "Give cod3 a remote-first command center. Make three machines feel one tap away, keep agent work in sync, and make every handoff feel instant.",
+      "Give Fieldpane a remote-first command center. Make three machines feel one tap away, keep agent work in sync, and make every handoff feel instant.",
     response:
-      "cod3 now treats every machine like it is right here in the room. ✦\n\n- Moonbase, Suspense Station, and Kernel Cabin stay live together\n- Terminal state follows you without losing a single line\n- Agent work remains perfectly in sync across devices\n- Handoffs land before your train of thought can wander\n\nI also ran the changed workspace: **612 tests passed**.",
+      "fieldpane now treats every machine like it is right here in the room. ✦\n\n- Moonbase, Suspense Station, and Kernel Cabin stay live together\n- Terminal state follows you without losing a single line\n- Agent work remains perfectly in sync across devices\n- Handoffs land before your train of thought can wander\n\nI also ran the changed workspace: **612 tests passed**.",
   },
   {
     id: "pocket-command-center",
-    projectId: "cod3",
+    projectId: "fieldpane",
     title: "Put the command center in your pocket",
     branch: "feat/pocket-command-center",
     minutesAgo: 21,
@@ -216,7 +213,7 @@ export const SHOWCASE_THREADS = [
   },
   {
     id: "handoff-haptics",
-    projectId: "cod3",
+    projectId: "fieldpane",
     title: "Tune the handoff haptics",
     branch: "feat/handoff-haptics",
     minutesAgo: 5 * 60,
@@ -277,15 +274,15 @@ async function initializeRepository(input: {
   await runGit(input.workspaceRoot, ["commit", "-m", input.commitMessage]);
 }
 
-async function seedCod3Workspace(workspaceRoot: string): Promise<void> {
+async function seedFieldpaneWorkspace(workspaceRoot: string): Promise<void> {
   await NodeFSP.mkdir(NodePath.join(workspaceRoot, "apps/mobile/src/features/home"), {
     recursive: true,
   });
   await NodeFSP.writeFile(
     NodePath.join(workspaceRoot, "package.json"),
-    `${JSON.stringify({ name: "cod3", private: true, scripts: { test: "vp test" } }, null, 2)}\n`,
+    `${JSON.stringify({ name: "fieldpane", private: true, scripts: { test: "vp test" } }, null, 2)}\n`,
   );
-  await NodeFSP.writeFile(NodePath.join(workspaceRoot, "favicon.svg"), PROJECT_FAVICONS.cod3);
+  await NodeFSP.writeFile(NodePath.join(workspaceRoot, "favicon.svg"), PROJECT_FAVICONS.fieldpane);
   await NodeFSP.writeFile(
     NodePath.join(workspaceRoot, "apps/mobile/src/features/home/environmentPresence.ts"),
     BASE_ENVIRONMENT_PRESENCE,
@@ -316,7 +313,7 @@ async function seedCompanionWorkspace(input: {
   await NodeFSP.writeFile(NodePath.join(input.workspaceRoot, "favicon.svg"), input.favicon);
   await NodeFSP.writeFile(
     NodePath.join(input.workspaceRoot, "README.md"),
-    `# ${input.title}\n\nSeeded by the cod3 mobile screenshot harness.\n`,
+    `# ${input.title}\n\nSeeded by the Fieldpane mobile screenshot harness.\n`,
   );
   await initializeRepository({
     workspaceRoot: input.workspaceRoot,
@@ -555,7 +552,7 @@ export async function seedShowcaseEnvironment(input: {
   if (!workspaceRoot) throw new Error("The primary showcase workspace is not configured.");
   const dbPath = NodePath.join(input.baseDir, "userdata", "statev2.sqlite");
   if (primaryProject.id === SHOWCASE_PROJECT_ID) {
-    await seedCod3Workspace(workspaceRoot);
+    await seedFieldpaneWorkspace(workspaceRoot);
   }
   await Promise.all(
     projects

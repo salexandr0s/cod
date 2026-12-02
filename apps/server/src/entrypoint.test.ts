@@ -7,10 +7,10 @@ import * as NodeURL from "node:url";
 import { describe, expect, it } from "vite-plus/test";
 
 import { isEntrypoint } from "./entrypoint.ts";
-import { symlinksSupported } from "@cod3/shared/testing/symlinks";
+import { symlinksSupported } from "@fieldpane/shared/testing/symlinks";
 
 const makeTempDir = () =>
-  NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cod3-entrypoint-test-"));
+  NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "fieldpane-entrypoint-test-"));
 
 describe("isEntrypoint", () => {
   it("matches the entrypoint path when the runtime has no import.meta.main", () => {
@@ -33,7 +33,7 @@ describe("isEntrypoint", () => {
     () => {
       const dir = makeTempDir();
       const real = NodePath.join(dir, "bin.mjs");
-      const link = NodePath.join(dir, "cod3");
+      const link = NodePath.join(dir, "fieldpane");
       NodeFS.writeFileSync(real, "");
       NodeFS.symlinkSync(real, link);
 

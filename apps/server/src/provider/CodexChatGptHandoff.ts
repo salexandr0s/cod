@@ -1,5 +1,5 @@
-import type { ChatGptHandoffInput, ChatGptHandoffState } from "@cod3/contracts";
-import { ProviderSetupError } from "@cod3/contracts";
+import type { ChatGptHandoffInput, ChatGptHandoffState } from "@fieldpane/contracts";
+import { ProviderSetupError } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";

@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestContextMetadata } from "@cod3/contracts";
+import type { EnvironmentId, PullRequestContextMetadata } from "@fieldpane/contracts";
 import { useGT } from "gt-react";
 import { CircleDashedIcon, FilmIcon, ImageIcon } from "lucide-react";
 import {
@@ -276,7 +276,7 @@ function SvgFileChip(props: ComponentProps<typeof FileChip>) {
         }
       : null,
   );
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- creates an object URL for the local SVG file and revokes it on cleanup
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- creates an object URL for the local SVG file and revokes it on cleanup
   useEffect(() => {
     const file = preview?.file;
     if (!file) return;

@@ -1,4 +1,4 @@
-import { COMPOSER_CONTEXT_KINDS, type KnownComposerContextKind } from "@cod3/contracts";
+import { COMPOSER_CONTEXT_KINDS, type KnownComposerContextKind } from "@fieldpane/contracts";
 
 export interface ContextPresentationCapability {
   details: "none" | "tooltip" | "popover";

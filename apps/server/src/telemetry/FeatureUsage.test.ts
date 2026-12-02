@@ -1,4 +1,8 @@
-import { ORCHESTRATION_V2_WS_METHODS, OrchestrationV2Command, WS_METHODS } from "@cod3/contracts";
+import {
+  ORCHESTRATION_V2_WS_METHODS,
+  OrchestrationV2Command,
+  WS_METHODS,
+} from "@fieldpane/contracts";
 import { expect, it } from "@effect/vitest";
 import * as Schema from "effect/Schema";
 

@@ -1,13 +1,16 @@
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
-import type { PhoneViewer } from "@cod3/client-runtime/device/phone-viewer";
-import type { DeviceAccessorySource, DeviceModelSource } from "@cod3/client-runtime/device/model";
-import type { DeviceShapeProfile } from "@cod3/client-runtime/device/shape-profile";
-import type { createPhoneInteraction } from "@cod3/client-runtime/device/phone-interaction";
-import type { DeviceScreenSize, DeviceStreamClient } from "@cod3/client-runtime/device/stream";
+import type { PhoneViewer } from "@fieldpane/client-runtime/device/phone-viewer";
+import type {
+  DeviceAccessorySource,
+  DeviceModelSource,
+} from "@fieldpane/client-runtime/device/model";
+import type { DeviceShapeProfile } from "@fieldpane/client-runtime/device/shape-profile";
+import type { createPhoneInteraction } from "@fieldpane/client-runtime/device/phone-interaction";
+import type { DeviceScreenSize, DeviceStreamClient } from "@fieldpane/client-runtime/device/stream";
 import { mountDeviceViewer } from "./mountDeviceViewer";
 
-const loadPhoneViewer = () => import("@cod3/client-runtime/device/phone-viewer");
+const loadPhoneViewer = () => import("@fieldpane/client-runtime/device/phone-viewer");
 
 export function DevicePhoneViewport(props: {
   readonly profile: DeviceShapeProfile;
@@ -32,13 +35,13 @@ export function DevicePhoneViewport(props: {
   const accessoryRef = useRef(props.accessory);
   const { source, onFrameListener, client, onInputCancel, onResetReady, onUnavailable } = props;
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- pushes the fold angle into the imperative 3D phone viewer
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- pushes the fold angle into the imperative 3D phone viewer
   useEffect(() => {
     foldAngleRef.current = props.foldAngle;
     viewerRef.current?.setFoldAngle(props.foldAngle);
   }, [props.foldAngle]);
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- pushes screen, profile, model and accessory changes into the imperative 3D phone viewer
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- pushes screen, profile, model and accessory changes into the imperative 3D phone viewer
   useEffect(() => {
     screenRef.current = props.screen;
     profileRef.current = props.profile;

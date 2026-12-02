@@ -1,7 +1,7 @@
 import { DownloadIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useSyncExternalStore } from "react";
-import type { RelayClientInstallProgressStage } from "@cod3/contracts";
+import type { RelayClientInstallProgressStage } from "@fieldpane/contracts";
 
 import {
   completeRelayClientInstallDialogClose,
@@ -73,9 +73,11 @@ export function RelayClientInstallDialog() {
           </DialogTitle>
           <DialogDescription>
             {isInstalling
-              ? gt("cod3 is preparing this environment for secure access through cod3 Connect.")
+              ? gt(
+                  "Fieldpane is preparing this environment for secure access through Fieldpane Connect.",
+                )
               : gt(
-                  "cod3 needs the relay client to make this environment available through cod3 Connect.",
+                  "Fieldpane needs the relay client to make this environment available through Fieldpane Connect.",
                 )}
           </DialogDescription>
         </DialogHeader>
@@ -100,7 +102,7 @@ export function RelayClientInstallDialog() {
                 value={activeStepIndex + 1}
               />
               <p className="text-xs leading-relaxed text-muted-foreground">
-                <T>Keep cod3 open while the relay client is installed.</T>
+                <T>Keep Fieldpane open while the relay client is installed.</T>
               </p>
             </div>
           ) : (
@@ -110,7 +112,7 @@ export function RelayClientInstallDialog() {
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 <T>
-                  cod3 will download and install version{" "}
+                  Fieldpane will download and install version{" "}
                   <Var>{view.status === "confirming" ? view.version : ""}</Var> locally.
                 </T>
               </p>

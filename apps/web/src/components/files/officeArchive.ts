@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import { checkZipDirectory } from "@cod3/client-runtime/zip/directory";
+import { checkZipDirectory } from "@fieldpane/client-runtime/zip/directory";
 import { SaxesParser } from "saxes";
 import { externalUrl } from "./office/links";
 

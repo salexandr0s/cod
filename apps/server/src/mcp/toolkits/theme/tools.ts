@@ -3,7 +3,7 @@ import {
   EnvironmentThemeFile,
   EnvironmentThemeId,
   OrchestratorMcpFailure,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { Tool, Toolkit } from "effect/ai";
 import * as EnvironmentTheme from "../../../environmentTheme.ts";
@@ -24,10 +24,10 @@ const shared = {
   ],
 };
 
-const ThemeReadTool = Tool.make("cod3_theme_read", {
+const ThemeReadTool = Tool.make("fieldpane_theme_read", {
   ...shared,
   description:
-    "Read cod3's own themes and the guide to restyle it: color roles and CSS selectors. Call before `cod3_theme_set`.",
+    "Read Fieldpane's own themes and the guide to restyle it: color roles and CSS selectors. Call before `fieldpane_theme_set`.",
   parameters: Schema.Struct({
     themeId: Schema.optionalKey(
       EnvironmentThemeId.annotate({ description: "Also return this published theme's file." }),
@@ -52,10 +52,10 @@ const ThemeReadTool = Tool.make("cod3_theme_read", {
   .annotate(Tool.Readonly, true)
   .annotate(Tool.Destructive, false);
 
-const ThemeSetTool = Tool.make("cod3_theme_set", {
+const ThemeSetTool = Tool.make("fieldpane_theme_set", {
   ...shared,
   description:
-    "Restyle cod3 itself, only when the user asks. With `theme`, publish it as `themeId` (same id updates it) and switch this server's web app and this machine's desktop app to it, not remote desktop apps. Without `theme`, switch to a built-in or published `themeId`. `appearance` sets light, dark, or system mode. Live full-access or default caller thread only.",
+    "Restyle fieldpane itself, only when the user asks. With `theme`, publish it as `themeId` (same id updates it) and switch this server's web app and this machine's desktop app to it, not remote desktop apps. Without `theme`, switch to a built-in or published `themeId`. `appearance` sets light, dark, or system mode. Live full-access or default caller thread only.",
   parameters: Schema.Struct({
     themeId: Schema.optionalKey(EnvironmentThemeId),
     theme: Schema.optionalKey(EnvironmentThemeFile),

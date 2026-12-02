@@ -1,4 +1,4 @@
-import { makeProviderSettingsSchema, SourceControlProviderKind } from "@cod3/contracts";
+import { makeProviderSettingsSchema, SourceControlProviderKind } from "@fieldpane/contracts";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -11,7 +11,7 @@ import {
   parseIssuePath,
   projectChangeRequestHost,
   repositoryUrlFromPagePath,
-} from "@cod3/source-control-core/shared/definition";
+} from "@fieldpane/source-control-core/shared/definition";
 
 import { icon } from "./icon.ts";
 

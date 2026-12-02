@@ -1,4 +1,4 @@
-import { ProviderInstanceId } from "@cod3/contracts";
+import { ProviderInstanceId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { cursorSdkModelSelection } from "./sdkModel.ts";

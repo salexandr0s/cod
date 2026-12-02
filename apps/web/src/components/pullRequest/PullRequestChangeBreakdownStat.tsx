@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestRef } from "@cod3/contracts";
+import type { EnvironmentId, PullRequestRef } from "@fieldpane/contracts";
 import { T } from "gt-react";
 import { useState } from "react";
 

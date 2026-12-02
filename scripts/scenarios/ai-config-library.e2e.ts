@@ -1,17 +1,17 @@
 import { expect } from "e2e";
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "Read shared skills, provider editions and linked files from the sidebar",
   WEB,
-  async ({ app, screen, browser, cod3 }) => {
+  async ({ app, screen, browser, fieldpane }) => {
     const doc = (provider: string) => ({
       id: "review",
       name: "review",
       source: provider + "/skills/review",
     });
     const common = { id: "writing", name: "writing", source: "shared/skills/writing" };
-    const project = await cod3.project("AI_Config", {
+    const project = await fieldpane.project("AI_Config", {
       "skills-manifest.json": JSON.stringify({
         packages: [{ path: common.source, description: "A shared writing guide." }],
         bindings: { claude: [common, doc("claude")], codex: [common, doc("codex")] },
@@ -26,13 +26,13 @@ test(
       "codex/skills/review/SKILL.md": "# Codex review",
       "codex/config.base.toml": 'model = "example"',
     });
-    const thread = await cod3.thread({
+    const thread = await fieldpane.thread({
       project,
       title: "Configuration review",
       messages: ["Browse the configuration."],
     });
     await browser.setViewport({ width: 1280, height: 800 });
-    await cod3.open(thread);
+    await fieldpane.open(thread);
     await screen.getByRole("button", "AI configuration").tap();
     await screen.getByRole("button", /^Skills\s*2$/).waitFor();
     const search = screen.getByRole("searchbox", "Search library");
@@ -57,6 +57,9 @@ test(
     await screen.getByRole("link", "examples", { exact: true }).tap();
     await expect(screen.getByRole("heading", "Worked examples")).toBeVisible();
     await screen.getByRole("link", "Back to library").tap();
+    await expect
+      .poll(() => browser.evaluate(() => document.activeElement?.getAttribute("data-file") ?? null))
+      .toBe("shared/skills/writing/SKILL.md");
     await screen.getByRole("searchbox", "Search library").fill("review");
     await screen.getByRole("link", /^review/).tap();
     await screen.getByRole("link", "Codex", { exact: true }).tap();

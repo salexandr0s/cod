@@ -1,16 +1,19 @@
 import {
   applyTerminalAttachStreamEvent,
   EMPTY_TERMINAL_SESSION_STATE,
-} from "@cod3/client-runtime/state/terminal";
+} from "@fieldpane/client-runtime/state/terminal";
 import {
   EnvironmentId,
   ThreadId,
   type ScopedThreadRef,
   type FilesystemEntryMetadata,
   type ResolvedKeybindingsConfig,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { Cause } from "effect";
-import { compileResolvedKeybindingsConfig, DEFAULT_KEYBINDINGS } from "@cod3/shared/keybindings";
+import {
+  compileResolvedKeybindingsConfig,
+  DEFAULT_KEYBINDINGS,
+} from "@fieldpane/shared/keybindings";
 import { Atom, AsyncResult } from "effect/reactivity";
 import type { GhosttyTerminalSurfaceOptions } from "~/terminal/ghostty/surface";
 import { AppAtomRegistryProvider, appAtomRegistry } from "../rpc/atomRegistry";
@@ -204,7 +207,7 @@ vi.mock("../editorPreferences", () => ({ useOpenInPreferredEditor: () => () => {
 vi.mock("./preview/openTerminalLinkInPreview", () => ({ openTerminalLinkInPreview: () => {} }));
 vi.mock("~/localApi", () => ({ readLocalApi: () => null }));
 vi.mock("../hooks/useSettings", async () => {
-  const { DEFAULT_CLIENT_SETTINGS } = await import("@cod3/contracts/settings");
+  const { DEFAULT_CLIENT_SETTINGS } = await import("@fieldpane/contracts/settings");
   return {
     useClientSettings: <T,>(select: (settings: typeof DEFAULT_CLIENT_SETTINGS) => T) =>
       select(DEFAULT_CLIENT_SETTINGS),
@@ -383,7 +386,7 @@ it("only activates terminal paths confirmed to exist on their environment", asyn
     act(() => fixture.surfaceOptions.at(-1)!.onLinkHover!(text));
 
   expect(canActivate("https://example.com")).toBe(true);
-  for (const branch of ["cod3/fix-html-image-details", "cod3/fix-html-…mage-details"]) {
+  for (const branch of ["fieldpane/fix-html-image-details", "fieldpane/fix-html-…mage-details"]) {
     const candidates = extractTerminalLinks(branch);
     expect(candidates.length).toBeGreaterThan(0);
     for (const candidate of candidates) {

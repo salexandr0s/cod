@@ -1,4 +1,4 @@
-import { OrchestrationGetWorkflowScriptError } from "@cod3/contracts";
+import { OrchestrationGetWorkflowScriptError } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import { readContainedWorkflowFile } from "./workflowFileRead.ts";
 

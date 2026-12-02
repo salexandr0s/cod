@@ -1,7 +1,7 @@
 import {
   defineSourceControlDriver,
   withOwnServices,
-} from "@cod3/source-control-core/server/driver";
+} from "@fieldpane/source-control-core/server/driver";
 import * as Effect from "effect/Effect";
 
 import { definition } from "../shared/definition.ts";

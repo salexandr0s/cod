@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Platform, View } from "react-native";
 
 import { AppText as Text } from "./ui/AppText";
-import { Cod3Wordmark } from "./Cod3Wordmark";
+import { FieldpaneIcon } from "./FieldpaneIcon";
 import { IPAD_HOME_TITLE_OFFSET } from "../lib/layoutMetrics";
 import { resolveMobileStageLabel } from "../lib/mobileBranding";
 import { useAndroidControlSizing } from "./ui/useAndroidControlSizing";
@@ -41,7 +41,7 @@ export function CompactBrandTitle(
         props.fit && showStage ? (event) => setFullWidth(event.nativeEvent.layout.width) : undefined
       }
       aria-level={1}
-      accessibilityLabel={props.accessibilityLabel ?? gt("cod3, Threads")}
+      accessibilityLabel={props.accessibilityLabel ?? gt("Fieldpane, Threads")}
       accessible
       role="heading"
       className="flex-row items-center gap-1.5"
@@ -51,7 +51,7 @@ export function CompactBrandTitle(
         props.fit && { flexShrink: 0 },
       ]}
     >
-      <Cod3Wordmark colorClassName="accent-icon" height={Math.round(15 * scale)} />
+      <FieldpaneIcon colorClassName="accent-icon" size={Math.round(22 * scale)} />
       {showStage ? (
         <View
           className="rounded-full bg-subtle px-1.5 py-0.5"
@@ -64,7 +64,7 @@ export function CompactBrandTitle(
           <Text
             allowFontScaling={props.allowFontScaling}
             maxFontSizeMultiplier={BRAND_MAX_FONT_SCALE}
-            className="font-cod3-bold text-foreground-muted uppercase"
+            className="font-fieldpane-bold text-foreground-muted uppercase"
             style={{ fontSize: 9 * scale, letterSpacing: 0.9 * scale }}
           >
             {stageLabel}

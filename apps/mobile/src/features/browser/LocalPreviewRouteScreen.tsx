@@ -1,6 +1,6 @@
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { EnvironmentId } from "@cod3/contracts";
-import { normalizePreviewUrl } from "@cod3/shared/preview";
+import { EnvironmentId } from "@fieldpane/contracts";
+import { normalizePreviewUrl } from "@fieldpane/shared/preview";
 import { msg, useGT } from "gt-react-native";
 import { useRef, useState } from "react";
 import { View } from "react-native";
@@ -172,7 +172,7 @@ export function LocalPreviewScreen(props: {
                     variant="plain"
                     title={
                       outdated
-                        ? gt("Update cod3 on {environment}", { environment: environmentLabel })
+                        ? gt("Update Fieldpane on {environment}", { environment: environmentLabel })
                         : disconnected
                           ? gt("Not connected to {environment}", { environment: environmentLabel })
                           : gt("Can't reach {host}", { host: hostOf(current) })
@@ -180,7 +180,7 @@ export function LocalPreviewScreen(props: {
                     detail={
                       outdated
                         ? gt(
-                            "{environment} runs a version of cod3 that can't open its localhost pages on this device. Update it there, then try again.",
+                            "{environment} runs a version of Fieldpane that can't open its localhost pages on this device. Update it there, then try again.",
                             { environment: environmentLabel },
                           )
                         : disconnected

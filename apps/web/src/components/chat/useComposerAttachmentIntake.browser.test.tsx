@@ -5,9 +5,9 @@ import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   RuntimeRequestId,
   ThreadId,
-} from "@cod3/contracts";
-import { scopeProjectRef, scopeThreadRef } from "@cod3/client-runtime/environment";
-import { makeThreadRequestsResolvedAnnouncer } from "@cod3/client-runtime/state/thread-requests";
+} from "@fieldpane/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import { makeThreadRequestsResolvedAnnouncer } from "@fieldpane/client-runtime/state/thread-requests";
 import { expect, it, vi } from "vite-plus/test";
 import { AsyncResult } from "effect/reactivity";
 

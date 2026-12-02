@@ -1,5 +1,5 @@
-import type { EnvironmentProject } from "@cod3/client-runtime/state/models";
-import type { EnvironmentConnectionSummary } from "@cod3/client-runtime/state/presentation";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/models";
+import type { EnvironmentConnectionSummary } from "@fieldpane/client-runtime/state/presentation";
 
 export type PullRequestEnvironmentTarget = {
   readonly environmentId: string;

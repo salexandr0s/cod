@@ -1,24 +1,24 @@
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@cod3/client-runtime/state/thread-requests";
-import { linkRequestTargetName } from "@cod3/client-runtime/link-request";
-import { turnItemIsWorkspacePreparation } from "@cod3/client-runtime/state/turn-item-presentation";
-import { formatSubagentDisplayTitle } from "@cod3/client-runtime/state/subagent-display";
+} from "@fieldpane/client-runtime/state/thread-requests";
+import { linkRequestTargetName } from "@fieldpane/client-runtime/link-request";
+import { turnItemIsWorkspacePreparation } from "@fieldpane/client-runtime/state/turn-item-presentation";
+import { formatSubagentDisplayTitle } from "@fieldpane/client-runtime/state/subagent-display";
 import {
   isLiveSubagentTurnItem,
   waitingOnSubagentsLabel,
-} from "@cod3/client-runtime/state/subagentRuntime";
-import { extractToolActivityPresentation } from "@cod3/client-runtime/work-log/tool-presentation";
+} from "@fieldpane/client-runtime/state/subagentRuntime";
+import { extractToolActivityPresentation } from "@fieldpane/client-runtime/work-log/tool-presentation";
 import {
   turnItemDetailRevision,
   turnItemHasDetail,
   turnItemNeedsDetailFetch,
-} from "@cod3/client-runtime/work-log/item-detail";
+} from "@fieldpane/client-runtime/work-log/item-detail";
 import {
   commandDisplayText,
   commandProgramName,
-} from "@cod3/client-runtime/work-log/command-label";
+} from "@fieldpane/client-runtime/work-log/command-label";
 import {
   commandlessCommandLabel,
   contextCompactionLabel,
@@ -35,14 +35,14 @@ import {
   type WorkLogPresentationEntry,
   type WorkLogToolLifecycleStatus,
   workEntryHiddenByToolCallVisibility,
-} from "@cod3/client-runtime/work-log/presentation";
-import type { ToolCallVisibility } from "@cod3/contracts/settings";
+} from "@fieldpane/client-runtime/work-log/presentation";
+import type { ToolCallVisibility } from "@fieldpane/contracts/settings";
 import {
-  resolveCod3McpToolDefinition,
-  type Cod3McpToolLogo,
-  type Cod3McpToolPresentation,
-} from "@cod3/shared/cod3McpToolPresentation";
-import { resolveCod3McpToolPresentation } from "@cod3/shared/cod3McpToolPresentationCopy";
+  resolveFieldpaneMcpToolDefinition,
+  type FieldpaneMcpToolLogo,
+  type FieldpaneMcpToolPresentation,
+} from "@fieldpane/shared/fieldpaneMcpToolPresentation";
+import { resolveFieldpaneMcpToolPresentation } from "@fieldpane/shared/fieldpaneMcpToolPresentationCopy";
 import type {
   ChatAttachment,
   MessageId,
@@ -58,33 +58,41 @@ import type {
   RunAttemptId,
   ScheduledTaskId,
   TurnItemId,
-} from "@cod3/contracts";
-import { idleCompactionOf, isCompactionCommandMessage, RunId, ThreadId } from "@cod3/contracts";
+} from "@fieldpane/contracts";
+import {
+  idleCompactionOf,
+  isCompactionCommandMessage,
+  RunId,
+  ThreadId,
+} from "@fieldpane/contracts";
 import {
   classifyToolActivity,
   collectToolFilePaths,
   isJavaScriptReplTool,
-} from "@cod3/shared/toolActivity";
+} from "@fieldpane/shared/toolActivity";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@cod3/shared/toolActivityCopy";
-import { claudeResumeCompactionAge } from "@cod3/shared/claudeCompaction";
-import { formatDuration } from "@cod3/shared/orchestrationTimingCopy";
-import { truncate } from "@cod3/shared/String";
-import type { HtmlRenderReference } from "@cod3/shared/htmlRender";
-import type { McpAppReference } from "@cod3/shared/mcpApp";
+} from "@fieldpane/shared/toolActivityCopy";
+import { claudeResumeCompactionAge } from "@fieldpane/shared/claudeCompaction";
+import { formatDuration } from "@fieldpane/shared/orchestrationTimingCopy";
+import { truncate } from "@fieldpane/shared/String";
+import type { HtmlRenderReference } from "@fieldpane/shared/htmlRender";
+import type { McpAppReference } from "@fieldpane/shared/mcpApp";
 import {
   compactDynamicToolOutput,
   htmlRenderFromToolItem,
   sentMessageFromToolItem,
   mcpAppFromToolItem,
-} from "@cod3/shared/toolOutput";
+} from "@fieldpane/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react-native";
 import { m, type MessageResolver } from "../i18n/messages";
-import { IDLE_COMPACTION_TITLES, IDLE_COMPACTING_LABELS } from "@cod3/client-runtime/user-message";
+import {
+  IDLE_COMPACTION_TITLES,
+  IDLE_COMPACTING_LABELS,
+} from "@fieldpane/client-runtime/user-message";
 
 export type PendingApproval = ThreadPendingApproval;
 export type PendingUserInput = ThreadPendingUserInput;
@@ -119,7 +127,7 @@ export interface ThreadFeedActivity {
     | "warning"
     | "wrench"
     | "zap";
-  readonly logo: Cod3McpToolLogo | null;
+  readonly logo: FieldpaneMcpToolLogo | null;
   readonly toolLike: boolean;
   readonly prominent: boolean;
   readonly status: "success" | "failure" | "neutral" | null;
@@ -133,7 +141,7 @@ export interface ThreadFeedActivity {
 }
 
 export interface ThreadFeedMessage {
-  readonly context?: import("@cod3/contracts").OrchestrationMessageContext | undefined;
+  readonly context?: import("@fieldpane/contracts").OrchestrationMessageContext | undefined;
   readonly id: MessageId;
   readonly role: "user" | "assistant";
   readonly text: string;
@@ -145,8 +153,8 @@ export interface ThreadFeedMessage {
   readonly creationSource?: OrchestrationV2CreationSource;
   readonly scheduledTaskId?: ScheduledTaskId;
   readonly senderThreadId?: ThreadId;
-  readonly linkedSender?: import("@cod3/contracts").OrchestrationV2LinkedSender;
-  readonly idleCompaction?: import("@cod3/contracts").OrchestrationV2IdleCompaction;
+  readonly linkedSender?: import("@fieldpane/contracts").OrchestrationV2LinkedSender;
+  readonly idleCompaction?: import("@fieldpane/contracts").OrchestrationV2IdleCompaction;
   readonly visibility: OrchestrationV2ProjectedTurnItem["visibility"];
   readonly sourceThreadId: ThreadId;
   readonly createdAt: string;
@@ -230,7 +238,7 @@ type ThreadFeedEntryContent =
       readonly summaryKind: ToolGroupSummaryKind;
       readonly toolSurface?: WorkLogPresentationEntry["toolSurface"];
       readonly toolIcon?: WorkLogPresentationEntry["toolIcon"];
-      readonly summaryToolIcon?: "browser" | "device" | "cod3" | "pull-request";
+      readonly summaryToolIcon?: "browser" | "device" | "fieldpane" | "pull-request";
       readonly hasFailure: boolean;
       readonly live: boolean;
       readonly shimmer: boolean;
@@ -636,19 +644,19 @@ function itemIcon(item: OrchestrationV2TurnItem): ThreadFeedActivity["icon"] {
 function itemToolPresentation(
   item: OrchestrationV2TurnItem,
   resolve: MessageResolver,
-): Cod3McpToolPresentation | null {
+): FieldpaneMcpToolPresentation | null {
   if (item.type !== "dynamic_tool") {
     return null;
   }
   return (
-    resolveCod3McpToolPresentation(item.toolName, item.input, resolve) ??
-    resolveCod3McpToolPresentation(item.title, item.input, resolve)
+    resolveFieldpaneMcpToolPresentation(item.toolName, item.input, resolve) ??
+    resolveFieldpaneMcpToolPresentation(item.title, item.input, resolve)
   );
 }
 
 function itemSummary(
   item: OrchestrationV2TurnItem,
-  toolPresentation: Cod3McpToolPresentation | null,
+  toolPresentation: FieldpaneMcpToolPresentation | null,
   resolve: MessageResolver,
 ): string {
   if (item.type === "notification") return item.summary;
@@ -703,7 +711,7 @@ function itemSummary(
     case "secret_request":
       return item.label;
     case "feedback_request":
-      return resolve(msg("Feedback for the cod3 team"));
+      return resolve(msg("Feedback for the Fieldpane team"));
     case "link_request":
       return resolve(msg("Link {target}", { target: linkRequestTargetName(item, resolve) }));
     case "dynamic_tool": {
@@ -1023,7 +1031,7 @@ function groupAdjacentActivities(
         item.type === "dynamic_tool" &&
         item.runId !== null &&
         (item.status === "running" || item.status === "completed") &&
-        resolveCod3McpToolDefinition(item.toolName)?.summaryAction === "delegate" &&
+        resolveFieldpaneMcpToolDefinition(item.toolName)?.summaryAction === "delegate" &&
         !workEntryDisplayIndicatesToolFailure(entry.activity.workEntry)
       ) {
         const output = compactDynamicToolOutput(item.output);

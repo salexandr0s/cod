@@ -1,8 +1,8 @@
-import type { ModelSelection } from "@cod3/contracts";
+import type { ModelSelection } from "@fieldpane/contracts";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
-} from "@cod3/shared/model";
+} from "@fieldpane/shared/model";
 
 export function getCodexServiceTierOptionValue(
   modelSelection: ModelSelection | null | undefined,

@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { AuthSessionId, type WorkflowRun } from "@cod3/contracts";
-import * as NetService from "@cod3/shared/Net";
+import { AuthSessionId, type WorkflowRun } from "@fieldpane/contracts";
+import * as NetService from "@fieldpane/shared/Net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -54,7 +54,7 @@ const makeRun = (status: WorkflowRun["status"]): WorkflowRun => ({
   endedAt: ["running", "waiting", "paused"].includes(status) ? null : "2026-11-20T00:00:00.000Z",
 });
 
-/** Runs `cod3 workflow <args>` against a live-looking server whose cod3_workflow is `call`. */
+/** Runs `fieldpane workflow <args>` against a live-looking server whose fieldpane_workflow is `call`. */
 const runCli = (
   args: ReadonlyArray<string>,
   call: McpBridge.McpToolSession["call"] = () => Effect.die("no tool call expected"),
@@ -62,7 +62,7 @@ const runCli = (
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-workflow-cli-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-workflow-cli-" });
     yield* persistServerRuntimeState({
       path: path.join(baseDir, "userdata", "server-runtime.json"),
       state: yield* makePersistedServerRuntimeState({
@@ -95,7 +95,7 @@ const runCli = (
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { COD3_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { FIELDPANE_PORT: "3773" } })),
       ),
     ),
   );
@@ -145,7 +145,7 @@ it.effect("reports what the server refused instead of calling it unreachable", (
     const refused = yield* runCli(["start", "review", "--key", "r1"], () =>
       Effect.fail(
         new McpBridge.AcpMcpBridgeError({
-          message: "cod3 MCP tools/call failed.",
+          message: "fieldpane MCP tools/call failed.",
           rpcError: {
             code: -32602,
             message: 'Expected a non-blank string\n  at ["idempotencyKey"]',

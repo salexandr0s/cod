@@ -18,11 +18,11 @@ import {
   type SourceControlProviderInfo,
   type SourceControlRepositoryCloneUrls,
   type SourceControlRepositoryVisibility,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
-import { sanitizeBranchFragment } from "@cod3/shared/git";
-import { isSshRemoteUrl } from "@cod3/shared/sourceControl";
-import { recognizeRemoteWith } from "@cod3/source-control-core/shared/definition";
+import { sanitizeBranchFragment } from "@fieldpane/shared/git";
+import { isSshRemoteUrl } from "@fieldpane/shared/sourceControl";
+import { recognizeRemoteWith } from "@fieldpane/source-control-core/shared/definition";
 import { definition } from "../shared/definition.ts";
 
 import {
@@ -31,13 +31,13 @@ import {
   normalizeBitbucketPullRequestRecord,
   type NormalizedBitbucketPullRequestRecord,
 } from "./bitbucketPullRequests.ts";
-import { collectUint8StreamText } from "@cod3/provider-core/server/collectStreamText";
-import * as SourceControlProvider from "@cod3/source-control-core/server/SourceControlProvider";
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@cod3/source-control-core/shared/definition";
+import { collectUint8StreamText } from "@fieldpane/provider-core/server/collectStreamText";
+import * as SourceControlProvider from "@fieldpane/source-control-core/server/SourceControlProvider";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@fieldpane/source-control-core/shared/definition";
 
 import * as BitbucketClient from "../shared/definition.ts";
-import * as SourceControlRateLimit from "@cod3/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@fieldpane/source-control-core/server/SourceControlRateLimit";
 
 const DEFAULT_API_BASE_URL = "https://api.bitbucket.org/2.0";
 const DEFAULT_MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
@@ -47,16 +47,16 @@ const BITBUCKET_API_REQUEST_TIMEOUT = "30 seconds";
 const CONCURRENCY = 4;
 
 const BitbucketApiEnvConfig = Config.all({
-  baseUrl: Config.String("COD3_BITBUCKET_API_BASE_URL").pipe(
+  baseUrl: Config.String("FIELDPANE_BITBUCKET_API_BASE_URL").pipe(
     Config.withDefault(DEFAULT_API_BASE_URL),
   ),
-  accessToken: Config.String("COD3_BITBUCKET_ACCESS_TOKEN").pipe(Config.option),
-  email: Config.String("COD3_BITBUCKET_EMAIL").pipe(Config.option),
-  apiToken: Config.String("COD3_BITBUCKET_API_TOKEN").pipe(Config.option),
+  accessToken: Config.String("FIELDPANE_BITBUCKET_ACCESS_TOKEN").pipe(Config.option),
+  email: Config.String("FIELDPANE_BITBUCKET_EMAIL").pipe(Config.option),
+  apiToken: Config.String("FIELDPANE_BITBUCKET_API_TOKEN").pipe(Config.option),
 });
 
 // Server and Data Center use a different API; a custom Cloud endpoint must be explicit.
-export const BitbucketServesHost = Config.String("COD3_BITBUCKET_API_BASE_URL").pipe(
+export const BitbucketServesHost = Config.String("FIELDPANE_BITBUCKET_API_BASE_URL").pipe(
   Config.option,
   Config.map(
     (baseUrl) => (host: string) =>
@@ -394,7 +394,7 @@ export class BitbucketApi extends Context.Service<
       readonly force?: boolean;
     }) => Effect.Effect<void, BitbucketApiError>;
   }
->()("@cod3/source-control-bitbucket/server/BitbucketApi") {}
+>()("@fieldpane/source-control-bitbucket/server/BitbucketApi") {}
 
 function nonEmpty(value: string | undefined): Option.Option<string> {
   const trimmed = value?.trim();
@@ -532,7 +532,7 @@ function checkoutBranchName(input: {
     return input.headBranch;
   }
 
-  return `cod3/pr-${input.pullRequestId}/${sanitizeBranchFragment(input.headBranch)}`;
+  return `fieldpane/pr-${input.pullRequestId}/${sanitizeBranchFragment(input.headBranch)}`;
 }
 
 function repositoryNameWithOwner(
@@ -610,7 +610,7 @@ function authFromCredential(credential: BitbucketCredential | null): SourceContr
     account: Option.none(),
     host: Option.some("bitbucket.org"),
     detail: Option.some(
-      "Add a Bitbucket token in Settings → Source control & issues, or set the COD3_BITBUCKET_* environment variables on the server.",
+      "Add a Bitbucket token in Settings → Source control & issues, or set the FIELDPANE_BITBUCKET_* environment variables on the server.",
     ),
   };
 }

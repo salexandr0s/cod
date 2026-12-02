@@ -1,4 +1,4 @@
-declare module "@cod3/mobile-preview-stream" {
+declare module "@fieldpane/mobile-preview-stream" {
   const script: string;
   export default script;
 }

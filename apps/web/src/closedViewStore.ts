@@ -1,10 +1,10 @@
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
 import {
   ChatFileAttachment,
   INCOGNITO_BROWSER_PROFILE_ID,
   PreviewSessionSnapshot,
   ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";

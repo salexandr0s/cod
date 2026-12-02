@@ -1,4 +1,4 @@
-import { fromLenientJson } from "@cod3/shared/schemaJson";
+import { fromLenientJson } from "@fieldpane/shared/schemaJson";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
@@ -32,8 +32,8 @@ export interface EarlyLinuxElectronOptions {
 
 export const resolveLinuxDesktopEntryName = (isDevelopment: boolean): string =>
   isDevelopment
-    ? "io.github.salexandr0s.Cod3.Development.desktop"
-    : "io.github.salexandr0s.Cod3.desktop";
+    ? "io.github.salexandr0s.Fieldpane.Development.desktop"
+    : "io.github.salexandr0s.Fieldpane.desktop";
 
 const trimNonEmpty = (value: string | undefined): string | null => {
   const trimmed = value?.trim();
@@ -55,17 +55,17 @@ function resolveEarlyDesktopSettingsPath(input: {
   readonly homeDirectory: string;
   readonly joinPath: JoinPath;
 }): string {
-  const cod3Home = Option.fromUndefinedOr(input.env.COD3_HOME);
+  const fieldpaneHome = Option.fromUndefinedOr(input.env.FIELDPANE_HOME);
   const baseDir = resolveDesktopBaseDir({
     homeDirectory: input.homeDirectory,
     joinPath: input.joinPath,
-    cod3Home,
+    fieldpaneHome,
   });
   const stateDir = resolveDesktopStateDir({
     baseDir,
     isDevelopment: isDevelopmentEnvironment(input.env),
     joinPath: input.joinPath,
-    cod3Home,
+    fieldpaneHome,
   });
   return input.joinPath(stateDir, "desktop-settings.json");
 }

@@ -4,15 +4,15 @@ import type {
   OrchestrationMessageContext,
   RunId,
   UploadChatAttachment,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { msg } from "gt-react-native";
-import { stripAttachmentOnlyBootstrapPrompt } from "@cod3/shared/composerContextReferences";
+import { stripAttachmentOnlyBootstrapPrompt } from "@fieldpane/shared/composerContextReferences";
 import {
   makeQueuedRunEditStore,
   resolveQueuedEditExit,
   type QueuedRunsAtom,
-} from "@cod3/client-runtime/queued-run-edit";
+} from "@fieldpane/client-runtime/queued-run-edit";
 
 import { m } from "../i18n/messages";
 import { uploadedComposerContext } from "../lib/composerContext";

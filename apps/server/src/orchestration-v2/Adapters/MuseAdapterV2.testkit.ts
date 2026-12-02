@@ -6,27 +6,27 @@ import {
   ProviderReplayEntry,
   type ProviderReplayEntry as ProviderReplayEntryType,
   type ProviderReplayTranscript,
-} from "@cod3/contracts";
-import { MuseSettings } from "@cod3/provider-muse/settings";
+} from "@fieldpane/contracts";
+import { MuseSettings } from "@fieldpane/provider-muse/settings";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-import * as TestProviderHost from "@cod3/provider-testing/TestProviderHost";
+import * as TestProviderHost from "@fieldpane/provider-testing/TestProviderHost";
 import {
   museInitializeParams,
   museServeArgs,
   museWorkspaceRoot,
   type MuseSdkHost,
   type MuseSdkHostOptions,
-} from "@cod3/provider-muse/testing";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
+} from "@fieldpane/provider-muse/testing";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import * as ProviderContinuationRequests from "@cod3/provider-core/server/ProviderContinuationRequests";
+import * as ProviderContinuationRequests from "@fieldpane/provider-core/server/ProviderContinuationRequests";
 import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
-import { materializeReplayTranscriptWorkspace } from "@cod3/provider-testing/replayTranscript";
-import { makeMuseAdapterV2 } from "@cod3/provider-muse/server";
+import { materializeReplayTranscriptWorkspace } from "@fieldpane/provider-testing/replayTranscript";
+import { makeMuseAdapterV2 } from "@fieldpane/provider-muse/server";
 
 export const MUSE_PROVIDER_KIND = "muse";
 export const MUSE_MSP_REPLAY_PROTOCOL = "muse.msp-jsonl";
@@ -337,7 +337,7 @@ class MuseReplayController {
       if (host === undefined) return emitted;
       this.cursor += 1;
       emitted = true;
-      // Output a host wrote after cod3 released it was never observed.
+      // Output a host wrote after fieldpane released it was never observed.
       if (!host.open) continue;
       const frame = entry.frame;
       // Responses carry the client's request id; server requests carry their own.

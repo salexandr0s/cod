@@ -4,8 +4,8 @@ import * as NodeNet from "node:net";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeCrypto from "node:crypto";
-import { EnvironmentId, ProviderInstanceId } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import { EnvironmentId, ProviderInstanceId } from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
@@ -38,7 +38,7 @@ export class CodexManagedTokenBroker extends Context.Service<
     readonly endpoint: Effect.Effect<string, BrokerStartError>;
     readonly awaitIdle: Effect.Effect<void>;
   }
->()("cod3/provider/CodexManagedTokenBroker") {}
+>()("fieldpane/provider/CodexManagedTokenBroker") {}
 
 const io = <A>(f: () => Promise<A>) =>
   Effect.tryPromise({ try: f, catch: (cause) => new BrokerStartError({ cause }) });
@@ -50,7 +50,7 @@ const acquireListener = Effect.gen(function* () {
   const owned = yield* Effect.acquireRelease(
     io(async () => {
       if (platform === "win32")
-        return { endpoint: `\\\\.\\pipe\\cod3-token-${NodeCrypto.randomUUID()}` };
+        return { endpoint: `\\\\.\\pipe\\fieldpane-token-${NodeCrypto.randomUUID()}` };
       if (uid === undefined) throw new Error("Missing IPC owner");
       const acquireDirectory = async (candidate: string) => {
         const parent = await NodeFSP.realpath(candidate);
@@ -64,7 +64,7 @@ const acquireListener = Effect.gen(function* () {
           )
         )
           throw new Error("Untrusted IPC parent");
-        const directory = await NodeFSP.mkdtemp(NodePath.join(parent, "cod3-token-"));
+        const directory = await NodeFSP.mkdtemp(NodePath.join(parent, "fieldpane-token-"));
         try {
           await NodeFSP.chmod(directory, 0o700);
           const created = await NodeFSP.lstat(directory);

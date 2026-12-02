@@ -1,4 +1,8 @@
-import { EnvironmentId, ProviderDriverKind, type AcpRegistrySearchAgent } from "@cod3/contracts";
+import {
+  EnvironmentId,
+  ProviderDriverKind,
+  type AcpRegistrySearchAgent,
+} from "@fieldpane/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -134,7 +138,7 @@ it("bounds pasted registry searches before debounce and submission", async () =>
   await expect.element(searchbox).toHaveValue("agent".repeat(24));
 });
 
-it("leaves out Registry agents that cod3 supports as their own providers", async () => {
+it("leaves out Registry agents that Fieldpane supports as their own providers", async () => {
   setup();
   state.result = { agents: [gemini, { ...gemini, id: "codex-acp", name: "Codex" }] };
   await using _screen = await render(<Step />);

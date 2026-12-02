@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import type { EnvironmentId, ProjectId, RuntimeMode } from "@cod3/contracts";
+import type {
+  ProviderInstanceId,
+  EnvironmentId,
+  ProjectId,
+  RuntimeMode,
+} from "@fieldpane/contracts";
 
 const testState = vi.hoisted(() => {
   type ProjectFile = { readonly defaultThreadEnvMode?: "local" | "worktree" } | null;
@@ -154,17 +159,17 @@ vi.mock("@effect/atom-react", () => ({
       ? { newWorktreesStartFromOrigin: !testState.targetSettings.newWorktreesStartFromOrigin }
       : testServerConfigs(),
 }));
-vi.mock("@cod3/client-runtime/environment", () => ({
+vi.mock("@fieldpane/client-runtime/environment", () => ({
   scopedProjectKey: (ref: { environmentId: string; projectId: string }) =>
     `${ref.environmentId}:${ref.projectId}`,
   scopeProjectRef: (environmentId: string, projectId: string) => ({ environmentId, projectId }),
   scopeThreadRef: (environmentId: string, threadId: string) => ({ environmentId, threadId }),
 }));
-vi.mock("@cod3/contracts", () => ({
+vi.mock("@fieldpane/contracts", () => ({
   DEFAULT_RUNTIME_MODE: "default",
   DEFAULT_SERVER_SETTINGS: {},
 }));
-vi.mock("@cod3/shared/projectSettings", () => ({
+vi.mock("@fieldpane/shared/projectSettings", () => ({
   resolveProjectSettings: (
     settings: Record<string, unknown>,
     _projectId: unknown,
@@ -214,15 +219,15 @@ vi.mock("../lib/chatThreadActions", async (importOriginal) => ({
   resolveNewThreadModelSelectionOverride: () => null,
 }));
 vi.mock("../providerInstances", () => ({ resolveDefaultProviderModelSelection: () => null }));
-vi.mock("../lib/cod3ProjectFileDefaults", () => ({
-  readCod3ProjectFile: () => testState.projectFileRead,
-  peekCod3ProjectFile: () => undefined,
+vi.mock("../lib/fieldpaneProjectFileDefaults", () => ({
+  readFieldpaneProjectFile: () => testState.projectFileRead,
+  peekFieldpaneProjectFile: () => undefined,
 }));
 vi.mock("../lib/utils", () => ({
   newDraftId: () => "draft-delayed",
   newThreadId: () => "thread-delayed",
 }));
-vi.mock("@cod3/client-runtime/state/project-grouping", () => ({
+vi.mock("@fieldpane/client-runtime/state/project-grouping", () => ({
   deriveLogicalProjectKeyFromSettings: () => "remote-project",
   getProjectOrderKey: () => "remote-project",
   selectProjectGroupingSettings: () => ({}),
@@ -343,6 +348,30 @@ describe.each([
     await testState.projectFileRead;
 
     expect(testState.draftStore.setDraftThreadContext).not.toHaveBeenCalled();
+  });
+
+  it("pins the chosen machine and model before navigation for a targeted draft", async () => {
+    testState.reset(draft);
+    const selection = { instanceId: "custom-codex" as ProviderInstanceId, model: "test-model" };
+    const opened = await useNewThreadHandler()(
+      { environmentId: "environment-ssh", projectId: "project-remote" } as never,
+      { prompt: "$review ", targetModelSelection: selection, envMode: "local" },
+    );
+    expect(testState.draftStore.setDraftThreadContext).toHaveBeenCalledWith(opened?.draftId, {
+      environmentSelection: "manual",
+      loadBalancedEnvironmentId: null,
+    });
+    expect(testState.draftStore.setModelSelection).toHaveBeenLastCalledWith(
+      opened?.draftId,
+      selection,
+      {
+        explicit: true,
+        replaceOptions: true,
+      },
+    );
+    expect(testState.draftStore.setModelSelection.mock.invocationCallOrder.at(-1)).toBeLessThan(
+      testState.router.navigate.mock.invocationCallOrder[0]!,
+    );
   });
 
   it("sets the prompt before the draft shows", async () => {

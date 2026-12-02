@@ -2,14 +2,14 @@ import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@cod3/client-runtime/environment";
+} from "@fieldpane/client-runtime/environment";
 import type {
   DeviceServiceState,
   EnvironmentId,
   PreviewSessionSnapshot,
   ScopedThreadRef,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { AsyncResult } from "effect/reactivity";
 
 import { getClientSettings } from "../../hooks/useSettings";

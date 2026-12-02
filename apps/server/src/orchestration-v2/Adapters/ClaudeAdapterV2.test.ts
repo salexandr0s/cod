@@ -27,7 +27,7 @@ import type {
 } from "@anthropic-ai/claude-agent-sdk/sdk-tools";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { toolOutputImages } from "@cod3/shared/toolOutput";
+import { toolOutputImages } from "@fieldpane/shared/toolOutput";
 import {
   ChatAttachmentId,
   type ChatAttachment,
@@ -54,8 +54,8 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@cod3/contracts";
-import { mcpAppFromToolItem } from "@cod3/shared/toolOutput";
+} from "@fieldpane/contracts";
+import { mcpAppFromToolItem } from "@fieldpane/shared/toolOutput";
 import { assert, describe, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -79,19 +79,19 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { Tool } from "effect/ai";
-import { formatClaudeResumeCompactionQuestion } from "@cod3/shared/claudeCompaction";
-import { backgroundWorkHoldsCompletion } from "@cod3/shared/orchestrationV2PendingBackgroundWork";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { getModelSelectionStringOptionValue } from "@cod3/shared/model";
-import { SpawnExecutableResolution } from "@cod3/shared/shell";
+import { formatClaudeResumeCompactionQuestion } from "@fieldpane/shared/claudeCompaction";
+import { backgroundWorkHoldsCompletion } from "@fieldpane/shared/orchestrationV2PendingBackgroundWork";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { getModelSelectionStringOptionValue } from "@fieldpane/shared/model";
+import { SpawnExecutableResolution } from "@fieldpane/shared/shell";
 
 import * as PortScanner from "../../preview/PortScanner.ts";
 import { attachmentRelativePath } from "../../attachmentStore.ts";
 import { WorkflowAgentTranscriptReadObserver } from "../workflowAgentTranscript.ts";
 import * as ServerConfig from "../../config.ts";
-import * as McpProviderSession from "@cod3/provider-core/server/mcpSession";
-import { COD3_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH } from "@cod3/provider-core/server/orchestrationInstructions";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@fieldpane/provider-core/server/mcpSession";
+import { FIELDPANE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH } from "@fieldpane/provider-core/server/orchestrationInstructions";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
 import { PreviewControlsToolkit } from "../../mcp/toolkits/previewControls/tools.ts";
 import { HtmlToolkit } from "../../mcp/toolkits/html/tools.ts";
 import { MessageToolkit } from "../../mcp/toolkits/message/tools.ts";
@@ -114,13 +114,16 @@ import {
   resolveClaudeModelSettingsKey,
 } from "../../provider/ClaudeCodeModelRoutes.ts";
 import { resolveProviderCatalog } from "../../provider/ModelManifest.ts";
-import * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
-import { AGENT_FEEDBACK_INSTRUCTIONS } from "@cod3/provider-core/server/runtimeInstructions";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@cod3/provider-core/server/ProviderContinuationRequests";
-import { makeProviderFailure, PROVIDER_RETRY_BUDGET_MS } from "@cod3/provider-core/server/failure";
+import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
+import { AGENT_FEEDBACK_INSTRUCTIONS } from "@fieldpane/provider-core/server/runtimeInstructions";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@fieldpane/provider-core/server/ProviderContinuationRequests";
+import {
+  makeProviderFailure,
+  PROVIDER_RETRY_BUDGET_MS,
+} from "@fieldpane/provider-core/server/failure";
 import * as ClaudeAdapterV2 from "./ClaudeAdapterV2.ts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
 import * as ProviderInstallationGate from "../../provider/ProviderInstallationGate.ts";
 import { ClaudeOrchestratorReplayHarness } from "./ClaudeAdapterV2.testkit.ts";
 import { withInlineContext } from "../ContextHandoffDelivery.ts";
@@ -717,14 +720,14 @@ describe("ClaudeAdapterV2 runtime query policy", () => {
 });
 
 describe("ClaudeAdapterV2 MCP query overrides", () => {
-  const COD3_MCP_SERVERS = {
-    cod3: {
+  const FIELDPANE_MCP_SERVERS = {
+    fieldpane: {
       type: "http",
       url: "http://127.0.0.1:43123/mcp",
       headers: {
         Authorization: "Bearer secret-claude-token",
       },
-      timeout: ClaudeAdapterV2.CLAUDE_COD3_MCP_TOOL_TIMEOUT_MS,
+      timeout: ClaudeAdapterV2.CLAUDE_FIELDPANE_MCP_TOOL_TIMEOUT_MS,
     },
   } as const;
 
@@ -741,7 +744,7 @@ describe("ClaudeAdapterV2 MCP query overrides", () => {
     browserToolsAvailable: true,
   });
 
-  it("pre-approves only read-only cod3 tools in a read-only sandbox", () => {
+  it("pre-approves only read-only fieldpane tools in a read-only sandbox", () => {
     const threadId = ThreadId.make("thread-claude-mcp-read-only");
     const mcpSession = mcpSessionFor(threadId);
     const overrides = ClaudeAdapterV2.claudeMcpQueryOverrides({
@@ -753,11 +756,13 @@ describe("ClaudeAdapterV2 MCP query overrides", () => {
     assert.deepEqual(overrides, {
       allowedTools: [
         ...ClaudeAdapterV2.CLAUDE_READ_ONLY_ALLOWED_TOOLS,
-        ...ClaudeAdapterV2.CLAUDE_READ_ONLY_COD3_MCP_ALLOWED_TOOLS,
+        ...ClaudeAdapterV2.CLAUDE_READ_ONLY_FIELDPANE_MCP_ALLOWED_TOOLS,
       ],
-      mcpServers: COD3_MCP_SERVERS,
+      mcpServers: FIELDPANE_MCP_SERVERS,
     });
-    assert.isFalse(overrides.allowedTools?.includes(ClaudeAdapterV2.CLAUDE_COD3_MCP_TOOL_WILDCARD));
+    assert.isFalse(
+      overrides.allowedTools?.includes(ClaudeAdapterV2.CLAUDE_FIELDPANE_MCP_TOOL_WILDCARD),
+    );
   });
 
   it("invalidates live-query reuse when MCP credentials rotate or tracked folders change", () => {
@@ -817,13 +822,13 @@ describe("ClaudeAdapterV2 MCP query overrides", () => {
       ...Object.values(MessageToolkit.tools),
     ]
       .filter((tool) => Context.get(tool.annotations, Tool.Readonly))
-      .map((tool) => `mcp__cod3__${tool.name}`)
+      .map((tool) => `mcp__fieldpane__${tool.name}`)
       .sort();
 
     // regression: #32022 Claude Plan mode asks before every non-read-only MCP call
-    assert.include(readOnlyToolNames, "mcp__cod3__cod3_background_wait");
+    assert.include(readOnlyToolNames, "mcp__fieldpane__fieldpane_background_wait");
     assert.deepEqual(
-      [...ClaudeAdapterV2.CLAUDE_READ_ONLY_COD3_MCP_ALLOWED_TOOLS].sort(),
+      [...ClaudeAdapterV2.CLAUDE_READ_ONLY_FIELDPANE_MCP_ALLOWED_TOOLS].sort(),
       readOnlyToolNames,
     );
   });
@@ -833,7 +838,10 @@ describe("ClaudeAdapterV2 SDK warnings", () => {
   it("drops only the SDK's canUseTool shadowing warning while opening a query", async () => {
     using emitWarning = vi.spyOn(process, "emitWarning").mockImplementation(() => {});
     for (const options of [
-      { permissionMode: "default", allowedTools: [ClaudeAdapterV2.CLAUDE_COD3_MCP_TOOL_WILDCARD] },
+      {
+        permissionMode: "default",
+        allowedTools: [ClaudeAdapterV2.CLAUDE_FIELDPANE_MCP_TOOL_WILDCARD],
+      },
       { permissionMode: "bypassPermissions", allowDangerouslySkipPermissions: true },
     ] satisfies ReadonlyArray<ClaudeSdk.Options>) {
       const query = ClaudeAdapterV2.withoutClaudeCanUseToolShadowedWarning(() =>
@@ -881,15 +889,15 @@ describe("ClaudeAdapterV2 native protocol logging", () => {
       allowedTools: ["Read"],
     });
     assert.deepEqual(overrides, {
-      allowedTools: ["Read", "mcp__cod3__*"],
+      allowedTools: ["Read", "mcp__fieldpane__*"],
       mcpServers: {
-        cod3: {
+        fieldpane: {
           type: "http",
           url: "http://127.0.0.1:43123/mcp",
           headers: {
             Authorization: "Bearer secret-claude-token",
           },
-          timeout: ClaudeAdapterV2.CLAUDE_COD3_MCP_TOOL_TIMEOUT_MS,
+          timeout: ClaudeAdapterV2.CLAUDE_FIELDPANE_MCP_TOOL_TIMEOUT_MS,
         },
       },
     });
@@ -915,8 +923,8 @@ describe("ClaudeAdapterV2 native protocol logging", () => {
     assert.equal(systemPrompt.type, "preset");
     assert.equal(systemPrompt.preset, "claude_code");
     assert.include(systemPrompt.append ?? "", "Use `delegate_task`");
-    assert.include(systemPrompt.append ?? "", "call `cod3_background_wait`");
-    assert.notInclude(systemPrompt.append ?? "", "## cod3 devices");
+    assert.include(systemPrompt.append ?? "", "call `fieldpane_background_wait`");
+    assert.notInclude(systemPrompt.append ?? "", "## Fieldpane devices");
     const logged = ClaudeAdapterV2.loggedClaudeQueryOptions(options);
     assert.equal(logged.hasMcpServers, true);
     assert.notInclude(JSON.stringify(logged), "secret-claude-token");
@@ -936,7 +944,7 @@ describe("ClaudeAdapterV2 native protocol logging", () => {
   });
 });
 
-describe("ClaudeAdapterV2 cod3 tool instructions", () => {
+describe("ClaudeAdapterV2 fieldpane tool instructions", () => {
   const options = (input: {
     readonly mcp: boolean;
     readonly deviceToolsAvailable: boolean;
@@ -951,7 +959,7 @@ describe("ClaudeAdapterV2 cod3 tool instructions", () => {
       resume: false,
       cwd: "/workspace",
       ...(input.mcp
-        ? { mcpServers: { cod3: { type: "http" as const, url: "http://127.0.0.1/mcp" } } }
+        ? { mcpServers: { fieldpane: { type: "http" as const, url: "http://127.0.0.1/mcp" } } }
         : {}),
       deviceToolsAvailable: input.deviceToolsAvailable,
       agentFeedback: input.agentFeedback ?? "off",
@@ -962,18 +970,18 @@ describe("ClaudeAdapterV2 cod3 tool instructions", () => {
 
   it("gives a session with device access the device block and the ToolSearch line to load it", () => {
     const text = append({ mcp: true, deviceToolsAvailable: true });
-    assert.include(text, COD3_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH);
+    assert.include(text, FIELDPANE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH);
     assert.include(text, "Use `delegate_task`");
   });
 
-  it("leaves the device block out without device access or without cod3 tools", () => {
-    assert.notInclude(append({ mcp: true, deviceToolsAvailable: false }), "## cod3 devices");
-    assert.notInclude(append({ mcp: false, deviceToolsAvailable: true }), "## cod3 devices");
+  it("leaves the device block out without device access or without fieldpane tools", () => {
+    assert.notInclude(append({ mcp: true, deviceToolsAvailable: false }), "## Fieldpane devices");
+    assert.notInclude(append({ mcp: false, deviceToolsAvailable: true }), "## Fieldpane devices");
   });
 
-  it("gives the agent feedback line only to a session with cod3 tools", () => {
+  it("gives the agent feedback line only to a session with Fieldpane tools", () => {
     const feedback = (mcp: boolean, agentFeedback: "off" | "auto") =>
-      append({ mcp, deviceToolsAvailable: false, agentFeedback }).includes("cod3_feedback");
+      append({ mcp, deviceToolsAvailable: false, agentFeedback }).includes("fieldpane_feedback");
     assert.include(
       append({ mcp: true, deviceToolsAvailable: false, agentFeedback: "auto" }),
       AGENT_FEEDBACK_INSTRUCTIONS.auto,
@@ -1007,13 +1015,13 @@ describe("ClaudeAdapterV2 cod3 tool instructions", () => {
       {
         hookSpecificOutput: {
           hookEventName: "SubagentStart",
-          additionalContext: COD3_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
+          additionalContext: FIELDPANE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
         },
       },
     ]);
     assert.deepEqual(await subagentContext({ mcp: true, deviceToolsAvailable: false }), []);
     assert.deepEqual(await subagentContext({ mcp: false, deviceToolsAvailable: true }), []);
-    // A custom subagent can lack cod3 tools even when this session has them.
+    // A custom subagent can lack fieldpane tools even when this session has them.
     assert.notInclude(
       JSON.stringify(
         await subagentContext({
@@ -1022,7 +1030,7 @@ describe("ClaudeAdapterV2 cod3 tool instructions", () => {
           agentFeedback: "auto",
         }),
       ),
-      "cod3_feedback",
+      "fieldpane_feedback",
     );
   });
 });
@@ -1199,7 +1207,7 @@ describe("ClaudeAdapterV2 session permissions", () => {
 
   it("adds a whole-tool session rule when Claude offers no suggestion", () => {
     const result = ClaudeAdapterV2.permissionResultFromDecision({
-      toolName: "mcp__cod3__custom_tool",
+      toolName: "mcp__fieldpane__custom_tool",
       decision: "acceptForSession",
       toolInput: {},
       toolUseID: "tool-2",
@@ -1212,7 +1220,7 @@ describe("ClaudeAdapterV2 session permissions", () => {
     assert.deepEqual(result.updatedPermissions, [
       {
         type: "addRules",
-        rules: [{ toolName: "mcp__cod3__custom_tool" }],
+        rules: [{ toolName: "mcp__fieldpane__custom_tool" }],
         behavior: "allow",
         destination: "session",
       },
@@ -1226,7 +1234,7 @@ describe("ClaudeAdapterV2 Auto-accept edits", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const idAllocator = yield* IdAllocator.IdAllocatorV2;
       const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-accept-edits-",
+        prefix: "fieldpane-claude-accept-edits-",
       });
       let openedOptions: ClaudeAdapterV2.ClaudeAgentSdkQueryOptions | undefined;
       const adapter = yield* ClaudeAdapterV2.makeClaudeAdapterV2({
@@ -1355,7 +1363,7 @@ describe("ClaudeAdapterV2 Auto-accept edits", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const idAllocator = yield* IdAllocator.IdAllocatorV2;
       const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-approval-unicode-",
+        prefix: "fieldpane-claude-approval-unicode-",
       });
       let openedOptions: ClaudeAdapterV2.ClaudeAgentSdkQueryOptions | undefined;
       const adapter = yield* ClaudeAdapterV2.makeClaudeAdapterV2({
@@ -1492,7 +1500,9 @@ describe("ClaudeAdapterV2 append-system-prompt-file launch argument", () => {
       instanceId: ClaudeAdapterV2.CLAUDE_DEFAULT_INSTANCE_ID,
       settings: { ...DEFAULT_CLAUDE_SETTINGS, launchArgs },
       environment: {},
-      attachmentsDir: yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-append-" }),
+      attachmentsDir: yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-claude-append-",
+      }),
       fileSystem,
       path: yield* Path.Path,
       random: yield* SecureRandom.SecureRandom,
@@ -1570,7 +1580,7 @@ describe("ClaudeAdapterV2 append-system-prompt-file launch argument", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const cwd = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-append-cwd-",
+          prefix: "fieldpane-claude-append-cwd-",
         });
         const plain = yield* startTurnWithLaunchArgs("", cwd);
         const { exit, opened } = yield* startTurnWithLaunchArgs(
@@ -1596,10 +1606,12 @@ describe("ClaudeAdapterV2 append-system-prompt-file launch argument", () => {
     ),
   );
 
-  it.effect("sends append launch arguments to Claude after the cod3 instructions", () =>
+  it.effect("sends append launch arguments to Claude after the Fieldpane instructions", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-append-cwd-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-claude-append-cwd-",
+      });
       yield* fileSystem.writeFileString(NodePath.join(cwd, "rules.md"), "File sentinel\n");
       const plain = yield* startTurnWithLaunchArgs("", cwd);
       const { exit, opened } = yield* startTurnWithLaunchArgs(
@@ -1627,14 +1639,16 @@ describe("ClaudeAdapterV2 append-system-prompt-file launch argument", () => {
     ),
   );
 
-  // regression: #15073 the SDK replaced the --settings launch argument with cod3's settings
+  // regression: #15073 the SDK replaced the --settings launch argument with Fieldpane's settings
   it.effect.each([
     `--settings '{"skillOverrides":{"lint":"off"},"showThinkingSummaries":false}'`,
     "--settings user-settings.json",
-  ])("merges %s beneath cod3's settings", (launchArgs) =>
+  ])("merges %s beneath Fieldpane's settings", (launchArgs) =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-settings-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-claude-settings-",
+      });
       yield* fileSystem.writeFileString(
         NodePath.join(cwd, "user-settings.json"),
         '{"skillOverrides":{"lint":"off"},"showThinkingSummaries":false}',
@@ -1673,8 +1687,10 @@ describe("ClaudeAdapterV2 append-system-prompt-file launch argument", () => {
   ] as const)("reads %s from the home directory", ([launchArgs, assertOptions]) =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-home-" });
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-home-cwd-" });
+      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "fieldpane-claude-home-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-claude-home-cwd-",
+      });
       yield* fileSystem.makeDirectory(NodePath.join(home, ".claude"));
       yield* fileSystem.writeFileString(
         NodePath.join(home, ".claude", "settings.json"),
@@ -1746,7 +1762,9 @@ describe("ClaudeAdapterV2 append-system-prompt-file launch argument", () => {
   ] as const)("fails the turn before opening Claude for %s", ([launchArgs, expectedMessage]) =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-append-cwd-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-claude-append-cwd-",
+      });
       const { exit, opened } = yield* startTurnWithLaunchArgs(launchArgs, cwd);
       assert.lengthOf(opened, 0);
       assert.isTrue(Exit.isFailure(exit));
@@ -1778,7 +1796,9 @@ describe("ClaudeAdapterV2 provider installation gate", () => {
         instanceId,
         settings: DEFAULT_CLAUDE_SETTINGS,
         environment: {},
-        attachmentsDir: yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-gate-" }),
+        attachmentsDir: yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "fieldpane-claude-gate-",
+        }),
         fileSystem,
         path: yield* Path.Path,
         random: yield* SecureRandom.SecureRandom,
@@ -1825,7 +1845,7 @@ describe("ClaudeAdapterV2 provider installation gate", () => {
       const runtimePolicy = ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
         runtimeMode: "full-access",
         interactionMode: "default",
-        cwd: yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-gate-cwd-" }),
+        cwd: yield* fileSystem.makeTempDirectoryScoped({ prefix: "fieldpane-claude-gate-cwd-" }),
       });
       const threadId = ThreadId.make("thread-claude-gate");
       const runtime = yield* adapter.openSession({
@@ -1978,7 +1998,7 @@ const captureSdkExecutablePaths = Effect.fn("captureSdkExecutablePaths")(functio
   ).pipe(
     Effect.provide(
       ServerConfig.layerTest(process.cwd(), {
-        prefix: "cod3-claude-binary-path-",
+        prefix: "fieldpane-claude-binary-path-",
       }),
     ),
     Effect.provideService(ClaudeAdapterV2.ClaudeAgentSdkQueryRunner, {
@@ -2073,7 +2093,7 @@ describe("ClaudeAdapterV2 resumeThread", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const configDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-empty-session-",
+          prefix: "fieldpane-claude-empty-session-",
         });
         const projectDir = path.join(configDir, "projects", "-workspace");
         yield* fileSystem.makeDirectory(projectDir, { recursive: true });
@@ -2176,7 +2196,7 @@ describe("ClaudeAdapterV2 resume compaction", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const idAllocator = yield* IdAllocator.IdAllocatorV2;
       const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-resume-",
+        prefix: "fieldpane-claude-resume-",
       });
       let openedOptions: ClaudeAdapterV2.ClaudeAgentSdkQueryOptions | undefined;
       const adapter = yield* ClaudeAdapterV2.makeClaudeAdapterV2({
@@ -2523,7 +2543,7 @@ describe("ClaudeAdapterV2 attachments", () => {
         const idAllocator = yield* IdAllocator.IdAllocatorV2;
         const path = yield* Path.Path;
         const claudeHome = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-v2-skills-home-",
+          prefix: "fieldpane-claude-v2-skills-home-",
         });
         yield* fileSystem.makeDirectory(path.join(claudeHome, "skills", "implement"), {
           recursive: true,
@@ -2537,7 +2557,7 @@ describe("ClaudeAdapterV2 attachments", () => {
           options: ultrathink ? CLAUDE_TEST_MODEL_SELECTION.options : [],
         };
         const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-v2-attachments-",
+          prefix: "fieldpane-claude-v2-attachments-",
         });
         const offeredMessages: Array<SDKUserMessage> = [];
         let failOpen = false;
@@ -3071,10 +3091,10 @@ describe("ClaudeAdapterV2 native fork", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const idAllocator = yield* IdAllocator.IdAllocatorV2;
       const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-v2-fork-attachments-",
+        prefix: "fieldpane-claude-v2-fork-attachments-",
       });
       const configDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-root-change-",
+        prefix: "fieldpane-claude-root-change-",
       });
       const sourceSessionId = "11111111-1111-4111-8111-111111111111";
       const sourceCursor = "aaaaaaaa-0000-4000-8000-000000000002";
@@ -3356,7 +3376,7 @@ function makeFakeClaudeCli(answerSetServers = true) {
 }
 
 describe("ClaudeAdapterV2 MCP credential channel", () => {
-  const cod3McpServer = {
+  const fieldpaneMcpServer = {
     type: "http" as const,
     url: "http://127.0.0.1:43123/mcp",
     headers: { Authorization: "Bearer dummy-mcp-credential" },
@@ -3374,11 +3394,11 @@ describe("ClaudeAdapterV2 MCP credential channel", () => {
           ...ClaudeAdapterV2.makeClaudeQueryOptions({
             modelSelection: CLAUDE_TEST_MODEL_SELECTION,
             nativeThreadId: "native-thread-claude-mcp-channel",
-            title: "Existing cod3 title",
+            title: "Existing fieldpane title",
             resume: false,
             cwd: null,
             environment: { PATH: "/usr/bin" },
-            mcpServers: { cod3: cod3McpServer },
+            mcpServers: { fieldpane: fieldpaneMcpServer },
           }),
           pathToClaudeCodeExecutable: "/opt/claude/cli.js",
           spawnClaudeCodeProcess: cli.spawn,
@@ -3427,11 +3447,11 @@ describe("ClaudeAdapterV2 MCP credential channel", () => {
 
       assert.deepInclude(cli.controlRequests, {
         subtype: "mcp_set_servers",
-        servers: { cod3: cod3McpServer },
+        servers: { fieldpane: fieldpaneMcpServer },
       });
       assert.deepInclude(
         cli.controlRequests.find((request) => Reflect.get(request, "subtype") === "initialize"),
-        { title: "Existing cod3 title" },
+        { title: "Existing fieldpane title" },
       );
       const spawned = JSON.stringify(cli.spawns);
       assert.notInclude(spawned, "--title");
@@ -3453,7 +3473,7 @@ describe("ClaudeAdapterV2 native session identity", () => {
         const idAllocator = yield* IdAllocator.IdAllocatorV2;
         const path = yield* Path.Path;
         const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-v2-session-identity-",
+          prefix: "fieldpane-claude-v2-session-identity-",
         });
         if (importedNativeThreadId !== undefined) {
           // An unreadable copy in another project must not hide the readable one.
@@ -3606,7 +3626,7 @@ describe("ClaudeAdapterV2 native session identity", () => {
     }),
   );
 
-  it.effect("resumes an imported native session on its first cod3 turn", () =>
+  it.effect("resumes an imported native session on its first fieldpane turn", () =>
     Effect.gen(function* () {
       const openedQueries = yield* openTurnWithOrdinal(1, false, "imported-native-session");
       assert.equal(openedQueries.length, 1);
@@ -3860,7 +3880,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const idAllocator = yield* IdAllocator.IdAllocatorV2;
       const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-v2-wake-",
+        prefix: "fieldpane-claude-v2-wake-",
       });
       const sdkMessages = yield* Queue.unbounded<SDKMessage>();
       const processQueues: Array<Queue.Queue<SDKMessage>> = [];
@@ -5016,9 +5036,11 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-remote-" });
+        const home = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "fieldpane-claude-remote-",
+        });
         const cwd = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-remote-cwd-",
+          prefix: "fieldpane-claude-remote-cwd-",
         });
         const remoteFile = path.join(home, "remote-settings.json");
         const sdk = yield* Effect.promise(() =>
@@ -5114,9 +5136,11 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     it.effect("drops false bypass switches from --settings before they reach the SDK", () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-launch-" });
+        const home = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "fieldpane-claude-launch-",
+        });
         const cwd = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-launch-cwd-",
+          prefix: "fieldpane-claude-launch-cwd-",
         });
         const sdk = yield* Effect.promise(() =>
           vi.importActual<typeof ClaudeSdk>("@anthropic-ai/claude-agent-sdk"),
@@ -5490,7 +5514,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
           const fileSystem = yield* FileSystem.FileSystem;
           const path = yield* Path.Path;
           const home = yield* fileSystem.makeTempDirectoryScoped({
-            prefix: "cod3-claude-policy-home-",
+            prefix: "fieldpane-claude-policy-home-",
           });
           yield* fileSystem.makeDirectory(path.join(home, "profile"));
           yield* fileSystem.writeFileString(
@@ -5544,7 +5568,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
           const fileSystem = yield* FileSystem.FileSystem;
           const path = yield* Path.Path;
           const home = yield* fileSystem.makeTempDirectoryScoped({
-            prefix: "cod3-claude-policy-failure-",
+            prefix: "fieldpane-claude-policy-failure-",
           });
           const settingsFile = path.join(home, "settings.json");
           const open = Effect.scoped(
@@ -5632,7 +5656,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const home = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-tool-search-",
+          prefix: "fieldpane-claude-tool-search-",
         });
         const openedToolSearch = (
           settingsJson: string,
@@ -5681,8 +5705,12 @@ describe("ClaudeAdapterV2 background wake turns", () => {
 
         // POSIX resolves local settings at the repository root; Windows uses cwd.
         // Local settings beat user settings wherever they are found.
-        const repo = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-repo-" });
-        const worktree = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-wt-" });
+        const repo = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "fieldpane-claude-repo-",
+        });
+        const worktree = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "fieldpane-claude-wt-",
+        });
         const worktreeGitDir = path.join(repo, ".git", "worktrees", "wt");
         yield* fileSystem.makeDirectory(worktreeGitDir, { recursive: true });
         yield* fileSystem.writeFileString(path.join(worktreeGitDir, "commondir"), "../..\n");
@@ -5718,7 +5746,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
 
         // Project settings beat user settings, and the process env applies only when no file sets it.
         const project = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-project-",
+          prefix: "fieldpane-claude-project-",
         });
         yield* fileSystem.makeDirectory(path.join(project, ".claude"));
         yield* fileSystem.writeFileString(
@@ -5978,7 +6006,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const homePath = yield* fs.makeTempDirectoryScoped({
-          prefix: "cod3-claude-skill-dispatch-",
+          prefix: "fieldpane-claude-skill-dispatch-",
         });
         for (const [name, userOnly] of [
           ["interrogate", true],
@@ -6618,7 +6646,9 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-claude-skill-handoff-" });
+      const homePath = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-claude-skill-handoff-",
+      });
       const directory = path.join(homePath, "skills", "review");
       yield* fs.makeDirectory(directory, { recursive: true });
       yield* fs.writeFileString(
@@ -6951,7 +6981,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         server: "probe.server",
       });
       assert.deepInclude(tool, { name: "show_weather", inputSchema: { type: "object" } });
-      // cod3 skips the app-call confirmation only for `readOnlyHint` tools.
+      // fieldpane skips the app-call confirmation only for `readOnlyHint` tools.
       assert.deepInclude(appOnlyTool, {
         annotations: { readOnlyHint: true, destructiveHint: false },
       });
@@ -7090,7 +7120,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       readOnly: false,
     },
     {
-      case: "a deny rule for this tool on a server alias cod3 can't list",
+      case: "a deny rule for this tool on a server alias Fieldpane can't list",
       rules: [{ behavior: "deny", rule: "mcp__probe_alias__refresh_weather" }],
       called: false,
       readOnly: false,
@@ -7779,13 +7809,13 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         );
         vi.mocked(ClaudeSdk.resolveSettings).mockImplementation(sdk.resolveSettings);
         const probeCwd = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-probe-",
+          prefix: "fieldpane-claude-probe-",
         });
         const project = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-project-",
+          prefix: "fieldpane-claude-project-",
         });
         const overridden = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-local-",
+          prefix: "fieldpane-claude-local-",
         });
         yield* fileSystem.makeDirectory(path.join(overridden, ".claude"));
         yield* fileSystem.writeFileString(
@@ -7854,8 +7884,12 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         assert.equal(yield* openedModel(overridden), "claude-haiku-4-5");
 
         // A linked worktree and a repository subdirectory read the main checkout's local file.
-        const repo = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-repo-" });
-        const worktree = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-wt-" });
+        const repo = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "fieldpane-claude-repo-",
+        });
+        const worktree = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "fieldpane-claude-wt-",
+        });
         const worktreeGitDir = path.join(repo, ".git", "worktrees", "wt");
         yield* fileSystem.makeDirectory(worktreeGitDir, { recursive: true });
         yield* fileSystem.writeFileString(path.join(worktreeGitDir, "commondir"), "../..\n");
@@ -11126,9 +11160,11 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-compact-" });
+        const home = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "fieldpane-claude-compact-",
+        });
         const project = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-compact-",
+          prefix: "fieldpane-claude-compact-",
         });
         if (userSettings !== undefined) {
           yield* fileSystem.writeFileString(path.join(home, "settings.json"), userSettings);
@@ -11298,9 +11334,13 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-home-" });
-      const first = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-first-" });
-      const second = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-second-" });
+      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "fieldpane-claude-home-" });
+      const first = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-claude-first-",
+      });
+      const second = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-claude-second-",
+      });
       for (const [directory, window] of [
         [first, 150_000],
         [second, 180_000],
@@ -11377,7 +11417,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     ),
   );
 
-  describe("warm process after the session changed outside cod3", () => {
+  describe("warm process after the session changed outside Fieldpane", () => {
     const firstReply = "00000000-0000-4000-8000-000000000c01";
     const secondReply = "00000000-0000-4000-8000-000000000c02";
     const terminalPrompt = "00000000-0000-4000-8000-000000000c03";
@@ -11391,7 +11431,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       content: unknown,
       extra?: object,
     ) => line({ type, uuid, parentUuid, message: { role: type, content }, ...extra });
-    const cod3Turn = (promptUuid: string) =>
+    const fieldpaneTurn = (promptUuid: string) =>
       entry("user", promptUuid, null, "Request 1") +
       entry("assistant", firstReply, promptUuid, [{ type: "text", text: "Working." }]) +
       entry("assistant", secondReply, firstReply, [{ type: "text", text: "Done." }]);
@@ -11399,7 +11439,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       entry("user", terminalPrompt, secondReply, "Typed in the terminal") +
       entry("assistant", terminalReply, terminalPrompt, [{ type: "text", text: "Answered." }]);
 
-    // Streams one cod3 turn of two reply blocks, writes the transcript, then starts the next turn.
+    // Streams one fieldpane turn of two reply blocks, writes the transcript, then starts the next turn.
     const nextTurnAfter = Effect.fnUntraced(function* (input: {
       readonly transcript: ((promptUuid: string) => string) | null;
       readonly backgroundShell?: boolean;
@@ -11409,7 +11449,9 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     }) {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-stale-" });
+      const configDir = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-claude-stale-",
+      });
       const projectDir = path.join(configDir, "projects", "-workspace");
       yield* fileSystem.makeDirectory(projectDir, { recursive: true });
       const transcriptOpened = yield* Deferred.make<void>();
@@ -11497,14 +11539,14 @@ describe("ClaudeAdapterV2 background wake turns", () => {
 
     it.effect.each([
       {
-        name: "the session transcript gained messages outside cod3",
-        transcript: (promptUuid: string) => cod3Turn(promptUuid) + terminalExchange,
+        name: "the session transcript gained messages outside Fieldpane",
+        transcript: (promptUuid: string) => fieldpaneTurn(promptUuid) + terminalExchange,
       },
       {
-        // The terminal's rows alone are longer than the tail cod3 reads first.
+        // The terminal's rows alone are longer than the tail fieldpane reads first.
         name: "a long terminal exchange followed its last message",
         transcript: (promptUuid: string) =>
-          cod3Turn(promptUuid) +
+          fieldpaneTurn(promptUuid) +
           entry("user", terminalPrompt, secondReply, "x".repeat(1_200_000)) +
           entry("assistant", terminalReply, terminalPrompt, [
             { type: "text", text: "y".repeat(1_200_000) },
@@ -11527,9 +11569,9 @@ describe("ClaudeAdapterV2 background wake turns", () => {
           entry("assistant", firstReply, promptUuid, [{ type: "text", text: "Working." }]),
       },
       {
-        name: "only bookkeeping follows cod3's reply",
+        name: "only bookkeeping follows Fieldpane's reply",
         transcript: (promptUuid: string) =>
-          cod3Turn(promptUuid) +
+          fieldpaneTurn(promptUuid) +
           line({
             type: "system",
             subtype: "turn_duration",
@@ -11550,26 +11592,26 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       { name: "there is no transcript", transcript: null },
       {
         name: "a pinned head decides where to resume",
-        transcript: (promptUuid: string) => cod3Turn(promptUuid) + terminalExchange,
+        transcript: (promptUuid: string) => fieldpaneTurn(promptUuid) + terminalExchange,
         pinnedHead: firstReply,
       },
       {
         name: "replacing it would end background work",
-        transcript: (promptUuid: string) => cod3Turn(promptUuid) + terminalExchange,
+        transcript: (promptUuid: string) => fieldpaneTurn(promptUuid) + terminalExchange,
         backgroundShell: true,
       },
       {
         name: "replacing it would cancel a scheduled wakeup",
-        transcript: (promptUuid: string) => cod3Turn(promptUuid) + terminalExchange,
+        transcript: (promptUuid: string) => fieldpaneTurn(promptUuid) + terminalExchange,
         scheduledWakeup: true,
       },
       {
         name: "its scheduled wakeup fires while the transcript is read",
-        transcript: (promptUuid: string) => cod3Turn(promptUuid) + terminalExchange,
+        transcript: (promptUuid: string) => fieldpaneTurn(promptUuid) + terminalExchange,
         wakeFiresDuringRead: true,
       },
       {
-        // Longer than the tail cod3 reads, and the process's own messages are not written yet.
+        // Longer than the tail fieldpane reads, and the process's own messages are not written yet.
         name: "a long transcript's tail holds none of its messages",
         transcript: () =>
           entry("user", "old-1", null, "x".repeat(1_200_000)) +
@@ -12751,7 +12793,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
   const makeTaskToolHarnessWithOptions = (environment: NodeJS.ProcessEnv = {}) =>
     Effect.gen(function* () {
       const configDir = yield* (yield* FileSystem.FileSystem).makeTempDirectoryScoped({
-        prefix: "cod3-claude-tasks-",
+        prefix: "fieldpane-claude-tasks-",
       });
       const path = yield* Path.Path;
       const harness = yield* makeWakeHarnessWithOptions({
@@ -14940,7 +14982,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-task-output-cwd-",
+          prefix: "fieldpane-claude-task-output-cwd-",
         });
         const physicalCwd = path.join(root, "real", "project");
         const launchCwd = path.join(root, "link");
@@ -15407,7 +15449,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const idAllocator = yield* IdAllocator.IdAllocatorV2;
       const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-v2-settled-stop-replaced-",
+        prefix: "fieldpane-claude-v2-settled-stop-replaced-",
       });
       const processQueues: Array<Queue.Queue<SDKMessage>> = [];
       const firstCloseRequested = yield* Deferred.make<void>();
@@ -15605,7 +15647,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     const fileSystem = yield* FileSystem.FileSystem;
     const idAllocator = yield* IdAllocator.IdAllocatorV2;
     const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: `cod3-claude-v2-${name}-`,
+      prefix: `fieldpane-claude-v2-${name}-`,
     });
     const deadStreamEnded = yield* Deferred.make<void>();
     let opened = 0;
@@ -15819,7 +15861,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const idAllocator = yield* IdAllocator.IdAllocatorV2;
         const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-v2-sibling-replace-",
+          prefix: "fieldpane-claude-v2-sibling-replace-",
         });
         const nativeIds = ["native-thread-roster-a", "native-thread-roster-b"] as const;
         let allocateIndex = 0;
@@ -17061,7 +17103,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
 
   // regression: #17531 a mod that holds a tool behind a focused pane must fail the turn, not hang it
   it.effect.each([
-    { case: "fails a turn whose mod requests focus for a pane cod3 cannot show", focus: true },
+    { case: "fails a turn whose mod requests focus for a pane Fieldpane cannot show", focus: true },
     { case: "keeps a turn running beside a passive mod pane", focus: false },
   ] as const)("$case", ({ focus }) =>
     Effect.gen(function* () {
@@ -18374,7 +18416,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         );
         assert.lengthOf(harness.continuationRequests, 1);
 
-        // An empty session-task lifecycle result arriving before cod3 opens the
+        // An empty session-task lifecycle result arriving before Fieldpane opens the
         // wake run must not replace the root's terminal usage-limit result.
         yield* harness.offerAndWait(wakeTurnInit);
         yield* harness.offerAndWait(
@@ -19304,7 +19346,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       const changes = yield* makeChangeSignal;
       const fileSystem = yield* FileSystem.FileSystem;
       const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: `cod3-claude-v2-${label}-`,
+        prefix: `fieldpane-claude-v2-${label}-`,
       });
       const processQueues: Array<Queue.Queue<SDKMessage>> = [];
       // The first two processes exit only when the test ends their streams.
@@ -21307,7 +21349,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
 
       const routing = subagentRouting(harness.events, ["toolu-early-bash"]);
       assert.isDefined(routing.childThreadId);
-      // Agents quote this id back to cod3_thread_send/cod3_thread_read.
+      // Agents quote this id back to fieldpane_thread_send/fieldpane_thread_read.
       const childThreadId = routing.childThreadId ?? "";
       assert.notInclude(childThreadId, "%");
       assert.isAtMost(childThreadId.length, 64);
@@ -22036,7 +22078,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       const OVERRIDING_TOOL_USE_ID = "toolu-effort-nested-overriding";
       const fileSystem = yield* FileSystem.FileSystem;
       const configDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-effort-",
+        prefix: "fieldpane-claude-effort-",
       });
       // Claude names the folder after the resolved cwd, here as if /workspace were a symlink.
       const subagentsDir = NodePath.join(
@@ -22784,7 +22826,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const idAllocator = yield* IdAllocator.IdAllocatorV2;
       const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-v2-process-reset-",
+        prefix: "fieldpane-claude-v2-process-reset-",
       });
       const processQueues: Array<Queue.Queue<SDKMessage>> = [];
       const events: Array<ProviderAdapter.ProviderAdapterV2Event> = [];
@@ -22965,7 +23007,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const idAllocator = yield* IdAllocator.IdAllocatorV2;
         const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-v2-buffer-replace-",
+          prefix: "fieldpane-claude-v2-buffer-replace-",
         });
         const processQueues: Array<Queue.Queue<SDKMessage>> = [];
         const events: Array<ProviderAdapter.ProviderAdapterV2Event> = [];
@@ -23153,7 +23195,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const idAllocator = yield* IdAllocator.IdAllocatorV2;
       const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-v2-model-change-running-subagent-",
+        prefix: "fieldpane-claude-v2-model-change-running-subagent-",
       });
       const processQueues: Array<Queue.Queue<SDKMessage>> = [];
       const events: Array<ProviderAdapter.ProviderAdapterV2Event> = [];
@@ -23347,7 +23389,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-append-replacement-",
+        prefix: "fieldpane-claude-append-replacement-",
       });
       const appendFile = NodePath.join(cwd, "rules.md");
       yield* fileSystem.writeFileString(appendFile, "File sentinel\n");
@@ -23362,7 +23404,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         },
         environment: {},
         attachmentsDir: yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-append-replacement-attachments-",
+          prefix: "fieldpane-claude-append-replacement-attachments-",
         }),
         fileSystem,
         path: yield* Path.Path,
@@ -23493,7 +23535,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const idAllocator = yield* IdAllocator.IdAllocatorV2;
         const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-claude-v2-replace-open-fail-",
+          prefix: "fieldpane-claude-v2-replace-open-fail-",
         });
         let openCount = 0;
         const processQueues: Array<Queue.Queue<SDKMessage>> = [];
@@ -23631,7 +23673,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const idAllocator = yield* IdAllocator.IdAllocatorV2;
       const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-claude-v2-process-signal-",
+        prefix: "fieldpane-claude-v2-process-signal-",
       });
       const sdkMessages = yield* Queue.unbounded<
         SDKMessage,
@@ -23757,7 +23799,9 @@ describe("ClaudeAdapterV2 background wake turns", () => {
   ) =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-wf-" });
+      const configDir = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-claude-wf-",
+      });
       const transcriptDir = NodePath.join(configDir, "projects", "workflow");
       yield* fileSystem.makeDirectory(transcriptDir, { recursive: true });
       yield* fileSystem.writeFileString(
@@ -25978,77 +26022,79 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       ),
     );
 
-    it.effect("ends a goal check without re-prompting while cod3 work will wake the thread", () =>
-      Effect.gen(function* () {
-        const harness = yield* makeWakeHarness;
-        const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
-        yield* mcpSessions.set({
-          environmentId: EnvironmentId.make("environment-goal-wake"),
-          threadId: harness.threadId,
-          providerSessionId: "mcp-session-goal-wake",
-          providerInstanceId: ProviderInstanceId.make("claudeAgent"),
-          endpoint: "http://127.0.0.1:43123/mcp",
-          authorizationHeader: "Bearer secret-claude-token",
-          browserToolsAvailable: true,
-          hasPendingWake: Effect.succeed(true),
-        });
-        const stop = Effect.promise(() =>
-          Promise.all(
-            (harness.getOpenedOptions()?.hooks?.Stop ?? []).flatMap((matcher) =>
-              matcher.hooks.map((hook) =>
-                hook(
-                  {
-                    hook_event_name: "Stop",
-                    stop_hook_active: true,
-                    session_id: WAKE_NATIVE_SESSION,
-                    transcript_path: "/transcript.jsonl",
-                    cwd: "/workspace",
-                  },
-                  undefined,
-                  { signal: new AbortController().signal },
+    it.effect(
+      "ends a goal check without re-prompting while Fieldpane work will wake the thread",
+      () =>
+        Effect.gen(function* () {
+          const harness = yield* makeWakeHarness;
+          const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
+          yield* mcpSessions.set({
+            environmentId: EnvironmentId.make("environment-goal-wake"),
+            threadId: harness.threadId,
+            providerSessionId: "mcp-session-goal-wake",
+            providerInstanceId: ProviderInstanceId.make("claudeAgent"),
+            endpoint: "http://127.0.0.1:43123/mcp",
+            authorizationHeader: "Bearer secret-claude-token",
+            browserToolsAvailable: true,
+            hasPendingWake: Effect.succeed(true),
+          });
+          const stop = Effect.promise(() =>
+            Promise.all(
+              (harness.getOpenedOptions()?.hooks?.Stop ?? []).flatMap((matcher) =>
+                matcher.hooks.map((hook) =>
+                  hook(
+                    {
+                      hook_event_name: "Stop",
+                      stop_hook_active: true,
+                      session_id: WAKE_NATIVE_SESSION,
+                      transcript_path: "/transcript.jsonl",
+                      cwd: "/workspace",
+                    },
+                    undefined,
+                    { signal: new AbortController().signal },
+                  ),
                 ),
               ),
             ),
-          ),
-        );
-        const condition = "the delegated review is addressed";
-        yield* harness.runtime.startTurn(
-          makeClaudeTestTurnInput({
-            threadId: harness.threadId,
-            providerThread: harness.providerThread,
-            now: yield* DateTime.now,
-            attemptId: RunAttemptId.make("goal-wake-attempt"),
-            text: `/goal ${condition}`,
-            attachments: [],
-          }),
-        );
-        // Without a goal, Stop keeps Claude Code's own behavior.
-        assert.deepEqual(yield* stop, [{}]);
-        yield* harness.offerAndWait(syntheticFrame("goal-wake-set", `Goal set: ${condition}`));
-        assert.deepEqual(yield* stop, [{ continue: false }]);
-        // The turn ends without an error and the goal waits for the wake.
-        yield* Queue.offer(
-          harness.sdkMessages,
-          makeResultFrame({
-            uuid: "goal-wake-result",
-            result: "Waiting for the review.",
-            terminalReason: "stop_hook_prevented",
-          }),
-        );
-        const terminal = yield* Queue.take(harness.terminalReceipts);
-        assert.equal(terminal.status, "completed");
-        assert.equal(goalStatuses(harness.events).at(-1)?.status, "active");
-      }).pipe(
-        Effect.scoped,
-        Effect.provide(
-          Layer.mergeAll(
-            IdAllocator.layer,
-            McpProviderSessions.layer,
-            NodeServices.layer,
-            NodeCrypto.layer,
+          );
+          const condition = "the delegated review is addressed";
+          yield* harness.runtime.startTurn(
+            makeClaudeTestTurnInput({
+              threadId: harness.threadId,
+              providerThread: harness.providerThread,
+              now: yield* DateTime.now,
+              attemptId: RunAttemptId.make("goal-wake-attempt"),
+              text: `/goal ${condition}`,
+              attachments: [],
+            }),
+          );
+          // Without a goal, Stop keeps Claude Code's own behavior.
+          assert.deepEqual(yield* stop, [{}]);
+          yield* harness.offerAndWait(syntheticFrame("goal-wake-set", `Goal set: ${condition}`));
+          assert.deepEqual(yield* stop, [{ continue: false }]);
+          // The turn ends without an error and the goal waits for the wake.
+          yield* Queue.offer(
+            harness.sdkMessages,
+            makeResultFrame({
+              uuid: "goal-wake-result",
+              result: "Waiting for the review.",
+              terminalReason: "stop_hook_prevented",
+            }),
+          );
+          const terminal = yield* Queue.take(harness.terminalReceipts);
+          assert.equal(terminal.status, "completed");
+          assert.equal(goalStatuses(harness.events).at(-1)?.status, "active");
+        }).pipe(
+          Effect.scoped,
+          Effect.provide(
+            Layer.mergeAll(
+              IdAllocator.layer,
+              McpProviderSessions.layer,
+              NodeServices.layer,
+              NodeCrypto.layer,
+            ),
           ),
         ),
-      ),
     );
 
     it.effect(

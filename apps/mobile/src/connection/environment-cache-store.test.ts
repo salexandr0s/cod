@@ -4,7 +4,7 @@ import {
   COMPACT_THREAD_CACHE_SCHEMA_VERSION,
   type ConnectionPersistenceError,
   StoredOrchestrationThreadSnapshot,
-} from "@cod3/client-runtime/platform";
+} from "@fieldpane/client-runtime/platform";
 import {
   CommandId,
   EnvironmentId,
@@ -16,7 +16,7 @@ import {
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ThreadDetailSnapshot,
   type ThreadPullRequestLink,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -576,9 +576,9 @@ describe("mobile SQLite environment cache store", () => {
       );
       const link: ThreadPullRequestLink = {
         host: "github.com",
-        repository: "pingdotgg/cod3",
+        repository: "pingdotgg/fieldpane",
         number: 42,
-        url: "https://github.com/pingdotgg/cod3/pull/42",
+        url: "https://github.com/pingdotgg/fieldpane/pull/42",
         source: "agent",
         linkedAt: "2026-07-29T12:00:00.000Z",
         snapshot: null,
@@ -611,9 +611,9 @@ describe("mobile SQLite environment cache store", () => {
       );
       const link: ThreadPullRequestLink = {
         host: "github.com",
-        repository: "pingdotgg/cod3",
+        repository: "pingdotgg/fieldpane",
         number: 5,
-        url: "https://github.com/pingdotgg/cod3/pull/5",
+        url: "https://github.com/pingdotgg/fieldpane/pull/5",
         source: "agent",
         linkedAt: "2026-07-29T12:00:00.000Z",
         snapshot: null,

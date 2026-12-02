@@ -8,7 +8,7 @@ import * as Path from "effect/Path";
 import type * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
-import type { OtlpEndpointSource } from "@cod3/contracts";
+import type { OtlpEndpointSource } from "@fieldpane/contracts";
 import { sweepStalePendingAttachments } from "./attachmentStore.ts";
 import { markNoCopyOnWrite } from "./noCopyOnWrite.ts";
 import {
@@ -16,16 +16,16 @@ import {
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
   type SignalExport,
-} from "@cod3/shared/observability";
-import * as OtelEnvironment from "@cod3/shared/otelEnvironment";
-import { type ReleaseChannel, releaseResourceAttributes } from "@cod3/shared/releaseResource";
+} from "@fieldpane/shared/observability";
+import * as OtelEnvironment from "@fieldpane/shared/otelEnvironment";
+import { type ReleaseChannel, releaseResourceAttributes } from "@fieldpane/shared/releaseResource";
 import packageJson from "../package.json" with { type: "json" };
 
 // Official release workflows set this telemetry channel; other builds report dev.
-// Unlike __COD3_BUILD_CHANNEL__, this is not the sign-in page's latest/nightly channel.
-declare const __COD3_TELEMETRY_CHANNEL__: ReleaseChannel | undefined;
+// Unlike __FIELDPANE_BUILD_CHANNEL__, this is not the sign-in page's latest/nightly channel.
+declare const __FIELDPANE_TELEMETRY_CHANNEL__: ReleaseChannel | undefined;
 export const telemetryChannel: ReleaseChannel =
-  typeof __COD3_TELEMETRY_CHANNEL__ === "undefined" ? "dev" : __COD3_TELEMETRY_CHANNEL__;
+  typeof __FIELDPANE_TELEMETRY_CHANNEL__ === "undefined" ? "dev" : __FIELDPANE_TELEMETRY_CHANNEL__;
 
 export const DEFAULT_PORT = 3773;
 
@@ -112,7 +112,7 @@ export class ServerConfig extends Context.Service<
     readonly tailscaleServeEnabled: boolean;
     readonly tailscaleServePort: number;
   }
->()("cod3/config/ServerConfig") {
+>()("fieldpane/config/ServerConfig") {
   static readonly layerTest = (
     cwd: string,
     baseDirOrPrefix: string | { readonly prefix: string },
@@ -125,12 +125,12 @@ export const otlpResource = (
   config: Pick<ServerConfig["Service"], "mode" | "otelEnvironment">,
   hostName: string,
 ) => ({
-  serviceName: "cod3-server",
+  serviceName: "fieldpane-server",
   serviceVersion: packageJson.version,
   attributes: {
-    "service.namespace": "cod3",
-    "service.runtime": "cod3-server",
-    "cod3.server.managed_by": config.mode === "desktop" ? "desktop" : "standalone",
+    "service.namespace": "fieldpane",
+    "service.runtime": "fieldpane-server",
+    "fieldpane.server.managed_by": config.mode === "desktop" ? "desktop" : "standalone",
     "service.instance.id": processServiceInstanceId(config.otelEnvironment.resourceAttributes),
     ...releaseResourceAttributes(telemetryChannel, config.otelEnvironment.resourceAttributes),
     "host.name": config.otelEnvironment.resourceAttributes["host.name"] || hostName,

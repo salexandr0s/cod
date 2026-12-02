@@ -13,7 +13,7 @@ import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import { m } from "../i18n/messages.ts";
 import { BACKEND_QUIT_STOP_TIMEOUT } from "./DesktopBackendManager.ts";
 
-// The fields of the server's `server-runtime.json` that identify the owner of a cod3 home.
+// The fields of the server's `server-runtime.json` that identify the owner of a Fieldpane home.
 const HomeOwnerRuntimeState = Schema.Struct({
   pid: Schema.Int,
   port: Schema.Int,
@@ -36,7 +36,7 @@ const isProcessAlive = (pid: number): boolean => {
 };
 
 /**
- * Whether a server holds the cod3 home's ownership lock (an exclusive transaction on
+ * Whether a server holds the Fieldpane home's ownership lock (an exclusive transaction on
  * `server-owner.sqlite`). A read-only read is refused with SQLITE_BUSY only while it is held.
  */
 const isHomeOwnershipLocked = Effect.fn("DesktopHomeOwner.isHomeOwnershipLocked")(function* () {
@@ -78,7 +78,7 @@ export const awaitHomeOwnershipRelease = Effect.fn("DesktopHomeOwner.awaitHomeOw
   }),
 );
 
-/** The live server recorded as owning the desktop's cod3 home. Only call once the ownership lock is known held: a live PID alone may be reused. */
+/** The live server recorded as owning the desktop's Fieldpane home. Only call once the ownership lock is known held: a live PID alone may be reused. */
 export const readLiveHomeOwner = Effect.fn("DesktopHomeOwner.readLiveHomeOwner")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -96,7 +96,7 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
     onNone: () =>
       m(
         msg(
-          "Another cod3 server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `cod3 update`. If the older launcher cannot update, run `cod3 service uninstall` and optionally reinstall with `cod3 service install` from a current CLI. Use `npx cod3@latest` if `cod3` is missing or outdated, and pass `--base-dir` with the service's cod3 home to each command. Then reopen cod3. You can also set a separate COD3_HOME and pair with the running server.",
+          "Another Fieldpane server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `fieldpane update`. If the older launcher cannot update, run `fieldpane service uninstall` and optionally reinstall with `fieldpane service install` from a current CLI. Use `npx fieldpane@latest` if `fieldpane` is missing or outdated, and pass `--base-dir` with the service's Fieldpane home to each command. Then reopen Fieldpane. You can also set a separate FIELDPANE_HOME and pair with the running server.",
         ),
       ),
     onSome: (owner) => {
@@ -109,13 +109,13 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
         return owner.serverVersion
           ? m(
               msg(
-                "The cod3 background service is using this cod3 home (PID {pid}, port {port}, version {version}). Stop it with `cod3 service uninstall`, passing `--base-dir` with this cod3 home, and reopen cod3. You can also set a separate COD3_HOME and pair with the running server.",
+                "The Fieldpane background service is using this Fieldpane home (PID {pid}, port {port}, version {version}). Stop it with `fieldpane service uninstall`, passing `--base-dir` with this Fieldpane home, and reopen Fieldpane. You can also set a separate FIELDPANE_HOME and pair with the running server.",
               ),
               variables,
             )
           : m(
               msg(
-                "The cod3 background service is using this cod3 home (PID {pid}, port {port}). Stop it with `cod3 service uninstall`, passing `--base-dir` with this cod3 home, and reopen cod3. You can also set a separate COD3_HOME and pair with the running server.",
+                "The Fieldpane background service is using this Fieldpane home (PID {pid}, port {port}). Stop it with `fieldpane service uninstall`, passing `--base-dir` with this Fieldpane home, and reopen Fieldpane. You can also set a separate FIELDPANE_HOME and pair with the running server.",
               ),
               variables,
             );
@@ -123,13 +123,13 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>): string =>
       return owner.serverVersion
         ? m(
             msg(
-              "Another cod3 server (for example `cod3 serve`, or one started over SSH) is using this cod3 home (PID {pid}, port {port}, version {version}). If a cod3 app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen cod3. You can also set a separate COD3_HOME and pair with the running server.",
+              "Another Fieldpane server (for example `fieldpane serve`, or one started over SSH) is using this Fieldpane home (PID {pid}, port {port}, version {version}). If a Fieldpane app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Fieldpane. You can also set a separate FIELDPANE_HOME and pair with the running server.",
             ),
             variables,
           )
         : m(
             msg(
-              "Another cod3 server (for example `cod3 serve`, or one started over SSH) is using this cod3 home (PID {pid}, port {port}). If a cod3 app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen cod3. You can also set a separate COD3_HOME and pair with the running server.",
+              "Another Fieldpane server (for example `fieldpane serve`, or one started over SSH) is using this Fieldpane home (PID {pid}, port {port}). If a Fieldpane app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Fieldpane. You can also set a separate FIELDPANE_HOME and pair with the running server.",
             ),
             variables,
           );

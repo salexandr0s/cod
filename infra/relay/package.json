@@ -1,5 +1,5 @@
 {
-  "name": "cod3-relay",
+  "name": "fieldpane-relay",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,12 +17,12 @@
     "@alchemy.run/drizzle": "catalog:",
     "@alchemy.run/planetscale": "catalog:",
     "@clerk/backend": "catalog:",
-    "@cod3/client-runtime": "workspace:*",
-    "@cod3/contracts": "workspace:*",
-    "@cod3/shared": "workspace:*",
     "@distilled.cloud/cloudflare": "catalog:",
     "@effect/sql-pg": "catalog:",
     "@effect/sql-sqlite-do": "catalog:",
+    "@fieldpane/client-runtime": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",
     "alchemy": "catalog:",

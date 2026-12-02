@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { m } from "../i18n/messages";
 import { installSidebarTree } from "../lib/sidebarTree";
-import { type EnvironmentId, type ScopedProjectRef } from "@cod3/contracts";
-import type { EnvironmentServerConfig } from "@cod3/client-runtime/connection";
+import { type EnvironmentId, type ScopedProjectRef } from "@fieldpane/contracts";
+import type { EnvironmentServerConfig } from "@fieldpane/client-runtime/connection";
 import {
   dropThreadContext,
   endThreadContextDrag,
@@ -31,43 +31,43 @@ import {
   canSnooze,
   effectiveSnoozed,
   threadWokeAt,
-} from "@cod3/client-runtime/state/thread-settled";
+} from "@fieldpane/client-runtime/state/thread-settled";
 import {
   asLaunchingThread,
   createInboxReturnTracker,
   isThreadWorking,
-} from "@cod3/client-runtime/state/thread-inbox";
-import { sortSettledThreads } from "@cod3/client-runtime/state/thread-sort";
+} from "@fieldpane/client-runtime/state/thread-inbox";
+import { sortSettledThreads } from "@fieldpane/client-runtime/state/thread-sort";
 import {
   nextShownOrder,
   threadSearchMatchKey,
   threadSearchSubject,
   type ShownOrder,
-} from "@cod3/client-runtime/state/thread-search";
-import { foldSearchQuery, rankMessageMatches } from "@cod3/shared/paletteSearch";
+} from "@fieldpane/client-runtime/state/thread-search";
+import { foldSearchQuery, rankMessageMatches } from "@fieldpane/shared/paletteSearch";
 import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
 import {
   threadRuntimeCanArchive,
   type EnvironmentThreadShell,
-} from "@cod3/client-runtime/state/models";
+} from "@fieldpane/client-runtime/state/models";
 import {
   parseScopedThreadKey,
   scopeProjectRef,
   scopedProjectKey,
   scopeThreadRef,
   scopedThreadKey,
-} from "@cod3/client-runtime/environment";
+} from "@fieldpane/client-runtime/environment";
 import {
   AuthOrchestrationOperateScope,
   type ContextMenuSource,
   ProjectId,
   type ScopedThreadRef,
   type ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   resolveListedAncestorThreadRef,
   type OlderSettledScope,
-} from "@cod3/client-runtime/state/threads";
+} from "@fieldpane/client-runtime/state/threads";
 
 import {
   CheckIcon,
@@ -99,7 +99,7 @@ import {
   settlePromise,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { isElectron } from "../env";
 import {
   resolveShortcutCommand,
@@ -113,11 +113,13 @@ import { isMacPlatform } from "~/lib/utils";
 import { readLocalApi } from "../localApi";
 import { configuredHostedAppUrl } from "../hostedPairing";
 import { useSidebarPendingFileDropStore } from "../sidebarPendingFileDropStore";
+import { useSidebarDeviceHomes } from "../state/deviceHomes";
+import { SidebarDeviceHomeRow } from "./sidebar/SidebarDeviceHome";
 import { SidebarFolderDrop } from "./sidebar/SidebarFolderDrop";
 import {
   pickableProjectGroups,
   selectProjectGroupingSettings,
-} from "@cod3/client-runtime/state/project-grouping";
+} from "@fieldpane/client-runtime/state/project-grouping";
 import {
   buildSidebarProjectPickerEntries,
   projectGroupsSpanEnvironments,
@@ -250,7 +252,7 @@ import {
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { titleRegenerationToast } from "./threadTitleRegenerationToast";
 import { copyThreadReference } from "../lib/copyThreadReference";
-import { threadChipCopyTarget } from "@cod3/client-runtime/thread-reference";
+import { threadChipCopyTarget } from "@fieldpane/client-runtime/thread-reference";
 import { Button } from "./ui/button";
 import { CollapsibleSectionHeader } from "./ui/collapsible-section-header";
 import { isProjectPinShortcut, ProjectPinButton } from "./ProjectPinButton";
@@ -264,7 +266,8 @@ import {
   ComboboxTrigger,
   useComboboxFilter,
 } from "./ui/combobox";
-import { SidebarContent, SidebarGroup, useSidebar } from "./ui/sidebar";
+import { SidebarThreadContent } from "./sidebar/SidebarThreadContent";
+import { SidebarGroup, useSidebar } from "./ui/sidebar";
 import { SidebarChromeFooter, SidebarChromeHeader } from "./sidebar/SidebarChrome";
 import { SidebarThreadHeader } from "./sidebar/SidebarThreadHeader";
 import { TooltipProvider } from "./ui/tooltip";
@@ -578,14 +581,26 @@ function useSidebarThreads(input: {
             };
           },
         );
+  const deviceHomes = useSidebarDeviceHomes(folderGroups !== null && scopedProjectKeys === null);
+  const homesById = new Map(deviceHomes.map((device) => [device.environmentId, device]));
   const deviceFolders = allProjectFolders?.filter(({ group }) =>
-    group.memberProjects.every((member) =>
-      /^(?:\/Users\/[^/]+|\/home\/[^/]+|\/root|[a-z]:\/Users\/[^/]+)\/?$/i.test(
-        member.workspaceRoot.replaceAll("\\", "/"),
-      ),
+    group.memberProjects.every(
+      (member) =>
+        member.isEnvironmentHome ||
+        (!homesById.get(member.environmentId)?.workspaceRoot &&
+          /^(?:\/Users\/[^/]+|\/home\/[^/]+|\/root|[a-z]:\/Users\/[^/]+)\/?$/i.test(
+            member.workspaceRoot.replaceAll("\\", "/"),
+          )),
     ),
   );
-  const hasDeviceSection = scopedProjectKeys === null && !!deviceFolders?.length;
+  const listedHomeIds = new Set(
+    deviceFolders?.flatMap(({ group }) =>
+      group.memberProjects.map((member) => member.environmentId),
+    ),
+  );
+  const missingHomes = deviceHomes.filter((device) => !listedHomeIds.has(device.environmentId));
+  const hasDeviceSection =
+    scopedProjectKeys === null && (!!deviceFolders?.length || missingHomes.length > 0);
   const deviceKeys = new Set(deviceFolders?.map(({ group }) => group.projectKey));
   const folderSections =
     allProjectFolders === null
@@ -661,6 +676,8 @@ function useSidebarThreads(input: {
     workingShelfExpanded,
     toggleWorkingShelf: () => setWorkingShelfExpanded((value) => !value),
     projectFolders,
+    missingHomes,
+    homesById,
     folderSections,
     expandProjects: () => setProjectsExpanded(true),
     setFoldersExpanded: (groups: readonly SidebarProjectSnapshot[], expanded: boolean) =>
@@ -1099,7 +1116,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const projectScopeTriggerRef = useRef<HTMLButtonElement>(null);
   const threadSearchInputRef = useRef<HTMLInputElement>(null);
   const searchOriginRowRef = useRef<string | null>(null);
-  const [threadSearchQuery, setThreadSearchQuery] = useState("");
+  const threadSearchTriggerRef = useRef<HTMLButtonElement>(null);
+  const [searchFieldValue, setSearchFieldValue] = useState<string | null>(null);
+  const threadSearchQuery = searchFieldValue ?? "";
   const [searchHighlightKey, setSearchHighlightKey] = useState<string | null>(null);
   const connectedEnvironmentIds = useConnectedEnvironmentIds();
   const queuePendingFileDrop = useSidebarPendingFileDropStore((s) => s.queuePendingFileDrop);
@@ -1243,7 +1262,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   // scope. Route changes arrive from history, links and the palette, and only this
   // component holds the project groups that decide a widening, so no single
   // navigation handler can make the write.
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- writes a route reveal's widened project scope back to the persisted sidebar scope and clears selection
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- writes a route reveal's widened project scope back to the persisted sidebar scope and clears selection
   useEffect(() => {
     if (!revealWidensScope) return;
     clearSelection();
@@ -1356,6 +1375,10 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       openProjectSettings(projectGroup);
     },
   );
+  const openHomeDraft = useStableCallback((ref: ScopedProjectRef) => {
+    if (isMobile) setOpenMobile(false);
+    return handleNewThread(ref);
+  });
   const startThreadInProjectFolder = useStableCallback((group: SidebarProjectSnapshot) => {
     if (isMobile) setOpenMobile(false);
     const [entry] = buildSidebarProjectPickerEntries({
@@ -1438,6 +1461,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     workingShelfExpanded,
     toggleWorkingShelf,
     projectFolders,
+    missingHomes,
+    homesById,
     folderSections,
     expandProjects,
     setFoldersExpanded,
@@ -1569,7 +1594,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       : (row: HTMLElement | null) => revealActiveRow(row, draftRouteKey);
   // An empty draft has no thread row yet. Its project folder is its navigation target.
   const draftFolder = draftHasRow ? undefined : draftGroup;
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- reveal a navigated row inside its persisted section after the route and project shells arrive
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- reveal a navigated row inside its persisted section after the route and project shells arrive
   useLayoutEffect(() => {
     if (
       pendingKey === null ||
@@ -1649,8 +1674,19 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     void router.navigate({ to: "/draft/$draftId", params: { draftId } });
   };
 
+  const openThreadSearch = (originRowKey: string | null) => {
+    searchOriginRowRef.current = originRowKey;
+    setSearchFieldValue((value) => value ?? "");
+    threadSearchInputRef.current?.focus();
+  };
+  const closeThreadSearch = (origin?: HTMLElement | null) => {
+    searchOriginRowRef.current = null;
+    setSearchFieldValue(null);
+    setSearchHighlightKey(null);
+    (origin ?? threadSearchTriggerRef.current)?.focus({ preventScroll: !origin });
+  };
   const clearThreadSearch = () => {
-    setThreadSearchQuery("");
+    setSearchFieldValue("");
     setSearchHighlightKey(null);
   };
   const showAllProjects = () => {
@@ -1664,28 +1700,26 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       threadSearchMatchKey({ environmentId: thread.environmentId, threadId: thread.id }),
     );
     const query = threadSearch.query;
-    searchOriginRowRef.current = null;
-    clearThreadSearch();
+    closeThreadSearch();
     navigateToThread(ref);
     if (match) openThreadFindOnQuery(scopedThreadKey(ref), findForMessageMatch(match, query));
   };
   const handleThreadSearchKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if (event.nativeEvent.isComposing || event.keyCode === 229) return;
-    if (event.key === "Escape" && threadSearchQuery.length > 0) {
+    if (event.key === "Escape") {
       event.preventDefault();
       event.stopPropagation();
-      clearThreadSearch();
-      return;
-    }
-    if (event.key === "Escape" && searchOriginRowRef.current !== null) {
-      const origin = threadListRef.current?.querySelector<HTMLElement>(
-        `[data-sidebar-row="${CSS.escape(searchOriginRowRef.current)}"]`,
-      );
-      searchOriginRowRef.current = null;
-      if (origin) {
-        event.preventDefault();
-        event.stopPropagation();
-        origin.focus();
+      if (threadSearchQuery.length > 0) {
+        clearThreadSearch();
+      } else {
+        const rowKey = searchOriginRowRef.current;
+        const origin =
+          rowKey === null
+            ? null
+            : threadListRef.current?.querySelector<HTMLElement>(
+                `[data-sidebar-row="${CSS.escape(rowKey)}"]`,
+              );
+        closeThreadSearch(origin);
       }
       return;
     }
@@ -1832,7 +1866,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       }
     })();
   };
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- registers this sidebar's settle handler in the module-level settleAndAdvance registry
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- registers this sidebar's settle handler in the module-level settleAndAdvance registry
   useEffect(() => registerSettleAndAdvance(attemptSettle), [attemptSettle]);
   const settleThreads = (threadKeys: readonly string[]) => {
     const coSettlingKeys = new Set(threadKeys);
@@ -1901,10 +1935,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
 
   const attachTreeRef = (node: HTMLUListElement) => {
     const detachMotion = attachListMotionRef(node);
-    const detachTree = installSidebarTree(node, (rowKey) => {
-      searchOriginRowRef.current = rowKey;
-      threadSearchInputRef.current?.focus();
-    });
+    const detachTree = installSidebarTree(node, openThreadSearch);
     return () => {
       detachTree();
       detachMotion();
@@ -1988,7 +2019,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   };
   const dndSensors = useSensors(useSensor(SidebarPointerSensor, pointerSensorOptions));
   const sectionByThreadKeyRef = useRef(sectionByThreadKey);
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- publishes committed list data to refs read by stable drag and sweep callbacks
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- publishes committed list data to refs read by stable drag and sweep callbacks
   useLayoutEffect(() => {
     projectGroupsRef.current = projectGroups;
     orderedThreadKeysRef.current = orderedThreadKeys;
@@ -2131,7 +2162,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         event.activatorEvent instanceof PointerEvent ? event.activatorEvent.clientY : null,
     });
   };
-  const hasProjectFolders = folderSections?.some((section) => section.folders.length > 0) ?? false;
+  const hasProjectFolders =
+    missingHomes.length > 0 || folderSections?.some((section) => section.folders.length > 0);
   const sidebarListItemsFresh = ((): readonly SidebarListItem[] => {
     const rowsOf = (
       list: readonly EnvironmentThreadShell[],
@@ -2186,7 +2218,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     // Update the local list too; threadByKey already omits rows moved into collapsed shelves.
     sidebarListItems = sidebarListItemsFresh;
   }
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- cancels the dnd-kit drag sensor when the dragged row leaves the list
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- cancels the dnd-kit drag sensor when the dragged row leaves the list
   useEffect(() => {
     if (
       dragState !== null &&
@@ -2212,7 +2244,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     ":",
   );
   const previousShelfExpansionKeyRef = useRef(shelfExpansionKey);
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- records moved rows and updates list motion after each layout-affecting commit
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- records moved rows and updates list motion after each layout-affecting commit
   useLayoutEffect(() => {
     shiftGuardRef.current?.update();
     // Shelf rows would travel over stationary headers below the bottom-anchored shelf.
@@ -3116,7 +3148,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       handleThreadContextMenu(threadRef, position, source, true),
   );
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- subscribes to window keydown for thread navigation shortcuts using the current thread list
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- subscribes to window keydown for thread navigation shortcuts using the current thread list
   useEffect(() => {
     const onWindowKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.repeat || isCommandPaletteOpen() || isModelPickerOpen()) {
@@ -3269,7 +3301,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
             : null
         }
       />
-      <SidebarContent
+      <SidebarThreadContent
+        groupedByProject={boringSidebarEnabled}
         ref={sidebarContentRef}
         className="min-h-full"
         fixedHeader={
@@ -3508,16 +3541,20 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                 )
               }
               searchInputRef={threadSearchInputRef}
-              searchQuery={threadSearchQuery}
+              searchQuery={searchFieldValue}
+              searchTriggerRef={threadSearchTriggerRef}
+              onToggleSearch={() => {
+                if (searchFieldValue === null) openThreadSearch(null);
+                else closeThreadSearch();
+              }}
               onSearchQueryChange={(value) => {
-                setThreadSearchQuery(value);
+                setSearchFieldValue(value);
                 setSearchHighlightKey(null);
               }}
               onSearchKeyDown={handleThreadSearchKeyDown}
               onSearchBlur={() => {
                 searchOriginRowRef.current = null;
               }}
-              isSearching={isSearchingThreads}
               searchResultCount={threadSearchResults.length}
               activeSearchResultIndex={activeSearchResultIndex}
               onClearSearch={clearThreadSearch}
@@ -3813,8 +3850,6 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                         }
                         if (folderSections !== null && item.marker === "active-placeholder") {
                           for (const section of folderSections) {
-                            if (section.folders.length === 0 && section.key !== "projects")
-                              continue;
                             const parent = section.key ? `folders:${section.key}` : undefined;
                             if (section.key) {
                               const collapseFolders = section.folders.some(
@@ -3884,6 +3919,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                                   revealRef={folder.group === draftFolder ? revealDraft : undefined}
                                   navigationParent={parent}
                                   collapsed={folder.collapsed}
+                                  machine={
+                                    section.key === "devices"
+                                      ? homesById.get(folder.group.environmentId)?.machine
+                                      : undefined
+                                  }
                                   hiddenThreads={folder.hiddenThreads}
                                   onToggle={toggleProjectFolder}
                                   onNewThread={startThreadInProjectFolder}
@@ -3897,6 +3937,17 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                                     "active",
                                     sidebarFolderRowId(folder.group.projectKey),
                                   ),
+                                );
+                              }
+                            }
+                            if (section.key === "devices") {
+                              for (const device of missingHomes) {
+                                items.push(
+                                  <SidebarDeviceHomeRow
+                                    key={device.environmentId}
+                                    device={device}
+                                    onOpen={openHomeDraft}
+                                  />,
                                 );
                               }
                             }
@@ -4050,7 +4101,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
             </TooltipProvider>
           ) : null}
         </SidebarGroup>
-      </SidebarContent>
+      </SidebarThreadContent>
       <SidebarChromeFooter />
     </SidebarFolderDrop>
   );

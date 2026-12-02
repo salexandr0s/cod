@@ -47,13 +47,13 @@ export function runServicePreflight(input: {
     return {
       status: "blocked",
       version,
-      // A stale `cod3` earlier on PATH (an old npm/nvm global) makes `cod3 service install`
+      // A stale `fieldpane` earlier on PATH (an old npm/nvm global) makes `fieldpane service install`
       // reinstall itself and report success, so name the exact install and the path check.
       reason: [
-        `The installed service launcher speaks protocol ${launcherProtocol}, but cod3@${version} requires protocol ${SERVICE_LAUNCHER_PROTOCOL}.`,
-        `On the server machine, install this exact CLI: \`curl -fsSL https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.sh | COD3_VERSION=${version} sh\`.`,
-        `Check that \`cod3 --version\` prints ${version} and that \`which -a cod3\` lists no older cod3 (such as an npm or nvm install) first, then run \`~/.local/bin/cod3 service install\` (the installer's default path).`,
-        "Updating the desktop app does not update this CLI, and `cod3 service update` only repairs the service with whichever CLI runs it.",
+        `The installed service launcher speaks protocol ${launcherProtocol}, but fieldpane@${version} requires protocol ${SERVICE_LAUNCHER_PROTOCOL}.`,
+        `On the server machine, install this exact CLI: \`curl -fsSL https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.sh | FIELDPANE_VERSION=${version} sh\`.`,
+        `Check that \`fieldpane --version\` prints ${version} and that \`which -a Fieldpane\` lists no older fieldpane (such as an npm or nvm install) first, then run \`~/.local/bin/fieldpane service install\` (the installer's default path).`,
+        "Updating the desktop app does not update this CLI, and `fieldpane service update` only repairs the service with whichever CLI runs it.",
       ].join(" "),
     };
   }
@@ -63,7 +63,7 @@ export function runServicePreflight(input: {
     return {
       status: "blocked",
       version,
-      reason: `Could not read this database to confirm cod3@${version} supports it.`,
+      reason: `Could not read this database to confirm fieldpane@${version} supports it.`,
     };
   }
   const newer = recorded
@@ -73,7 +73,7 @@ export function runServicePreflight(input: {
     return {
       status: "blocked",
       version,
-      reason: `This database has migrations that cod3@${version} does not know: ${newer.join(", ")}. A newer build wrote them, and running cod3@${version} on this database is not safe. Stay on the newer release, or wait for a release that includes these migrations.`,
+      reason: `This database has migrations that Fieldpane@${version} does not know: ${newer.join(", ")}. A newer build wrote them, and running Fieldpane@${version} on this database is not safe. Stay on the newer release, or wait for a release that includes these migrations.`,
     };
   }
 

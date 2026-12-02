@@ -1,4 +1,4 @@
-import { type DesktopWslState, EnvironmentId } from "@cod3/contracts";
+import { type DesktopWslState, EnvironmentId } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import {
   applyWslEnableSelection,

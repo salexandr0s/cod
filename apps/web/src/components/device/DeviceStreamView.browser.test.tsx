@@ -1,7 +1,7 @@
 import { RegistryContext } from "@effect/atom-react";
 import { AtomRegistry } from "effect/reactivity";
 import "~/index.css";
-import { EnvironmentId } from "@cod3/contracts";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render, stubGlobal } from "../../../test/render";

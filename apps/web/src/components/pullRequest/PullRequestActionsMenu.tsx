@@ -3,9 +3,9 @@ import {
   canEditPullRequestMaintainerEdits,
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@cod3/client-runtime/pull-request-editing";
-import type { ChangeRequestTerminology } from "@cod3/client-runtime/source-control-clients";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/pull-request-editing";
+import type { ChangeRequestTerminology } from "@fieldpane/client-runtime/source-control-clients";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   PullRequestAction,
@@ -13,7 +13,7 @@ import type {
   PullRequestMergeMethod,
   PullRequestRef,
   ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   ArrowUpRightIcon,
   BookOpenIcon,

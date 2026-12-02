@@ -1,4 +1,4 @@
-import { ThreadId, type ProjectId, type TerminalCwdNotFoundError } from "@cod3/contracts";
+import { ThreadId, type ProjectId, type TerminalCwdNotFoundError } from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -250,7 +250,7 @@ export class ThreadWorktreeRestore extends Context.Service<
       thread: WorktreeThread,
     ) => Effect.Effect<void, WorktreeRecreateError | WorktreeRecreateNoBaseError>;
   }
->()("cod3/workspace/restoreMissingWorktree/ThreadWorktreeRestore") {}
+>()("fieldpane/workspace/restoreMissingWorktree/ThreadWorktreeRestore") {}
 
 // Turn start restores under the same lease, so concurrent restores see each other's worktree.
 export const layerThreadWorktreeRestore = Layer.effect(

@@ -23,11 +23,11 @@ import {
   type RuntimeRequestId,
   type ServerProviderModel,
   type ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type { MuseSettings } from "../settings.ts";
-import { AgentScope } from "@cod3/shared/AgentScope";
-import { getModelSelectionStringOptionValue } from "@cod3/shared/model";
-import { formatDuration } from "@cod3/shared/orchestrationTiming";
+import { AgentScope } from "@fieldpane/shared/AgentScope";
+import { getModelSelectionStringOptionValue } from "@fieldpane/shared/model";
+import { formatDuration } from "@fieldpane/shared/orchestrationTiming";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -39,10 +39,10 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
-import * as McpProviderSession from "@cod3/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import { buildRuntimeInstructions } from "@cod3/provider-core/server/runtimeInstructions";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
+import * as McpProviderSession from "@fieldpane/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import { buildRuntimeInstructions } from "@fieldpane/provider-core/server/runtimeInstructions";
 import { museModelCapabilities, resolveMuseReasoningEffort } from "./modelCatalog.ts";
 import {
   MuseApproval,
@@ -78,26 +78,29 @@ import {
   type createMuseSdkHost,
   type MuseSdkHost,
 } from "./sdk.ts";
-import type * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
-import type { ManagedServerProvider } from "@cod3/provider-core/server/snapshot";
+import type * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
+import type { ManagedServerProvider } from "@fieldpane/provider-core/server/snapshot";
 import {
   providerMessageTextWithAttachmentPaths,
   isProviderNativeImageAttachment,
-} from "@cod3/provider-core/server/attachmentPrompt";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
+} from "@fieldpane/provider-core/server/attachmentPrompt";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
 import {
   backgroundWorkNotification,
   type BackgroundWorkReport,
-} from "@cod3/provider-core/server/notification";
-import type * as ProviderContinuationRequests from "@cod3/provider-core/server/ProviderContinuationRequests";
-import { makeProviderFailure, makeProviderRetryTurnItem } from "@cod3/provider-core/server/failure";
+} from "@fieldpane/provider-core/server/notification";
+import type * as ProviderContinuationRequests from "@fieldpane/provider-core/server/ProviderContinuationRequests";
+import {
+  makeProviderFailure,
+  makeProviderRetryTurnItem,
+} from "@fieldpane/provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@cod3/provider-core/server/subagentProjection";
-import { turnScopedSelectionTransition } from "@cod3/provider-core/server/selectionTransition";
+} from "@fieldpane/provider-core/server/subagentProjection";
+import { turnScopedSelectionTransition } from "@fieldpane/provider-core/server/selectionTransition";
 import { museItemStatus, museToolPresentation } from "./itemPresentation.ts";
 
 const MUSE_PROVIDER = ProviderDriverKind.make("muse");
@@ -353,7 +356,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
       let relaunchable = false;
       let nativeSessionId: string | undefined;
       let thread: OrchestrationV2ProviderThread | undefined;
-      let hasCod3Mcp = false;
+      let hasFieldpaneMcp = false;
       let active: ActiveTurn | undefined;
       let lastProviderTurn: OrchestrationV2ProviderTurn | undefined;
       let latestSubscriptionUsage: MuseSubscriptionUsage | undefined;
@@ -1179,7 +1182,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
       });
       /**
        * A workflow child's approval is runless: the turn that started the workflow
-       * may end long before the child asks, and cod3 keeps a runless request on the
+       * may end long before the child asks, and Fieldpane keeps a runless request on the
        * thread until Muse settles it.
        */
       const publishRequest = Effect.fnUntraced(function* (native: PendingRequest["native"]) {
@@ -1307,7 +1310,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
                   required: true,
                 })),
               };
-        // Muse does not propagate allowAll to workflow children; cod3 answers for them.
+        // Muse does not propagate allowAll to workflow children; fieldpane answers for them.
         const autoApprove = child && input.runtimePolicy.runtimeMode === "full-access";
         const entry: PendingRequest = {
           native,
@@ -1719,7 +1722,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
             const row: MuseRetryRow = {
               method,
               nativeId: turn.retries[index]?.nativeId ?? `retry:${retry.sourceRange.first.id}`,
-              // Muse counts the first request as attempt 1; cod3 counts retries.
+              // Muse counts the first request as attempt 1; fieldpane counts retries.
               retry: {
                 attempt: retry.attempt,
                 maxAttempts: Math.max(1, retry.maxAttempts - 1),
@@ -1937,8 +1940,8 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
           const config = mcpSession
             ? {
                 mcpServers: {
-                  // Muse's required default fails runs if cod3 tools are unreachable; make them optional.
-                  cod3: {
+                  // Muse's required default fails runs if Fieldpane tools are unreachable; make them optional.
+                  fieldpane: {
                     transport: "streamableHttp",
                     mode: "optional",
                     url: mcpSession.endpoint,
@@ -2011,7 +2014,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
                 createdAt,
                 updatedAt: createdAt,
               };
-          hasCod3Mcp = mcpSession !== undefined;
+          hasFieldpaneMcp = mcpSession !== undefined;
           session = {
             ...session,
             model: result.session.modelId ?? args.modelSelection.model,
@@ -2190,7 +2193,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
                   {
                     type: "text",
                     text: buildRuntimeInstructions({
-                      agentFeedback: hasCod3Mcp ? (turnInput.agentFeedback ?? "off") : "off",
+                      agentFeedback: hasFieldpaneMcp ? (turnInput.agentFeedback ?? "off") : "off",
                       harness: "Muse Code",
                       model: session.model ?? undefined,
                       reasoningEffort: effort,
@@ -2497,7 +2500,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
               driver: MUSE_PROVIDER,
               providerThreadId: args.providerThread.id,
               checkpointId: args.target.checkpointId,
-              cause: "Muse Code does not support conversation rollback in cod3.",
+              cause: "Muse Code does not support conversation rollback in Fieldpane.",
             }),
           ),
         forkThread: (args) =>
@@ -2505,7 +2508,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
             new ProviderAdapter.ProviderAdapterForkThreadError({
               driver: MUSE_PROVIDER,
               providerThreadId: args.sourceProviderThread.id,
-              cause: "Muse Code does not support native forks in cod3.",
+              cause: "Muse Code does not support native forks in Fieldpane.",
             }),
           ),
       };

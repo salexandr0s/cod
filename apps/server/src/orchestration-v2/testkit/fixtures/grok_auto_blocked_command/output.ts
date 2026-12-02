@@ -1,5 +1,5 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@cod3/contracts";
+import type { ProviderReplayTranscript } from "@fieldpane/contracts";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {
@@ -40,7 +40,7 @@ export function assertGrokAutoBlockedCommandOutput(
   assert.deepEqual(
     frames.find(({ frame }) => frame.method === "initialize")?.frame.params?._meta,
     { clientType: "extension" },
-    "cod3 must tell Grok it can show permission prompts",
+    "fieldpane must tell Grok it can show permission prompts",
   );
 
   const commands = projection.turnItems.flatMap((item) =>

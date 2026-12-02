@@ -1,5 +1,5 @@
-import { quoteGitPatchPath } from "@cod3/shared/gitPatchPath";
-import { sortChecks } from "@cod3/source-control-core/server/pullRequestChecks";
+import { quoteGitPatchPath } from "@fieldpane/shared/gitPatchPath";
+import { sortChecks } from "@fieldpane/source-control-core/server/pullRequestChecks";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 import {
@@ -16,13 +16,13 @@ import {
   type PullRequestReviewerCandidate,
   type PullRequestReviewThread,
   type PullRequestViewerPermissions,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type {
   ProviderChangeRequest,
   ProviderChangeRequestActivity,
   ProviderChangeRequestStack,
   ProviderDiffSlice,
-} from "@cod3/source-control-core/server/PullRequestProvider";
+} from "@fieldpane/source-control-core/server/PullRequestProvider";
 
 const Actor = Schema.Union([
   Schema.Struct({

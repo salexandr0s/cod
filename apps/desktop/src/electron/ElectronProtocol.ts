@@ -16,6 +16,11 @@ export const DESKTOP_HOST = "app";
 const DESKTOP_PRODUCTION_SCHEME = "cod3";
 const DESKTOP_DEVELOPMENT_SCHEME = "cod3-dev";
 
+export function getAppLinkScheme(isDevelopment: boolean): string {
+  return isDevelopment ? "fieldpane-dev" : "fieldpane";
+}
+
+// The renderer origin owns the existing IndexedDB databases and sign-in cookies.
 export function getDesktopScheme(isDevelopment: boolean): string {
   return isDevelopment ? DESKTOP_DEVELOPMENT_SCHEME : DESKTOP_PRODUCTION_SCHEME;
 }
@@ -64,7 +69,7 @@ export class ElectronProtocol extends Context.Service<
       input: DesktopProtocolRegistrationInput,
     ) => Effect.Effect<void, ElectronProtocolRegistrationError, Scope.Scope>;
   }
->()("@cod3/desktop/electron/ElectronProtocol") {}
+>()("@fieldpane/desktop/electron/ElectronProtocol") {}
 
 function makeDesktopContentSecurityPolicy(input: DesktopProtocolRegistrationInput): string {
   const clerkOrigin = input.clerkFrontendApiHostname

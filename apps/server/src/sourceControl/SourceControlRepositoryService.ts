@@ -21,11 +21,11 @@ import {
   type SourceControlRepositoryCloneUrls,
   type SourceControlRepositoryInfo,
   type SourceControlRepositoryLookupInput,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import * as ServerConfig from "../config.ts";
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
-import * as SourceControlRateLimit from "@cod3/source-control-core/server/SourceControlRateLimit";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
+import * as SourceControlRateLimit from "@fieldpane/source-control-core/server/SourceControlRateLimit";
 import {
   gitLfsDownloadProgressLine,
   isGitFilterProgressLine,
@@ -33,10 +33,10 @@ import {
   type GitCloneProgressLine,
 } from "../project/gitCloneProgress.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
-import * as SourceControlProvider from "@cod3/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@fieldpane/source-control-core/server/SourceControlProvider";
 import * as SourceControlProviderRegistry from "./SourceControlProviderRegistry.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { cloneUrlForProtocol, cloneUrlProtocol } from "@cod3/shared/cloneUrl";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { cloneUrlForProtocol, cloneUrlProtocol } from "@fieldpane/shared/cloneUrl";
 const isSourceControlRepositoryError = Schema.is(SourceControlRepositoryError);
 const isSourceControlProviderError = Schema.is(SourceControlProviderError);
 const isGitCommandError = Schema.is(GitCommandError);
@@ -61,7 +61,7 @@ export class SourceControlRepositoryService extends Context.Service<
       input: SourceControlPublishRepositoryInput,
     ) => Effect.Effect<SourceControlPublishRepositoryResult, SourceControlRepositoryError>;
   }
->()("cod3/sourceControl/SourceControlRepositoryService") {}
+>()("fieldpane/sourceControl/SourceControlRepositoryService") {}
 
 export interface SourceControlPreparedClone {
   readonly destinationPath: string;

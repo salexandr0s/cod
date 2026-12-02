@@ -1,4 +1,4 @@
-import type { VcsRef } from "@cod3/contracts";
+import type { VcsRef } from "@fieldpane/contracts";
 
 export interface BaseRefChoice {
   readonly id: string;

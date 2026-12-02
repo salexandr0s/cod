@@ -1,9 +1,9 @@
 import {
   type ConnectMcpApprovalCall,
   createConnectMcpApprovalCommand,
-} from "@cod3/client-runtime/state/connectMcpApproval";
-import { runAtomCommand, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/connectMcpApproval";
+import { runAtomCommand, squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../connection/runtime";
@@ -11,7 +11,7 @@ import { appAtomRegistry } from "../rpc/atomRegistry";
 
 const connectMcpApproval = createConnectMcpApprovalCommand(connectionAtomRuntime);
 
-/** One agent sign-in call to `environmentId`, sent with this account's cod3 Connect session. */
+/** One agent sign-in call to `environmentId`, sent with this account's Fieldpane Connect session. */
 export async function runConnectMcpApproval(
   environmentId: EnvironmentId,
   call: ConnectMcpApprovalCall,

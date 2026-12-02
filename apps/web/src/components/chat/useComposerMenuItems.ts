@@ -2,11 +2,11 @@ import { useGT, useMessages } from "gt-react";
 import {
   legacyThreadPullRequestKey,
   threadPullRequestKeyOf,
-} from "@cod3/client-runtime/thread-pull-requests";
+} from "@fieldpane/client-runtime/thread-pull-requests";
 import {
   matchComposerEnvironmentItems,
   matchComposerThreadItems,
-} from "@cod3/client-runtime/composerThreadItems";
+} from "@fieldpane/client-runtime/composerThreadItems";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";
 import type {
@@ -18,13 +18,13 @@ import type {
   ServerProvider,
   ThreadId,
   ThreadPullRequestLink,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
   withLinkedComposerPullRequestsFirst,
-} from "@cod3/shared/composerPullRequestMatches";
-import { formatProviderSkillDisplayName } from "@cod3/shared/inlineSkills";
+} from "@fieldpane/shared/composerPullRequestMatches";
+import { formatProviderSkillDisplayName } from "@fieldpane/shared/inlineSkills";
 
 import type { ComposerTrigger } from "../../composer-logic";
 import type { DraftId } from "../../composerDraftStore";
@@ -32,7 +32,7 @@ import { basenameOfPath } from "../../pierre-icons";
 import {
   getProviderSkillsForSlashMenu,
   getProviderSlashCommandsForSlashMenu,
-} from "@cod3/client-runtime/providerSkills";
+} from "@fieldpane/client-runtime/providerSkills";
 import { searchProviderSkills } from "../../providerSkillSearch";
 import { useVisibleThreadShells } from "~/state/entities";
 import { useEnvironmentIdentities, useEnvironmentMachines } from "~/state/environments";
@@ -319,7 +319,7 @@ export function useComposerMenuItems({
           skill.description ??
           (skill.scope ? gt("{scope} skill", { scope: skill.scope }) : ""),
       }));
-      // cod3's `/clear` replaces the provider's, which would clear a session cod3 still treats as live.
+      // Fieldpane's `/clear` replaces the provider's, which would clear a session fieldpane still treats as live.
       const visibleProviderSlashCommandItems = providerSlashCommandItems.filter(
         (item) =>
           (item.command.name !== "compact" || compactSlashCommandAvailable) &&

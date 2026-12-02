@@ -3,12 +3,12 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-import type { ChatAttachment } from "@cod3/contracts";
+import type { ChatAttachment } from "@fieldpane/contracts";
 import {
   htmlRenderFromToolItem,
   mcpAppFromToolItem,
   previewRecordingIdFromToolItem,
-} from "@cod3/shared/toolOutput";
+} from "@fieldpane/shared/toolOutput";
 
 import {
   normalizeAttachmentRelativePath,

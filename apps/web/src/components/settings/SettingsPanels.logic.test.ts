@@ -1,4 +1,4 @@
-import { DEFAULT_UNIFIED_SETTINGS } from "@cod3/contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@fieldpane/contracts";
 import * as Duration from "effect/Duration";
 import { describe, expect, it } from "vite-plus/test";
 import {

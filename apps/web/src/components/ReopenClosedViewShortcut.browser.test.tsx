@@ -1,5 +1,5 @@
-import type { ResolvedKeybindingsConfig, ScopedThreadRef } from "@cod3/contracts";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@cod3/shared/keybindings";
+import type { ResolvedKeybindingsConfig, ScopedThreadRef } from "@fieldpane/contracts";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@fieldpane/shared/keybindings";
 import {
   createMemoryHistory,
   createRootRoute,

@@ -1,9 +1,9 @@
-import { formatFilePathForClipboard } from "@cod3/client-runtime/media-actions";
-import { fileBasename } from "@cod3/shared/path";
-import type { ThreadId } from "@cod3/contracts";
+import { formatFilePathForClipboard } from "@fieldpane/client-runtime/media-actions";
+import { fileBasename } from "@fieldpane/shared/path";
+import type { ThreadId } from "@fieldpane/contracts";
 import { resolveMarkdownLinkPresentation } from "../../lib/markdownLinks";
 import type { MarkdownFileContextMenu } from "../../native/SelectableMarkdownText.types";
-import { hostPreviewMimeTypeFromExtension } from "@cod3/shared/filePreview";
+import { hostPreviewMimeTypeFromExtension } from "@fieldpane/shared/filePreview";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

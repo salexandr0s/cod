@@ -1,4 +1,4 @@
-import type { DesktopHostTelemetrySnapshot } from "@cod3/contracts";
+import type { DesktopHostTelemetrySnapshot } from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

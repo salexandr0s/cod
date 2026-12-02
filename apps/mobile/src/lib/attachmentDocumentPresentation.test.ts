@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { filePreviewKind } from "@cod3/shared/filePreview";
+import { filePreviewKind } from "@fieldpane/shared/filePreview";
 
 it.each([
   [

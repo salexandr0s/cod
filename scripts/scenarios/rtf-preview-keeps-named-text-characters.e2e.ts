@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 // Java's RTFEditorKit writing "Account<em space>Name<en space>Jean<nonbreaking hyphen>Luc".
 const JDK_RTF = String.raw`{\rtf1\ansi
@@ -13,10 +13,14 @@ Account\emspace Name\enspace Jean\_ Luc\par
 test(
   "An RTF preview keeps the spaces and hyphens written as named control words",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    const project = await cod3.project("demo", { "contacts.rtf": JDK_RTF });
-    const thread = await cod3.thread({ project, title: "Review contacts", messages: ["Start"] });
-    await cod3.open(thread);
+  async ({ fieldpane, app, screen, browser }) => {
+    const project = await fieldpane.project("demo", { "contacts.rtf": JDK_RTF });
+    const thread = await fieldpane.thread({
+      project,
+      title: "Review contacts",
+      messages: ["Start"],
+    });
+    await fieldpane.open(thread);
     await expect(screen.getByText("fixture turn complete", { exact: false })).toBeVisible();
 
     await browser.keyboard.press("Control+p");

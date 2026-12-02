@@ -1,14 +1,14 @@
 import { expect } from "e2e";
 
-import { IOS, test } from "./cod3-mobile.ts";
+import { IOS, test } from "./fieldpane-mobile.ts";
 
 test(
   "The iOS app lists a seeded thread and opens its history",
   IOS,
-  async ({ cod3, app, screen }) => {
-    const project = await cod3.project("demo");
-    await cod3.thread({ project, title: "Earlier work", messages: ["first", "second"] });
-    await cod3.open();
+  async ({ fieldpane, app, screen }) => {
+    const project = await fieldpane.project("demo");
+    await fieldpane.thread({ project, title: "Earlier work", messages: ["first", "second"] });
+    await fieldpane.open();
 
     const thread = screen.getByText("Earlier work", { exact: false }).first();
     await expect(thread).toBeVisible({ timeout: 120_000 });

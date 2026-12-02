@@ -5,17 +5,17 @@ import {
   type ScopedThreadRef,
   type ThreadId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   wasBootstrapThreadDeleted,
   wasBootstrapThreadNotCreated,
-} from "@cod3/client-runtime/errors";
+} from "@fieldpane/client-runtime/errors";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-react";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { m } from "../../i18n/messages";
 import { readLocalApi } from "../../localApi";
 import {
@@ -34,8 +34,8 @@ import {
   useComposerDraftStore,
   DraftId,
 } from "../../composerDraftStore";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@cod3/shared/composerContextReferences";
-import { createModelSelection } from "@cod3/shared/model";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@fieldpane/shared/composerContextReferences";
+import { createModelSelection } from "@fieldpane/shared/model";
 import type { ProviderInstanceEntry } from "../../providerInstances";
 import { getComposerPromptInjectionState, getComposerProviderState } from "./composerProviderState";
 import {

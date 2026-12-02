@@ -1,3 +1,4 @@
+import { PetSettings } from "../pets/PetSettings";
 import { useGT } from "gt-react-native";
 import { Platform } from "react-native";
 import { AndroidNavigationAppearanceSection } from "./appearance/sections/AndroidNavigationAppearanceSection";
@@ -28,6 +29,7 @@ export function SettingsAppearanceRouteScreen() {
       >
         <ThemeAppearanceSection />
         {Platform.OS === "android" ? <AndroidNavigationAppearanceSection /> : null}
+        <PetSettings />
         <TextAppearanceSection />
         <TerminalAppearanceSection />
         <CodeAppearanceSection />

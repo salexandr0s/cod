@@ -1,6 +1,6 @@
-import { isWindowsAbsolutePath } from "@cod3/shared/path";
+import { isWindowsAbsolutePath } from "@fieldpane/shared/path";
 
-import { safeDecodeURIComponent } from "@cod3/shared/markdownLinks";
+import { safeDecodeURIComponent } from "@fieldpane/shared/markdownLinks";
 
 export type MediaReference =
   | {

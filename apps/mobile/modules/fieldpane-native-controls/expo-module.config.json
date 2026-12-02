@@ -1,0 +1,20 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["FieldpaneNativeControlsModule", "FieldpaneKeyboardCommandsModule"],
+    "appDelegateSubscribers": [
+      "FieldpaneWorkspaceOrientationSubscriber",
+      "FieldpaneMenuDismissTouchGateSubscriber",
+      "FieldpaneBackgroundGraceSubscriber"
+    ]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.fieldpanenativecontrols.FieldpaneNativeControlsModule",
+      "expo.modules.fieldpanenativecontrols.FieldpaneWorkspaceNavigationModule",
+      "expo.modules.fieldpanenativecontrols.FieldpaneKeyboardCommandsModule",
+      "expo.modules.fieldpanenativecontrols.FieldpaneFoldPostureModule",
+      "expo.modules.fieldpanenativecontrols.FieldpaneSecretInputModule"
+    ]
+  }
+}

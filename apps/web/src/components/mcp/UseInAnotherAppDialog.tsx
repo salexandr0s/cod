@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { useAuth } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
 import {
   managedCapabilityDenial,
   managedRuntimeModeDenial,
-} from "@cod3/client-runtime/contract-labels";
-import { offersLinkedEnvironments } from "@cod3/client-runtime/link-request";
+} from "@fieldpane/client-runtime/contract-labels";
+import { offersLinkedEnvironments } from "@fieldpane/client-runtime/link-request";
 import {
   AuthAccessWriteScope,
   AuthMcpClientAccess,
@@ -14,7 +14,7 @@ import {
   type EnvironmentId,
   mcpClientScopes,
   sessionGrantsScope,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import * as Option from "effect/Option";
@@ -25,13 +25,13 @@ import { m } from "~/i18n/messages";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
 
 import { checkReachability, readLinkState } from "~/cloud/linkEnvironmentAtoms";
-import { isManagedTunnelActive } from "~/cloud/cod3ConnectState";
+import { isManagedTunnelActive } from "~/cloud/fieldpaneConnectState";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
 import { readCachedCloudLinkState } from "~/cloud/cloudLinkState";
 import { useCloudLinkController } from "~/cloud/useCloudLinkController";
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isElectron } from "~/env";
-import { useCod3ConnectTurnOn } from "~/cloud/useCod3ConnectTurnOn";
+import { useFieldpaneConnectTurnOn } from "~/cloud/useFieldpaneConnectTurnOn";
 import {
   namedClipboardTarget,
   useCopyToClipboard,
@@ -52,7 +52,7 @@ import { useEnvironmentQuery } from "~/state/query";
 import { relayEnvironmentDiscovery } from "~/state/relay";
 import { useEnvironmentScope, useEnvironmentSessionState } from "~/state/session";
 import { useAtomCommand } from "~/state/use-atom-command";
-import { useCod3ConnectAuthPrompt } from "../clerk/useCod3ConnectAuthPrompt";
+import { useFieldpaneConnectAuthPrompt } from "../clerk/useFieldpaneConnectAuthPrompt";
 import { CommandBlock } from "../CommandBlock";
 import { AccessOption, accessConfig } from "../auth/ConnectAgentSurface";
 import { useAccessEnvironment } from "../settings/useAccessEnvironment";
@@ -86,7 +86,7 @@ export function UseInAnotherAppDialogHost() {
 function UseInAnotherAppDialog({ requested }: { readonly requested: EnvironmentId | null }) {
   const { environment, label } = useAccessEnvironment(requested);
   const gt = useGT();
-  const title = `${gt("Use cod3 in another app (MCP)")} · ${label ?? "cod3"}`;
+  const title = `${gt("Use Fieldpane in another app (MCP)")} · ${label ?? "fieldpane"}`;
   return (
     <Dialog open onOpenChange={(open) => (open ? undefined : close())}>
       <WizardPopup>
@@ -100,7 +100,7 @@ function UseInAnotherAppDialog({ requested }: { readonly requested: EnvironmentI
                 title={
                   environment === null
                     ? gt("Connect to an environment first.")
-                    : gt("cod3 Connect is not available in this build.")
+                    : gt("Fieldpane Connect is not available in this build.")
                 }
               />
             </WizardPanel>
@@ -319,7 +319,7 @@ function useGate(environment: EnvironmentPresentation) {
   );
   const runReachabilityCheck = async () => {
     setCheck("running");
-    // A saved machine's address comes from cod3 Connect's list, which can be stale.
+    // A saved machine's address comes from Fieldpane Connect's list, which can be stale.
     if (!thisMachine) void refreshDiscovery();
     const prior = readCachedCloudLinkState({ environmentId });
     const result = await runCheck({ target: { environmentId } });
@@ -345,27 +345,27 @@ function useGate(environment: EnvironmentPresentation) {
   const checkOnce = useEffectEvent(() => {
     if (check === "idle") void runReachabilityCheck();
   });
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- asks the server to check its tunnel once one exists
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- asks the server to check its tunnel once one exists
   useEffect(() => {
     if (canCheck) queueMicrotask(checkOnce);
   }, [canCheck]);
-  // cod3 Connect lists machines only once something asks, and a saved machine's gate reads that list.
+  // Fieldpane Connect lists machines only once something asks, and a saved machine's gate reads that list.
   const discoverIfUnasked = useEffectEvent(() => {
     if (!thisMachine && !discovery.listed && !discovery.refreshing) void refreshDiscovery();
   });
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- asks cod3 Connect for its machine list once the wizard opens signed in
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- asks Fieldpane Connect for its machine list once the wizard opens signed in
   useEffect(() => {
     if (isSignedIn) discoverIfUnasked();
   }, [isSignedIn]);
   const waiting = gate.kind === "offline" || (connecting && gate.kind === "turn-on");
   const refreshLinkState = useEffectEvent(() => controller.linkState.refresh());
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- polls the server's link state while the tunnel starts; the server has no push for it
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- polls the server's link state while the tunnel starts; the server has no push for it
   useEffect(() => {
     if (!waiting) return;
     const interval = window.setInterval(() => refreshLinkState(), 5_000);
     return () => window.clearInterval(interval);
   }, [waiting]);
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- stops showing Connecting once a started tunnel has had time to come up
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- stops showing Connecting once a started tunnel has had time to come up
   useEffect(() => {
     if (!connecting) return;
     const timeout = window.setTimeout(() => setConnecting(false), 90_000);
@@ -394,35 +394,37 @@ function GateScreen({
 }) {
   const name = environment.label;
   const gt = useGT();
-  const turnOnHere = useCod3ConnectTurnOn(environment.environmentId);
-  const { openAuthPrompt } = useCod3ConnectAuthPrompt();
+  const turnOnHere = useFieldpaneConnectTurnOn(environment.environmentId);
+  const { openAuthPrompt } = useFieldpaneConnectAuthPrompt();
   const retry = (onClick: () => void) => (
     <Button variant="outline" onClick={onClick}>
       <T>Check again</T>
     </Button>
   );
-  const offlineTitle = gt("{environment}''s cod3 Connect is offline", { environment: name });
-  const cannotCheckTitle = gt("Can't check cod3 Connect on {environment}", { environment: name });
+  const offlineTitle = gt("{environment}''s Fieldpane Connect is offline", { environment: name });
+  const cannotCheckTitle = gt("Can't check Fieldpane Connect on {environment}", {
+    environment: name,
+  });
   const checkAgain = retry(() => void check());
   switch (gate.kind) {
     case "checking":
       return (
         <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
           <Spinner size="sm" tone="muted" />
-          <T>Checking cod3 Connect…</T>
+          <T>Checking Fieldpane Connect…</T>
         </p>
       );
     case "sign-in":
       return (
         <GateMessage
-          title={gt("Sign in to cod3 Connect")}
+          title={gt("Sign in to Fieldpane Connect")}
           lines={[
             gt(
               "Apps like Poke and Claude run in the cloud. They need a public address to reach {environment}.",
               { environment: name },
             ),
             gt(
-              "cod3 Connect gives {environment} that address. Each app still needs your approval.",
+              "Fieldpane Connect gives {environment} that address. Each app still needs your approval.",
               {
                 environment: name,
               },
@@ -436,7 +438,7 @@ function GateScreen({
               openAuthPrompt();
             }}
           >
-            <T>Sign in to cod3 Connect</T>
+            <T>Sign in to Fieldpane Connect</T>
           </Button>
         </GateMessage>
       );
@@ -449,7 +451,7 @@ function GateScreen({
         </GateMessage>
       );
     case "update":
-      return <GateMessage title={gt("Update cod3 on {environment}", { environment: name })} />;
+      return <GateMessage title={gt("Update Fieldpane on {environment}", { environment: name })} />;
     case "no-relay-read":
       return (
         <GateMessage
@@ -484,7 +486,7 @@ function GateScreen({
       }
       return (
         <GateMessage
-          title={gt("Turn on cod3 Connect for {environment}", { environment: name })}
+          title={gt("Turn on Fieldpane Connect for {environment}", { environment: name })}
           lines={[
             gt("{environment} gets a public https address, with no router setup.", {
               environment: name,
@@ -503,7 +505,7 @@ function GateScreen({
               {tunnelLimit !== null ? (
                 <>
                   <p className="text-sm text-destructive-foreground">
-                    <T>Your cod3 Connect account is out of tunnels.</T>
+                    <T>Your Fieldpane Connect account is out of tunnels.</T>
                   </p>
                   <ManageAccessButton environment={environment} label={gt("Manage tunnels")} />
                 </>
@@ -513,10 +515,10 @@ function GateScreen({
             <p className="text-sm text-muted-foreground">{turnOnHere.reason}</p>
           ) : (
             <div className="space-y-2 text-sm">
-              <CommandBlock command="cod3 connect link" />
+              <CommandBlock command="fieldpane connect link" />
               <p>
                 <T>
-                  Restart cod3 on <Var>{name}</Var>.
+                  Restart Fieldpane on <Var>{name}</Var>.
                 </T>
               </p>
               {checkAgain}
@@ -619,10 +621,10 @@ function ConnectStep({
       <p className="text-sm text-muted-foreground">
         {app === null
           ? gt(
-              "When the app opens the sign-in page, choose what it may do and approve with your cod3 Connect account.",
+              "When the app opens the sign-in page, choose what it may do and approve with your Fieldpane Connect account.",
             )
           : gt(
-              "When {app} opens the sign-in page, choose what it may do and approve with your cod3 Connect account.",
+              "When {app} opens the sign-in page, choose what it may do and approve with your Fieldpane Connect account.",
               { app: app.name },
             )}
       </p>
@@ -915,7 +917,7 @@ function LinkedLine({
   );
 }
 
-/** Opens Sharing & access on this environment, where its clients and cod3 Connect tunnels live. */
+/** Opens Sharing & access on this environment, where its clients and Fieldpane Connect tunnels live. */
 function ManageAccessButton({
   environment,
   label,

@@ -8,7 +8,7 @@ import * as TestClock from "effect/testing/TestClock";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 
 import {
   makeAcpClientTerminals,
@@ -106,32 +106,32 @@ describe("AcpClientTerminals", () => {
           sessionId === "unknown"
             ? undefined
             : {
-                COD3_ACP_MCP_AUTHORIZATION: sessionId === "session-a" ? "token-a" : "token-b",
-                COD3_THREAD_ID: sessionId,
+                FIELDPANE_ACP_MCP_AUTHORIZATION: sessionId === "session-a" ? "token-a" : "token-b",
+                FIELDPANE_THREAD_ID: sessionId,
               },
       });
       yield* Effect.addFinalizer(() => terminals.disposeAll);
-      inheritedEnvironment.COD3_TEST_INHERITED = "refreshed";
+      inheritedEnvironment.FIELDPANE_TEST_INHERITED = "refreshed";
 
       for (const [sessionId, expected] of [
-        ["session-a", "token-a||session-a|refreshed|COD3_TEST_OVERRIDE=request"],
-        ["session-b", "token-b||session-b|refreshed|COD3_TEST_OVERRIDE=request"],
-        ["unknown", "|||refreshed|COD3_TEST_OVERRIDE=inherited"],
+        ["session-a", "token-a||session-a|refreshed|FIELDPANE_TEST_OVERRIDE=request"],
+        ["session-b", "token-b||session-b|refreshed|FIELDPANE_TEST_OVERRIDE=request"],
+        ["unknown", "|||refreshed|FIELDPANE_TEST_OVERRIDE=inherited"],
       ] as const) {
         const created = yield* terminals.create({
           sessionId,
           command: process.execPath,
           args: [
             "-e",
-            "const env = process.env; process.stdout.write([env.COD3_ACP_MCP_AUTHORIZATION ?? '', env.cod3_Acp_Mcp_Endpoint ?? '', env.COD3_THREAD_ID ?? '', env.COD3_TEST_INHERITED, ...Object.keys(env).filter((name) => name.toUpperCase() === 'COD3_TEST_OVERRIDE').map((name) => name + '=' + env[name])].join('|'))",
+            "const env = process.env; process.stdout.write([env.FIELDPANE_ACP_MCP_AUTHORIZATION ?? '', env.fieldpane_Acp_Mcp_Endpoint ?? '', env.FIELDPANE_THREAD_ID ?? '', env.FIELDPANE_TEST_INHERITED, ...Object.keys(env).filter((name) => name.toUpperCase() === 'FIELDPANE_TEST_OVERRIDE').map((name) => name + '=' + env[name])].join('|'))",
           ],
           ...(sessionId === "unknown"
             ? {}
             : {
                 env: [
-                  { name: "COD3_TEST_OVERRIDE", value: "first" },
-                  { name: "cod3_Test_Override", value: "second" },
-                  { name: "COD3_TEST_OVERRIDE", value: "request" },
+                  { name: "FIELDPANE_TEST_OVERRIDE", value: "first" },
+                  { name: "fieldpane_Test_Override", value: "second" },
+                  { name: "FIELDPANE_TEST_OVERRIDE", value: "request" },
                 ],
               }),
         });
@@ -142,11 +142,11 @@ describe("AcpClientTerminals", () => {
     }).pipe(
       Effect.provideService(HostProcess.Environment, {
         ...process.env,
-        COD3_ACP_MCP_AUTHORIZATION: "launching-thread-token",
-        cod3_Acp_Mcp_Endpoint: "launching-thread-endpoint",
-        COD3_THREAD_ID: "launching-thread",
-        COD3_TEST_INHERITED: "kept",
-        COD3_TEST_OVERRIDE: "inherited",
+        FIELDPANE_ACP_MCP_AUTHORIZATION: "launching-thread-token",
+        fieldpane_Acp_Mcp_Endpoint: "launching-thread-endpoint",
+        FIELDPANE_THREAD_ID: "launching-thread",
+        FIELDPANE_TEST_INHERITED: "kept",
+        FIELDPANE_TEST_OVERRIDE: "inherited",
       }),
       // Exercise Windows' case-insensitive variable names on every OS.
       Effect.provideService(HostProcess.Platform, "win32"),
@@ -159,12 +159,12 @@ describe("AcpClientTerminals", () => {
       const terminals = yield* makeAcpClientTerminals({
         defaultCwd: process.cwd(),
         shellCommands: true,
-        environmentForSession: () => ({ COD3_ACP_MCP_NODE: "mailbox-probe" }),
+        environmentForSession: () => ({ FIELDPANE_ACP_MCP_NODE: "mailbox-probe" }),
       });
       yield* Effect.addFinalizer(() => terminals.disposeAll);
       const terminal = yield* terminals.create({
         sessionId: "devin",
-        command: 'printf "%s\\n" "$COD3_ACP_MCP_NODE" | tr a-z A-Z',
+        command: 'printf "%s\\n" "$FIELDPANE_ACP_MCP_NODE" | tr a-z A-Z',
       });
       const exit = yield* terminals.waitForExit({ sessionId: "devin", ...terminal });
       const output = yield* terminals.output({ sessionId: "devin", ...terminal });
@@ -510,14 +510,14 @@ describe("resolveEmbeddedTerminalContent", () => {
         toolCallId: "call-1",
         content: [
           { type: "content" as const, content: { type: "text" as const, text: "before" } },
-          { type: "terminal" as const, terminalId: "cod3-term-1" },
-          { type: "terminal" as const, terminalId: "cod3-term-unknown" },
+          { type: "terminal" as const, terminalId: "fieldpane-term-1" },
+          { type: "terminal" as const, terminalId: "fieldpane-term-unknown" },
         ],
       },
     };
 
     const resolved = resolveEmbeddedTerminalContent(notification, (sessionId, terminalId) =>
-      sessionId === "session" && terminalId === "cod3-term-1"
+      sessionId === "session" && terminalId === "fieldpane-term-1"
         ? { output: "compiled 3 files", truncated: false, exitStatus: undefined }
         : undefined,
     );
@@ -526,7 +526,7 @@ describe("resolveEmbeddedTerminalContent", () => {
       content: [
         { type: "content", content: { type: "text", text: "before" } },
         { type: "content", content: { type: "text", text: "compiled 3 files" } },
-        { type: "content", content: { type: "text", text: "[terminal cod3-term-unknown]" } },
+        { type: "content", content: { type: "text", text: "[terminal fieldpane-term-unknown]" } },
       ],
     });
   });

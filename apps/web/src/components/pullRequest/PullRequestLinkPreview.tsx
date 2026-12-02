@@ -1,8 +1,8 @@
 import type { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card";
-import { isAtomCommandInterrupted } from "@cod3/client-runtime/state/runtime";
+import { isAtomCommandInterrupted } from "@fieldpane/client-runtime/state/runtime";
 import { useMessages } from "gt-react";
-import { parsePullRequestAnchor, pullRequestLinkCommit } from "@cod3/shared/pullRequestAnchor";
-import type { EnvironmentId, PullRequestRef } from "@cod3/contracts";
+import { parsePullRequestAnchor, pullRequestLinkCommit } from "@fieldpane/shared/pullRequestAnchor";
+import type { EnvironmentId, PullRequestRef } from "@fieldpane/contracts";
 import {
   cloneElement,
   useRef,

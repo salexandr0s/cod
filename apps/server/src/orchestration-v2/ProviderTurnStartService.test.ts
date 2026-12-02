@@ -1,7 +1,7 @@
 import {
   serializeAssistantCitation,
   expandAssistantCitationsForProvider,
-} from "@cod3/shared/assistantCitations";
+} from "@fieldpane/shared/assistantCitations";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it, vi } from "vite-plus/test";
@@ -30,7 +30,7 @@ import {
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
   type OrchestrationV2ThreadProjection,
   OrchestrationV2DomainEvent,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -77,10 +77,10 @@ import * as RuntimeRequestService from "./RuntimeRequestService.ts";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import * as ThreadManagementService from "./ThreadManagementService.ts";
 import * as ThreadTitleRegenerationService from "./ThreadTitleRegenerationService.ts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
 import { CodexProviderCapabilitiesV2 } from "./Adapters/CodexAdapterV2.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import * as ProviderTurnStart from "./ProviderTurnStartService.ts";
 import * as RunExecutionService from "./RunExecutionService.ts";
@@ -406,10 +406,14 @@ effectIt.effect("restores into a leftover worktree folder that cannot itself be 
 it.each([
   {
     label: "directly in the scratch root",
-    folder: "/tmp/cod3-home/scratch/notes",
+    folder: "/tmp/fieldpane-home/scratch/notes",
     recreated: true,
   },
-  { label: "below another folder", folder: "/tmp/cod3-home/scratch/notes/deep", recreated: false },
+  {
+    label: "below another folder",
+    folder: "/tmp/fieldpane-home/scratch/notes/deep",
+    recreated: false,
+  },
   {
     label: "in another project",
     folder: "/tmp/elsewhere/notes",
@@ -439,7 +443,7 @@ it.each([
             } as never),
             Path.layer,
             Layer.mock(ServerConfig.ServerConfig)({
-              baseDir: "/tmp/cod3-home",
+              baseDir: "/tmp/fieldpane-home",
               worktreesDir: managedWorktreesDir,
             } as ServerConfig.ServerConfig["Service"]),
             ServerSettings.layerTest(),
@@ -447,7 +451,7 @@ it.each([
             Layer.mock(ProjectService.ProjectService)({
               getById: () =>
                 Effect.succeedSome({
-                  workspaceRoot: input.workspaceRoot ?? "/tmp/cod3-home/scratch",
+                  workspaceRoot: input.workspaceRoot ?? "/tmp/fieldpane-home/scratch",
                 } as never),
             }),
           ),
@@ -1556,7 +1560,7 @@ effectIt.effect(
           failure: {
             class: "unknown",
             message:
-              "cod3 could not start this turn. Send the message again; if it keeps failing, check the server logs.",
+              "Fieldpane could not start this turn. Send the message again; if it keeps failing, check the server logs.",
           },
         },
       ]);
@@ -1921,7 +1925,9 @@ effectIt.effect(
       const path = yield* Path.Path;
       const gitWorkflow = yield* GitWorkflow.GitWorkflowService;
       const driver = yield* GitVcsDriver.GitVcsDriver;
-      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-recreate-repo-" });
+      const root = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-recreate-repo-",
+      });
       const workspaceRoot = path.join(root, "project");
       const originRoot = path.join(root, "origin.git");
       const worktreesDir = path.join(root, "worktrees");
@@ -2047,7 +2053,7 @@ effectIt.effect(
                 yield* git(worktreePath, ["rev-parse", "--symbolic-full-name", "@{upstream}"]),
               ).toBe(expected.upstream);
             }
-            expect(yield* branchConfig("cod3-merge-base")).toBe(expected.base);
+            expect(yield* branchConfig("fieldpane-merge-base")).toBe(expected.base);
             return yield* open();
           }).pipe(Effect.orDie),
         );
@@ -2069,7 +2075,9 @@ effectIt.effect("leaves a managed worktree folder without .git that holds user f
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const worktreesDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-leftover-" });
+    const worktreesDir = yield* fileSystem.makeTempDirectoryScoped({
+      prefix: "fieldpane-leftover-",
+    });
     const worktreePath = path.join(worktreesDir, "project", "restore");
     yield* fileSystem.makeDirectory(path.join(worktreePath, "node_modules"), { recursive: true });
     yield* fileSystem.writeFileString(path.join(worktreePath, "notes.md"), "keep me");
@@ -2093,7 +2101,7 @@ effectIt.effect(
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const worktreesDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-recreate-failure-",
+        prefix: "fieldpane-recreate-failure-",
       });
       const worktreePath = path.join(worktreesDir, "project", "restore");
       const harness = makeLocalCommandHarness({
@@ -2809,7 +2817,9 @@ effectIt.effect.each(["cleanup-first", "startup-first"])(
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const workspaceRoot = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-start-" });
+      const workspaceRoot = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-start-",
+      });
       const worktreePath = path.join(workspaceRoot, "project", "worktree");
       yield* fileSystem.makeDirectory(worktreePath, { recursive: true });
       const release = yield* Deferred.make<void>();

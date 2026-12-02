@@ -1,4 +1,4 @@
-import type { BrowserLinkTarget } from "@cod3/contracts";
+import type { BrowserLinkTarget } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { resolveLinkTarget } from "./browserLinkTarget";

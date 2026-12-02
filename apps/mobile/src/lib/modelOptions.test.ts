@@ -8,7 +8,7 @@ import {
   type ModelSelection,
   type ServerConfig,
   type ServerSettings,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import {
   buildModelOptions,
@@ -21,7 +21,7 @@ import {
   withStoredThreadModelOptions,
   type ModelOption,
 } from "./modelOptions";
-import { groupModelsBySubProvider } from "@cod3/client-runtime/providerSubProviders";
+import { groupModelsBySubProvider } from "@fieldpane/client-runtime/providerSubProviders";
 
 describe("mobile model options", () => {
   it("distinguishes same-name OpenCode models without changing their routing", () => {

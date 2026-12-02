@@ -1,11 +1,14 @@
-import { ClientCapabilities, PlatformConnectionSource } from "@cod3/client-runtime/platform";
+import { ClientCapabilities, PlatformConnectionSource } from "@fieldpane/client-runtime/platform";
 import {
   ConnectionBlockedError,
   ConnectionTransientError,
   Connectivity,
   Wakeups,
-} from "@cod3/client-runtime/connection";
-import { managedRelayAccountChanges, managedRelaySessionAtom } from "@cod3/client-runtime/relay";
+} from "@fieldpane/client-runtime/connection";
+import {
+  managedRelayAccountChanges,
+  managedRelaySessionAtom,
+} from "@fieldpane/client-runtime/relay";
 import * as Clock from "effect/Clock";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
@@ -162,7 +165,7 @@ const layerCapabilities = Layer.effectContext(
               reason: "authentication",
               detail: m(
                 msg("Sign in to {product} to connect this environment.", {
-                  product: "cod3 Connect",
+                  product: "Fieldpane Connect",
                 }),
               ),
             });
@@ -179,7 +182,9 @@ const layerCapabilities = Layer.effectContext(
           if (token === null) {
             return yield* new ConnectionBlockedError({
               reason: "authentication",
-              detail: m(msg("The {product} session is unavailable.", { product: "cod3 Connect" })),
+              detail: m(
+                msg("The {product} session is unavailable.", { product: "Fieldpane Connect" }),
+              ),
             });
           }
           return token;

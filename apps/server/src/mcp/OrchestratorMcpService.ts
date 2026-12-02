@@ -66,13 +66,13 @@ import {
   latestProviderTurnForAttempt,
   resolveProjectProviderInstanceEnabled,
   SECRET_REQUEST_UNSAVED_NOTE,
-} from "@cod3/contracts";
-import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@cod3/shared/model";
-import { backgroundWorkHoldsCompletion } from "@cod3/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@cod3/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
-import { formatThreadLink } from "@cod3/shared/threadLinks";
-import { threadPullRequestUpdatedAtMs } from "@cod3/shared/threadPullRequests";
+} from "@fieldpane/contracts";
+import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@fieldpane/shared/model";
+import { backgroundWorkHoldsCompletion } from "@fieldpane/shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@fieldpane/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
+import { formatThreadLink } from "@fieldpane/shared/threadLinks";
+import { threadPullRequestUpdatedAtMs } from "@fieldpane/shared/threadPullRequests";
 import {
   normalizeThreadPullRequestKey,
   visibleThreadPullRequests,
@@ -97,7 +97,7 @@ import {
   subagentStopNotice,
   delegatedTaskProgress,
   delegatedTaskReportRuns,
-} from "@cod3/provider-core/server/subagentProjection";
+} from "@fieldpane/provider-core/server/subagentProjection";
 import {
   DispatchModeLimit,
   type DispatchModeRefusal,
@@ -242,7 +242,7 @@ export interface OrchestratorMcpServiceShape {
 export class OrchestratorMcpService extends Context.Service<
   OrchestratorMcpService,
   OrchestratorMcpServiceShape
->()("cod3/mcp/OrchestratorMcpService") {}
+>()("fieldpane/mcp/OrchestratorMcpService") {}
 
 export const isThreadManagementError = Schema.is(ThreadManagementService.ThreadManagementError);
 
@@ -482,7 +482,7 @@ function providerConstraints(
   return constraints;
 }
 
-/** cod3_thread_launch keeps a selection as given, so it can hold options its model does not have. */
+/** fieldpane_thread_launch keeps a selection as given, so it can hold options its model does not have. */
 function knownOptions(
   options: ReadonlyArray<ProviderOptionSelection> | undefined,
   descriptors: ReadonlyArray<ProviderOptionDescriptor> | undefined,
@@ -1182,7 +1182,7 @@ function turnItemText(item: OrchestrationV2TurnItem): string | null {
     case "secret_request":
       return `Asked the user for ${item.label}: ${item.secretStatus}.`;
     case "feedback_request":
-      return `Asked the user to approve a ${item.preview.kind} report about ${item.preview.subject} for the cod3 team: ${item.feedbackStatus}.`;
+      return `Asked the user to approve a ${item.preview.kind} report about ${item.preview.subject} for the Fieldpane team: ${item.feedbackStatus}.`;
     case "link_request":
       return item.linkStatus === "linked"
         ? `Linked ${item.linkedLabel ?? item.url ?? "an environment"} (${item.linkedAccess}).`
@@ -1435,7 +1435,7 @@ const make = Effect.gen(function* () {
   const resolveProjectTarget = (
     parent: Pick<OrchestrationV2ThreadProjection, "thread"> | undefined,
     projectId: ProjectId | undefined,
-    missingMessage = "Pass projectId: this MCP client is not running inside a cod3 thread.",
+    missingMessage = "Pass projectId: this MCP client is not running inside a Fieldpane thread.",
   ) =>
     projectId !== undefined
       ? Effect.succeed(projectId)
@@ -2412,7 +2412,7 @@ const make = Effect.gen(function* () {
         return yield* failure(
           "invalid_request",
           parent === undefined
-            ? "bindToCurrentThread needs an agent running inside a cod3 thread."
+            ? "bindToCurrentThread needs an agent running inside a Fieldpane thread."
             : "bindToCurrentThread binds to this thread, which belongs to a different project.",
         );
       }
@@ -2496,7 +2496,7 @@ const make = Effect.gen(function* () {
           return yield* failure(
             "invalid_request",
             parent === undefined
-              ? "bindToCurrentThread needs an agent running inside a cod3 thread."
+              ? "bindToCurrentThread needs an agent running inside a Fieldpane thread."
               : "bindToCurrentThread binds to this thread, which belongs to a different project.",
           );
         }
@@ -3453,7 +3453,7 @@ const make = Effect.gen(function* () {
         : yield* resolveProjectTarget(
             parent,
             input.projectId,
-            "Pass projectId, or allProjects: true for every project. This MCP client is not running inside a cod3 thread.",
+            "Pass projectId, or allProjects: true for every project. This MCP client is not running inside a Fieldpane thread.",
           );
       if (!input.allProjects && input.projectId !== undefined) {
         yield* requireProject(input.projectId);

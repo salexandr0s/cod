@@ -10,16 +10,16 @@ import {
   type AcpRegistrySearchInput,
   type AcpRegistrySearchResult,
   type AcpRegistryDistribution as AcpRegistryDistributionKind,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type { AcpRegistryDistributionPreference } from "../settings.ts";
 import type { AcpRegistrySettings } from "../settings.ts";
-import { cliArchiveTarCommand } from "@cod3/shared/cliRelease";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import { cliArchiveTarCommand } from "@fieldpane/shared/cliRelease";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import {
   mergePathEntries,
   resolveSpawnCommand,
   SpawnExecutableResolution,
-} from "@cod3/shared/shell";
+} from "@fieldpane/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -46,9 +46,9 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { collectUint8StreamText } from "@cod3/provider-core/server/collectStreamText";
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
-import type * as AcpSessionRuntime from "@cod3/provider-acp/server/AcpSessionRuntime";
+import { collectUint8StreamText } from "@fieldpane/provider-core/server/collectStreamText";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
+import type * as AcpSessionRuntime from "@fieldpane/provider-acp/server/AcpSessionRuntime";
 
 const ACP_REGISTRY_URL = "https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json";
 
@@ -538,7 +538,7 @@ export class AcpRegistryCatalog extends Context.Service<
       input: AcpRegistryManagedBinaryUninstallInput,
     ) => Effect.Effect<AcpRegistryManagedBinaryUninstallResult, AcpRegistryError>;
   }
->()("@cod3/provider-acp-registry/server/AcpRegistrySupport/AcpRegistryCatalog") {}
+>()("@fieldpane/provider-acp-registry/server/AcpRegistrySupport/AcpRegistryCatalog") {}
 
 const layer = (options: AcpRegistryCatalogOptions) =>
   Layer.effect(AcpRegistryCatalog, makeAcpRegistryCatalog(options));

@@ -8,8 +8,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { symlinksSupported } from "@cod3/shared/testing/symlinks";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { symlinksSupported } from "@fieldpane/shared/testing/symlinks";
 
 import { buildSshChildEnvironment, isSshAgentSigningFailure, isSshAuthFailure } from "./auth.ts";
 
@@ -67,7 +67,9 @@ describe("ssh auth", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-ssh-askpass-test-" });
+      const directory = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-ssh-askpass-test-",
+      });
       const env = yield* buildSshChildEnvironment({
         authSecret: "super-secret",
         interactiveAuth: true,
@@ -78,12 +80,12 @@ describe("ssh auth", () => {
       const askpassPath = path.join(directory, "ssh-askpass.sh");
       assert.equal(env.SSH_ASKPASS, askpassPath);
       assert.equal(env.SSH_ASKPASS_REQUIRE, "force");
-      assert.equal(env.COD3_SSH_AUTH_SECRET, "super-secret");
-      assert.equal(env.DISPLAY, "cod3");
+      assert.equal(env.FIELDPANE_SSH_AUTH_SECRET, "super-secret");
+      assert.equal(env.DISPLAY, "fieldpane");
       assert.equal(yield* fs.exists(askpassPath), true);
       assert.include(
         yield* fs.readFileString(askpassPath),
-        'printf "%s\\n" "$COD3_SSH_AUTH_SECRET"',
+        'printf "%s\\n" "$FIELDPANE_SSH_AUTH_SECRET"',
       );
     }).pipe(
       Effect.provide(Layer.merge(NodeServices.layer, Layer.succeed(HostProcess.Platform, "linux"))),
@@ -137,13 +139,15 @@ describe("ssh auth", () => {
         const runtimeDirectoryOf = (askpass: string) => path.dirname(path.dirname(askpass));
 
         const first = yield* askpassPath();
-        const ownedTarget = yield* fs.makeTempDirectory({ prefix: "cod3-ssh-symlink-target-" });
+        const ownedTarget = yield* fs.makeTempDirectory({
+          prefix: "fieldpane-ssh-symlink-target-",
+        });
         yield* fs.remove(runtimeDirectoryOf(first), { recursive: true });
         yield* fs.symlink(ownedTarget, runtimeDirectoryOf(first));
 
         const next = yield* askpassPath();
         assert.notEqual(next, first);
-        assert.equal(yield* fs.exists(path.join(ownedTarget, "cod3-ssh-askpass")), false);
+        assert.equal(yield* fs.exists(path.join(ownedTarget, "fieldpane-ssh-askpass")), false);
 
         yield* fs.remove(runtimeDirectoryOf(first));
         yield* fs.remove(ownedTarget, { recursive: true });
@@ -248,7 +252,10 @@ describe("ssh auth", () => {
       assert.equal(yield* Fiber.join(next), first);
       assert.equal(callsDuringCancellation, callsBeforeCancellation);
       assert.equal(helperWrites, 3);
-      assert.include(yield* fs.readFileString(first), 'printf "%s\\n" "$COD3_SSH_AUTH_SECRET"');
+      assert.include(
+        yield* fs.readFileString(first),
+        'printf "%s\\n" "$FIELDPANE_SSH_AUTH_SECRET"',
+      );
     }).pipe(
       Effect.provide(Layer.merge(NodeServices.layer, Layer.succeed(HostProcess.Platform, "linux"))),
     ),

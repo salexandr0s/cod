@@ -4,8 +4,8 @@ import {
   type DiscoveredLocalServer,
   type EnvironmentId,
   type ThreadId,
-} from "@cod3/contracts";
-import { isLoopbackHost } from "@cod3/shared/preview";
+} from "@fieldpane/contracts";
+import { isLoopbackHost } from "@fieldpane/shared/preview";
 
 import { previewEnvironment } from "./state/preview";
 import { useEnvironmentQuery } from "./state/query";

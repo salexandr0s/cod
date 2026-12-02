@@ -5,14 +5,14 @@ import {
   terminalOutputReplay,
   type KnownTerminalSession,
   type TerminalSessionState,
-} from "@cod3/client-runtime/state/terminal";
+} from "@fieldpane/client-runtime/state/terminal";
 import {
   AuthTerminalReadScope,
   AuthTerminalOperateScope,
   ThreadId,
   type EnvironmentId,
   type TerminalAttachInput,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useMemo } from "react";
 
 import { useEnvironmentQuery } from "./query";

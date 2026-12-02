@@ -10,7 +10,7 @@ import * as Scope from "effect/Scope";
 
 import type * as Electron from "electron";
 
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 
 import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 import { stopChildProcessesBeforeExit, stopZygotesBeforeExit } from "./DesktopExitChildren.ts";
@@ -62,7 +62,7 @@ export class DesktopLifecycle extends Context.Service<
       Scope.Scope | DesktopLifecycleRegistrationServices
     >;
   }
->()("@cod3/desktop/app/DesktopLifecycle") {}
+>()("@fieldpane/desktop/app/DesktopLifecycle") {}
 
 const { logInfo: logLifecycleInfo, logError: logLifecycleError } =
   makeComponentLogger("desktop-lifecycle");
@@ -232,7 +232,7 @@ export const make = DesktopLifecycle.of({
         return;
       }
       // Startup already acted on the app link that launched it; passing it on replays it.
-      const appLinkPrefix = `${ElectronProtocol.getDesktopScheme(environment.isDevelopment)}:`;
+      const appLinkPrefix = `${ElectronProtocol.getAppLinkScheme(environment.isDevelopment)}:`;
       const args = yield* HostProcess.Arguments;
       yield* electronApp.relaunch({
         execPath: yield* HostProcess.ExecutablePath,
@@ -284,7 +284,7 @@ export const make = DesktopLifecycle.of({
     yield* electronApp.on("before-quit", (event: Electron.Event) => {
       handleBeforeQuit(event, runEffect, quit);
     });
-    yield* electronApp.on("activate", () => {
+    const activate = () => {
       void runEffect(
         Effect.gen(function* () {
           const state = yield* DesktopState.DesktopState;
@@ -292,6 +292,10 @@ export const make = DesktopLifecycle.of({
           yield* desktopWindow.activate;
         }).pipe(Effect.withSpan("desktop.lifecycle.activate")),
       );
+    };
+    yield* electronApp.on("activate", activate);
+    yield* electronApp.on("second-instance", (_event: unknown, argv: readonly string[]) => {
+      if (argv.includes("--fieldpane-open-from-pet")) activate();
     });
     yield* electronApp.on("window-all-closed", () => {
       void runEffect(

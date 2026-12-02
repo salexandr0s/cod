@@ -1,4 +1,4 @@
-import { resolvePathLinkTarget } from "@cod3/shared/fileLinks";
+import { resolvePathLinkTarget } from "@fieldpane/shared/fileLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

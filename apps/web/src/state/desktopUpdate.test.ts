@@ -1,4 +1,4 @@
-import type { DesktopUpdateState } from "@cod3/contracts";
+import type { DesktopUpdateState } from "@fieldpane/contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { AtomRegistry } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";

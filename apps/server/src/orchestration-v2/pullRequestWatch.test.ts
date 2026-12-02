@@ -1,4 +1,8 @@
-import { type PullRequestCheck, PullRequestComment, ThreadPullRequestWatch } from "@cod3/contracts";
+import {
+  type PullRequestCheck,
+  PullRequestComment,
+  ThreadPullRequestWatch,
+} from "@fieldpane/contracts";
 import { assert, describe, it } from "@effect/vitest";
 
 import {
@@ -1289,7 +1293,7 @@ Review triggered.
 });
 
 describe("pullRequestWatchEndMessage", () => {
-  const url = "https://git.cafe/pingdotgg/cod3/pull/7";
+  const url = "https://git.cafe/pingdotgg/fieldpane/pull/7";
   const end = (overrides: Partial<Parameters<typeof pullRequestWatchEndMessage>[0]["detail"]>) =>
     pullRequestWatchEndMessage({
       number: 7,
@@ -1305,7 +1309,7 @@ describe("pullRequestWatchEndMessage", () => {
     });
     assert.equal(
       merged.text,
-      `Pull request #7 (${url}) was merged into main by juliusmarminge as 3b2f958, so cod3 stopped watching it.`,
+      `Pull request #7 (${url}) was merged into main by juliusmarminge as 3b2f958, so fieldpane stopped watching it.`,
     );
     assert.deepEqual(merged.notification, {
       source: { kind: "monitor" },
@@ -1315,13 +1319,13 @@ describe("pullRequestWatchEndMessage", () => {
     // GitCafe reports a merge made on GitHub without who made it.
     assert.equal(
       end({ mergeCommitSha }).text,
-      `Pull request #7 (${url}) was merged into main as 3b2f958, so cod3 stopped watching it.`,
+      `Pull request #7 (${url}) was merged into main as 3b2f958, so fieldpane stopped watching it.`,
     );
 
     const closed = end({ state: "closed" });
     assert.equal(
       closed.text,
-      `Pull request #7 (${url}) was closed without merging, so cod3 stopped watching it. If it is reopened, call watch_pull_request to watch it again.`,
+      `Pull request #7 (${url}) was closed without merging, so fieldpane stopped watching it. If it is reopened, call watch_pull_request to watch it again.`,
     );
     assert.equal(closed.notification.summary, "#7: closed, stopped watching");
   });

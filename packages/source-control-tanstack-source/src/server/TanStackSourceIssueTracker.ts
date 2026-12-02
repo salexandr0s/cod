@@ -4,13 +4,13 @@ import {
   type IssueComment,
   type IssueEvent,
   type IssueState,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   IssueTrackerError,
   type IssueScopeTarget,
   type IssueTrackerApi,
   type TrackerIssueSummary,
-} from "@cod3/source-control-core/server/IssueTracker";
+} from "@fieldpane/source-control-core/server/IssueTracker";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

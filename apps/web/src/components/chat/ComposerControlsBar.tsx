@@ -18,8 +18,8 @@ import {
   type ProviderInstanceId,
   type RuntimeMode,
   type ServerProvider,
-} from "@cod3/contracts";
-import type { EffortDisplay } from "@cod3/contracts/settings";
+} from "@fieldpane/contracts";
+import type { EffortDisplay } from "@fieldpane/contracts/settings";
 import { cn } from "~/lib/utils";
 import { resolveComposerTraitsInput } from "./composerProviderState";
 import { useApplyThreadModelPick } from "./useApplyThreadModelPick";

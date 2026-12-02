@@ -1,8 +1,8 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import { splitFilePathPosition } from "@cod3/shared/fileLinks";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import { splitFilePathPosition } from "@fieldpane/shared/fileLinks";
 import { isMacPlatform, isWindowsPlatform } from "./lib/utils";
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope, type EnvironmentId } from "@cod3/contracts";
+import { AuthOrchestrationOperateScope, type EnvironmentId } from "@fieldpane/contracts";
 import { msg } from "gt-react";
 import type { DragEvent } from "react";
 

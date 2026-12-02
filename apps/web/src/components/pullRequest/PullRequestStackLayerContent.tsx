@@ -1,4 +1,4 @@
-import type { PullRequestStack } from "@cod3/contracts";
+import type { PullRequestStack } from "@fieldpane/contracts";
 import { useMessages } from "gt-react";
 import { cn } from "~/lib/utils";
 import { resolvePullRequestState } from "./pullRequestPresentation";

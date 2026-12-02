@@ -1,5 +1,5 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
-import { serverUpdateFailureText } from "@cod3/client-runtime/state/server";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
+import { serverUpdateFailureText } from "@fieldpane/client-runtime/state/server";
 import { T, useGT, useMessages, Var } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtom, useAtomValue } from "@effect/atom-react";
@@ -9,10 +9,10 @@ import {
   AuthOrchestrationReadScope,
   type EnvironmentId,
   type ServerProvider,
-} from "@cod3/contracts";
-import { settlePromise, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import { managedUpdatesDenial } from "@cod3/client-runtime/contract-labels";
-import { sessionPermissionsUnavailableMessage } from "@cod3/shared/authScopeOptions";
+} from "@fieldpane/contracts";
+import { settlePromise, squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import { managedUpdatesDenial } from "@fieldpane/client-runtime/contract-labels";
+import { sessionPermissionsUnavailableMessage } from "@fieldpane/shared/authScopeOptions";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import { AsyncResult } from "effect/reactivity";
@@ -137,11 +137,11 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
       capabilities.serverSelfUpdate === "desktop-managed"
         ? gt(
             "Install {product} {version}. The desktop app will close and relaunch. Running threads may be interrupted.",
-            { product: "cod3", version: targetVersion },
+            { product: "Fieldpane", version: targetVersion },
           )
         : gt(
             "Install {product} {version}. The server will restart and reconnect. Running threads may be interrupted.",
-            { product: "cod3", version: targetVersion },
+            { product: "Fieldpane", version: targetVersion },
           ),
       [
         { text: gt("Cancel"), style: "cancel" },
@@ -254,7 +254,7 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
             {notice ? <Text className="px-2 text-sm text-foreground-muted">{notice}</Text> : null}
             {config && !outdated ? (
               <>
-                <SettingsSection title="cod3">
+                <SettingsSection title="Fieldpane">
                   <View className="gap-1 p-4">
                     <Text className="text-base text-foreground">
                       <T>
@@ -298,7 +298,7 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                         {capabilities?.serverSelfUpdate === "desktop-managed"
                           ? gt("Update the desktop app on this machine.")
                           : gt("Update and restart {product} on this machine.", {
-                              product: "cod3",
+                              product: "Fieldpane",
                             })}
                       </Text>
                     ) : null}
@@ -372,7 +372,7 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                               iconUrl={provider.iconUrl}
                               size={18}
                             />
-                            <Text className="min-w-0 flex-1 text-base font-cod3-medium text-foreground">
+                            <Text className="min-w-0 flex-1 text-base font-fieldpane-medium text-foreground">
                               {provider.displayName ?? provider.driver}
                             </Text>
                           </View>

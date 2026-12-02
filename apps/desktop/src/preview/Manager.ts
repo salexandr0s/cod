@@ -5,7 +5,7 @@ import {
   DesktopPreviewAnnotationVoiceEventSchema,
   DesktopPreviewRecordingInputSchema,
   DESKTOP_PREVIEW_RECORDING_CAPTURE_TRIGGER,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type {
   DesktopPreviewAnnotationTheme,
   DesktopPreviewAnnotationVoiceConfig,
@@ -25,10 +25,10 @@ import type {
   DesktopPreviewTabDefaults,
   PreviewForwardedShortcut,
   PreviewAutomationLoadError,
-} from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { matchesKeybindingShortcut } from "@cod3/shared/keybindings";
-import { normalizePreviewUrl } from "@cod3/shared/preview";
+} from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { matchesKeybindingShortcut } from "@fieldpane/shared/keybindings";
+import { normalizePreviewUrl } from "@fieldpane/shared/preview";
 import {
   BrowserWindow,
   ClipboardItem,
@@ -2787,7 +2787,7 @@ const makeNativeOperations = Effect.fn("PreviewManager.makeOperations")(function
               });
             const world = (yield* send("Page.createIsolatedWorld", {
               frameId,
-              worldName: "cod3-preview-still-image",
+              worldName: "fieldpane-preview-still-image",
             })) as { executionContextId?: number } | undefined;
             if (typeof world?.executionContextId !== "number")
               return yield* new PreviewOperationError({
@@ -4044,7 +4044,7 @@ export class PreviewManager extends Context.Service<
       listener: RecordingInputListener,
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@cod3/desktop/preview/Manager/PreviewManager") {}
+>()("@fieldpane/desktop/preview/Manager/PreviewManager") {}
 
 /** @public */
 export const make = Effect.gen(function* PreviewManagerMake() {

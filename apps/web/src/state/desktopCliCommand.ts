@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopCliCommandState } from "@cod3/contracts";
+import type { DesktopBridge, DesktopCliCommandState } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";
@@ -15,7 +15,7 @@ class DesktopCliCommandUnavailableError extends Schema.TaggedError<DesktopCliCom
   {},
 ) {
   override get message(): string {
-    return m(msg("The cod3 command is unavailable."));
+    return m(msg("The Fieldpane command is unavailable."));
   }
 }
 
@@ -24,7 +24,7 @@ class DesktopCliCommandLoadError extends Schema.TaggedError<DesktopCliCommandLoa
   { cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return m(msg("Failed to load the cod3 command state."));
+    return m(msg("Failed to load the Fieldpane command state."));
   }
 }
 

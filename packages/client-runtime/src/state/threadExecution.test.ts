@@ -14,10 +14,10 @@ import {
   type OrchestrationV2ExecutionNode,
   type OrchestrationV2RunStatus,
   type OrchestrationV2RuntimeRequest,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
-import { createModelCapabilities, createModelSelection } from "@cod3/shared/model";
-import { usageLimitBlockedRun } from "@cod3/shared/orchestrationV2ThreadError";
+import { createModelCapabilities, createModelSelection } from "@fieldpane/shared/model";
+import { usageLimitBlockedRun } from "@fieldpane/shared/orchestrationV2ThreadError";
 import { describe, expect, it } from "vite-plus/test";
 
 import { v2Projection } from "./orchestrationV2TestFixtures.ts";
@@ -696,7 +696,7 @@ describe("deriveProviderSubagentStatus", () => {
     nodes: [root],
   });
 
-  it("leaves cod3 delegated tasks and ordinary threads alone", () => {
+  it("leaves fieldpane delegated tasks and ordinary threads alone", () => {
     expect(deriveProviderSubagentStatus(child("mcp"))).toBeNull();
     expect(deriveProviderSubagentStatus({ ...v2Projection, nodes: [root] })).toBeNull();
   });

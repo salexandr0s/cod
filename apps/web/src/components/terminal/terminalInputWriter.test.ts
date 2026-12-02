@@ -1,4 +1,4 @@
-import { TerminalWriteInput } from "@cod3/contracts";
+import { TerminalWriteInput } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { describe, expect, it, vi } from "vite-plus/test";
 

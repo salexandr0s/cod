@@ -7,7 +7,7 @@ import type {
   PullRequestListFilters,
   PullRequestListState,
   SourceControlProviderKind,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

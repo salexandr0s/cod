@@ -1,7 +1,7 @@
 import type {
   RelayAgentActivityState,
   RelayDeviceRegistrationRequest,
-} from "@cod3/contracts/relay";
+} from "@fieldpane/contracts/relay";
 import type { SignedApnsDeliveryJob } from "./apnsDeliveryJobs.ts";
 import * as NodeCryptoLayer from "@effect/platform-node/NodeCrypto";
 import { describe, expect, it } from "@effect/vitest";
@@ -141,12 +141,12 @@ const config = RelayConfiguration.RelayConfiguration.of({
     environment: "sandbox",
     teamId: "team-id",
     keyId: "key-id",
-    bundleId: "codes.cod3.mobile",
+    bundleId: "codes.fieldpane.mobile",
     privateKey: Redacted.make("apns-private-key"),
   },
   clerkSecretKey: Redacted.make("clerk-secret"),
   clerkPublishableKey: "pk_test_test",
-  clerkJwtAudience: "cod3-relay",
+  clerkJwtAudience: "fieldpane-relay",
   apnsDeliveryJobSigningSecret: Redacted.make("apns-job-secret"),
   cloudMintPrivateKey: Redacted.make("cloud-private-key"),
   cloudMintPublicKey: "cloud-public-key",

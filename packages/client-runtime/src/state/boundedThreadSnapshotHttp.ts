@@ -1,5 +1,5 @@
-import type { ThreadId } from "@cod3/contracts";
-import { boundedSnapshotProjection } from "@cod3/shared/orchestrationV2BoundedSnapshot";
+import type { ThreadId } from "@fieldpane/contracts";
+import { boundedSnapshotProjection } from "@fieldpane/shared/orchestrationV2BoundedSnapshot";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

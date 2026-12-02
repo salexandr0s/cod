@@ -14,9 +14,9 @@ import type {
   PullRequestChecksState,
   PullRequestMergeability,
   PullRequestState,
-} from "@cod3/contracts";
-import { SourceControlProviderKind } from "@cod3/contracts";
-import { quoteGitPatchPath } from "@cod3/shared/gitPatchPath";
+} from "@fieldpane/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
+import { quoteGitPatchPath } from "@fieldpane/shared/gitPatchPath";
 import { parseChangeRequestUrl } from "../shared/definition.ts";
 
 const Int64 = Schema.Union([Schema.Number, Schema.NumberFromString]);

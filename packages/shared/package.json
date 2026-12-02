@@ -1,8 +1,12 @@
 {
-  "name": "@cod3/shared",
+  "name": "@fieldpane/shared",
   "private": true,
   "type": "module",
   "exports": {
+    "./fieldpaneMark": {
+      "types": "./src/fieldpaneMark.ts",
+      "import": "./src/fieldpaneMark.ts"
+    },
     "./png": {
       "types": "./src/png.ts",
       "import": "./src/png.ts"
@@ -187,9 +191,9 @@
       "types": "./src/projectSettings.ts",
       "import": "./src/projectSettings.ts"
     },
-    "./cod3ProjectFile": {
-      "types": "./src/cod3ProjectFile.ts",
-      "import": "./src/cod3ProjectFile.ts"
+    "./fieldpaneProjectFile": {
+      "types": "./src/fieldpaneProjectFile.ts",
+      "import": "./src/fieldpaneProjectFile.ts"
     },
     "./orchestrationTiming": {
       "types": "./src/orchestrationTiming.ts",
@@ -403,6 +407,14 @@
       "types": "./src/httpReadiness.ts",
       "import": "./src/httpReadiness.ts"
     },
+    "./installHome": {
+      "types": "./src/installHome.ts",
+      "import": "./src/installHome.ts"
+    },
+    "./brandEnvironment": {
+      "types": "./src/brandEnvironment.ts",
+      "import": "./src/brandEnvironment.ts"
+    },
     "./devHome": {
       "types": "./src/devHome.ts",
       "import": "./src/devHome.ts"
@@ -455,13 +467,13 @@
       "types": "./src/orchestrationV2Timeline.ts",
       "import": "./src/orchestrationV2Timeline.ts"
     },
-    "./cod3McpToolPresentation": {
-      "types": "./src/cod3McpToolPresentation.ts",
-      "import": "./src/cod3McpToolPresentation.ts"
+    "./fieldpaneMcpToolPresentation": {
+      "types": "./src/fieldpaneMcpToolPresentation.ts",
+      "import": "./src/fieldpaneMcpToolPresentation.ts"
     },
-    "./cod3McpToolPresentationCopy": {
-      "types": "./src/cod3McpToolPresentationCopy.ts",
-      "import": "./src/cod3McpToolPresentationCopy.ts"
+    "./fieldpaneMcpToolPresentationCopy": {
+      "types": "./src/fieldpaneMcpToolPresentationCopy.ts",
+      "import": "./src/fieldpaneMcpToolPresentationCopy.ts"
     },
     "./Array": {
       "types": "./src/Array.ts",
@@ -677,7 +689,7 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",
     "effect": "catalog:",

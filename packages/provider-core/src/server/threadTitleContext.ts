@@ -1,6 +1,6 @@
-import type { ChatAttachment } from "@cod3/contracts";
-import { assistantCitationsToPlainText } from "@cod3/shared/assistantCitations";
-import { isAttachmentOnlyBootstrapPrompt } from "@cod3/shared/composerContextReferences";
+import type { ChatAttachment } from "@fieldpane/contracts";
+import { assistantCitationsToPlainText } from "@fieldpane/shared/assistantCitations";
+import { isAttachmentOnlyBootstrapPrompt } from "@fieldpane/shared/composerContextReferences";
 
 export type ThreadTitleMessage = {
   readonly role: "user" | "assistant" | "system" | "reasoning";

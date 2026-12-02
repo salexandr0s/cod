@@ -1,4 +1,4 @@
-import { managedCapabilityDenial } from "@cod3/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@fieldpane/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import {
   ChevronRightIcon,
@@ -14,14 +14,14 @@ import {
   connectReachabilityHelpUrl,
   formatConnectReachable,
   resolveEnvironmentMachineKind,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   connectionRoutes,
   hasSavedBearerRoute,
   connectionErrorText,
   connectionStatusText,
   environmentMcpUrl,
-} from "@cod3/client-runtime/connection";
+} from "@fieldpane/client-runtime/connection";
 import * as Option from "effect/Option";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -51,10 +51,10 @@ import {
   supportsDesktopAppUpdate,
 } from "~/versionSkew";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
-import { useCod3ConnectTurnOn } from "~/cloud/useCod3ConnectTurnOn";
+import { useFieldpaneConnectTurnOn } from "~/cloud/useFieldpaneConnectTurnOn";
 import { useCloudLinkController } from "~/cloud/useCloudLinkController";
 import { useManagedTunnelUsage } from "~/cloud/managedRelayState";
-import { useCod3ConnectAccountPage } from "../clerk/Cod3ConnectAccountPages";
+import { useFieldpaneConnectAccountPage } from "../clerk/FieldpaneConnectAccountPages";
 import { TunnelLimitAlert, TunnelUsageMeter } from "../cloud/TunnelUsage";
 import { environmentCatalog } from "~/connection/catalog";
 import { readEnvironmentScope } from "~/state/session";
@@ -70,7 +70,7 @@ import {
   ServerUpdateProgress,
 } from "../ServerUpdateAction";
 import { CloudEnvironmentConnectRows } from "../cloud/CloudEnvironmentConnectList";
-import { useCod3ConnectAuthPrompt } from "../clerk/useCod3ConnectAuthPrompt";
+import { useFieldpaneConnectAuthPrompt } from "../clerk/useFieldpaneConnectAuthPrompt";
 
 type SavedBackendListRowProps = {
   environment: EnvironmentPresentation;
@@ -173,9 +173,12 @@ export function SavedBackendListRow({
       toastManager.add({
         type: "success",
         title: gt("MCP URL copied"),
-        description: gt("Add it to an agent, e.g. claude mcp add --transport http cod3 {url}", {
-          url,
-        }),
+        description: gt(
+          "Add it to an agent, e.g. claude mcp add --transport http Fieldpane {url}",
+          {
+            url,
+          },
+        ),
       });
     },
     onError: (error) => {
@@ -389,7 +392,7 @@ export function SavedBackendListRow({
           environmentId={environmentId}
           serverLabel={gt("{label} server", {
             label: environment.label,
-            $context: "names a cod3 server inside sentences such as {serverLabel} updated",
+            $context: "names a Fieldpane server inside sentences such as {serverLabel} updated",
           })}
           fromVersion={lastDescriptor?.serverVersion}
           targetVersion={APP_VERSION}
@@ -401,7 +404,7 @@ export function SavedBackendListRow({
           environmentId={environmentId}
           serverLabel={gt("{label} server", {
             label: environment.label,
-            $context: "names a cod3 server inside sentences such as {serverLabel} updated",
+            $context: "names a Fieldpane server inside sentences such as {serverLabel} updated",
           })}
           selfUpdate={resolveServerSelfUpdateCapability(environment.serverConfig)}
           installation={environment.serverConfig?.environment.capabilities.serverInstallation}
@@ -490,7 +493,7 @@ function CloudLinkSwitch({
   const gt = useGT();
   const control = (
     <Switch
-      aria-label={ariaLabel ?? gt("Enable cod3 Connect")}
+      aria-label={ariaLabel ?? gt("Enable Fieldpane Connect")}
       checked={checked}
       disabled={disabled}
       {...(onCheckedChange ? { onCheckedChange } : {})}
@@ -507,9 +510,9 @@ function CloudLinkSwitch({
 }
 
 /** Tunnel meter, plus the upgrade prompt after the relay refuses a tunnel at the cap. */
-function Cod3ConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number | null }) {
+function FieldpaneConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number | null }) {
   const usage = useManagedTunnelUsage();
-  const accountPage = useCod3ConnectAccountPage();
+  const accountPage = useFieldpaneConnectAccountPage();
   const openAccountPage = accountPage.open;
   // Usage when the relay refused. The relay also counts tunnels still being set up, so only
   // a freed tunnel or a higher cap clears the alert, not a meter that merely shows room.
@@ -535,7 +538,7 @@ function Cod3ConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number 
               <T>Get more tunnels</T>
             </InlineButton>
           ) : usage.used >= usage.limit ? (
-            <InlineButton onClick={() => openAccountPage("cod3-connect")}>
+            <InlineButton onClick={() => openAccountPage("fieldpane-connect")}>
               <T>Manage tunnels</T>
             </InlineButton>
           ) : null
@@ -550,8 +553,8 @@ function Cod3ConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number 
           {showLimitAlert ? (
             <TunnelLimitAlert
               upgrade={usage.upgrade}
-              onLinkCod3Chat={openAccountPage ? () => openAccountPage("cod3-chat") : null}
-              onManageTunnels={openAccountPage ? () => openAccountPage("cod3-connect") : null}
+              onLinkFieldpaneChat={openAccountPage ? () => openAccountPage("cod3-chat") : null}
+              onManageTunnels={openAccountPage ? () => openAccountPage("fieldpane-connect") : null}
             />
           ) : null}
         </div>
@@ -587,7 +590,7 @@ function ConfiguredCloudLinkRow({
     needsRelayConfiguration,
     reconcileCloudState,
   } = useCloudLinkController(environmentId);
-  const { openAuthPrompt } = useCod3ConnectAuthPrompt();
+  const { openAuthPrompt } = useFieldpaneConnectAuthPrompt();
   // The server unlinks and refuses relay changes under such a policy; unlinking stays possible.
   const messages = useMessages();
   const connectDenial = managedCapabilityDenial(
@@ -595,7 +598,7 @@ function ConfiguredCloudLinkRow({
     "connect",
     messages,
   );
-  const turnOn = useCod3ConnectTurnOn(environmentId);
+  const turnOn = useFieldpaneConnectTurnOn(environmentId);
   // Turning on needs relay configuration permission; turning off works from anywhere.
   const showSwitch = turnOn.kind !== "on-host" || managedTunnelActive;
   const [isUpdating, setIsUpdating] = useState(false);
@@ -603,7 +606,7 @@ function ConfiguredCloudLinkRow({
 
   const disabledReason = canManageRelay
     ? null
-    : gt("Your session does not have permission to manage cod3 Connect access.");
+    : gt("Your session does not have permission to manage Fieldpane Connect access.");
   const isBusy = isUpdating || isUpdatingPreference;
   const switchDisabled =
     !canManageRelay ||
@@ -612,7 +615,7 @@ function ConfiguredCloudLinkRow({
     cloudLinkState.isPending ||
     isBusy;
   const configureReason = gt(
-    "This connection needs the relay configuration permission to configure cod3 Connect.",
+    "This connection needs the relay configuration permission to configure Fieldpane Connect.",
   );
   const tunnelNeedsConfigure = needsRelayConfiguration({
     managedTunnel: !managedTunnelActive,
@@ -634,7 +637,7 @@ function ConfiguredCloudLinkRow({
   const refreshLinkState = useEffectEvent(cloudLinkState.refresh);
   // The server rechecks reachability when the tunnel's 30 s readiness poll changes.
   // Poll while mounted, so a failed read does not stop later ones.
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- 30 s interval that refreshes the cloud link reachability while mounted
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- 30 s interval that refreshes the cloud link reachability while mounted
   useEffect(() => {
     const interval = window.setInterval(() => refreshLinkState(), 30_000);
     return () => window.clearInterval(interval);
@@ -667,15 +670,15 @@ function ConfiguredCloudLinkRow({
       toastManager.add({
         type: "success",
         title: enabled
-          ? gt("cod3 Connect linked")
+          ? gt("Fieldpane Connect linked")
           : publishAgentActivity
-            ? gt("cod3 Connect tunnel disabled")
-            : gt("cod3 Connect unlinked"),
+            ? gt("Fieldpane Connect tunnel disabled")
+            : gt("Fieldpane Connect unlinked"),
         description: enabled
-          ? gt("This environment is available through cod3 Connect.")
+          ? gt("This environment is available through Fieldpane Connect.")
           : publishAgentActivity
             ? gt("The managed tunnel was removed. Agent activity publishing stays on.")
-            : gt("This environment is no longer available through cod3 Connect."),
+            : gt("This environment is no longer available through Fieldpane Connect."),
       });
     }
     setIsUpdating(false);
@@ -710,7 +713,7 @@ function ConfiguredCloudLinkRow({
         title: enabled ? gt("Webhooks held while offline") : gt("Webhooks no longer held"),
         description: enabled
           ? gt(
-              "cod3 Connect keeps webhook requests for up to 24 hours while this environment is offline.",
+              "Fieldpane Connect keeps webhook requests for up to 24 hours while this environment is offline.",
             )
           : gt(
               "Requests to an offline environment now fail. Anything already held is still delivered.",
@@ -724,32 +727,34 @@ function ConfiguredCloudLinkRow({
     <>
       {showSwitch ? (
         <SettingsRow
-          title={setting("cod3-connect").title}
+          title={setting("fieldpane-connect").title}
           description={
             connectDenial !== undefined && !managedTunnelActive
               ? connectDenial
               : signedOut
                 ? gt(
-                    "Sign in to make this environment available to your other devices through cod3 Connect.",
+                    "Sign in to make this environment available to your other devices through Fieldpane Connect.",
                   )
                 : linkRevoked
                   ? gt(
-                      "This environment was removed from cod3 Connect. Turn it on to link it again.",
+                      "This environment was removed from Fieldpane Connect. Turn it on to link it again.",
                     )
                   : managedTunnelActive
                     ? reachability?.status === "unreachable"
-                      ? gt("cod3 Connect is on, but other devices cannot reach this environment.")
+                      ? gt(
+                          "Fieldpane Connect is on, but other devices cannot reach this environment.",
+                        )
                       : reachability?.status === "reachable"
                         ? gt(
-                            "This environment is available to your other devices through cod3 Connect.",
+                            "This environment is available to your other devices through Fieldpane Connect.",
                           )
-                        : gt("cod3 Connect is on. Reachability has not been checked yet.")
+                        : gt("Fieldpane Connect is on. Reachability has not been checked yet.")
                     : managedTunnelOutOfSync
                       ? gt(
-                          "cod3 Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn cod3 Connect on to repair it.",
+                          "Fieldpane Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn Fieldpane Connect on to repair it.",
                         )
                       : gt(
-                          "Make this environment available to your other devices through cod3 Connect.",
+                          "Make this environment available to your other devices through Fieldpane Connect.",
                         )
           }
           status={operationError ?? cloudLinkState.error ?? reachabilityStatus}
@@ -768,20 +773,22 @@ function ConfiguredCloudLinkRow({
           }
         >
           {signedOut || connectDenial !== undefined ? null : (
-            <Cod3ConnectTunnelUsage tunnelLimit={tunnelLimit} />
+            <FieldpaneConnectTunnelUsage tunnelLimit={tunnelLimit} />
           )}
         </SettingsRow>
       ) : linkRevoked ? (
         <SettingsRow
-          title={setting("cod3-connect").title}
+          title={setting("fieldpane-connect").title}
           description={gt(
-            "This environment was removed from cod3 Connect. Run `cod3 connect link` on the host to link it again.",
+            "This environment was removed from Fieldpane Connect. Run `fieldpane connect link` on the host to link it again.",
           )}
         />
       ) : (
         <SettingsRow
-          title={setting("cod3-connect").title}
-          description={gt("Run `cod3 connect link` on the host, then restart cod3 there.")}
+          title={setting("fieldpane-connect").title}
+          description={gt(
+            "Run `fieldpane connect link` on the host, then restart Fieldpane there.",
+          )}
         />
       )}
       {signedOut && showSwitch ? null : (
@@ -791,7 +798,7 @@ function ConfiguredCloudLinkRow({
             signedOut
               ? gt("Sign in to send activity to mobile notifications and Live Activities.")
               : gt(
-                  "Send activity to mobile notifications and Live Activities without cod3 Connect.",
+                  "Send activity to mobile notifications and Live Activities without Fieldpane Connect.",
                 )
           }
           managed={connectDenial}
@@ -814,7 +821,7 @@ function ConfiguredCloudLinkRow({
         <SettingsRow
           title={setting("hold-webhooks-while-offline").title}
           description={gt(
-            "Keep webhook requests for up to 24 hours while this environment is offline, then deliver them. Off: cod3 Connect only forwards requests and stores nothing.",
+            "Keep webhook requests for up to 24 hours while this environment is offline, then deliver them. Off: Fieldpane Connect only forwards requests and stores nothing.",
           )}
           managed={connectDenial}
           control={
@@ -832,12 +839,12 @@ function ConfiguredCloudLinkRow({
         <SettingsRow
           title={setting("connect-device-approval").title}
           description={gt(
-            "Devices that sign in to your cod3 Connect account wait until someone already connected here approves them.",
+            "Devices that sign in to your Fieldpane Connect account wait until someone already connected here approves them.",
           )}
           managed={connectDenial}
           control={
             <CloudLinkSwitch
-              ariaLabel={gt("Require approval for new cod3 Connect devices")}
+              ariaLabel={gt("Require approval for new Fieldpane Connect devices")}
               checked={connectDeviceApproval.required}
               disabled={!connectDeviceApproval.canManage}
               disabledReason={
@@ -878,7 +885,7 @@ export function CloudLinkRow({
   if (!canReadRelay) {
     return (
       <SettingsRow
-        title={gt("cod3 Connect")}
+        title={gt("Fieldpane Connect")}
         description={gt(
           "To edit these settings, pair this connection with both View relay and Manage relay permissions.",
         )}
@@ -908,7 +915,7 @@ function EmptyRemoteEnvironments({ cloudEnabled = true }: { readonly cloudEnable
         <EmptyDescription>
           {cloudEnabled
             ? gt(
-                "Click “Add environment” to pair another environment, or connect one from cod3 Connect.",
+                "Click “Add environment” to pair another environment, or connect one from Fieldpane Connect.",
               )
             : gt("Click “Add environment” to pair another environment.")}
         </EmptyDescription>

@@ -1,11 +1,14 @@
 import { useNavigation, useRoute, StackActions } from "@react-navigation/native";
-import { isStandaloneIssueLink, resolveIssueLinkTarget } from "@cod3/client-runtime/issue-links";
+import {
+  isStandaloneIssueLink,
+  resolveIssueLinkTarget,
+} from "@fieldpane/client-runtime/issue-links";
 import {
   nativePullRequestDestination,
   pullRequestCandidateForIssueLink,
 } from "../lib/pullRequestNavigation";
-import { isAtomCommandInterrupted } from "@cod3/client-runtime/state/runtime";
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
+import { isAtomCommandInterrupted } from "@fieldpane/client-runtime/state/runtime";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { useProjects, useThreadShell } from "../state/entities";
 import { tryOpenExternalUrl } from "../lib/openExternalUrl";
 import { appAtomRegistry } from "../state/atom-registry";

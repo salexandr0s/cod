@@ -6,13 +6,13 @@ import {
   EnvironmentId,
   type ProjectCloneSnapshot,
   WS_METHODS,
-} from "@cod3/contracts";
-import { mediaMimeTypeFromExtension } from "@cod3/shared/mediaPreview";
-import { isWindowsAbsolutePath } from "@cod3/shared/path";
+} from "@fieldpane/contracts";
+import { mediaMimeTypeFromExtension } from "@fieldpane/shared/mediaPreview";
+import { isWindowsAbsolutePath } from "@fieldpane/shared/path";
 import {
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@cod3/shared/projectFavicon";
+} from "@fieldpane/shared/projectFavicon";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

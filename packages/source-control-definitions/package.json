@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/source-control-definitions",
+  "name": "@fieldpane/source-control-definitions",
   "private": true,
   "type": "module",
   "exports": {
@@ -12,14 +12,14 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
-    "@cod3/source-control-azure-devops": "workspace:*",
-    "@cod3/source-control-bitbucket": "workspace:*",
-    "@cod3/source-control-core": "workspace:*",
-    "@cod3/source-control-cursor-origin": "workspace:*",
-    "@cod3/source-control-forgejo": "workspace:*",
-    "@cod3/source-control-gitcafe": "workspace:*",
-    "@cod3/source-control-github": "workspace:*",
-    "@cod3/source-control-gitlab": "workspace:*",
-    "@cod3/source-control-tanstack-source": "workspace:*"
+    "@fieldpane/source-control-azure-devops": "workspace:*",
+    "@fieldpane/source-control-bitbucket": "workspace:*",
+    "@fieldpane/source-control-core": "workspace:*",
+    "@fieldpane/source-control-cursor-origin": "workspace:*",
+    "@fieldpane/source-control-forgejo": "workspace:*",
+    "@fieldpane/source-control-gitcafe": "workspace:*",
+    "@fieldpane/source-control-github": "workspace:*",
+    "@fieldpane/source-control-gitlab": "workspace:*",
+    "@fieldpane/source-control-tanstack-source": "workspace:*"
   }
 }

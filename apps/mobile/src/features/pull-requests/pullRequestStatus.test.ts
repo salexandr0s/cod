@@ -1,4 +1,8 @@
-import type { PullRequestActivity, PullRequestCheck, PullRequestComment } from "@cod3/contracts";
+import type {
+  PullRequestActivity,
+  PullRequestCheck,
+  PullRequestComment,
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
   normalizedReviewState,

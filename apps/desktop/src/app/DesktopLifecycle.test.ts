@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 
 import type * as Electron from "electron";
 
@@ -38,7 +38,7 @@ function layerElectronApp(
 
   return Layer.succeed(ElectronApp.ElectronApp, {
     metadata: Effect.die("unexpected metadata read"),
-    name: Effect.succeed("cod3"),
+    name: Effect.succeed("fieldpane"),
     systemLocale: Effect.succeed("en-US"),
     preferredSystemLanguages: Effect.succeed(["en-US"]),
     whenReady: Effect.void,
@@ -260,16 +260,16 @@ describe("DesktopLifecycle", () => {
         return yield* Deferred.await(relaunched);
       }).pipe(
         Effect.provide(layer),
-        Effect.provideService(HostProcess.ExecutablePath, "/opt/cod3/cod3"),
+        Effect.provideService(HostProcess.ExecutablePath, "/opt/fieldpane/fieldpane"),
         Effect.provideService(HostProcess.Arguments, [
-          "/opt/cod3/cod3",
+          "/opt/fieldpane/fieldpane",
           "--no-sandbox",
-          "COD3://pair?token=spent",
-          "cod3://new?prompt=hello",
+          "FIELDPANE://pair?token=spent",
+          "fieldpane://new?prompt=hello",
         ]),
       );
 
-      assert.deepEqual(options, { execPath: "/opt/cod3/cod3", args: ["--no-sandbox"] });
+      assert.deepEqual(options, { execPath: "/opt/fieldpane/fieldpane", args: ["--no-sandbox"] });
     }),
   );
 
@@ -353,11 +353,14 @@ describe("DesktopLifecycle", () => {
           const lifecycle = yield* DesktopLifecycle.DesktopLifecycle;
           const state = yield* DesktopState.DesktopState;
           yield* lifecycle.register;
-          yield* Ref.set(state.quitting, true);
-
-          appListeners.get("activate")?.();
-
+          appListeners.get("second-instance")?.({}, ["fieldpane"]);
           assert.equal(activationCount, 0);
+          appListeners.get("second-instance")?.({}, ["fieldpane", "--fieldpane-open-from-pet"]);
+          assert.equal(activationCount, 1);
+          yield* Ref.set(state.quitting, true);
+          appListeners.get("activate")?.();
+          appListeners.get("second-instance")?.({}, ["fieldpane", "--fieldpane-open-from-pet"]);
+          assert.equal(activationCount, 1);
         }),
       ).pipe(Effect.provide(layer));
     }),

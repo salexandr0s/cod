@@ -6,7 +6,7 @@ import {
   type WorkflowRunReference,
   type WorkflowRunsSnapshot,
   type WorkflowStep,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page as browserPage, userEvent } from "vite-plus/test/browser";
 

@@ -1,9 +1,9 @@
-import type { ComposerContextId, ComposerContextKind } from "@cod3/contracts";
+import type { ComposerContextId, ComposerContextKind } from "@fieldpane/contracts";
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
   replaceComposerContextReferences,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 
 export interface ComposerContextReference {
   kind: ComposerContextKind;

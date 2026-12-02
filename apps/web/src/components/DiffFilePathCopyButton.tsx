@@ -1,4 +1,4 @@
-import { formatFilePathForClipboard } from "@cod3/client-runtime/media-actions";
+import { formatFilePathForClipboard } from "@fieldpane/client-runtime/media-actions";
 import { useGT } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useRef } from "react";

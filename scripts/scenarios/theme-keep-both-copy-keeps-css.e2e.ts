@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 const themeJson = (css?: string) =>
   JSON.stringify({
@@ -18,9 +18,9 @@ const NYX_CSS =
 test(
   "Keep both on a theme import conflict keeps the imported theme's CSS",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    await cod3.project("demo");
-    await cod3.open("/settings/appearance");
+  async ({ fieldpane, app, screen, browser }) => {
+    await fieldpane.project("demo");
+    await fieldpane.open("/settings/appearance");
 
     const importTheme = async (json: string) => {
       await screen.getByRole("button", "Add theme", { exact: true }).tap();

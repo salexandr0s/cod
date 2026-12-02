@@ -3,7 +3,7 @@ import type {
   OrchestrationV2WorkflowAgent,
   OrchestrationV2WorkflowPhase,
   OrchestrationV2WorkflowRunHandles,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import { field, text } from "../unknownField.ts";
 

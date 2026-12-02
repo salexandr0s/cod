@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/source-control-forgejo",
+  "name": "@fieldpane/source-control-forgejo",
   "private": true,
   "type": "module",
   "exports": {
@@ -17,16 +17,16 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
-    "@cod3/provider-core": "workspace:*",
-    "@cod3/shared": "workspace:*",
-    "@cod3/source-control-core": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/provider-core": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
+    "@fieldpane/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@cod3/source-control-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
+    "@fieldpane/source-control-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

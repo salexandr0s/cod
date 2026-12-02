@@ -1,5 +1,5 @@
-import { PullRequestContextMetadata } from "@cod3/contracts";
-import { serializeComposerFileLink } from "@cod3/shared/composerTrigger";
+import { PullRequestContextMetadata } from "@fieldpane/contracts";
+import { serializeComposerFileLink } from "@fieldpane/shared/composerTrigger";
 import { Option, Schema } from "effect";
 
 export const COMPOSER_MENTION_DRAG_TYPE = "application/x-cod3-composer-mention";

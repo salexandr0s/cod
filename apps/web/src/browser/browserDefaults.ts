@@ -6,7 +6,7 @@ import {
   type PreviewAppearancePreference,
   type PreviewViewportSetting,
   type PreviewZoomFactor,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import {
   ensureClientSettingsHydrated,

@@ -1,6 +1,6 @@
-import type { DesktopUpdateChannel, DesktopUpdateReleaseNote } from "@cod3/contracts";
+import type { DesktopUpdateChannel, DesktopUpdateReleaseNote } from "@fieldpane/contracts";
 
-import { desktopUpdateChannelOf } from "@cod3/shared/cliRelease";
+import { desktopUpdateChannelOf } from "@fieldpane/shared/cliRelease";
 
 interface ElectronReleaseNoteInfo {
   readonly version: string;

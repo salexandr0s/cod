@@ -11,6 +11,8 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 // @effect-diagnostics-next-line nodeBuiltinImport:off - Version output must flush before Electron exits, without acquiring the runtime.
 import * as NodeFS from "node:fs";
+// @effect-diagnostics-next-line nodeBuiltinImport:off -- Electron selects its Keychain service synchronously before ready.
+import * as NodePath from "node:path";
 import * as NodeOS from "node:os";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -18,9 +20,10 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 
 import * as Electron from "electron";
+import { applyLegacyEnvironment } from "@fieldpane/shared/brandEnvironment";
 
-import * as NetService from "@cod3/shared/Net";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as NetService from "@fieldpane/shared/Net";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 
 import * as DesktopIpc from "./ipc/DesktopIpc.ts";
 import * as ElectronApp from "./electron/ElectronApp.ts";
@@ -82,6 +85,23 @@ import * as DesktopWslBackend from "./wsl/DesktopWslBackend.ts";
 import * as DesktopWslEnvironment from "./wsl/DesktopWslEnvironment.ts";
 import * as DesktopWslServerTree from "./wsl/DesktopWslServerTree.ts";
 
+applyLegacyEnvironment(process.env);
+const userDataPathOverride = process.argv
+  .find((argument) => argument.startsWith("--user-data-dir="))
+  ?.slice("--user-data-dir=".length);
+// Electron derives the macOS Safe Storage keychain service from its name before ready.
+if (
+  Effect.runSync(HostProcess.Platform) === "darwin" &&
+  !userDataPathOverride &&
+  NodeFS.existsSync(
+    NodePath.join(
+      Electron.app.getPath("appData"),
+      process.env.VITE_DEV_SERVER_URL ? "cod3-dev" : "cod3-v2",
+    ),
+  )
+)
+  Electron.app.setName("cod3");
+
 if (process.argv.includes("--version")) {
   try {
     NodeFS.writeSync(process.stdout.fd, `${Electron.app.getVersion()}\n`);
@@ -104,6 +124,7 @@ const layerDesktopEnvironment = Layer.unwrap(
       platform,
       processArch,
       ...metadata,
+      ...(userDataPathOverride ? { userDataPathOverride } : {}),
     });
   }),
 );

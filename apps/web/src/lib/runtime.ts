@@ -3,8 +3,8 @@ import type * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Socket from "effect/socket/Socket";
 
-import { layerRemoteHttpClient } from "@cod3/client-runtime/rpc";
-import * as RelayTracing from "@cod3/shared/relayTracing";
+import { layerRemoteHttpClient } from "@fieldpane/client-runtime/rpc";
+import * as RelayTracing from "@fieldpane/shared/relayTracing";
 import * as PrimaryEnvironmentHttpClient from "../environments/primary/httpClient";
 import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
 
@@ -25,7 +25,7 @@ const layerHttpClient = layerRemoteHttpClient((input, init) => globalThis.fetch(
 const layerRelayTracing = RelayTracing.layer(
   resolveRelayTracingConfig(),
   {
-    serviceName: "cod3-web",
+    serviceName: "fieldpane-web",
     serviceVersion: import.meta.env.APP_VERSION,
     runtime: "browser",
     serviceInstanceId: ClientTracer.serviceInstanceId,

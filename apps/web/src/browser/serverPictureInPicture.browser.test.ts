@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 const mocks = vi.hoisted(() => ({ readAccess: vi.fn() }));

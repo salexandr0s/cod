@@ -1,4 +1,4 @@
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
 import {
   CommandId,
   DEFAULT_PROVIDER_INTERACTION_MODE,
@@ -6,15 +6,15 @@ import {
   MessageId,
   ProviderInstanceId,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import type { QueuedThreadMessage } from "../../state/thread-outbox-model";
 
 export const SHOWCASE_PENDING_TASK_DEFINITIONS = [
   {
-    projectId: "cod3",
+    projectId: "fieldpane",
     id: "offline-launch-checklist",
-    // oxlint-disable-next-line cod3/no-untranslated-copy -- showcase fixture data
+    // oxlint-disable-next-line fieldpane/no-untranslated-copy -- showcase fixture data
     text: "Ship the offline launch checklist before touchdown ✈️",
     branch: "feat/offline-launchpad",
     minutesAgo: 8,
@@ -22,7 +22,7 @@ export const SHOWCASE_PENDING_TASK_DEFINITIONS = [
   {
     projectId: "react",
     id: "train-tunnel-suspense",
-    // oxlint-disable-next-line cod3/no-untranslated-copy -- showcase fixture data
+    // oxlint-disable-next-line fieldpane/no-untranslated-copy -- showcase fixture data
     text: "Polish the Suspense handoff for the train tunnel 🚇",
     branch: "perf/tunnel-handoff",
     minutesAgo: 27,

@@ -1,4 +1,8 @@
-import type { IssueAssigneeCandidate, IssueDetail, IssueLabelCandidate } from "@cod3/contracts";
+import type {
+  IssueAssigneeCandidate,
+  IssueDetail,
+  IssueLabelCandidate,
+} from "@fieldpane/contracts";
 
 import { selectionChanges, type SelectionDraft } from "./pullRequestSelection.ts";
 

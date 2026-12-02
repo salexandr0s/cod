@@ -2,14 +2,14 @@
 // The DOM lib types the function this scenario runs in the page.
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 const FILE = "reports/100% #1? draft.md";
 
 test(
   "A relative Codex citation whose name has % # ? opens its file",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
+  async ({ fieldpane, app, browser, screen }) => {
     // The editor renders in a shadow root that locators do not reach.
     const editorText = () =>
       browser.evaluate(() => {
@@ -20,14 +20,14 @@ test(
         return null;
       });
 
-    const project = await cod3.project("demo", { [FILE]: "Title\nQuarterly draft body\n" });
+    const project = await fieldpane.project("demo", { [FILE]: "Title\nQuarterly draft body\n" });
     // User messages render Codex directives through the same Markdown pipeline as replies.
-    const thread = await cod3.thread({
+    const thread = await fieldpane.thread({
       project,
       title: "Citation",
       messages: [`See :codex-file-citation{path="${FILE}" line_range_start="2"}`],
     });
-    await cod3.open(thread);
+    await fieldpane.open(thread);
     // A message sent through the CLI shows collapsed under its sender.
     await screen.getByRole("button", /^Agent See/).tap();
 

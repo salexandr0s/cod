@@ -17,13 +17,13 @@ import type {
   ProviderTurnId,
   ThreadId,
   TurnItemId,
-} from "@cod3/contracts";
-import { backgroundWorkHoldsCompletion } from "@cod3/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@cod3/shared/orchestrationV2ThreadError";
+} from "@fieldpane/contracts";
+import { backgroundWorkHoldsCompletion } from "@fieldpane/shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@fieldpane/shared/orchestrationV2ThreadError";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import { derive } from "./IdAllocator.ts";
-import { isOrchestrationV2WorkActive, latestProviderTurnForAttempt } from "@cod3/contracts";
+import { isOrchestrationV2WorkActive, latestProviderTurnForAttempt } from "@fieldpane/contracts";
 
 function trimmed(value: string | null | undefined): string | undefined {
   const result = value?.trim();

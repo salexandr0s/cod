@@ -10,8 +10,8 @@ import { msg } from "gt-react-native";
 
 import { m } from "../../i18n/messages";
 import * as SecureStore from "expo-secure-store";
-import { DpopProof } from "@cod3/client-runtime/relay";
-import { DpopPublicJwk } from "@cod3/shared/dpopCommon";
+import { DpopProof } from "@fieldpane/client-runtime/relay";
+import { DpopPublicJwk } from "@fieldpane/shared/dpopCommon";
 import * as Layer from "effect/Layer";
 
 export class CloudDpopError extends Schema.TaggedError<CloudDpopError>()("CloudDpopError", {
@@ -88,7 +88,7 @@ interface NativeDpopKeys {
 // Platform crypto: in Hermes, @noble/curves blocks JS for about a second on its first P-256 key.
 // Imported lazily: loading `expo` at module scope breaks Node tests that import this file.
 const nativeDpopKeys = async () =>
-  (await import("expo")).requireNativeModule<NativeDpopKeys>("Cod3NativeControls");
+  (await import("expo")).requireNativeModule<NativeDpopKeys>("FieldpaneNativeControls");
 
 function base64UrlToBytes(value: string): Uint8Array {
   return Result.getOrThrow(Base64Url.decode(value));

@@ -1,4 +1,4 @@
-import type { ModelSelection, OrchestrationV2ProviderCapabilities } from "@cod3/contracts";
+import type { ModelSelection, OrchestrationV2ProviderCapabilities } from "@fieldpane/contracts";
 
 export interface ProviderSelectionTransitionInput {
   readonly current: ModelSelection;

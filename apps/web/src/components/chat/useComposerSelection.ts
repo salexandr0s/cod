@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import type { UnifiedSettings } from "@cod3/contracts";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import type { UnifiedSettings } from "@fieldpane/contracts";
 import { useMessages } from "gt-react";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget, DraftSessionState } from "../../composerDraftStore";
@@ -12,9 +12,9 @@ import {
   type ServerProvider,
   type ThreadId,
   RuntimeMode,
-} from "@cod3/contracts";
-import type { deriveThreadStructureRuntime } from "@cod3/client-runtime/state/thread-execution";
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
+} from "@fieldpane/contracts";
+import type { deriveThreadStructureRuntime } from "@fieldpane/client-runtime/state/thread-execution";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
 import { type SetStateAction } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toastManager } from "../ui/toast";

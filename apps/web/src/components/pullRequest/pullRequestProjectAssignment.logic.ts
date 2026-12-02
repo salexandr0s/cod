@@ -1,4 +1,4 @@
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import {
   PULL_REQUEST_LIST_PROJECT_LIMIT,
   type EnvironmentId,
@@ -7,7 +7,7 @@ import {
   type PullRequestProviderSummary,
   type RepositoryIdentity,
   type SourceControlProviderKind,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 export interface AssignableProject {
   readonly id: ProjectId;

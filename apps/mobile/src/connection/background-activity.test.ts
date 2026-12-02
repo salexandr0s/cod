@@ -1,4 +1,4 @@
-import { EnvironmentId, WS_METHODS } from "@cod3/contracts";
+import { EnvironmentId, WS_METHODS } from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 

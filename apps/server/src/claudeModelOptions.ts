@@ -1,10 +1,10 @@
-import type { ModelSelection } from "@cod3/contracts";
+import type { ModelSelection } from "@fieldpane/contracts";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
   getProviderOptionDescriptors,
   resolvePromptInjectedEffort,
-} from "@cod3/shared/model";
+} from "@fieldpane/shared/model";
 
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,

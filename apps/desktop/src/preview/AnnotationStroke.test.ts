@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPoint } from "@cod3/contracts";
+import type { PreviewAnnotationPoint } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

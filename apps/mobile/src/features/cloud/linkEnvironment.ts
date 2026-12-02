@@ -10,17 +10,17 @@ import {
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   RelayOkResponse,
   type RelayEnvironmentLinkResponse as RelayEnvironmentLinkResponseType,
   type RelayManagedEndpointProviderKind,
-} from "@cod3/contracts/relay";
-import { EnvironmentSupervisor } from "@cod3/client-runtime/connection";
-import { findErrorTraceId } from "@cod3/client-runtime/errors";
-import { ManagedRelay, relayRequestFailureDetail } from "@cod3/client-runtime/relay";
+} from "@fieldpane/contracts/relay";
+import { EnvironmentSupervisor } from "@fieldpane/client-runtime/connection";
+import { findErrorTraceId } from "@fieldpane/client-runtime/errors";
+import { ManagedRelay, relayRequestFailureDetail } from "@fieldpane/client-runtime/relay";
 
-import { executeConnectedEnvironmentHttpRequest } from "@cod3/client-runtime/state/environmentHttpAuth";
+import { executeConnectedEnvironmentHttpRequest } from "@fieldpane/client-runtime/state/environmentHttpAuth";
 import { msg } from "gt-react-native";
 
 import { m } from "../../i18n/messages";

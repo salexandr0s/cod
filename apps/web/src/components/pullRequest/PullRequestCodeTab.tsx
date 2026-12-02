@@ -5,14 +5,14 @@ import {
   withFileDiffFold,
   withPullRequestDiffFold,
   type FileDiffFoldChoices,
-} from "@cod3/client-runtime/pull-request-diff-fold";
+} from "@fieldpane/client-runtime/pull-request-diff-fold";
 import {
   parsePullRequestAnchor,
   pullRequestDiffPathMatches,
   pullRequestLinkCommit,
   resolvePullRequestAnchorRange,
-} from "@cod3/shared/pullRequestAnchor";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/shared/pullRequestAnchor";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import type {
   CodeViewItem,
   DiffLineAnnotation,
@@ -30,8 +30,8 @@ import type {
   PullRequestReviewPosition,
   PullRequestReviewThread,
   PullRequestThreadCommentsResult,
-} from "@cod3/contracts";
-import { SOURCE_CONTROL_MEDIA_ASSET } from "@cod3/contracts";
+} from "@fieldpane/contracts";
+import { SOURCE_CONTROL_MEDIA_ASSET } from "@fieldpane/contracts";
 import {
   ChevronDownIcon,
   ChevronRightIcon,
@@ -78,11 +78,11 @@ import {
 import {
   canEditPullRequestComment,
   canResolvePullRequestThread,
-} from "@cod3/client-runtime/pull-request-editing";
-import { fileDiffRows } from "@cod3/client-runtime/review-guide-tour";
-import { isTestChangedFile } from "@cod3/shared/changedFileKind";
-import { orderDiffFilesForReview } from "@cod3/client-runtime/diff-file-order";
-import { isWorkspaceImagePreviewPath } from "@cod3/shared/mediaPreview";
+} from "@fieldpane/client-runtime/pull-request-editing";
+import { fileDiffRows } from "@fieldpane/client-runtime/review-guide-tour";
+import { isTestChangedFile } from "@fieldpane/shared/changedFileKind";
+import { orderDiffFilesForReview } from "@fieldpane/client-runtime/diff-file-order";
+import { isWorkspaceImagePreviewPath } from "@fieldpane/shared/mediaPreview";
 import {
   buildFileDiffIdentityKey,
   buildFileDiffRenderKey,
@@ -146,7 +146,7 @@ import { getFileViewedRange, isLineInFileDiff } from "./pullRequestDiff.logic";
 import { PullRequestDiffStat, PullRequestMetaLine } from "./pullRequestPresentation";
 import { PullRequestDiffUnavailableState } from "./PullRequestDiffUnavailableState";
 import { usePullRequestFilesViewed } from "./usePullRequestFilesViewed";
-import { hasCutLines } from "@cod3/shared/diffCutLines";
+import { hasCutLines } from "@fieldpane/shared/diffCutLines";
 import { CUT_LINES_CSS, markCutLineNotes } from "./cutLineNotes";
 import {
   nextPendingReviewCommentId,
@@ -190,7 +190,7 @@ type ReviewAnnotation = DiffLineAnnotation<ReviewAnnotationGroup>;
 
 const COMMIT_PAGE_SIZE = 10;
 
-const PULL_REQUEST_FILE_TREE_STORAGE_KEY = "cod3.pullRequestFileTreeOpen";
+const PULL_REQUEST_FILE_TREE_STORAGE_KEY = "fieldpane.pullRequestFileTreeOpen";
 
 interface DiffSlice {
   readonly source: PullRequestDiffResult;
@@ -635,7 +635,7 @@ function PullRequestCodeTab({
     for (const path of withheldPaths) atomRegistry.refresh(withheldFileDiff(path));
   });
   const appliedRefreshToken = useRef(refreshToken);
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- a new refresh token clears loaded slices and refetches the first diff page and viewed files
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- a new refresh token clears loaded slices and refetches the first diff page and viewed files
   useEffect(() => {
     if (appliedRefreshToken.current === refreshToken) return;
     appliedRefreshToken.current = refreshToken;
@@ -648,7 +648,7 @@ function PullRequestCodeTab({
     refreshFilesViewed();
   }, [refreshToken, scopeKey, refreshFirstDiffPage, refreshFilesViewed]);
   const appliedBackgroundRefreshToken = useRef(backgroundRefreshToken);
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- a background refresh token refetches the first diff page and viewed files while keeping slices
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- a background refresh token refetches the first diff page and viewed files while keeping slices
   useEffect(() => {
     if (appliedBackgroundRefreshToken.current === backgroundRefreshToken) return;
     appliedBackgroundRefreshToken.current = backgroundRefreshToken;
@@ -1115,7 +1115,7 @@ function PullRequestCodeTab({
         : buildDiffReviewComment({
             id: `pull-request-selection:${diffReviewSelectionId(anchor.fileKey, anchor.range)}`,
             sectionId: `pull-request:${detail.number}`,
-            // oxlint-disable-next-line cod3/no-untranslated-copy -- context title sent to the agent
+            // oxlint-disable-next-line fieldpane/no-untranslated-copy -- context title sent to the agent
             sectionTitle: `PR #${detail.number} review`,
             filePath: anchor.path,
             fileDiff: file,
@@ -1765,7 +1765,7 @@ function PullRequestCodeTab({
     answeredRevealNonce.current = revealRequest.nonce;
     revealFile(revealRequest.path);
   });
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- scrolls the code view to a requested file once loaded, or pages forward until it arrives
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- scrolls the code view to a requested file once loaded, or pages forward until it arrives
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- A reveal for a file not loaded yet pages forward, which sets the slice cursor.
     answerReveal();
@@ -1817,7 +1817,7 @@ function PullRequestCodeTab({
         : undefined,
     );
   });
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- pages and scrolls the virtual diff to a clicked file or line range
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- pages and scrolls the virtual diff to a clicked file or line range
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- revealing unfolds the target and may request the next diff page
     revealLink();

@@ -1,17 +1,17 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
-import { AuthSettingsWriteScope } from "@cod3/contracts";
-import { EnvironmentId, type Cod3ProjectFileScript } from "@cod3/contracts";
+import { AuthSettingsWriteScope } from "@fieldpane/contracts";
+import { EnvironmentId, type FieldpaneProjectFileScript } from "@fieldpane/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@cod3/shared/keybindings";
+} from "@fieldpane/client-runtime/state/runtime";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@fieldpane/shared/keybindings";
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
-import { useCod3ProjectFileState } from "../../hooks/useCod3ProjectFileScripts";
+import { useFieldpaneProjectFileState } from "../../hooks/useFieldpaneProjectFileScripts";
 import { useEnvironments } from "../../state/environments";
 import {
   EMPTY_PROJECT_SCRIPT_INPUT,
@@ -75,11 +75,11 @@ export function ProjectActionsSettings() {
   );
 
   const representativeMember = target?.projectId ? memberById.get(target.projectId) : undefined;
-  const cod3File = useCod3ProjectFileState(
+  const fieldpaneFile = useFieldpaneProjectFileState(
     representativeMember?.environmentId ?? EnvironmentId.make("none"),
     representativeMember?.workspaceRoot ?? null,
   );
-  const importableScripts = cod3File.scripts.filter(
+  const importableScripts = fieldpaneFile.scripts.filter(
     (fileScript) =>
       !scripts.some(
         (script) =>
@@ -87,7 +87,7 @@ export function ProjectActionsSettings() {
           script.name.toLowerCase() === fileScript.name.toLowerCase(),
       ),
   );
-  const importFileScript = async (fileScript: Cod3ProjectFileScript) => {
+  const importFileScript = async (fileScript: FieldpaneProjectFileScript) => {
     const payload: NewProjectScriptInput = {
       name: fileScript.name,
       command: fileScript.command,
@@ -146,7 +146,7 @@ export function ProjectActionsSettings() {
                 <MenuPopup align="end">
                   <MenuGroup>
                     <MenuGroupLabel>
-                      <T>Import from cod3.json</T>
+                      <T>Import from fieldpane.json</T>
                     </MenuGroupLabel>
                     <p className="px-2 pb-2 text-pretty text-sm text-muted-foreground">
                       <T>Add actions declared by this checkout without editing them first.</T>
@@ -197,11 +197,11 @@ export function ProjectActionsSettings() {
           onEdit={(script) => setRequest(editorRequestForScript(script, keybindings))}
         />
       )}
-      {cod3File.status === "invalid" ? (
+      {fieldpaneFile.status === "invalid" ? (
         <SettingsRow
-          title={gt("cod3.json is invalid")}
+          title={gt("fieldpane.json is invalid")}
           description={gt(
-            "A cod3.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.",
+            "A fieldpane.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.",
           )}
           className="text-warning"
         />

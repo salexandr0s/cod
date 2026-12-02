@@ -1,5 +1,5 @@
-import { scopeThreadRef, scopedThreadKey } from "@cod3/client-runtime/environment";
-import { ThreadId } from "@cod3/contracts";
+import { scopeThreadRef, scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import { ThreadId } from "@fieldpane/contracts";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

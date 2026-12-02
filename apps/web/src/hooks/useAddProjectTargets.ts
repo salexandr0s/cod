@@ -1,6 +1,6 @@
-import { canCreateProjectInEnvironment } from "@cod3/client-runtime/operations/projects";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@cod3/contracts";
+import { canCreateProjectInEnvironment } from "@fieldpane/client-runtime/operations/projects";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@fieldpane/contracts";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

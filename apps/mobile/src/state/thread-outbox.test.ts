@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentNotRegisteredError } from "@cod3/client-runtime/connection";
-import { isTransportConnectionErrorMessage } from "@cod3/client-runtime/errors";
-import { EnvironmentRpcUnavailableError } from "@cod3/client-runtime/rpc";
+import { EnvironmentNotRegisteredError } from "@fieldpane/client-runtime/connection";
+import { isTransportConnectionErrorMessage } from "@fieldpane/client-runtime/errors";
+import { EnvironmentRpcUnavailableError } from "@fieldpane/client-runtime/rpc";
 import {
   CommandId,
   ComposerContextId,
@@ -12,7 +12,7 @@ import {
   ProjectId,
   ProviderInstanceId,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { AtomRegistry } from "effect/reactivity";
 import * as RpcClientError from "effect/rpc/RpcClientError";
 import * as Socket from "effect/socket/Socket";
@@ -115,7 +115,7 @@ describe("thread outbox", () => {
   it("retains structured context through a persisted offline queue round trip", () => {
     const message: QueuedThreadMessage = {
       ...queuedMessage({ messageId: "context-message", createdAt: "2026-09-06T12:00:00.000Z" }),
-      text: "[Build](cod3-context://v1/terminal/build-output)",
+      text: "[Build](fieldpane-context://v1/terminal/build-output)",
       context: {
         version: 1,
         records: [
@@ -304,8 +304,8 @@ describe("thread outbox", () => {
           name: "photo.png",
           mimeType: "image/png",
           sizeBytes: 3,
-          fileUri: "file:///documents/cod3-composer-attachments/photo.png",
-          previewUri: "file:///documents/cod3-composer-attachments/photo.png",
+          fileUri: "file:///documents/fieldpane-composer-attachments/photo.png",
+          previewUri: "file:///documents/fieldpane-composer-attachments/photo.png",
           uploadedAttachmentId: "pending-photo-png",
           uploadEnvironmentId: EnvironmentId.make("environment-1"),
         },
@@ -1327,8 +1327,8 @@ describe("thread outbox", () => {
             name: "photo.png",
             mimeType: "image/png",
             sizeBytes: 3,
-            fileUri: "file:///documents/cod3-composer-attachments/photo.png",
-            previewUri: "file:///documents/cod3-composer-attachments/photo.png",
+            fileUri: "file:///documents/fieldpane-composer-attachments/photo.png",
+            previewUri: "file:///documents/fieldpane-composer-attachments/photo.png",
             uploadedAttachmentId: "pending-photo-png",
             uploadEnvironmentId: EnvironmentId.make("environment-1"),
           },

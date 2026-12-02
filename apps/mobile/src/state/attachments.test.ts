@@ -2,8 +2,8 @@ import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,
   EnvironmentId,
-} from "@cod3/contracts";
-import { runAttachmentUploadCycle } from "@cod3/client-runtime/state/attachments";
+} from "@fieldpane/contracts";
+import { runAttachmentUploadCycle } from "@fieldpane/client-runtime/state/attachments";
 import * as Cause from "effect/Cause";
 import { AtomRegistry } from "effect/reactivity";
 import { describe, expect, it } from "@effect/vitest";
@@ -21,8 +21,8 @@ vi.mock("./session", () => ({
   readEnvironmentScope: (environmentId: string, scope: string) =>
     scope === AuthOrchestrationOperateScope && state.grantedEnvironments.has(environmentId),
 }));
-vi.mock("@cod3/client-runtime/state/attachments", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@cod3/client-runtime/state/attachments")>()),
+vi.mock("@fieldpane/client-runtime/state/attachments", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fieldpane/client-runtime/state/attachments")>()),
   createAttachmentEnvironmentAtoms: () => ({
     createUploadUrl: { label: "create", run: state.create },
     remove: { label: "remove", run: state.remove },

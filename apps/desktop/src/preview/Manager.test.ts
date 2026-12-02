@@ -6,9 +6,9 @@ import type {
   DesktopPreviewRecordingInputEvent,
   PreviewAnnotationPayload,
   PreviewAnnotationRect,
-} from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { parseKeybindingShortcut } from "@cod3/shared/keybindings";
+} from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { parseKeybindingShortcut } from "@fieldpane/shared/keybindings";
 import { app, shell } from "electron";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
@@ -213,8 +213,8 @@ const layerBrowserSession = Layer.succeed(
 const layerEnvironment = Layer.succeed(
   DesktopEnvironment.DesktopEnvironment,
   DesktopEnvironment.DesktopEnvironment.of({
-    browserArtifactsDir: "/tmp/cod3/dev/browser-artifacts",
-    dirname: "/tmp/cod3/desktop",
+    browserArtifactsDir: "/tmp/fieldpane/dev/browser-artifacts",
+    dirname: "/tmp/fieldpane/desktop",
     path: {
       join: (...parts: ReadonlyArray<string>) => parts.join("/"),
     },
@@ -648,7 +648,7 @@ describe("PreviewManager", () => {
     (existing) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const dir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-download-test-" });
+        const dir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-download-test-" });
         const downloads = `${dir}/downloads`;
         yield* fs.makeDirectory(downloads);
         using _downloads = vi.spyOn(app, "getPath").mockReturnValue(downloads);
@@ -2495,7 +2495,7 @@ describe("PreviewManager", () => {
             message: JSON.stringify({
               id: 1,
               method: "Page.captureScreenshot",
-              sessionId: "cod3-preview-page",
+              sessionId: "fieldpane-preview-page",
             }),
           }),
         );
@@ -2564,7 +2564,7 @@ describe("PreviewManager", () => {
               id: 1,
               method: "Runtime.evaluate",
               params: { expression: "document.querySelector('a').click()" },
-              sessionId: "cod3-preview-page",
+              sessionId: "fieldpane-preview-page",
             }),
           }),
         );
@@ -3695,20 +3695,20 @@ describe("PreviewManager", () => {
     withManager((manager) =>
       Effect.gen(function* () {
         yield* manager.revealArtifact(
-          "/tmp/cod3/dev/browser-artifacts/browser-screenshot-test.png",
+          "/tmp/fieldpane/dev/browser-artifacts/browser-screenshot-test.png",
         );
 
         expect(showItemInFolder).toHaveBeenCalledWith(
-          "/tmp/cod3/dev/browser-artifacts/browser-screenshot-test.png",
+          "/tmp/fieldpane/dev/browser-artifacts/browser-screenshot-test.png",
         );
-        const exit = yield* Effect.exit(manager.revealArtifact("/tmp/cod3/dev/settings.json"));
+        const exit = yield* Effect.exit(manager.revealArtifact("/tmp/fieldpane/dev/settings.json"));
         expect(Exit.isFailure(exit)).toBe(true);
         if (Exit.isSuccess(exit)) return;
         const error = Option.getOrThrow(Cause.findErrorOption(exit.cause));
         expect(error).toMatchObject({
           _tag: "PreviewArtifactPathOutsideDirectoryError",
-          artifactPath: "/tmp/cod3/dev/settings.json",
-          artifactDirectory: "/tmp/cod3/dev/browser-artifacts",
+          artifactPath: "/tmp/fieldpane/dev/settings.json",
+          artifactDirectory: "/tmp/fieldpane/dev/browser-artifacts",
         });
         expect("cause" in error).toBe(false);
       }),

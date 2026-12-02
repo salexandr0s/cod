@@ -2,12 +2,12 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   BUILT_IN_THEME_IDS,
   BUILT_IN_THEMES,
-  COD3_CHAT_THEME,
-  COD3_LIGHT_THEME_COLORS,
-  COD3_DARK_THEME_COLORS,
+  FIELDPANE_CHAT_THEME,
+  FIELDPANE_LIGHT_THEME_COLORS,
+  FIELDPANE_DARK_THEME_COLORS,
   MOBILE_THEME_IDS,
   getThemeColorsForAppearance,
-} from "@cod3/shared/themePalettes";
+} from "@fieldpane/shared/themePalettes";
 import {
   readDefaultMobileThemeVariables,
   readGeneratedMobileThemeVariables,
@@ -58,7 +58,7 @@ function compositeOver(overlay: string, background: string): string {
 
 describe("mobile themes", () => {
   it("declares every runtime theme variable in the static stylesheet", () => {
-    const generatedVariables = createMobileThemeVariables(COD3_CHAT_THEME.colors, "light");
+    const generatedVariables = createMobileThemeVariables(FIELDPANE_CHAT_THEME.colors, "light");
     expect(Object.keys(readDefaultMobileThemeVariables("light")).sort()).toEqual(
       Object.keys(generatedVariables).sort(),
     );
@@ -73,8 +73,8 @@ describe("mobile themes", () => {
       const colors = theme
         ? getThemeColorsForAppearance(theme, appearance)!
         : appearance === "dark"
-          ? COD3_DARK_THEME_COLORS
-          : COD3_LIGHT_THEME_COLORS;
+          ? FIELDPANE_DARK_THEME_COLORS
+          : FIELDPANE_LIGHT_THEME_COLORS;
       const variables =
         themeId === DEFAULT_MOBILE_THEME_ID
           ? readDefaultMobileThemeVariables(appearance)

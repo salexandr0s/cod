@@ -1,5 +1,5 @@
-import { mediaKindFromPath } from "@cod3/shared/mediaPreview";
-import { mediaUrlReference } from "@cod3/client-runtime/media-reference";
+import { mediaKindFromPath } from "@fieldpane/shared/mediaPreview";
+import { mediaUrlReference } from "@fieldpane/client-runtime/media-reference";
 import type { ExpandedImageItem, ExpandedImagePreview } from "./ExpandedImagePreview";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";

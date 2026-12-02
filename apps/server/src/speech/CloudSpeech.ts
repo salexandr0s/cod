@@ -11,9 +11,9 @@ import {
   type CloudSpeechProvider,
   EnvironmentSpeechTranscriptionResult,
   type SpeechTranscriptionOptions,
-} from "@cod3/contracts";
-import * as SecretResolver from "@cod3/secret-provider-core/server/SecretResolver";
-import { cloudSpeechLanguages, effectiveSpeechLanguage } from "@cod3/shared/speech";
+} from "@fieldpane/contracts";
+import * as SecretResolver from "@fieldpane/secret-provider-core/server/SecretResolver";
+import { cloudSpeechLanguages, effectiveSpeechLanguage } from "@fieldpane/shared/speech";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -121,7 +121,7 @@ export class CloudSpeech extends Context.Service<
       model?: string | undefined,
     ) => Effect.Effect<string, CloudSpeechError | SpeechInvalidAudioError | ServerSettingsError>;
   }
->()("cod3/speech/CloudSpeech") {}
+>()("fieldpane/speech/CloudSpeech") {}
 
 export const layer = Layer.effect(
   CloudSpeech,

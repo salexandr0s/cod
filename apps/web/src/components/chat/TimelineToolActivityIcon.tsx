@@ -1,9 +1,9 @@
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { type ToolActivityIcon } from "@cod3/contracts";
-import { toolActivityFaviconUrl } from "@cod3/shared/favicon";
-import { getProjectFaviconCacheKey } from "@cod3/shared/projectFavicon";
+import { type ToolActivityIcon } from "@fieldpane/contracts";
+import { toolActivityFaviconUrl } from "@fieldpane/shared/favicon";
+import { getProjectFaviconCacheKey } from "@fieldpane/shared/projectFavicon";
 import { use, useState } from "react";
-import { Cod3Wordmark } from "../Cod3Wordmark";
+import { FieldpaneIcon } from "../FieldpaneIcon";
 import {
   BotIcon,
   BrainIcon,
@@ -51,7 +51,7 @@ export type WorkEntryIconName =
   | "square-pen"
   | "terminal"
   | "pull-request"
-  | "cod3"
+  | "fieldpane"
   | "wrench"
   | "x"
   | "zap";
@@ -244,8 +244,8 @@ function WorkEntryIcon({ name, className }: { name: WorkEntryIconName; className
       return <Code2Icon className={className} aria-hidden />;
     case "device":
       return <SmartphoneIcon className={className} aria-hidden />;
-    case "cod3":
-      return <Cod3Wordmark className={className} aria-hidden />;
+    case "fieldpane":
+      return <FieldpaneIcon className={className} aria-hidden />;
     case "check":
       return <CheckIcon className={className} aria-hidden />;
     case "list-todo":

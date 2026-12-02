@@ -2,8 +2,8 @@
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { SpawnExecutableResolution } from "@cod3/shared/shell";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { SpawnExecutableResolution } from "@fieldpane/shared/shell";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 

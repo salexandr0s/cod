@@ -1,5 +1,5 @@
 import { pipe } from "effect/Function";
-import { THEME_CSS_MAX_LENGTH, type EnvironmentTheme } from "@cod3/contracts";
+import { THEME_CSS_MAX_LENGTH, type EnvironmentTheme } from "@fieldpane/contracts";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -13,9 +13,9 @@ import {
   GROVE_THEME,
   IRIS_THEME,
   OCEAN_THEME,
-  COD3_CHAT_THEME,
-  COD3_LIGHT_THEME_COLORS,
-  COD3_DARK_THEME_COLORS,
+  FIELDPANE_CHAT_THEME,
+  FIELDPANE_LIGHT_THEME_COLORS,
+  FIELDPANE_DARK_THEME_COLORS,
   RESERVED_THEME_IDS,
   THEME_COLOR_ROLES,
   type ThemeAppearance,
@@ -23,7 +23,7 @@ import {
   type ThemeColors,
   type ThemeDefinition,
   type ThemeVariants,
-} from "@cod3/shared/themePalettes";
+} from "@fieldpane/shared/themePalettes";
 import {
   CONTEXT_CHIP_ACCENTS,
   contextChipColorVariable,
@@ -36,10 +36,17 @@ import { applyThemeBackground } from "./themeBackground";
 import { applyThemeCss } from "./themeCss";
 import { themeServerEnvironmentThemesAtom } from "./state/server";
 
-export { EMBER_THEME, GROVE_THEME, IRIS_THEME, OCEAN_THEME, COD3_CHAT_THEME, THEME_COLOR_ROLES };
+export {
+  EMBER_THEME,
+  GROVE_THEME,
+  IRIS_THEME,
+  OCEAN_THEME,
+  FIELDPANE_CHAT_THEME,
+  THEME_COLOR_ROLES,
+};
 export type { ThemeAppearance, ThemeColorRole, ThemeColors, ThemeDefinition, ThemeVariants };
 
-const COD3_CHAT_THEME_ID = "cod3-chat" as const;
+const FIELDPANE_CHAT_THEME_ID = "cod3-chat" as const;
 const GROVE_THEME_ID = "grove" as const;
 const OCEAN_THEME_ID = "ocean" as const;
 const EMBER_THEME_ID = "ember" as const;
@@ -51,7 +58,7 @@ export const THEME_APPEARANCE_MODE_STORAGE_KEY = "cod3:theme-appearance-mode";
 export const THEME_HALVES_STORAGE_KEY = "cod3:theme-halves:v1";
 export const ENVIRONMENT_THEMES_STORAGE_KEY = "cod3:environment-themes:v1";
 
-const LEGACY_COD3_CHAT_DARK_THEME_ID = "cod3-chat-dark";
+const LEGACY_FIELDPANE_CHAT_DARK_THEME_ID = "cod3-chat-dark";
 
 export const ThemePreference = Schema.String;
 export type ThemePreference = typeof ThemePreference.Type;
@@ -407,7 +414,7 @@ export function subscribeToCustomThemes(listener: () => void): () => void {
 }
 
 const LEGACY_THEME_ID_ALIASES: Readonly<Record<string, string>> = {
-  [LEGACY_COD3_CHAT_DARK_THEME_ID]: COD3_CHAT_THEME_ID,
+  [LEGACY_FIELDPANE_CHAT_DARK_THEME_ID]: FIELDPANE_CHAT_THEME_ID,
   "cod3-grove": GROVE_THEME_ID,
   "cod3-ocean": OCEAN_THEME_ID,
   "cod3-ember": EMBER_THEME_ID,
@@ -421,7 +428,7 @@ function normalizeThemeId(themeId: string): string {
 }
 
 export function canonicalThemePreference(theme: string): string {
-  return theme === LEGACY_COD3_CHAT_DARK_THEME_ID ? theme : normalizeThemeId(theme);
+  return theme === LEGACY_FIELDPANE_CHAT_DARK_THEME_ID ? theme : normalizeThemeId(theme);
 }
 
 function themeIdFromPreference(theme: ThemePreference): string {
@@ -429,17 +436,17 @@ function themeIdFromPreference(theme: ThemePreference): string {
 }
 
 function legacyThemeMode(theme: ThemePreference): ThemeAppearance | null {
-  return theme === LEGACY_COD3_CHAT_DARK_THEME_ID ? "dark" : null;
+  return theme === LEGACY_FIELDPANE_CHAT_DARK_THEME_ID ? "dark" : null;
 }
 
 export function getStandardThemeColors(appearance: ThemeAppearance): ThemeColors {
   if (appearance === "dark") {
     return (standardDarkThemeColors ??= decodeThemeColors({
-      ...COD3_DARK_THEME_COLORS,
+      ...FIELDPANE_DARK_THEME_COLORS,
       canvas: "#000000",
     }));
   }
-  return (standardLightThemeColors ??= decodeThemeColors(COD3_LIGHT_THEME_COLORS));
+  return (standardLightThemeColors ??= decodeThemeColors(FIELDPANE_LIGHT_THEME_COLORS));
 }
 
 // index.css paints the light bubble a step darker than the shared palette mobile uses.
@@ -1025,7 +1032,7 @@ function standardMutedThemeText(
 }
 
 export function getDefaultThemeColors(appearance: ThemeAppearance): ThemeColors {
-  return appearance === "dark" ? COD3_CHAT_THEME.variants!.dark! : COD3_CHAT_THEME.colors;
+  return appearance === "dark" ? FIELDPANE_CHAT_THEME.variants!.dark! : FIELDPANE_CHAT_THEME.colors;
 }
 
 export function updateThemeColorFamily(

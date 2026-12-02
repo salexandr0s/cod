@@ -16,7 +16,7 @@ import {
   ProviderInstanceId,
   ProviderThreadId,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -29,8 +29,8 @@ import {
   endOrphanedNativeSubagent,
   endRunlessRootTurns,
   PROVIDER_STOP_REASON_SIGNAL,
-} from "@cod3/provider-core/server/subagentProjection";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
+} from "@fieldpane/provider-core/server/subagentProjection";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
 
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";

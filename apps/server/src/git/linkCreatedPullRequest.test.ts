@@ -7,7 +7,7 @@ import {
   type OrchestrationV2ServerCommand as OrchestrationCommand,
   type OrchestrationProjectShell,
   SourceControlProviderKind,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -164,7 +164,7 @@ describe("linkCreatedPullRequest", () => {
         result: prResult({
           status: "created",
           number: 42,
-          url: "https://github.io/github/salexandr0s/cod3/pull/42",
+          url: "https://github.io/github/salexandr0s/fieldpane/pull/42",
         }),
         cwd: "/work/project",
         commandId,
@@ -179,16 +179,16 @@ describe("linkCreatedPullRequest", () => {
 
       expect(
         (yield* Ref.get(commands)).map((command) => "repository" in command && command.repository),
-      ).toEqual(["cod3tools/cod3", "platform/tracked"]);
+      ).toEqual(["fieldpanetools/fieldpane", "platform/tracked"]);
       expect((yield* Ref.get(commands)).slice(0, 1)).toEqual([
         {
           type: "thread.pull-request.link",
           commandId: "server:pr-created-link:test",
           threadId: THREAD_ID,
           host: "github.com",
-          repository: "cod3tools/cod3",
+          repository: "fieldpanetools/fieldpane",
           number: 42,
-          url: "https://github.io/github/salexandr0s/cod3/pull/42",
+          url: "https://github.io/github/salexandr0s/fieldpane/pull/42",
           source: "created",
         },
       ]);

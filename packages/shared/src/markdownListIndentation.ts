@@ -28,7 +28,7 @@ interface RecoveredMarkdown {
   readonly source: string;
 }
 
-const INLINE_PARSE_PREFIX = "cod3-markdown-inline-prefix:";
+const INLINE_PARSE_PREFIX = "fieldpane-markdown-inline-prefix:";
 
 function isSameLineOverIndentedCode(
   node: MarkdownAstNode,

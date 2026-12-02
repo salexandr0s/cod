@@ -9,18 +9,21 @@ import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   COMPOSER_CONTEXT_MAX_RECORDS,
   type EnvironmentId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   decodeComposerContextClipboardHtml,
   decodeComposerContextFragment,
   encodeComposerContextFragment,
-} from "@cod3/shared/composerContextClipboard";
+} from "@fieldpane/shared/composerContextClipboard";
 import {
   threadContextsOutsideEnvironment,
   threadLinkContextReferences,
-} from "@cod3/shared/composerContextReferences";
-import { executeAtomQuery, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import { resolveAssetUrl } from "@cod3/client-runtime/state/assets";
+} from "@fieldpane/shared/composerContextReferences";
+import {
+  executeAtomQuery,
+  squashAtomCommandFailure,
+} from "@fieldpane/client-runtime/state/runtime";
+import { resolveAssetUrl } from "@fieldpane/client-runtime/state/assets";
 import * as Option from "effect/Option";
 import { appAtomRegistry } from "../state/atom-registry";
 import { assetEnvironment } from "../state/assets";
@@ -54,7 +57,7 @@ function checkAborted(signal: AbortSignal): void {
 const nativeClipboard = () =>
   requireNativeModule<{
     writeContextClipboard: (text: string, fragment: string) => Promise<void>;
-  }>("Cod3ComposerEditor");
+  }>("FieldpaneComposerEditor");
 
 export function writeComposerContextClipboard(
   text: string,

@@ -1,11 +1,14 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import { makeQueuedRunEditStore, makeQueuedRunsAtom } from "@cod3/client-runtime/queued-run-edit";
-import type { ComposerDispatchMode } from "@cod3/client-runtime/state/composer-dispatch";
-import type { ThreadStructure } from "@cod3/client-runtime/state/shell";
-import { deriveThreadQueueWorkflowState } from "@cod3/client-runtime/state/thread-workflows";
+import {
+  makeQueuedRunEditStore,
+  makeQueuedRunsAtom,
+} from "@fieldpane/client-runtime/queued-run-edit";
+import type { ComposerDispatchMode } from "@fieldpane/client-runtime/state/composer-dispatch";
+import type { ThreadStructure } from "@fieldpane/client-runtime/state/shell";
+import { deriveThreadQueueWorkflowState } from "@fieldpane/client-runtime/state/thread-workflows";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type ChatAttachment,
@@ -20,12 +23,12 @@ import {
   type ScopedThreadRef,
   type ThreadContextRecord,
   type ThreadId,
-} from "@cod3/contracts";
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
+} from "@fieldpane/contracts";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
 import {
   restoreAttachmentOnlyBootstrapPrompt,
   stripAttachmentOnlyBootstrapPrompt,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 import { Atom } from "effect/reactivity";
 import type { RefObject } from "react";
 import { useAssetUrls } from "../../assets/assetUrls";

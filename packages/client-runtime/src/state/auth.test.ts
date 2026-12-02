@@ -1,4 +1,4 @@
-import { AuthSessionId } from "@cod3/contracts";
+import { AuthSessionId } from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 

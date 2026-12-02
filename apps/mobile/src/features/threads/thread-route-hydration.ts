@@ -1,6 +1,6 @@
-import type { EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
-import type { EnvironmentShellStatus } from "@cod3/client-runtime/state/shell";
-import type { EnvironmentThreadStatus } from "@cod3/client-runtime/state/threads";
+import type { EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
+import type { EnvironmentShellStatus } from "@fieldpane/client-runtime/state/shell";
+import type { EnvironmentThreadStatus } from "@fieldpane/client-runtime/state/threads";
 import * as Option from "effect/Option";
 
 export function threadRouteIsHydrating(input: {

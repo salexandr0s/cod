@@ -1,4 +1,4 @@
-// Starts real cod3 dev environments for staging a launch video: fresh homes, fictional
+// Starts real fieldpane dev environments for staging a launch video: fresh homes, fictional
 // machine labels, the free replay agent, no paid provider. Import from a staging script.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
@@ -43,11 +43,11 @@ const identityEnv = (home) => {
   const { label, machine } = JSON.parse(
     NodeFS.readFileSync(NodePath.join(home, "identity.json"), "utf8"),
   );
-  return { COD3_ENVIRONMENT_LABEL: label, COD3_ENVIRONMENT_MACHINE_KIND: machine };
+  return { FIELDPANE_ENVIRONMENT_LABEL: label, FIELDPANE_ENVIRONMENT_MACHINE_KIND: machine };
 };
 
 /**
- * A fresh cod3 home whose server calls itself `label` on a `machine`. `settings` merge into
+ * A fresh Fieldpane home whose server calls itself `label` on a `machine`. `settings` merge into
  * settings.json. With `claude` (scripted turns) the real Claude provider runs fake-claude.mjs
  * and `model` is a Claude model id; without it `model` is a replay-agent scenario.
  */
@@ -141,8 +141,8 @@ export async function startEnvironment(
           FAKE_CLAUDE_LOG: NodePath.join(home, "fake-claude.log"),
         }
       : {}),
-    COD3_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
-    COD3_PORT_OFFSET: String(webPort - BASE_WEB_PORT),
+    FIELDPANE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
+    FIELDPANE_PORT_OFFSET: String(webPort - BASE_WEB_PORT),
     ...env,
   };
   const runner = (mode, extra) => [
@@ -162,8 +162,8 @@ export async function startEnvironment(
     runner("dev:server", ["--host", host]),
     {
       ...baseEnv,
-      COD3_DEV_ALLOWED_ORIGINS: [webOrigin, ...allowedOrigins].join(","),
-      COD3_DEV_AUTH_TOKEN: token,
+      FIELDPANE_DEV_ALLOWED_ORIGINS: [webOrigin, ...allowedOrigins].join(","),
+      FIELDPANE_DEV_AUTH_TOKEN: token,
     },
     log,
   );
@@ -302,7 +302,7 @@ export async function openBrowser({ width = 1440, height = 720, args = [] } = {}
 }
 
 /**
- * Writes link rows straight into a stopped server's database, as if `cod3 environment link` had
+ * Writes link rows straight into a stopped server's database, as if `fieldpane environment link` had
  * made them. The server must have started once (migrations). The map probes each row's URLs
  * live: a row is "reachable" only while something there answers as that environment.
  * Rows: { environmentId, label, urls, access = "full-access", lastError = null }.

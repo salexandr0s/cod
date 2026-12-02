@@ -5,8 +5,8 @@ import {
   ProjectId,
   type ThreadId,
   VcsProcessSpawnError,
-} from "@cod3/contracts";
-import { foldLatinDiacritics, newProjectFolderName } from "@cod3/shared/path";
+} from "@fieldpane/contracts";
+import { foldLatinDiacritics, newProjectFolderName } from "@fieldpane/shared/path";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -38,7 +38,7 @@ export class ScratchUnavailableError extends Schema.TaggedError<ScratchUnavailab
     if (this.repositoryRoot === undefined) {
       return "Threads without a project are not available on this environment.";
     }
-    return `Threads without a project are off because the cod3 home ${this.baseDir} is inside the Git repository ${this.repositoryRoot}. If that repository was created by mistake, move ${this.repositoryRoot}/.git out of the way; otherwise point COD3_HOME (or --base-dir) at a folder outside it. Then restart cod3.`;
+    return `Threads without a project are off because the Fieldpane home ${this.baseDir} is inside the Git repository ${this.repositoryRoot}. If that repository was created by mistake, move ${this.repositoryRoot}/.git out of the way; otherwise point FIELDPANE_HOME (or --base-dir) at a folder outside it. Then restart Fieldpane.`;
   }
 }
 
@@ -66,7 +66,7 @@ export class ScratchProjectError extends Schema.TaggedError<ScratchProjectError>
   }
 }
 
-/** Where No project threads keep their folders, whether or not this cod3 home allows them. */
+/** Where No project threads keep their folders, whether or not this Fieldpane home allows them. */
 export const scratchFolderRoot = (baseDir: string, path: Path.Path) =>
   path.resolve(baseDir, "scratch");
 
@@ -130,7 +130,7 @@ export class ManagedProjectFolders extends Context.Service<
       NamedProjectError
     >;
   }
->()("cod3/project/ManagedProjectFolders") {}
+>()("fieldpane/project/ManagedProjectFolders") {}
 
 const folderWords = (text: string) =>
   foldLatinDiacritics(text)
@@ -199,7 +199,7 @@ function namedProjectReadme(name: string): string {
     "",
     `# ${name}`,
     "",
-    "Created in [cod3](https://t3.codes).",
+    "Created in [fieldpane](https://t3.codes).",
     "",
   ].join("\n");
 }

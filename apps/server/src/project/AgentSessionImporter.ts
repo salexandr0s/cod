@@ -21,9 +21,9 @@ import {
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ProviderThread,
   type OrchestrationV2TurnItem,
-} from "@cod3/contracts";
-import { normalizeProjectPathForComparison } from "@cod3/shared/path";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
+} from "@fieldpane/contracts";
+import { normalizeProjectPathForComparison } from "@fieldpane/shared/path";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -33,7 +33,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import * as EventSink from "../orchestration-v2/EventSink.ts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ProviderAdapterRegistry from "../orchestration-v2/ProviderAdapterRegistry.ts";
@@ -604,6 +604,6 @@ type AgentSessionImporterShape = Effect.Success<typeof make>;
 export class AgentSessionImporter extends Context.Service<
   AgentSessionImporter,
   AgentSessionImporterShape
->()("cod3/project/AgentSessionImporter") {}
+>()("fieldpane/project/AgentSessionImporter") {}
 
 export const layer = Layer.effect(AgentSessionImporter, make);

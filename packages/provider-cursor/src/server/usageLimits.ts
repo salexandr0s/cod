@@ -1,6 +1,6 @@
-import type { ServerProviderUsageWindow } from "@cod3/contracts";
+import type { ServerProviderUsageWindow } from "@fieldpane/contracts";
 import type { CursorSettings } from "../settings.ts";
-import { CURSOR_USAGE_WINDOWS } from "@cod3/shared/usageLimits";
+import { CURSOR_USAGE_WINDOWS } from "@fieldpane/shared/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -12,7 +12,7 @@ import {
   clampPercent,
   makeUnavailableUsageLimits,
   makeUsageLimits,
-} from "@cod3/provider-core/server/usageLimits";
+} from "@fieldpane/provider-core/server/usageLimits";
 import { DEFAULT_CURSOR_API_ENDPOINT, exchangeCursorApiKey } from "./apiKey.ts";
 
 const CursorUsageResponse = Schema.Struct({

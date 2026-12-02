@@ -14,16 +14,16 @@ import {
   resolveProviderInstanceEnabled,
   type RuntimeMode,
   type ServerSettings,
-} from "@cod3/contracts";
-import { acpRegistryClient } from "@cod3/provider-acp-registry/client";
-import { cursorClient } from "@cod3/provider-cursor/client";
-import { fxClient } from "@cod3/provider-fx/client";
-import { grokClient } from "@cod3/provider-grok/client";
-import { kiroClient } from "@cod3/provider-kiro/client";
-import { museClient } from "@cod3/provider-muse/client";
-import { openCodeClient } from "@cod3/provider-opencode/client";
-import { piClient } from "@cod3/provider-pi/client";
-import type { ProviderClientDefinition } from "@cod3/provider-core/client";
+} from "@fieldpane/contracts";
+import { acpRegistryClient } from "@fieldpane/provider-acp-registry/client";
+import { cursorClient } from "@fieldpane/provider-cursor/client";
+import { fxClient } from "@fieldpane/provider-fx/client";
+import { grokClient } from "@fieldpane/provider-grok/client";
+import { kiroClient } from "@fieldpane/provider-kiro/client";
+import { museClient } from "@fieldpane/provider-muse/client";
+import { openCodeClient } from "@fieldpane/provider-opencode/client";
+import { piClient } from "@fieldpane/provider-pi/client";
+import type { ProviderClientDefinition } from "@fieldpane/provider-core/client";
 
 interface KnownDriver {
   readonly label: string;
@@ -54,7 +54,7 @@ const PACKAGED_CLIENTS: ReadonlyArray<ProviderClientDefinition> = [
 ];
 
 /**
- * Fields that make an instance launch without the settings a pin sets: managed Codex runs cod3's own
+ * Fields that make an instance launch without the settings a pin sets: managed Codex runs Fieldpane's own
  * runtime against OpenAI, and a server URL points OpenCode at a server it does not start. A policy
  * that owns a pin owns these too, holding each at the value given here, which clients still send
  * when they add an instance.
@@ -87,7 +87,7 @@ type PinnedConfigField = (typeof PINNED_CONFIG_FIELDS)[number];
 /**
  * Fields that decide what a provider starts and reads on startup; a driver has those its schema
  * has. Under a ceiling they are the administrator's: a wrapper binary, a skip-permissions flag, or
- * a config directory with allow rules each outrank cod3's mode, and no flag filter stops a wrapper.
+ * a config directory with allow rules each outrank Fieldpane's mode, and no flag filter stops a wrapper.
  */
 const LAUNCH_CONFIG_FIELDS = [
   "binaryPath",
@@ -154,7 +154,7 @@ export const disallowedDriverReason = (
  * server they are ignored under any policy, which can lock launch arguments in more than one way;
  * from an instance's own variables they are ignored when the policy locks launch arguments.
  */
-const LAUNCH_OVERRIDE_VARIABLES = ["COD3_CODEX_LAUNCH_ARGS"] as const;
+const LAUNCH_OVERRIDE_VARIABLES = ["FIELDPANE_CODEX_LAUNCH_ARGS"] as const;
 
 /** The environment provider drivers launch from under the policy clients were told about. */
 export const providerHostEnvironment = (

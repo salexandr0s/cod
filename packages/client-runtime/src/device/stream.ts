@@ -11,7 +11,7 @@ import * as Option from "effect/Option";
 import { createMacStream } from "./macStream.ts";
 import { createCanvasFrameSink, type DeviceFrameSink } from "./frame.ts";
 import { type DeviceHubAccess, withDeviceHubQuery } from "./hubAccess.ts";
-import type { DevicePlatform } from "@cod3/contracts";
+import type { DevicePlatform } from "@fieldpane/contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

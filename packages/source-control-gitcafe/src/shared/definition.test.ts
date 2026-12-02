@@ -1,4 +1,4 @@
-import { recognizeRemoteWith } from "@cod3/source-control-core/shared/definition";
+import { recognizeRemoteWith } from "@fieldpane/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { canonicalizePullRequestUrl, definition, parsePullRequestUrl } from "./definition.ts";
@@ -42,11 +42,11 @@ describe("GitCafe change request URLs", () => {
 
   it("reads its canonical /pull/ path and the older /pulls/ path on its own hosts", () => {
     for (const path of ["pull", "pulls"]) {
-      expect(parse(`https://git.cafe/PingDotGG/Cod3/${path}/23897`), path).toEqual({
+      expect(parse(`https://git.cafe/PingDotGG/Fieldpane/${path}/23897`), path).toEqual({
         host: "git.cafe",
-        repository: "pingdotgg/cod3",
+        repository: "pingdotgg/fieldpane",
         number: 23897,
-        repositoryUrl: "https://git.cafe/PingDotGG/Cod3",
+        repositoryUrl: "https://git.cafe/PingDotGG/Fieldpane",
       });
     }
     expect(parse("https://staging.git.cafe/team/repo/pull/7/files")).toMatchObject({
@@ -60,9 +60,9 @@ describe("GitCafe change request URLs", () => {
     for (const url of [
       "https://github.com/team/repo/pull/7",
       "https://forge.example/team/repo/pulls/7",
-      "https://git.cafe/pingdotgg/cod3/issues/23897",
-      "https://git.cafe/pingdotgg/cod3/pull/abc",
-      "https://git.cafe/pingdotgg/cod3",
+      "https://git.cafe/pingdotgg/fieldpane/issues/23897",
+      "https://git.cafe/pingdotgg/fieldpane/pull/abc",
+      "https://git.cafe/pingdotgg/fieldpane",
     ]) {
       expect(parse(url), url).toBeNull();
     }

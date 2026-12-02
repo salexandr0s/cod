@@ -1,10 +1,13 @@
-import { getPromptControlledTraits, getTraitSelectChange } from "@cod3/client-runtime/model-traits";
+import {
+  getPromptControlledTraits,
+  getTraitSelectChange,
+} from "@fieldpane/client-runtime/model-traits";
 import {
   ProviderInstanceId,
   type ManagedPolicySummary,
   type ProviderOptionDescriptor,
   type RuntimeMode,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

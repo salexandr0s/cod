@@ -9,7 +9,7 @@ import type {
   SourceControlProviderDiscoveryItem,
   VcsDriverKind,
   VcsDiscoveryItem,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { ProjectDefaultsSettings } from "./ProjectDefaultsSettings";
 import { useLiveRefresh } from "../../hooks/useLiveRefresh";
@@ -51,9 +51,9 @@ import {
 } from "./settingsLayout";
 import { useSearchableSetting, sourceControlHostSettingsSearchId } from "./settingsSearch";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
-import { sourceControlInstallHintText } from "@cod3/client-runtime/contract-labels";
-import { isSourceControlProviderOffered } from "@cod3/client-runtime/operations/projects";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { sourceControlInstallHintText } from "@fieldpane/client-runtime/contract-labels";
+import { isSourceControlProviderOffered } from "@fieldpane/client-runtime/operations/projects";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { sourceControlIcon } from "~/sourceControlPresentation";
 
 const EMPTY_DISCOVERY_RESULT: SourceControlDiscoveryResult = {

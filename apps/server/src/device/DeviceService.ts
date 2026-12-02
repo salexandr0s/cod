@@ -33,11 +33,14 @@ import {
   LOCAL_DEVICE_HOST_LABEL,
   TART_DEVICE_HOST_ID,
   type ThreadId,
-} from "@cod3/contracts";
-import { extractPng } from "@cod3/shared/png";
-import { SshCommandError } from "@cod3/ssh/errors";
+} from "@fieldpane/contracts";
+import { extractPng } from "@fieldpane/shared/png";
+import { SshCommandError } from "@fieldpane/ssh/errors";
 import * as FileSystem from "effect/FileSystem";
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@cod3/shared/nodeRuntime";
+import {
+  resolveNodeExecutable,
+  nodeRuntimeUnavailableMessage,
+} from "@fieldpane/shared/nodeRuntime";
 import * as Path from "effect/Path";
 import {
   DeviceToolchainInstallError,
@@ -75,14 +78,14 @@ import { isLocalSshDeviceHost, remoteSshDeviceHosts } from "./localSshDeviceHost
 
 import { readDeviceDetail, runDeviceAction } from "./DeviceActions.ts";
 import * as ProcessRunner from "../processRunner.ts";
-import * as SecretResolver from "@cod3/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@fieldpane/secret-provider-core/server/SecretResolver";
 import * as SecretResolverLayer from "../secrets/SecretResolver.ts";
 import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";
 import * as DeviceHost from "./DeviceHost.ts";
 import * as SshDeviceHost from "./SshDeviceHost.ts";
 import * as EasDeviceHost from "./EasDeviceHost.ts";
 import * as SimlockDeviceHost from "./SimlockDeviceHost.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import { makeExpoApi } from "./ExpoApi.ts";
 import * as Exit from "effect/Exit";
 import * as TartDeviceHost from "./TartDeviceHost.ts";
@@ -255,7 +258,7 @@ export class DeviceService extends Context.Service<
     readonly currentReadiness: (hostId?: DeviceHostId) => Effect.Effect<DeviceReadiness | null>;
     readonly sessionsForThread: (threadId: ThreadId) => Effect.Effect<ReadonlyArray<DeviceSession>>;
   }
->()("cod3/device/DeviceService") {}
+>()("fieldpane/device/DeviceService") {}
 
 interface ServiceState {
   readonly state: DeviceServiceState;

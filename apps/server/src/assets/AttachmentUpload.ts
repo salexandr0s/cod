@@ -5,8 +5,8 @@ import {
   ATTACHMENT_UPLOAD_URL_TTL_MS,
   type AttachmentCreateUploadUrlInput,
   AttachmentUploadSigningKeyError,
-} from "@cod3/contracts";
-import { isSvgAttachment } from "@cod3/shared/image";
+} from "@fieldpane/contracts";
+import { isSvgAttachment } from "@fieldpane/shared/image";
 import * as Clock from "effect/Clock";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";

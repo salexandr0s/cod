@@ -15,13 +15,13 @@ it("removes URL credentials, query parameters, and fragments from error transpor
 });
 
 it.each([
-  ["git@github.com:Cod3Tools/cod3.git", "Cod3Tools/cod3"],
-  ["github.com:Cod3Tools/cod3.git", "Cod3Tools/cod3"],
-  ["gitlab.com:Cod3Tools/platform/cod3", "Cod3Tools/platform/cod3"],
-  ["https://github.com/Cod3Tools/cod3.git", "Cod3Tools/cod3"],
-  ["https://github.com/Cod3Tools/cod3.git?view=compact", "Cod3Tools/cod3"],
-  ["https://github.com/Cod3Tools/cod3.git#section", "Cod3Tools/cod3"],
-  ["C:/repos/cod3", null],
+  ["git@github.com:FieldpaneTools/fieldpane.git", "FieldpaneTools/fieldpane"],
+  ["github.com:FieldpaneTools/fieldpane.git", "FieldpaneTools/fieldpane"],
+  ["gitlab.com:FieldpaneTools/platform/fieldpane", "FieldpaneTools/platform/fieldpane"],
+  ["https://github.com/FieldpaneTools/fieldpane.git", "FieldpaneTools/fieldpane"],
+  ["https://github.com/FieldpaneTools/fieldpane.git?view=compact", "FieldpaneTools/fieldpane"],
+  ["https://github.com/FieldpaneTools/fieldpane.git#section", "FieldpaneTools/fieldpane"],
+  ["C:/repos/fieldpane", null],
 ])("reads the repository path of %s", (remoteUrl, expected) => {
   assert.strictEqual(repositoryPathFromRemoteUrl(remoteUrl), expected);
 });

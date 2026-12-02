@@ -6,9 +6,9 @@ import {
   type ServerSettingsPatch,
   VcsProcessExitError,
   VcsProcessSpawnError,
-} from "@cod3/contracts";
-import { applyServerSettingsPatch } from "@cod3/shared/serverSettings";
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
+} from "@fieldpane/contracts";
+import { applyServerSettingsPatch } from "@fieldpane/shared/serverSettings";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -26,7 +26,7 @@ export interface TestSourceControlHostOptions {
 export class TestSourceControlHostSettings extends Context.Service<
   TestSourceControlHostSettings,
   { readonly update: (patch: ServerSettingsPatch) => Effect.Effect<void> }
->()("@cod3/source-control-testing/TestSourceControlHost/TestSourceControlHostSettings") {}
+>()("@fieldpane/source-control-testing/TestSourceControlHost/TestSourceControlHostSettings") {}
 
 type Git = SourceControlHost.SourceControlHost["Service"]["git"];
 

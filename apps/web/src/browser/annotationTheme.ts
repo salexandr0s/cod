@@ -1,4 +1,4 @@
-import type { DesktopPreviewAnnotationTheme } from "@cod3/contracts";
+import type { DesktopPreviewAnnotationTheme } from "@fieldpane/contracts";
 
 const readVariable = (styles: CSSStyleDeclaration, name: string, fallback: string): string =>
   styles.getPropertyValue(name).trim() || fallback;

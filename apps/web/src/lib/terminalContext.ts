@@ -1,8 +1,8 @@
-import type { ThreadId } from "@cod3/contracts";
+import type { ThreadId } from "@fieldpane/contracts";
 import {
   formatComposerContextReference,
   toKindScopedComposerContextId,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 
 export interface TerminalContextSelection {
   terminalId: string;

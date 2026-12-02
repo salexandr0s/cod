@@ -1,12 +1,12 @@
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@cod3/shared/nodeRuntime";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@fieldpane/shared/nodeRuntime";
 import {
   type ModelSelection,
   ProviderDriverKind,
   type OrchestrationV2ProviderCapabilities,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { KiroSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@cod3/shared/model";
+import { getModelSelectionStringOptionValue } from "@fieldpane/shared/model";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
@@ -19,27 +19,27 @@ import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import type * as AcpSessionRuntime from "@cod3/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@fieldpane/provider-acp/server/AcpSessionRuntime";
 import {
   AcpProviderCapabilitiesV2,
   makeAcpAdapterV2,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
   type AcpAdapterV2SubagentUpdate,
-} from "@cod3/provider-acp/server/adapter";
-import type { AcpToolCallState } from "@cod3/provider-acp/server/runtimeModel";
-import { makeAcpNativeLoggerFactory } from "@cod3/provider-acp/server/nativeLogging";
+} from "@fieldpane/provider-acp/server/adapter";
+import type { AcpToolCallState } from "@fieldpane/provider-acp/server/runtimeModel";
+import { makeAcpNativeLoggerFactory } from "@fieldpane/provider-acp/server/nativeLogging";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@cod3/provider-core/server/adapterDriver";
-import { makeProviderFailure } from "@cod3/provider-core/server/failure";
-import type * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import { mergeProviderInstanceEnvironment } from "@cod3/provider-core/server/instanceEnvironment";
-import type * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
-import type * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
+} from "@fieldpane/provider-core/server/adapterDriver";
+import { makeProviderFailure } from "@fieldpane/provider-core/server/failure";
+import type * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import { mergeProviderInstanceEnvironment } from "@fieldpane/provider-core/server/instanceEnvironment";
+import type * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
+import type * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
 import {
   KIRO_AGENT_CONFIG_ID,
   KIRO_AUTOPILOT_CONFIG_ID,
@@ -52,7 +52,7 @@ import {
 } from "./acpSupport.ts";
 
 export const KIRO_PROVIDER = ProviderDriverKind.make("kiro");
-/** cod3's slug for "Kiro default", and Kiro's documented default model id. */
+/** Fieldpane's slug for "Kiro default", and Kiro's documented default model id. */
 const KIRO_DEFAULT_MODEL = "default";
 const KIRO_COMPACT_METHOD = "_kiro/session/compact";
 const KIRO_STEER_METHOD = "_session/steer";
@@ -98,7 +98,7 @@ const decodeKiroExtensionMethods = Schema.decodeUnknownOption(
 );
 
 /**
- * Kiro answers a `/compact` prompt as chat, so cod3 compacts with Kiro's own request,
+ * Kiro answers a `/compact` prompt as chat, so fieldpane compacts with Kiro's own request,
  * on deployments whose `initialize` result lists it among Kiro's extension methods.
  */
 const kiroCompactSession = {
@@ -252,7 +252,7 @@ const applyKiroModel = Effect.fn("KiroAdapterV2.applyKiroModel")(function* (
 });
 
 /**
- * Bound on waiting for Kiro to advertise the model cod3 just wrote. Kiro 2.27.0
+ * Bound on waiting for Kiro to advertise the model fieldpane just wrote. Kiro 2.27.0
  * sent it 40-90 ms after the write's result.
  */
 const KIRO_MODEL_ADVERT_BOUND = "2 seconds";
@@ -553,7 +553,7 @@ function makeKiroAcpAdapterFlavor(options: KiroAdapterV2Options): AcpAdapterV2Fl
     capabilities: KiroProviderCapabilitiesV2,
     // Kiro V3 loads the user's hooks only when the client opts in. `v2` makes
     // Kiro run them itself; `enabled` alone hands them to the client as
-    // `_kiro/hooks/*` requests, which cod3 does not answer.
+    // `_kiro/hooks/*` requests, which fieldpane does not answer.
     clientCapabilitiesMeta: { kiro: { hooks: { enabled: true, v2: true } } },
     makeRuntime,
     promptFailure: kiroPromptFailure,
@@ -570,7 +570,7 @@ function makeKiroAcpAdapterFlavor(options: KiroAdapterV2Options): AcpAdapterV2Fl
     // there would put the agent's own model back.
     ownedModelOptionIds: ["reasoningEffort", KIRO_AGENT_CONFIG_ID],
     // With Autopilot off (Supervised) Kiro asks the user to accept a turn's
-    // changes before it ends. cod3's runtime policy answers its per-tool prompts
+    // changes before it ends. Fieldpane's runtime policy answers its per-tool prompts
     // either way, and a runtime-mode change reopens the session to reapply it.
     sessionConfigForPolicy: (policy) => [
       { id: KIRO_AUTOPILOT_CONFIG_ID, value: kiroAutopilotValue(policy) },

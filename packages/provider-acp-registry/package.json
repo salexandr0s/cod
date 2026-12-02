@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/provider-acp-registry",
+  "name": "@fieldpane/provider-acp-registry",
   "private": true,
   "type": "module",
   "exports": {
@@ -33,17 +33,17 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
-    "@cod3/provider-acp": "workspace:*",
-    "@cod3/provider-core": "workspace:*",
-    "@cod3/shared": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/provider-acp": "workspace:*",
+    "@fieldpane/provider-core": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
     "@noble/hashes": "catalog:",
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@cod3/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
+    "@fieldpane/provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "effect-acp": "workspace:*",
     "vite-plus": "catalog:"

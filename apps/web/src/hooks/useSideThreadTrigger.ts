@@ -1,7 +1,7 @@
 import {
   type SideThreadOpenIntent,
   sideThreadOpenIntentOf,
-} from "@cod3/client-runtime/side-thread";
+} from "@fieldpane/client-runtime/side-thread";
 import { useGT } from "gt-react";
 import { createContext, use, type KeyboardEvent, type MouseEvent } from "react";
 

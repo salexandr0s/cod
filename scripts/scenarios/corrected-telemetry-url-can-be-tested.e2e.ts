@@ -2,12 +2,12 @@
 import * as NodeHttp from "node:http";
 import { expect } from "e2e";
 
-import { environmentId, runPromise, test, WEB } from "./cod3.ts";
+import { environmentId, runPromise, test, WEB } from "./fieldpane.ts";
 
 test(
   "The corrected traces endpoint can be tested while the previous URL is still checking",
   WEB,
-  async ({ cod3, app, browser }) => {
+  async ({ fieldpane, app, browser }) => {
     const firstProbe = Promise.withResolvers<void>();
     let slowProbeClosed = false;
     const collector = NodeHttp.createServer((request, response) => {
@@ -27,9 +27,9 @@ test(
       if (address === null || typeof address === "string") throw new Error("No collector port");
       const origin = `http://127.0.0.1:${address.port}`;
 
-      await cod3.project("demo");
+      await fieldpane.project("demo");
       const environment = await runPromise(environmentId(app.baseUrl ?? ""));
-      await cod3.open(
+      await fieldpane.open(
         `/settings/diagnostics?machine=${encodeURIComponent(environment)}#telemetry-export`,
       );
 

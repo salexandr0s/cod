@@ -1,18 +1,18 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { useParams } from "@tanstack/react-router";
-import { scopeProjectRef } from "@cod3/client-runtime/environment";
+import { scopeProjectRef } from "@fieldpane/client-runtime/environment";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import {
   projectCloneDisplayName,
   type EnvironmentId,
   type ProjectCloneSnapshot,
   type ProjectId,
-} from "@cod3/contracts";
-import { projectCloneProgressSummary } from "@cod3/client-runtime/contract-labels";
+} from "@fieldpane/contracts";
+import { projectCloneProgressSummary } from "@fieldpane/client-runtime/contract-labels";
 import { useEffect, useRef } from "react";
 import { msg } from "gt-react";
 
@@ -93,7 +93,7 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
     void handleNewThread(scopeProjectRef(environmentId, projectId));
   };
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- opens, updates and closes imperative toastManager toasts to match the current project clones
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- opens, updates and closes imperative toastManager toasts to match the current project clones
   useEffect(() => {
     const seen = new Set<ProjectId>();
     for (const clone of clones) {
@@ -236,7 +236,7 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
     retryClone,
   ]);
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- closes every tracked clone toast in toastManager when the coordinator unmounts
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- closes every tracked clone toast in toastManager when the coordinator unmounts
   useEffect(
     () => () => {
       for (const tracked of toasts.current.values()) toastManager.close(tracked.toastId);

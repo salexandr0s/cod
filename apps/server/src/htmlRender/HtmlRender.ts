@@ -1,7 +1,7 @@
-import type { ThreadId } from "@cod3/contracts";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { isNetworkPath } from "@cod3/shared/path";
+import type { ThreadId } from "@fieldpane/contracts";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { isNetworkPath } from "@fieldpane/shared/path";
 import {
   clampHtmlRenderHeight,
   HTML_RENDER_COLUMN_WIDTH,
@@ -12,12 +12,12 @@ import {
   htmlRenderThemeFragment,
   injectHtmlRenderBootstrap,
   type HtmlRenderReference,
-} from "@cod3/shared/htmlRender";
+} from "@fieldpane/shared/htmlRender";
 import {
-  COD3_DARK_THEME_COLORS,
-  COD3_LIGHT_THEME_COLORS,
+  FIELDPANE_DARK_THEME_COLORS,
+  FIELDPANE_LIGHT_THEME_COLORS,
   type ThemeAppearance,
-} from "@cod3/shared/themePalettes";
+} from "@fieldpane/shared/themePalettes";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -177,7 +177,7 @@ export class HtmlRender extends Context.Service<
       | HeadlessChrome.HtmlRenderBrowserError
     >;
   }
->()("cod3/htmlRender/HtmlRender") {}
+>()("fieldpane/htmlRender/HtmlRender") {}
 
 const IMAGE_MIME_TYPES: Record<string, string> = {
   png: "image/png",
@@ -362,7 +362,7 @@ const MAX_CONCURRENT_BROWSERS = 2;
 const MEASURE_TIMEOUT = "6 seconds";
 
 const MEASURE_FRAGMENT = htmlRenderThemeFragment(
-  htmlRenderTheme(COD3_DARK_THEME_COLORS, "dark", HTML_RENDER_MEASURE_FONTS),
+  htmlRenderTheme(FIELDPANE_DARK_THEME_COLORS, "dark", HTML_RENDER_MEASURE_FONTS),
 );
 
 const make = Effect.gen(function* () {
@@ -575,7 +575,7 @@ const make = Effect.gen(function* () {
     const inlined = yield* inline(source);
     const executable = yield* previewBrowser.executable;
     const theme = htmlRenderTheme(
-      appearance === "light" ? COD3_LIGHT_THEME_COLORS : COD3_DARK_THEME_COLORS,
+      appearance === "light" ? FIELDPANE_LIGHT_THEME_COLORS : FIELDPANE_DARK_THEME_COLORS,
       appearance,
       HTML_RENDER_MEASURE_FONTS,
     );

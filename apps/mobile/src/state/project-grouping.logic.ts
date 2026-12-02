@@ -1,5 +1,5 @@
-import type { ProjectGroupingSettings } from "@cod3/client-runtime/state/project-grouping";
-import type { SidebarProjectGroupingMode } from "@cod3/contracts";
+import type { ProjectGroupingSettings } from "@fieldpane/client-runtime/state/project-grouping";
+import type { SidebarProjectGroupingMode } from "@fieldpane/contracts";
 
 import type { Preferences } from "../persistence/mobile-preferences";
 

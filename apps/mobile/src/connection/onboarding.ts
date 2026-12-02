@@ -1,9 +1,9 @@
-import { ConnectionOnboarding } from "@cod3/client-runtime/connection";
+import { ConnectionOnboarding } from "@fieldpane/client-runtime/connection";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,
-} from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "./runtime";

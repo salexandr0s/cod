@@ -1,4 +1,4 @@
-import { EnvironmentId, ProviderInstanceId, ScheduledTaskId } from "@cod3/contracts";
+import { EnvironmentId, ProviderInstanceId, ScheduledTaskId } from "@fieldpane/contracts";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -14,9 +14,9 @@ import { retainSettingsScope, validateSettingsRouteSearch } from "./settingsScop
 import { validateScheduledTasksSearch } from "./scheduledTasksSettings.logic";
 
 const checkoutSearch = {
-  project: "repository:cod3",
+  project: "repository:fieldpane",
   machine: "remote-server",
-  checkout: "remote-server:/home/user/cod3",
+  checkout: "remote-server:/home/user/fieldpane",
 };
 
 function createSettingsRouter(initialEntry = "/settings/general") {
@@ -112,7 +112,7 @@ describe("settings scope navigation", () => {
       const router = createSettingsRouter();
       await router.navigate({ to, search: checkoutSearch });
 
-      const regroupedCheckout = { ...checkoutSearch, project: "separate:cod3" };
+      const regroupedCheckout = { ...checkoutSearch, project: "separate:fieldpane" };
       await router.navigate({
         from: "/settings",
         to: router.state.location.pathname,

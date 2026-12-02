@@ -1,4 +1,4 @@
-import { CommandId, EnvironmentId, MessageId, ProjectId, ThreadId } from "@cod3/contracts";
+import { CommandId, EnvironmentId, MessageId, ProjectId, ThreadId } from "@fieldpane/contracts";
 import { AtomRegistry } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 

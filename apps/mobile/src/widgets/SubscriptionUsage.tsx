@@ -57,26 +57,26 @@ function SubscriptionUsage(
   const secondary = palette?.secondary ?? "secondary";
   // English until the app publishes its first snapshot in the UI language.
   const text = props.text ?? {
-    refresh: "Open cod3 to refresh",
+    refresh: "Open Fieldpane to refresh",
     noSessionLimit: "No session limit reported",
     noWeeklyLimit: "No weekly limit reported",
     subscriptionRemaining: "Subscription remaining",
     percentLeft: "{remaining}% left",
     windowPercentLeft: "{window} · {remaining}% left",
     notApplicable: "N/A",
-    openApp: "Open cod3",
+    openApp: "Open Fieldpane",
     noLimits: "No subscription limits available.",
     asOf: "As of {time}",
-    tapToConnect: "Tap to connect in cod3",
+    tapToConnect: "Tap to connect in Fieldpane",
     providerAccessibility: "{provider}. {detail}.",
     windowAccessibility: "{provider}, {window}, {remaining} percent remaining. {reset}. {detail}.",
     moreInApp: {} as Record<string, string>,
   };
   const providers = props.providers ?? [
-    // oxlint-disable-next-line cod3/no-untranslated-copy -- widget fallback until the app publishes translated text
-    { name: "Codex", detail: "Open cod3 to connect", windows: [], expiresAt: 0 },
-    // oxlint-disable-next-line cod3/no-untranslated-copy -- widget fallback until the app publishes translated text
-    { name: "Claude", detail: "Open cod3 to connect", windows: [], expiresAt: 0 },
+    // oxlint-disable-next-line fieldpane/no-untranslated-copy -- widget fallback until the app publishes translated text
+    { name: "Codex", detail: "Open Fieldpane to connect", windows: [], expiresAt: 0 },
+    // oxlint-disable-next-line fieldpane/no-untranslated-copy -- widget fallback until the app publishes translated text
+    { name: "Claude", detail: "Open Fieldpane to connect", windows: [], expiresAt: 0 },
   ];
   const columns = providers.map((provider) => {
     const stale = provider.windows.length > 0 && now >= provider.expiresAt;
@@ -262,8 +262,8 @@ function SubscriptionUsage(
           <Text
             modifiers={[font({ textStyle: "caption2" }), foregroundStyle(secondary), lineLimit(1)]}
           >
-            {/* oxlint-disable-next-line cod3/no-untranslated-copy -- widget fallback until the app publishes translated text */}
-            {text.moreInApp[String(hiddenCount)] ?? `${hiddenCount} more in cod3`}
+            {/* oxlint-disable-next-line fieldpane/no-untranslated-copy -- widget fallback until the app publishes translated text */}
+            {text.moreInApp[String(hiddenCount)] ?? `${hiddenCount} more in Fieldpane`}
           </Text>
         ) : null}
       </VStack>

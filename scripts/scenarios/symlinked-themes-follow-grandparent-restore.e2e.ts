@@ -2,16 +2,16 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { COD3_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./cod3.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./fieldpane.ts";
 
 test(
   "Appearance follows edits after restoring a symlinked theme tree",
   WEB,
-  async ({ cod3, app, screen }) => {
-    await cod3.project("symlinked-theme-tree");
-    const fixture = `${COD3_HOME}/symlinked-theme-tree`;
-    const themes = `${COD3_HOME}/userdata/themes`;
+  async ({ fieldpane, app, screen }) => {
+    await fieldpane.project("symlinked-theme-tree");
+    const fixture = `${FIELDPANE_HOME}/symlinked-theme-tree`;
+    const themes = `${FIELDPANE_HOME}/userdata/themes`;
     const file = "restore-theme-tree.json";
     const active = `${fixture}/active`;
     const restored = `${fixture}/restored`;
@@ -41,7 +41,7 @@ test(
     );
 
     try {
-      await cod3.open("/settings/appearance");
+      await fieldpane.open("/settings/appearance");
       await theme("Original Tree Palette").waitFor();
       await runPromise(
         Effect.gen(function* () {

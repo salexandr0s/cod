@@ -1,4 +1,4 @@
-import { cutLineNoteStart } from "@cod3/shared/diffCutLines";
+import { cutLineNoteStart } from "@fieldpane/shared/diffCutLines";
 import type { NativeReviewDiffRow, NativeReviewDiffTheme } from "../diffs/nativeReviewDiffSurface";
 import type { NativeReviewDiffFile } from "../diffs/nativeReviewDiffTypes";
 import * as Arr from "effect/Array";

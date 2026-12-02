@@ -1,4 +1,4 @@
-import type { PullRequestInvolvement, PullRequestListState } from "@cod3/contracts";
+import type { PullRequestInvolvement, PullRequestListState } from "@fieldpane/contracts";
 import {
   CalendarArrowDownIcon,
   CalendarArrowUpIcon,

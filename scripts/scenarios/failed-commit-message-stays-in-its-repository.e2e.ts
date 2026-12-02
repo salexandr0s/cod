@@ -4,20 +4,20 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./cod3.ts";
+import { runPromise, test, WEB } from "./fieldpane.ts";
 
 test(
   "A failed commit message stays in the repository it was written for",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const first = await cod3.project("first-repository");
-    const second = await cod3.project("second-repository");
-    const firstThread = await cod3.thread({
+  async ({ fieldpane, app, browser, screen }) => {
+    const first = await fieldpane.project("first-repository");
+    const second = await fieldpane.project("second-repository");
+    const firstThread = await fieldpane.thread({
       project: first,
       title: "First checkout",
       messages: ["First"],
     });
-    await cod3.thread({ project: second, title: "Second checkout", messages: ["Second"] });
+    await fieldpane.thread({ project: second, title: "Second checkout", messages: ["Second"] });
 
     await runPromise(
       Effect.gen(function* () {
@@ -40,7 +40,7 @@ test(
     );
 
     await browser.setViewport({ width: 1920, height: 1000 });
-    await cod3.open(firstThread);
+    await fieldpane.open(firstThread);
     const openCommit = async (file: string) => {
       await screen.getByRole("button", "Git action options").tap();
       await screen.getByRole("menuitem", "Commit", { exact: true }).tap();

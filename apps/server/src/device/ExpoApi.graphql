@@ -1,4 +1,4 @@
-query Cod3ExpoViewer {
+query FieldpaneExpoViewer {
   meActor {
     __typename
     ... on UserActor {
@@ -21,7 +21,7 @@ query Cod3ExpoViewer {
   }
 }
 
-mutation Cod3CreateEasSimulatorSession($input: CreateDeviceRunSessionInput!) {
+mutation FieldpaneCreateEasSimulatorSession($input: CreateDeviceRunSessionInput!) {
   deviceRunSession {
     createDeviceRunSession(deviceRunSessionInput: $input) {
       id
@@ -29,7 +29,7 @@ mutation Cod3CreateEasSimulatorSession($input: CreateDeviceRunSessionInput!) {
   }
 }
 
-query Cod3EasSimulatorSession($id: ID!) {
+query FieldpaneEasSimulatorSession($id: ID!) {
   deviceRunSessions {
     byId(deviceRunSessionId: $id) {
       id
@@ -46,7 +46,7 @@ query Cod3EasSimulatorSession($id: ID!) {
   }
 }
 
-query Cod3ActiveEasSimulatorSessions($appId: String!, $filter: DeviceRunSessionFilterInput) {
+query FieldpaneActiveEasSimulatorSessions($appId: String!, $filter: DeviceRunSessionFilterInput) {
   app {
     byId(appId: $appId) {
       deviceRunSessionsPaginated(first: 50, filter: $filter) {
@@ -62,7 +62,7 @@ query Cod3ActiveEasSimulatorSessions($appId: String!, $filter: DeviceRunSessionF
   }
 }
 
-mutation Cod3StopEasSimulatorSession($id: ID!) {
+mutation FieldpaneStopEasSimulatorSession($id: ID!) {
   deviceRunSession {
     ensureDeviceRunSessionStopped(deviceRunSessionId: $id) {
       id

@@ -1,4 +1,4 @@
-import type { ThreadId } from "@cod3/contracts";
+import type { ThreadId } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

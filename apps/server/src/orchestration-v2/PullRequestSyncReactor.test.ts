@@ -1,6 +1,6 @@
 import * as NodeV8 from "node:v8";
 
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import * as Stream from "effect/Stream";
 import {
   EventId,
@@ -23,7 +23,7 @@ import {
   type ThreadPullRequestKey,
   type ThreadPullRequestLink,
   type ThreadPullRequestSnapshot,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Cache from "effect/Cache";
 import * as Clock from "effect/Clock";

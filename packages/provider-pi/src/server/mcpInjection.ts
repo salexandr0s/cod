@@ -1,15 +1,15 @@
-import { tokenizeCliArgs } from "@cod3/shared/cliArgs";
+import { tokenizeCliArgs } from "@fieldpane/shared/cliArgs";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import type { McpProviderSessionConfig } from "@cod3/provider-core/server/mcpSession";
+import type { McpProviderSessionConfig } from "@fieldpane/provider-core/server/mcpSession";
 import {
-  PI_COD3_MCP_EXTENSION_FILENAME,
-  PI_COD3_MCP_EXTENSION_SOURCE,
-  COD3_MCP_BEARER_ENV,
-  COD3_MCP_URL_ENV,
-  COD3_PI_RUNTIME_MODE_ENV,
-  COD3_PI_MCP_EXTENSION_PATH_ENV,
+  PI_FIELDPANE_MCP_EXTENSION_FILENAME,
+  PI_FIELDPANE_MCP_EXTENSION_SOURCE,
+  FIELDPANE_MCP_BEARER_ENV,
+  FIELDPANE_MCP_URL_ENV,
+  FIELDPANE_PI_RUNTIME_MODE_ENV,
+  FIELDPANE_PI_MCP_EXTENSION_PATH_ENV,
 } from "./mcpExtensionSource.ts";
 
 const RESERVED_PI_LAUNCH_ARGUMENTS = new Set([
@@ -112,7 +112,7 @@ export function resolvePiLaunchArgs(launchArgs: string): PiLaunchArgsResolution 
     if (reserved !== undefined) {
       return {
         ok: false,
-        message: `Pi launch argument '${reserved}' is controlled by cod3 and cannot be overridden.`,
+        message: `Pi launch argument '${reserved}' is controlled by Fieldpane and cannot be overridden.`,
       };
     }
     if (arg === "--") {
@@ -146,7 +146,7 @@ export function resolvePiLaunchArgs(launchArgs: string): PiLaunchArgsResolution 
       continue;
     }
     if (arg.startsWith("-")) {
-      return { ok: false, message: `Pi launch argument '${arg}' is not supported by cod3.` };
+      return { ok: false, message: `Pi launch argument '${arg}' is not supported by Fieldpane.` };
     }
     return {
       ok: false,
@@ -220,31 +220,31 @@ function withoutToolSelectionArgs(args: ReadonlyArray<string>): ReadonlyArray<st
   return filtered;
 }
 
-function piCod3McpExtensionDestPath(cacheDir: string): string {
-  return `${cacheDir.replace(/\\/g, "/")}/${PI_COD3_MCP_EXTENSION_FILENAME}`;
+function piFieldpaneMcpExtensionDestPath(cacheDir: string): string {
+  return `${cacheDir.replace(/\\/g, "/")}/${PI_FIELDPANE_MCP_EXTENSION_FILENAME}`;
 }
 
-export const materializePiCod3McpExtension = Effect.fn("materializePiCod3McpExtension")(function* (
-  cacheDir: string,
-) {
-  const fs = yield* FileSystem.FileSystem;
-  yield* fs.makeDirectory(cacheDir, { recursive: true });
-  const dest = piCod3McpExtensionDestPath(cacheDir);
-  const existing = yield* fs.readFileString(dest).pipe(Effect.orElseSucceed(() => ""));
-  if (existing !== PI_COD3_MCP_EXTENSION_SOURCE) {
-    // Concurrent pi launches read this file: stage it in a per-call directory
-    // and rename so readers and other writers never see a partial file.
-    yield* Effect.scoped(
-      Effect.gen(function* () {
-        const stagingDir = yield* fs.makeTempDirectoryScoped({ directory: cacheDir });
-        const staging = `${stagingDir.replace(/\\/g, "/")}/${PI_COD3_MCP_EXTENSION_FILENAME}`;
-        yield* fs.writeFileString(staging, PI_COD3_MCP_EXTENSION_SOURCE);
-        yield* fs.rename(staging, dest).pipe(Effect.retry({ times: 3 }));
-      }),
-    );
-  }
-  return dest;
-});
+export const materializePiFieldpaneMcpExtension = Effect.fn("materializePiFieldpaneMcpExtension")(
+  function* (cacheDir: string) {
+    const fs = yield* FileSystem.FileSystem;
+    yield* fs.makeDirectory(cacheDir, { recursive: true });
+    const dest = piFieldpaneMcpExtensionDestPath(cacheDir);
+    const existing = yield* fs.readFileString(dest).pipe(Effect.orElseSucceed(() => ""));
+    if (existing !== PI_FIELDPANE_MCP_EXTENSION_SOURCE) {
+      // Concurrent pi launches read this file: stage it in a per-call directory
+      // and rename so readers and other writers never see a partial file.
+      yield* Effect.scoped(
+        Effect.gen(function* () {
+          const stagingDir = yield* fs.makeTempDirectoryScoped({ directory: cacheDir });
+          const staging = `${stagingDir.replace(/\\/g, "/")}/${PI_FIELDPANE_MCP_EXTENSION_FILENAME}`;
+          yield* fs.writeFileString(staging, PI_FIELDPANE_MCP_EXTENSION_SOURCE);
+          yield* fs.rename(staging, dest).pipe(Effect.retry({ times: 3 }));
+        }),
+      );
+    }
+    return dest;
+  },
+);
 
 export function buildPiRpcLaunch(input: {
   readonly launchArgs: ReadonlyArray<string>;
@@ -253,7 +253,7 @@ export function buildPiRpcLaunch(input: {
   readonly extensionPath: string | undefined;
   readonly sessionPath?: string | undefined;
   readonly ephemeral?: boolean;
-  // cod3 stops these processes as soon as they answer. They run --offline because Pi's startup
+  // fieldpane stops these processes as soon as they answer. They run --offline because Pi's startup
   // catalog refresh renews expired OAuth tokens, and a stop mid-request loses the rotated one.
   readonly shortLived?: boolean;
   readonly disableExtensions?: boolean;
@@ -263,8 +263,9 @@ export function buildPiRpcLaunch(input: {
   readonly args: ReadonlyArray<string>;
   readonly env: NodeJS.ProcessEnv;
 } {
-  const hasCod3Extension = input.disableExtensions !== true && input.extensionPath !== undefined;
-  const hasCod3Mcp = hasCod3Extension && input.mcpSession !== undefined;
+  const hasFieldpaneExtension =
+    input.disableExtensions !== true && input.extensionPath !== undefined;
+  const hasFieldpaneMcp = hasFieldpaneExtension && input.mcpSession !== undefined;
   const extensionSafeArgs =
     input.disableExtensions === true
       ? withoutExplicitExtensions(input.launchArgs)
@@ -286,35 +287,35 @@ export function buildPiRpcLaunch(input: {
     ...(input.disableTools === true ? ["--no-tools"] : []),
   ];
   if (
-    hasCod3Extension &&
+    hasFieldpaneExtension &&
     input.extensionPath !== undefined &&
     !hasExplicitExtension(args, input.extensionPath)
   ) {
     args.push("--extension", input.extensionPath);
   }
   const environment = { ...input.environment };
-  // MCP credentials belong to this cod3 session; discard inherited server/parent credentials.
-  delete environment[COD3_MCP_URL_ENV];
-  delete environment[COD3_MCP_BEARER_ENV];
-  delete environment[COD3_PI_MCP_EXTENSION_PATH_ENV];
+  // MCP credentials belong to this Fieldpane session; discard inherited server/parent credentials.
+  delete environment[FIELDPANE_MCP_URL_ENV];
+  delete environment[FIELDPANE_MCP_BEARER_ENV];
+  delete environment[FIELDPANE_PI_MCP_EXTENSION_PATH_ENV];
 
   return {
     args,
     env: {
       ...environment,
-      ...(hasCod3Extension && input.extensionPath !== undefined
-        ? { [COD3_PI_MCP_EXTENSION_PATH_ENV]: input.extensionPath }
+      ...(hasFieldpaneExtension && input.extensionPath !== undefined
+        ? { [FIELDPANE_PI_MCP_EXTENSION_PATH_ENV]: input.extensionPath }
         : {}),
-      ...(hasCod3Extension && input.runtimeMode !== undefined
+      ...(hasFieldpaneExtension && input.runtimeMode !== undefined
         ? {
-            [COD3_PI_RUNTIME_MODE_ENV]:
+            [FIELDPANE_PI_RUNTIME_MODE_ENV]:
               input.runtimeMode === "auto" ? "approval-required" : input.runtimeMode,
           }
         : {}),
-      ...(hasCod3Mcp && input.mcpSession !== undefined
+      ...(hasFieldpaneMcp && input.mcpSession !== undefined
         ? {
-            [COD3_MCP_URL_ENV]: input.mcpSession.endpoint,
-            [COD3_MCP_BEARER_ENV]: bearerTokenFromAuthorizationHeader(
+            [FIELDPANE_MCP_URL_ENV]: input.mcpSession.endpoint,
+            [FIELDPANE_MCP_BEARER_ENV]: bearerTokenFromAuthorizationHeader(
               input.mcpSession.authorizationHeader,
             ),
           }

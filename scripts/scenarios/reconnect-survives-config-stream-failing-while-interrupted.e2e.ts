@@ -1,7 +1,7 @@
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { runPromise, test, WEB } from "./cod3.ts";
+import { runPromise, test, WEB } from "./fieldpane.ts";
 
 interface Fault {
   readonly failConfigStreamWhileInterrupted: () => boolean;
@@ -10,9 +10,9 @@ interface Fault {
 test(
   "The app reconnects after its config stream fails while interrupted",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    const project = await cod3.project("demo");
-    const thread = await cod3.thread({
+  async ({ fieldpane, app, screen, browser }) => {
+    const project = await fieldpane.project("demo");
+    const thread = await fieldpane.thread({
       project,
       title: "Earlier work",
       messages: ["Print the JSON"],
@@ -62,7 +62,7 @@ test(
       };
     });
     await browser.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-    await cod3.open(thread);
+    await fieldpane.open(thread);
 
     const reply = screen.getByText("The command printed one JSON line.");
     await expect(reply.first()).toBeVisible();

@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@cod3/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@fieldpane/contracts";
 import { msg, T } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";
 

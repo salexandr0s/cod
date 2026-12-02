@@ -4,16 +4,16 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as Layer from "effect/Layer";
-import { EnvironmentId } from "@cod3/contracts";
-import { RelayMobileClientId } from "@cod3/contracts/relay";
+import { EnvironmentId } from "@fieldpane/contracts";
+import { RelayMobileClientId } from "@fieldpane/contracts/relay";
 import {
   EnvironmentSupervisor,
   AVAILABLE_CONNECTION_STATE,
   PrimaryConnectionTarget,
   type PreparedConnection,
-} from "@cod3/client-runtime/connection";
-import { ManagedRelay } from "@cod3/client-runtime/relay";
-import { layerRemoteHttpClient, type RpcSession } from "@cod3/client-runtime/rpc";
+} from "@fieldpane/client-runtime/connection";
+import { ManagedRelay } from "@fieldpane/client-runtime/relay";
+import { layerRemoteHttpClient, type RpcSession } from "@fieldpane/client-runtime/rpc";
 import { HttpClient } from "effect/http";
 
 import * as MobileStorage from "../../persistence/mobile-storage";

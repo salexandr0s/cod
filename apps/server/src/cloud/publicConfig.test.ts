@@ -15,7 +15,7 @@ const provideEnv = (env: Readonly<Record<string, string>>) =>
 
 it.effect("rejects an insecure runtime relay URL override", () =>
   makeRelayUrlConfig("https://embedded.example.test").pipe(
-    provideEnv({ COD3_RELAY_URL: "http://runtime.example.test" }),
+    provideEnv({ FIELDPANE_RELAY_URL: "http://runtime.example.test" }),
     Effect.flip,
   ),
 );
@@ -29,7 +29,7 @@ it.effect("rejects malformed or insecure hosted app URLs", () =>
       "https://app.t3.codes?alias=true",
     ]) {
       const result = yield* hostedAppUrlConfig.pipe(
-        provideEnv({ COD3_HOSTED_APP_URL: value }),
+        provideEnv({ FIELDPANE_HOSTED_APP_URL: value }),
         Effect.result,
       );
       assert.isTrue(Result.isFailure(result), value);
@@ -62,8 +62,8 @@ it("product opt-out disables relay tracing with either built-in or runtime crede
     tracesToken: "embedded-token",
   };
   const env = {
-    COD3_TELEMETRY_ENABLED: "false",
-    COD3_OTEL_SDK_DISABLED: "false",
+    FIELDPANE_TELEMETRY_ENABLED: "false",
+    FIELDPANE_OTEL_SDK_DISABLED: "false",
   };
 
   assert.equal(resolveRelayClientTracingConfig(env, fallback), null);
@@ -71,9 +71,9 @@ it("product opt-out disables relay tracing with either built-in or runtime crede
     resolveRelayClientTracingConfig(
       {
         ...env,
-        COD3_RELAY_CLIENT_OTLP_TRACES_URL: "https://runtime.example.test/v1/traces",
-        COD3_RELAY_CLIENT_OTLP_TRACES_DATASET: "runtime-dataset",
-        COD3_RELAY_CLIENT_OTLP_TRACES_TOKEN: "runtime-token",
+        FIELDPANE_RELAY_CLIENT_OTLP_TRACES_URL: "https://runtime.example.test/v1/traces",
+        FIELDPANE_RELAY_CLIENT_OTLP_TRACES_DATASET: "runtime-dataset",
+        FIELDPANE_RELAY_CLIENT_OTLP_TRACES_TOKEN: "runtime-token",
       },
       fallback,
     ),

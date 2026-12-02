@@ -1,10 +1,10 @@
-import { resolveFilesystemReadAccess } from "@cod3/client-runtime/state/filesystem";
-import { isScratchProject } from "@cod3/client-runtime/state/projects";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import type { ProjectReadFileResult } from "@cod3/contracts";
-import { DEFAULT_SERVER_SETTINGS, COD3_PROJECT_FILE_NAME } from "@cod3/contracts";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@cod3/shared/projectSettings";
-import { parseCod3ProjectFile } from "@cod3/shared/cod3ProjectFile";
+import { resolveFilesystemReadAccess } from "@fieldpane/client-runtime/state/filesystem";
+import { isScratchProject } from "@fieldpane/client-runtime/state/projects";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import type { ProjectReadFileResult } from "@fieldpane/contracts";
+import { DEFAULT_SERVER_SETTINGS, FIELDPANE_PROJECT_FILE_NAME } from "@fieldpane/contracts";
+import { resolveNewThreadEnvMode, resolveProjectSettings } from "@fieldpane/shared/projectSettings";
+import { parseFieldpaneProjectFile } from "@fieldpane/shared/fieldpaneProjectFile";
 
 import { m } from "../../i18n/messages";
 import { useEnvironmentServerConfig } from "../../state/entities";
@@ -15,7 +15,7 @@ import { useEnvironmentQuery } from "../../state/query";
 import { environmentSession } from "../../state/session";
 
 /**
- * A project's new-task defaults: server settings merged with its cod3.json. The
+ * A project's new-task defaults: server settings merged with its fieldpane.json. The
  * new-task flow and the home pending-drafts list both read the default
  * workspace mode here, so a draft that never picked one shows what it sends.
  * Every read is a shared per-environment or per-project atom.
@@ -39,30 +39,30 @@ export function useNewTaskProjectDefaults(project: EnvironmentProject | null) {
     m,
   );
   const fileAccessPending = hasWorkspace && fileAccess.isPending;
-  const cod3ProjectFileQuery = useEnvironmentQuery(
+  const fieldpaneProjectFileQuery = useEnvironmentQuery(
     fileAccess.canReadFiles && hasWorkspace
       ? projectEnvironment.readFile({
           environmentId: project.environmentId,
           input: {
             cwd: project.workspaceRoot,
-            relativePath: COD3_PROJECT_FILE_NAME,
+            relativePath: FIELDPANE_PROJECT_FILE_NAME,
             allowMissing: true,
           },
         })
       : null,
   );
-  const cod3ProjectFileData = cod3ProjectFileQuery.data as ProjectReadFileResult | null;
-  const cod3ProjectFile =
-    cod3ProjectFileData === null ||
-    cod3ProjectFileData.exists === false ||
-    cod3ProjectFileData.truncated
+  const fieldpaneProjectFileData = fieldpaneProjectFileQuery.data as ProjectReadFileResult | null;
+  const fieldpaneProjectFile =
+    fieldpaneProjectFileData === null ||
+    fieldpaneProjectFileData.exists === false ||
+    fieldpaneProjectFileData.truncated
       ? null
-      : parseCod3ProjectFile(cod3ProjectFileData.contents);
+      : parseFieldpaneProjectFile(fieldpaneProjectFileData.contents);
   const projectSettings = resolveProjectSettings(
     serverConfig?.settings ?? DEFAULT_SERVER_SETTINGS,
     project?.id ?? null,
     project,
-    cod3ProjectFile,
+    fieldpaneProjectFile,
   );
   const projectHasThreads = useProjectHasThreads(project);
   const defaultWorkspaceMode = isScratch
@@ -73,10 +73,10 @@ export function useNewTaskProjectDefaults(project: EnvironmentProject | null) {
         newProjectsRoot: serverConfig?.newProjectsRoot,
         projectHasThreads,
       });
-  // While cod3.json loads, the environment default is provisional; cod3.json may replace it.
+  // While fieldpane.json loads, the environment default is provisional; fieldpane.json may replace it.
   const defaultWorkspaceModeSettled =
     projectSettings.sources.defaultThreadEnvMode !== "environment" ||
-    (!cod3ProjectFileQuery.isPending && !fileAccessPending);
+    (!fieldpaneProjectFileQuery.isPending && !fileAccessPending);
   return {
     serverConfig,
     isScratch,

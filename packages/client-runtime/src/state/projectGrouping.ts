@@ -5,8 +5,8 @@ import {
   type EnvironmentId,
   type ScopedProjectRef,
   type SidebarProjectGroupingMode,
-} from "@cod3/contracts";
-import type { ClientSettings } from "@cod3/contracts/settings";
+} from "@fieldpane/contracts";
+import type { ClientSettings } from "@fieldpane/contracts/settings";
 
 import type { EnvironmentProject } from "./models.ts";
 import { normalizeProjectPathForComparison } from "./projects.ts";
@@ -145,7 +145,12 @@ function deriveRepositoryScopedKey(
 function deriveLogicalProjectKey(
   project: Pick<
     EnvironmentProject,
-    "environmentId" | "id" | "workspaceRoot" | "repositoryIdentity" | "isScratch"
+    | "environmentId"
+    | "id"
+    | "workspaceRoot"
+    | "repositoryIdentity"
+    | "isScratch"
+    | "isEnvironmentHome"
   >,
   options?: {
     readonly groupingMode?: SidebarProjectGroupingMode;
@@ -154,7 +159,7 @@ function deriveLogicalProjectKey(
 ): string {
   if (options?.groupScratchProjects && project.isScratch) return SCRATCH_PROJECT_SCOPE_KEY;
   const groupingMode = options?.groupingMode ?? "repository";
-  if (groupingMode === "separate") {
+  if (groupingMode === "separate" || project.isEnvironmentHome) {
     return derivePhysicalProjectKey(project);
   }
 
@@ -168,7 +173,12 @@ function deriveLogicalProjectKey(
 export function deriveLogicalProjectKeyFromSettings(
   project: Pick<
     EnvironmentProject,
-    "environmentId" | "id" | "workspaceRoot" | "repositoryIdentity" | "isScratch"
+    | "environmentId"
+    | "id"
+    | "workspaceRoot"
+    | "repositoryIdentity"
+    | "isScratch"
+    | "isEnvironmentHome"
   >,
   settings: ProjectGroupingSettings,
   options?: { readonly groupScratchProjects?: boolean },
@@ -201,7 +211,12 @@ export function resolveScratchProjectScopeKey(
   projects: ReadonlyArray<
     Pick<
       EnvironmentProject,
-      "environmentId" | "id" | "workspaceRoot" | "repositoryIdentity" | "isScratch"
+      | "environmentId"
+      | "id"
+      | "workspaceRoot"
+      | "repositoryIdentity"
+      | "isScratch"
+      | "isEnvironmentHome"
     >
   >,
   settings: ProjectGroupingSettings = {

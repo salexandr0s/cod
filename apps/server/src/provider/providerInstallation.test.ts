@@ -1,7 +1,11 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderDriverKind, ProviderInstanceId, type ProviderInstallState } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import {
+  ProviderDriverKind,
+  ProviderInstanceId,
+  type ProviderInstallState,
+} from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
 import * as SubscriptionRef from "effect/SubscriptionRef";
@@ -14,8 +18,8 @@ import * as Stream from "effect/Stream";
 import * as ServerSettings from "../serverSettings.ts";
 import * as CodexInstallation from "./CodexInstallation.ts";
 import * as AntigravityInstallation from "./AntigravityInstallation.ts";
-import { ProviderDriverError } from "@cod3/provider-core/server/errors";
-import type { ProviderInstance } from "@cod3/provider-core/server/driver";
+import { ProviderDriverError } from "@fieldpane/provider-core/server/errors";
+import type { ProviderInstance } from "@fieldpane/provider-core/server/driver";
 import * as ProviderInstallation from "./providerInstallation.ts";
 import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
 import * as ProviderRegistry from "./ProviderRegistry.ts";
@@ -303,7 +307,7 @@ describe("provider installation routing", () => {
       const path = yield* Path.Path;
       const platform = yield* HostProcess.Platform;
       const directory = yield* fs.makeTempDirectoryScoped({
-        prefix: "cod3-provider-install-route-",
+        prefix: "fieldpane-provider-install-route-",
       });
       const binary = platform === "win32" ? "agy-test.exe" : "agy-test";
       const executable = path.join(directory, binary);

@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
-import type { ScopedThreadRef } from "@cod3/contracts";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
 
 import { selectThreadRightPanelState, useRightPanelStore } from "../rightPanelStore";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";

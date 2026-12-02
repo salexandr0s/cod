@@ -1,6 +1,6 @@
-import { DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS } from "@cod3/contracts";
+import { DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS } from "@fieldpane/contracts";
 import { expect, it, vi } from "vite-plus/test";
-import { SPEECH_STREAM_MAX_QUEUED_BYTES, type SpeechStreamEvent } from "@cod3/contracts";
+import { SPEECH_STREAM_MAX_QUEUED_BYTES, type SpeechStreamEvent } from "@fieldpane/contracts";
 import { openSpeechStream } from "./stream.ts";
 
 class TestSocket extends EventTarget {

@@ -1,5 +1,5 @@
-import { MessageId, ProjectId, ThreadId } from "@cod3/contracts";
-import { isMacPlatform } from "@cod3/shared/keybindings";
+import { MessageId, ProjectId, ThreadId } from "@fieldpane/contracts";
+import { isMacPlatform } from "@fieldpane/shared/keybindings";
 import { type CxOptions, cx } from "class-variance-authority";
 import * as Hex from "effect/encoding/Hex";
 import { msg } from "gt-react";

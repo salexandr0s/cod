@@ -1,9 +1,9 @@
-import { decodeComposerContextFragment } from "@cod3/shared/composerContextClipboard";
+import { decodeComposerContextFragment } from "@fieldpane/shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   formatComposerContextHref,
   formatComposerContextReference,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 import {
   markdownForNativeRendering,
   markdownWithFileEmbeds,
@@ -390,9 +390,9 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
     return {
       linkTextByUrl,
       htmlAttributes: {
-        "data-cod3-context-fragment": encodeURIComponent(props.contextClipboardFragment!),
+        "data-fieldpane-context-fragment": encodeURIComponent(props.contextClipboardFragment!),
       },
-      mimeTypes: { "app.cod3.context-fragment": props.contextClipboardFragment! },
+      mimeTypes: { "app.fieldpane.context-fragment": props.contextClipboardFragment! },
     };
   }, [props.contextClipboardFragment, props.markdown]);
   const { fontScale } = useWindowDimensions();

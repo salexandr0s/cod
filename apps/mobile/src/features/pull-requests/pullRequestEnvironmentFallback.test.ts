@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/models";
-import type { EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
-import { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/models";
+import type { EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { pullRequestFallbackEnvironment } from "./pullRequestEnvironmentFallback";
 
 const project = (environmentId: string, id: string, canonicalKey: string) =>
@@ -12,14 +12,14 @@ const project = (environmentId: string, id: string, canonicalKey: string) =>
   }) as unknown as EnvironmentProject;
 
 const projects = [
-  project("laptop", "cod3", "github.com/pingdotgg/cod3"),
+  project("laptop", "fieldpane", "github.com/pingdotgg/fieldpane"),
   project("desktop", "other", "github.com/pingdotgg/other"),
-  project("server", "cod3-copy", "github.com/pingdotgg/cod3"),
+  project("server", "fieldpane-copy", "github.com/pingdotgg/fieldpane"),
 ];
 const target = {
   environmentId: "laptop",
-  projectId: "cod3",
-  repository: "pingdotgg/cod3",
+  projectId: "fieldpane",
+  repository: "pingdotgg/fieldpane",
   host: "github.com",
 };
 const environment = (
@@ -35,7 +35,7 @@ describe("pullRequestFallbackEnvironment", () => {
         environment("desktop"),
         environment("server"),
       ]),
-    ).toEqual({ environmentId: "server", projectId: "cod3-copy" });
+    ).toEqual({ environmentId: "server", projectId: "fieldpane-copy" });
   });
 
   it("stays put while the original is connected or nothing else holds the repository", () => {
@@ -52,7 +52,7 @@ describe("pullRequestFallbackEnvironment", () => {
     const { host: _host, ...hostless } = target;
     expect(pullRequestFallbackEnvironment(hostless, projects, [environment("server")])).toEqual({
       environmentId: "server",
-      projectId: "cod3-copy",
+      projectId: "fieldpane-copy",
     });
   });
 });

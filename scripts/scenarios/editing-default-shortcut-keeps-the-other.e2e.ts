@@ -2,15 +2,15 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { COD3_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./cod3.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./fieldpane.ts";
 
 test(
   "Editing one inherited shortcut keeps the other shortcut for the same command",
   WEB,
-  async ({ cod3, app, screen }) => {
-    await cod3.project("inherited-shortcuts");
-    const keybindingsPath = `${COD3_HOME}/userdata/keybindings.json`;
+  async ({ fieldpane, app, screen }) => {
+    await fieldpane.project("inherited-shortcuts");
+    const keybindingsPath = `${FIELDPANE_HOME}/userdata/keybindings.json`;
     const original = await runPromise(
       Effect.flatMap(FileSystem.FileSystem, (fs) => fs.readFileString(keybindingsPath)),
     );
@@ -24,7 +24,7 @@ test(
           ),
         ),
       );
-      await cod3.open("/settings/keybindings");
+      await fieldpane.open("/settings/keybindings");
       const search = screen.getByLabel("Search keybindings");
       await search.fill("Command Palette");
       await screen

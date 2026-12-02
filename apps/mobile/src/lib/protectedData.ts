@@ -3,7 +3,7 @@ import { AppState, Platform } from "react-native";
 
 const NativeControls = requireOptionalNativeModule<{
   readonly isProtectedDataAvailable?: () => Promise<boolean>;
-}>("Cod3NativeControls");
+}>("FieldpaneNativeControls");
 
 let protectedDataAvailable: Promise<void> | undefined;
 

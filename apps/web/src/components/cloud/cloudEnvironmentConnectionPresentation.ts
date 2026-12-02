@@ -1,7 +1,7 @@
 import {
   connectionStatusText,
   type EnvironmentConnectionPresentation,
-} from "@cod3/client-runtime/connection";
+} from "@fieldpane/client-runtime/connection";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

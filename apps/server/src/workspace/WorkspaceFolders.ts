@@ -1,3 +1,4 @@
+import { readProjectConfig } from "../project/readProjectConfig.ts";
 import {
   PROJECT_TRACKED_FOLDERS_MAX,
   type ProjectId,
@@ -9,12 +10,11 @@ import {
   type WorkspaceListFoldersResult,
   type WorkspaceScanFoldersInput,
   type WorkspaceScanFoldersResult,
-} from "@cod3/contracts";
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { fromLenientJson } from "@cod3/shared/schemaJson";
-import { COD3_PROJECT_FILE_NAME } from "@cod3/contracts";
-import { parseCod3ProjectFile } from "@cod3/shared/cod3ProjectFile";
+} from "@fieldpane/contracts";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { fromLenientJson } from "@fieldpane/shared/schemaJson";
+import { parseFieldpaneProjectFile } from "@fieldpane/shared/fieldpaneProjectFile";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -74,7 +74,7 @@ export class WorkspaceFolders extends Context.Service<
       input: WorkspaceScanFoldersInput,
     ) => Effect.Effect<WorkspaceScanFoldersResult, WorkspaceFoldersError>;
   }
->()("cod3/workspace/WorkspaceFolders") {}
+>()("fieldpane/workspace/WorkspaceFolders") {}
 
 const DETECTION_CONCURRENCY = 8;
 // What `ProjectTrackedFolder.name` allows.
@@ -171,12 +171,21 @@ const readCodeWorkspaceFolders = Effect.fn("WorkspaceFolders.readCodeWorkspaceFo
   });
 });
 
-/**
- * Finds the repositories under `workspaceRoot` and the folders its `.code-workspace` file lists.
- */
+const repositoryFilter = Effect.fnUntraced(function* (root: string) {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const config = yield* readProjectConfig(fileSystem, root).pipe(Effect.orElseSucceed(() => ""));
+  const ignored = (parseFieldpaneProjectFile(config)?.ignoreRepositories ?? []).map((entry) =>
+    path.resolve(root, entry),
+  );
+  return (candidate: string) => !ignored.some((entry) => isWithinRoot(path, candidate, entry));
+});
+
+/** Finds repositories under the root and folders explicitly listed in its workspace file. */
 const scanFolders = Effect.fn("WorkspaceFolders.scan")(function* (
   input: WorkspaceScanFoldersInput,
   limit: number = PROJECT_TRACKED_FOLDERS_MAX,
+  repositoryIsIncluded?: (candidate: string) => boolean,
 ): Effect.fn.Return<
   WorkspaceScanFoldersResult,
   WorkspaceFoldersError,
@@ -188,6 +197,7 @@ const scanFolders = Effect.fn("WorkspaceFolders.scan")(function* (
   const root = path.resolve(
     expandHomePath(input.workspaceRoot.trim(), yield* HostProcess.HomeDirectory),
   );
+  const includeRepository = repositoryIsIncluded ?? (yield* repositoryFilter(root));
   const names = (yield* fileSystem
     .readDirectory(root)
     .pipe(
@@ -202,13 +212,19 @@ const scanFolders = Effect.fn("WorkspaceFolders.scan")(function* (
   // history are offered. A plain child is looked into once: wrappers keep repositories under
   // folders such as `src` or `packages`.
   const children = yield* Effect.forEach(
-    names.filter((name) => !name.startsWith(".") && name !== "node_modules"),
+    names.filter(
+      (name) =>
+        !name.startsWith(".") &&
+        name !== "node_modules" &&
+        includeRepository(path.join(root, name)),
+    ),
     (name) => {
       const folderPath = path.join(root, name);
       return Effect.gen(function* () {
         if (yield* ownsHistory(folderPath)) return [{ path: folderPath, name: boundedName(name) }];
         if (yield* exists(path.join(folderPath, ".git"))) return [];
-        const nested = yield* Effect.filter(yield* childFolders(folderPath), ownsHistory, {
+        const candidates = (yield* childFolders(folderPath)).filter(includeRepository);
+        const nested = yield* Effect.filter(candidates, ownsHistory, {
           concurrency: DETECTION_CONCURRENCY,
         });
         return nested.map((nestedPath) => ({
@@ -269,35 +285,28 @@ const scanFolders = Effect.fn("WorkspaceFolders.scan")(function* (
 
 /**
  * The repositories inside a project folder, read from disk: the ones a scan finds there, less
- * those the project's `cod3.json` leaves out. A folder outside it is never found this way, since
+ * those the project's `fieldpane.json` leaves out. A folder outside it is never found this way, since
  * tracking one grants agents a place they could not reach before.
  */
 export const discoverFolders = Effect.fn("WorkspaceFolders.discover")(function* (
   workspaceRoot: string,
 ): Effect.fn.Return<ReadonlyArray<ProjectTrackedFolder>, never, FileSystem.FileSystem | Path.Path> {
-  const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const { realPath, ownsHistory } = yield* folderProbes;
   const root = path.resolve(expandHomePath(workspaceRoot.trim(), yield* HostProcess.HomeDirectory));
-  const ignored = (
-    parseCod3ProjectFile(
-      yield* fileSystem
-        .readFileString(path.join(root, COD3_PROJECT_FILE_NAME))
-        .pipe(Effect.orElseSucceed(() => "")),
-    )?.ignoreRepositories ?? []
-  ).map((entry) => path.resolve(root, entry));
+  const includeRepository = yield* repositoryFilter(root);
   // Everything the scan could find would be dropped, so skip the walk.
-  if (ignored.some((entry) => isWithinRoot(path, root, entry))) return [];
+  if (!includeRepository(root)) return [];
   // Uncapped: the folders outside the project are dropped below, and must not use up the room.
-  const scan = yield* scanFolders({ workspaceRoot }, Number.POSITIVE_INFINITY).pipe(Effect.option);
+  const scan = yield* scanFolders(
+    { workspaceRoot },
+    Number.POSITIVE_INFINITY,
+    includeRepository,
+  ).pipe(Effect.option);
   if (Option.isNone(scan)) return [];
   const realRoot = yield* realPath(root);
   const inside = yield* Effect.filter(
-    scan.value.folders.filter(
-      (folder) =>
-        folder.isGitRepository &&
-        !ignored.some((entry) => folder.path === entry || isWithinRoot(path, folder.path, entry)),
-    ),
+    scan.value.folders.filter((folder) => folder.isGitRepository && includeRepository(folder.path)),
     // A link to a repository elsewhere is not inside the project, whatever its name says, and a
     // worktree a workspace file lists follows another repository.
     (folder) =>

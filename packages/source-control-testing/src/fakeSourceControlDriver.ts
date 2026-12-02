@@ -2,14 +2,14 @@ import {
   SourceControlProviderKind,
   type PullRequestReviewCapabilities,
   type PullRequestReviewerCapabilities,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   providerAuth,
   type SourceControlProviderDiscoverySpec,
-} from "@cod3/source-control-core/server/discovery";
-import type { SourceControlDriverInstance } from "@cod3/source-control-core/server/driver";
-import type { PullRequestProviderApi } from "@cod3/source-control-core/server/PullRequestProvider";
-import type * as SourceControlProvider from "@cod3/source-control-core/server/SourceControlProvider";
+} from "@fieldpane/source-control-core/server/discovery";
+import type { SourceControlDriverInstance } from "@fieldpane/source-control-core/server/driver";
+import type { PullRequestProviderApi } from "@fieldpane/source-control-core/server/PullRequestProvider";
+import type * as SourceControlProvider from "@fieldpane/source-control-core/server/SourceControlProvider";
 import * as Effect from "effect/Effect";
 
 const FULL_REVIEW: PullRequestReviewCapabilities = {

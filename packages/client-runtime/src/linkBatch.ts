@@ -5,7 +5,7 @@ import {
   type PeerLinkFailureKind,
   type PeerLinkSummary,
   peerLinkFailureKind,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Result from "effect/Result";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";

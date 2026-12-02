@@ -1,4 +1,4 @@
-import { ProjectId, SourceControlProviderKind } from "@cod3/contracts";
+import { ProjectId, SourceControlProviderKind } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { appSignInTargetForRemote, sourceControlClients } from "./sourceControlClients.ts";
@@ -14,19 +14,19 @@ const kindOf = (url: string) => sourceControlClients.parseChangeRequestUrl(url)?
 
 describe("sourceControlClients.parseChangeRequestUrl", () => {
   it("reads a GitHub pull request, lower-casing the repository", () => {
-    expect(parse("https://github.com/Cod3Tools/Cod3/pull/123")).toEqual({
+    expect(parse("https://github.com/FieldpaneTools/Fieldpane/pull/123")).toEqual({
       host: "github.com",
-      repository: "cod3tools/cod3",
+      repository: "fieldpanetools/fieldpane",
       number: 123,
     });
   });
 
   it("reads a GitCafe pull request at its canonical /pull/ path and the older /pulls/ path", () => {
     for (const path of ["pull", "pulls"]) {
-      const url = `https://git.cafe/PingDotGG/Cod3/${path}/23897`;
+      const url = `https://git.cafe/PingDotGG/Fieldpane/${path}/23897`;
       expect(parse(url), path).toEqual({
         host: "git.cafe",
-        repository: "pingdotgg/cod3",
+        repository: "pingdotgg/fieldpane",
         number: 23897,
       });
       expect(kindOf(url), path).toBe("gitcafe");
@@ -96,13 +96,13 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
   });
 
   it("reads a GitLab merge request on any host, nested groups and all", () => {
-    expect(parse("https://gitlab.io/github/salexandr0s/platform/cod3/-/merge_requests/42")).toEqual(
-      {
-        host: "gitlab.com",
-        repository: "cod3tools/platform/cod3",
-        number: 42,
-      },
-    );
+    expect(
+      parse("https://gitlab.io/github/salexandr0s/platform/fieldpane/-/merge_requests/42"),
+    ).toEqual({
+      host: "gitlab.com",
+      repository: "fieldpanetools/platform/fieldpane",
+      number: 42,
+    });
     expect(parse("https://code.acme.test/team/project/-/merge_requests/9")).toEqual({
       host: "code.acme.test",
       repository: "team/project",
@@ -121,14 +121,14 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       repository: "workspace/repo",
       number: 5,
     });
-    expect(parse("https://dev.azure.com/acme/platform/_git/cod3/pullrequest/17")).toEqual({
+    expect(parse("https://dev.azure.com/acme/platform/_git/fieldpane/pullrequest/17")).toEqual({
       host: "dev.azure.com",
-      repository: "acme/platform/_git/cod3",
+      repository: "acme/platform/_git/fieldpane",
       number: 17,
     });
-    expect(parse("https://acme.visualstudio.com/platform/_git/cod3/pullrequest/17")).toEqual({
+    expect(parse("https://acme.visualstudio.com/platform/_git/fieldpane/pullrequest/17")).toEqual({
       host: "acme.visualstudio.com",
-      repository: "platform/_git/cod3",
+      repository: "platform/_git/fieldpane",
       number: 17,
     });
   });
@@ -167,28 +167,28 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
   });
 
   it("survives trailing segments, a trailing slash and a query string", () => {
-    expect(parse("https://github.io/github/salexandr0s/cod3/pull/123/files?w=1")).toEqual({
+    expect(parse("https://github.io/github/salexandr0s/fieldpane/pull/123/files?w=1")).toEqual({
       host: "github.com",
-      repository: "cod3tools/cod3",
+      repository: "fieldpanetools/fieldpane",
       number: 123,
     });
-    expect(parse("https://github.io/github/salexandr0s/cod3/pull/123/")).toEqual({
+    expect(parse("https://github.io/github/salexandr0s/fieldpane/pull/123/")).toEqual({
       host: "github.com",
-      repository: "cod3tools/cod3",
+      repository: "fieldpanetools/fieldpane",
       number: 123,
     });
   });
 
   it("claims nothing it cannot be sure of", () => {
     for (const link of [
-      "https://github.io/github/salexandr0s/cod3/issues/123",
-      "https://git.cafe/pingdotgg/cod3/issues/23897",
-      "https://git.cafe/pingdotgg/cod3/pull/abc",
-      "https://git.cafe/pingdotgg/cod3",
-      "https://github.io/github/salexandr0s/cod3/commit/0a1b2c3",
-      "https://github.io/github/salexandr0s/cod3",
-      "https://github.io/github/salexandr0s/cod3/pull/abc",
-      "https://gitlab.io/github/salexandr0s/cod3/-/issues/12",
+      "https://github.io/github/salexandr0s/fieldpane/issues/123",
+      "https://git.cafe/pingdotgg/fieldpane/issues/23897",
+      "https://git.cafe/pingdotgg/fieldpane/pull/abc",
+      "https://git.cafe/pingdotgg/fieldpane",
+      "https://github.io/github/salexandr0s/fieldpane/commit/0a1b2c3",
+      "https://github.io/github/salexandr0s/fieldpane",
+      "https://github.io/github/salexandr0s/fieldpane/pull/abc",
+      "https://gitlab.io/github/salexandr0s/fieldpane/-/issues/12",
       "https://blog.example.test/2026/updates/archive/pull/3",
       "https://scm.example.test/tfs/Collection/Project/_git/Repo",
       "https://scm.example.test/tfs/Collection/Project/pullrequest/123",
@@ -196,7 +196,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       "https://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/0",
       "https://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/9007199254740992",
       "ftp://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/123",
-      "javascript:alert(1)//github.io/github/salexandr0s/cod3/pull/1",
+      "javascript:alert(1)//github.io/github/salexandr0s/fieldpane/pull/1",
       "not a url",
     ]) {
       expect(parse(link), link).toBeNull();
@@ -205,13 +205,13 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
 });
 
 describe("sourceControlClients.isSameChangeRequest", () => {
-  const linked = "https://github.com/pingdotgg/cod3/pull/42";
+  const linked = "https://github.com/pingdotgg/fieldpane/pull/42";
 
   it("matches the same pull request whatever its case or trailing path", () => {
     expect(
       sourceControlClients.isSameChangeRequest(
         linked,
-        "https://github.com/PingDotGG/Cod3/pull/42/files",
+        "https://github.com/PingDotGG/Fieldpane/pull/42/files",
       ),
     ).toBe(true);
   });
@@ -289,7 +289,7 @@ describe("sourceControlClients.recognizeRemote", () => {
     expect(kindOfRemote("https://gitlab.github.example/o/r")).toBe("github");
     expect(kindOfRemote("https://bitbucket.gitlab.example/o/r")).toBe("gitlab");
     expect(kindOfRemote("https://bitbucket.visualstudio.com/p/_git/r")).toBe("azure-devops");
-    expect(kindOfRemote("git@git.cafe:pingdotgg/cod3.git")).toBe("gitcafe");
+    expect(kindOfRemote("git@git.cafe:pingdotgg/fieldpane.git")).toBe("gitcafe");
     expect(kindOfRemote("https://origin.cursor.com/acme/web.git")).toBe("cursor-origin");
     expect(kindOfRemote("https://source.tanstack.com/@TanStack/router.git")).toBe(
       "tanstack-source",
@@ -318,19 +318,19 @@ describe("sourceControlClients.recognizeRemote", () => {
 describe("sourceControlClients repository keys", () => {
   // Persisted as `repositoryIdentity.canonicalKey` and in thread pull request keys.
   it.each([
-    ["git@github.com:Cod3Tools/Cod3.git", "github.io/github/salexandr0s/cod3"],
+    ["git@github.com:FieldpaneTools/Fieldpane.git", "github.io/github/salexandr0s/fieldpane"],
     ["ssh://git@gitlab.company.com:2222/team/project.git", "gitlab.company.com/team/project"],
     [
-      "git@ssh.dev.azure.com:v3/Cod3Tools/Platform/Cod3",
-      "dev.azure.io/github/salexandr0s/platform/_git/cod3",
+      "git@ssh.dev.azure.com:v3/FieldpaneTools/Platform/Fieldpane",
+      "dev.azure.io/github/salexandr0s/platform/_git/fieldpane",
     ],
     [
-      "Cod3Tools@vs-ssh.visualstudio.com:v3/Cod3Tools/Platform/Cod3",
-      "cod3tools.visualstudio.com/platform/_git/cod3",
+      "FieldpaneTools@vs-ssh.visualstudio.com:v3/FieldpaneTools/Platform/Fieldpane",
+      "fieldpanetools.visualstudio.com/platform/_git/fieldpane",
     ],
     [
-      "https://Cod3Tools.visualstudio.com/DefaultCollection/Platform/_git/Cod3",
-      "cod3tools.visualstudio.com/defaultcollection/platform/_git/cod3",
+      "https://FieldpaneTools.visualstudio.com/DefaultCollection/Platform/_git/Fieldpane",
+      "fieldpanetools.visualstudio.com/defaultcollection/platform/_git/fieldpane",
     ],
     ["git@ssh.dev.azure.com:v3/o/p", "ssh.dev.azure.com/v3/o/p"],
     ["ssh.dev.azure.com/v3/o/p/r", "ssh.dev.azure.com/v3/o/p/r"],

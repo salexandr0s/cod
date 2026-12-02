@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@cod3/contracts";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
 import { LegendList } from "@legendapp/list/react";
 import type { KeyboardEventHandler } from "react";
 
@@ -8,7 +8,7 @@ import {
   LARGE_MARKDOWN_CHUNK_MAX_CHARS,
   type MarkdownChunk,
   withMarkdownDefinitions,
-} from "@cod3/shared/markdownChunks";
+} from "@fieldpane/shared/markdownChunks";
 
 const ESTIMATED_LINE_PX = 24;
 

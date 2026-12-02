@@ -1,5 +1,5 @@
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { isWindowsDrivePath } from "@cod3/shared/path";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { isWindowsDrivePath } from "@fieldpane/shared/path";
 import * as Effect from "effect/Effect";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";

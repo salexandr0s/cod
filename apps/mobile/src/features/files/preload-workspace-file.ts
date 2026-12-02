@@ -1,11 +1,11 @@
-import { AuthFilesystemReadScope } from "@cod3/contracts";
+import { AuthFilesystemReadScope } from "@fieldpane/contracts";
 import { readEnvironmentScope } from "../../state/session";
-import { executeAtomQuery } from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId } from "@cod3/contracts";
+import { executeAtomQuery } from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import {
   isWorkspaceBrowserPreviewPath,
   isWorkspaceImagePreviewPath,
-} from "@cod3/shared/filePreview";
+} from "@fieldpane/shared/filePreview";
 
 import { appAtomRegistry } from "../../state/atom-registry";
 import { projectEnvironment } from "../../state/projects";

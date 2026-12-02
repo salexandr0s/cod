@@ -4,7 +4,7 @@ import {
   type ServerProvider,
   type ServerProviderUsageLimits,
   type UsageLimitSourceSnapshots,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   antigravityWindowLimitsModel,
   collectLimitAccounts,
@@ -14,8 +14,8 @@ import {
   hubRoutes,
   instanceHubs,
   type LimitPoolWindow,
-} from "@cod3/shared/usageLimits";
-import { limitsNotice } from "@cod3/shared/usageLimitsCopy";
+} from "@fieldpane/shared/usageLimits";
+import { limitsNotice } from "@fieldpane/shared/usageLimitsCopy";
 
 export type ThreadDetailsLimits =
   | { readonly kind: "instance"; readonly limits: ServerProviderUsageLimits }

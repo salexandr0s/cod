@@ -2,8 +2,8 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   generateSpreadPinOrderKeys,
   pinOrderKeyBetween,
-} from "@cod3/client-runtime/state/thread-sort";
-import type { EnvironmentId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/thread-sort";
+import type { EnvironmentId } from "@fieldpane/contracts";
 
 import {
   computeThreadMoveAvailability,

@@ -6,7 +6,7 @@ import type {
   ResourceTelemetryHistoryBucket,
   ResourceTelemetryProcess,
   ResourceTelemetryProcessSummary,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 
@@ -238,9 +238,9 @@ export function buildResourceTelemetryHistory(
     );
     aggregateSamples.push({
       sampledAtMs: snapshot.sampledAtUnixMs,
-      cpuPercent: merged.groups.allCod3.currentCpuPercent,
-      rssBytes: merged.groups.allCod3.currentRssBytes,
-      processCount: merged.groups.allCod3.processCount,
+      cpuPercent: merged.groups.allFieldpane.currentCpuPercent,
+      rssBytes: merged.groups.allFieldpane.currentRssBytes,
+      processCount: merged.groups.allFieldpane.processCount,
       ioReadBytes: deltas.reduce((total, process) => total + process.ioReadBytes, 0),
       ioWriteBytes: deltas.reduce((total, process) => total + process.ioWriteBytes, 0),
     });

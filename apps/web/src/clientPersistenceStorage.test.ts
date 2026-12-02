@@ -1,4 +1,4 @@
-import { DEFAULT_CLIENT_SETTINGS } from "@cod3/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@fieldpane/contracts";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 function createLocalStorageStub(): Storage {

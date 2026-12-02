@@ -1,4 +1,4 @@
-import { resolveQueuedEditExit } from "@cod3/client-runtime/queued-run-edit";
+import { resolveQueuedEditExit } from "@fieldpane/client-runtime/queued-run-edit";
 import type {
   ChatAttachment,
   ChatFileAttachment,
@@ -8,7 +8,7 @@ import type {
   EnvironmentId,
   OrchestrationMessageContext,
   ResponseContextRecord,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Equal from "effect/Equal";
 import {
   composerDraftHasUserContent,

@@ -1,7 +1,7 @@
-import type { RelayManagedEndpointRuntimeConfig } from "@cod3/contracts/relay";
-import { RotatingFileSink, RotatingFileSinkError } from "@cod3/shared/logging";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as RelayClient from "@cod3/shared/relayClient";
+import type { RelayManagedEndpointRuntimeConfig } from "@fieldpane/contracts/relay";
+import { RotatingFileSink, RotatingFileSinkError } from "@fieldpane/shared/logging";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as RelayClient from "@fieldpane/shared/relayClient";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
@@ -88,7 +88,7 @@ export class CloudManagedEndpointRuntime extends Context.Service<
     readonly tunnelConnected: Stream.Stream<void>;
     readonly withLinkStateLock: <A, E, R>(effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E, R>;
   }
->()("cod3/cloud/ManagedEndpointRuntime/CloudManagedEndpointRuntime") {}
+>()("fieldpane/cloud/ManagedEndpointRuntime/CloudManagedEndpointRuntime") {}
 
 interface ActiveConnector {
   readonly child: ChildProcessSpawner.ChildProcessHandle;
@@ -231,7 +231,7 @@ export const make = Effect.gen(function* () {
   const relayClientLedger = yield* RelayClientLedger.RelayClientLedger;
   const secrets = yield* ServerSecretStore.ServerSecretStore;
   const httpClient = HttpClient.withScope(yield* HttpClient.HttpClient);
-  // Without cod3 Connect no connector ever runs, whoever asks for one.
+  // Without Fieldpane Connect no connector ever runs, whoever asks for one.
   const connectAllowed = ManagedLimits.allowsConnect(yield* ManagedPolicy.ManagedPolicy);
   const activeRef = yield* Ref.make<ActiveConnector | null>(null);
   const desiredConfigRef = yield* Ref.make<RelayManagedEndpointRuntimeConfig | null>(null);

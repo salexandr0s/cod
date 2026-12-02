@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "Tab moves from the add-project Git URL field to its submit button",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    await cod3.project("demo");
-    await cod3.open();
+  async ({ fieldpane, app, screen, browser }) => {
+    await fieldpane.project("demo");
+    await fieldpane.open();
 
     await screen.getByRole("combobox", "Projects").tap();
     await screen.getByRole("option", "Add project").tap();

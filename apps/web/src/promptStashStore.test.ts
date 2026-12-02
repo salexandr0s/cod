@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, MessageId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@fieldpane/contracts";
 import {
   collectAssistantCitations,
   serializeAssistantCitation,
-} from "@cod3/shared/assistantCitations";
+} from "@fieldpane/shared/assistantCitations";
 
 import { removeLocalStorageItem } from "./hooks/useLocalStorage";
 import { createMemoryStorage } from "./lib/storage";
@@ -362,7 +362,7 @@ describe("prompt stash context records", () => {
             {
               id: "entry-records",
               createdAt: "2026-01-01T00:00:00.000Z",
-              prompt: "see [Terminal 1 line 4](cod3-context://v1/terminal/ctx-1)",
+              prompt: "see [Terminal 1 line 4](fieldpane-context://v1/terminal/ctx-1)",
               attachments: [],
               droppedImageNames: [],
               records,

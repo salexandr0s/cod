@@ -1,21 +1,21 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@cod3/contracts";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@fieldpane/contracts";
 import { readEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import {
   type EnvironmentId,
   type ProjectId,
   type ProjectScript,
   type ResolvedKeybindingsConfig,
   type ServerSettings,
-} from "@cod3/contracts";
-import { resolveProjectScripts } from "@cod3/shared/projectScripts";
-import { clearProjectSettingsOverrides } from "@cod3/shared/projectSettings";
+} from "@fieldpane/contracts";
+import { resolveProjectScripts } from "@fieldpane/shared/projectScripts";
+import { clearProjectSettingsOverrides } from "@fieldpane/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";

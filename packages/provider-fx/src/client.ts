@@ -4,8 +4,8 @@
  *
  * @module provider-fx/client
  */
-import { ProviderDriverKind } from "@cod3/contracts";
-import { defineProviderClient } from "@cod3/provider-core/client";
+import { ProviderDriverKind } from "@fieldpane/contracts";
+import { defineProviderClient } from "@fieldpane/provider-core/client";
 
 import { FxSettings } from "./settings.ts";
 

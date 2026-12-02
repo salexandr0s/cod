@@ -1,6 +1,6 @@
-import { EnvironmentId, type ServerConfig } from "@cod3/contracts";
-import { clampFileAttachmentUploadBytes } from "@cod3/client-runtime/state/attachments";
-import type { AttachmentUploadStatus } from "@cod3/client-runtime/state/attachment-uploads";
+import { EnvironmentId, type ServerConfig } from "@fieldpane/contracts";
+import { clampFileAttachmentUploadBytes } from "@fieldpane/client-runtime/state/attachments";
+import type { AttachmentUploadStatus } from "@fieldpane/client-runtime/state/attachment-uploads";
 import { msg } from "gt-react-native";
 import { m, type MessageResolver } from "../i18n/messages";
 

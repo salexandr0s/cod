@@ -6,7 +6,7 @@ import type {
   ResourceTelemetryAggregate,
   ResourceTelemetryProcess,
   ResourceTelemetryProcessCategory,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 
@@ -30,7 +30,7 @@ export interface TelemetryCounters {
   readonly backend: GroupCounters;
   readonly electron: GroupCounters;
   readonly monitor: GroupCounters;
-  readonly allCod3: GroupCounters;
+  readonly allFieldpane: GroupCounters;
 }
 
 export interface ProcessDelta {
@@ -64,7 +64,7 @@ export interface MergeProcessesResult {
     readonly backend: ResourceTelemetryAggregate;
     readonly electron: ResourceTelemetryAggregate;
     readonly monitor: ResourceTelemetryAggregate;
-    readonly allCod3: ResourceTelemetryAggregate;
+    readonly allFieldpane: ResourceTelemetryAggregate;
   };
   readonly deltas: ReadonlyArray<ProcessDelta>;
 }
@@ -81,7 +81,7 @@ export const emptyTelemetryCounters = (): TelemetryCounters => ({
   backend: emptyGroupCounters(),
   electron: emptyGroupCounters(),
   monitor: emptyGroupCounters(),
-  allCod3: emptyGroupCounters(),
+  allFieldpane: emptyGroupCounters(),
 });
 
 export function processIdentityKey(pid: number, startTimeMs: number): string {
@@ -296,7 +296,7 @@ function applyLifecycleCounters(input: {
   let backend = input.counters.backend;
   let electron = input.counters.electron;
   let monitor = input.counters.monitor;
-  let allCod3 = input.counters.allCod3;
+  let allFieldpane = input.counters.allFieldpane;
   for (const processDelta of input.deltas) {
     const group = categoryGroup(processDelta.category);
     switch (group) {
@@ -310,7 +310,7 @@ function applyLifecycleCounters(input: {
         monitor = incrementCounters(monitor, processDelta);
         break;
     }
-    allCod3 = incrementCounters(allCod3, processDelta);
+    allFieldpane = incrementCounters(allFieldpane, processDelta);
   }
 
   for (const [identityKey, current] of input.current) {
@@ -327,7 +327,7 @@ function applyLifecycleCounters(input: {
         monitor = incrementCounters(monitor, { processStarts: 1 });
         break;
     }
-    allCod3 = incrementCounters(allCod3, { processStarts: 1 });
+    allFieldpane = incrementCounters(allFieldpane, { processStarts: 1 });
   }
 
   for (const [identityKey, previous] of input.previous) {
@@ -344,10 +344,10 @@ function applyLifecycleCounters(input: {
         monitor = incrementCounters(monitor, { processExits: 1 });
         break;
     }
-    allCod3 = incrementCounters(allCod3, { processExits: 1 });
+    allFieldpane = incrementCounters(allFieldpane, { processExits: 1 });
   }
 
-  return { backend, electron, monitor, allCod3 };
+  return { backend, electron, monitor, allFieldpane };
 }
 
 function aggregate(
@@ -606,7 +606,7 @@ export function mergeProcesses(input: MergeProcessesInput): MergeProcessesResult
       backend: aggregate(backendProcesses, counters.backend),
       electron: aggregate(electronProcesses, counters.electron),
       monitor: aggregate(monitorProcesses, counters.monitor),
-      allCod3: aggregate(ordered, counters.allCod3),
+      allFieldpane: aggregate(ordered, counters.allFieldpane),
     },
     deltas: processDeltas,
   };

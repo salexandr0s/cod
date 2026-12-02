@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import {
   compactDynamicToolOutput,
-  compactCod3McpToolOutput,
+  compactFieldpaneMcpToolOutput,
   MAX_TOOL_OUTPUT_IMAGES,
   mcpToolResultOutput,
   SEND_TO_USER_MAX_LENGTH,
@@ -12,7 +12,7 @@ import {
 } from "./toolOutput.ts";
 
 describe("compactDynamicToolOutput", () => {
-  it("extracts IDs through the MCP result envelopes used by cod3 summaries", () => {
+  it("extracts IDs through the MCP result envelopes used by Fieldpane summaries", () => {
     const metadata = { threadId: "thread-1", messageId: "message-1" };
     const json = JSON.stringify({ ...metadata, response: "Private response body" });
     for (const value of [
@@ -36,18 +36,21 @@ describe("compactDynamicToolOutput", () => {
     // OpenCode 2 Code Mode reports a script's nested send_to_user call as one `execute` item.
     const output = JSON.stringify({ sentMessage: "Draft", message: "Shown to the user." });
     expect(sentMessageFromToolItem({ toolName: "execute", output })).toBe("Draft");
-    expect(compactCod3McpToolOutput("cod3.send_to_user", output)).toEqual({
+    expect(compactFieldpaneMcpToolOutput("fieldpane.send_to_user", output)).toEqual({
       sentMessage: "Draft",
     });
     expect(
-      compactCod3McpToolOutput("cod3.preview_recording_stop", {
+      compactFieldpaneMcpToolOutput("fieldpane.preview_recording_stop", {
         structuredContent: { id: "thread-rec-1", path: "/tmp/rec.webm" },
       }),
     ).toEqual({ id: "thread-rec-1" });
     expect(
-      compactCod3McpToolOutput("cod3.preview_recording_stop", { isError: true, id: "ignored" }),
+      compactFieldpaneMcpToolOutput("fieldpane.preview_recording_stop", {
+        isError: true,
+        id: "ignored",
+      }),
     ).toEqual({ isError: true });
-    expect(compactCod3McpToolOutput("other.send_to_user", output)).toBeUndefined();
+    expect(compactFieldpaneMcpToolOutput("other.send_to_user", output)).toBeUndefined();
   });
 
   it("keeps nested thread identity and scalar task IDs without result bodies", () => {

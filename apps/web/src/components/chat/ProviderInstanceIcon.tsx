@@ -4,9 +4,9 @@ import {
   normalizeProviderAccentColor,
   providerAccentForegroundColor,
   providerInstanceInitials,
-} from "@cod3/client-runtime/state/provider-instance-display";
+} from "@fieldpane/client-runtime/state/provider-instance-display";
 
-import { ProviderDriverKind } from "@cod3/contracts";
+import { ProviderDriverKind } from "@fieldpane/contracts";
 import {
   AnthropicIcon,
   AntigravityIcon,

@@ -4,8 +4,8 @@ import * as Exit from "effect/Exit";
 import * as Option from "effect/Option";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type { EnvironmentId } from "@cod3/contracts";
-import { ManagedRelay } from "@cod3/client-runtime/relay";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import { ManagedRelay } from "@fieldpane/client-runtime/relay";
 
 import type { SavedRemoteConnection } from "../../lib/connection";
 import {

@@ -19,8 +19,8 @@ import {
   type IssueTrackerConnectInput,
   type IssueTrackerConnection,
   type IssueTrackerConnectionList,
-} from "@cod3/contracts";
-import type { StandaloneIssueTrackerApi } from "@cod3/source-control-core/server/IssueTracker";
+} from "@fieldpane/contracts";
+import type { StandaloneIssueTrackerApi } from "@fieldpane/source-control-core/server/IssueTracker";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
@@ -47,7 +47,7 @@ export class IssueTrackerConnections extends Context.Service<
       input: IssueTrackerBindProjectInput,
     ) => Effect.Effect<void, IssueTrackerConnectionError>;
   }
->()("cod3/issue/IssueTrackerConnections") {}
+>()("fieldpane/issue/IssueTrackerConnections") {}
 
 const make = Effect.gen(function* () {
   const registry = yield* IssueTrackerRegistry.IssueTrackerRegistry;

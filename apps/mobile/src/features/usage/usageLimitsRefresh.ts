@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@cod3/contracts";
-import { runAtomCommand } from "@cod3/client-runtime/state/runtime";
-import { refreshUsageLimits } from "@cod3/client-runtime/state/usage";
+import { EnvironmentId } from "@fieldpane/contracts";
+import { runAtomCommand } from "@fieldpane/client-runtime/state/runtime";
+import { refreshUsageLimits } from "@fieldpane/client-runtime/state/usage";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 
 import { serverEnvironment } from "../../state/server";

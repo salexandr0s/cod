@@ -33,7 +33,7 @@ export function useMountedInspectorPanes(content: InspectorContent | undefined) 
     setOpened(new Set([...opened, active]));
   }
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- prewarms the other panes on a timer after one opens
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- prewarms the other panes on a timer after one opens
   useEffect(() => {
     if (prewarmSignature === "") return;
     const timeout = setTimeout(() => {

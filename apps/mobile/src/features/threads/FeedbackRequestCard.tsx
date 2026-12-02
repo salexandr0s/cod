@@ -9,16 +9,16 @@ import {
   type FeedbackRequestItem,
   feedbackTraceLines,
   feedbackTraceSummary,
-} from "@cod3/client-runtime/feedback-request";
+} from "@fieldpane/client-runtime/feedback-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import type {
   AgentFeedbackPreview,
   EnvironmentId,
   OrchestrationV2ProjectedTurnItem,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useRef, useState } from "react";
 import { Pressable, View, type ColorValue } from "react-native";
@@ -30,7 +30,7 @@ import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 
-const TITLE = msg("Feedback for the cod3 team");
+const TITLE = msg("Feedback for the Fieldpane team");
 const LOCK_SYMBOL: AppSymbolName = { ios: "lock", android: "lock" };
 
 export function FeedbackRequestCard(props: {
@@ -117,8 +117,8 @@ function PendingFeedbackRequest(props: {
   return (
     <View className="mb-3 gap-3 rounded-[20px] border border-border bg-card-alt p-4">
       <View className="gap-1">
-        <Text className="font-cod3-bold text-base text-foreground">
-          <T>Send this report to the cod3 team?</T>
+        <Text className="font-fieldpane-bold text-base text-foreground">
+          <T>Send this report to the Fieldpane team?</T>
         </Text>
         <Text className="font-sans text-xs text-foreground-muted">
           <T>This is everything that leaves your machine. Nothing is sent unless you tap Send.</T>

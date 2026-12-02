@@ -5,8 +5,8 @@ import {
   ProviderInstanceId,
   ServerSettingsError,
   type ServerProvider,
-} from "@cod3/contracts";
-import { createModelCapabilities } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import { createModelCapabilities } from "@fieldpane/shared/model";
 import * as Cache from "effect/Cache";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -108,10 +108,10 @@ function layerProviderHost(input: {
       compatibility: () => Effect.undefined,
       paths: {
         cwd: process.cwd(),
-        baseDir: "/cod3",
-        stateDir: "/cod3/userdata",
-        providerStatusCacheDir: "/cod3/caches",
-        attachmentsDir: "/cod3/userdata/attachments",
+        baseDir: "/fieldpane",
+        stateDir: "/fieldpane/userdata",
+        providerStatusCacheDir: "/fieldpane/caches",
+        attachmentsDir: "/fieldpane/userdata/attachments",
       },
       settings: input.settings ?? {
         get: Effect.succeed(DEFAULT_SERVER_SETTINGS),
@@ -527,7 +527,7 @@ describe("makeManagedServerProvider", () => {
                 : count === 2
                   ? Effect.fail(
                       new ServerSettingsError({
-                        settingsPath: "/cod3/userdata/settings.json",
+                        settingsPath: "/fieldpane/userdata/settings.json",
                         operation: "read-file",
                       }),
                     )

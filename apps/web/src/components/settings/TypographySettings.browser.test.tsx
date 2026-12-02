@@ -1,4 +1,4 @@
-import { DEFAULT_UNIFIED_SETTINGS } from "@cod3/contracts/settings";
+import { DEFAULT_UNIFIED_SETTINGS } from "@fieldpane/contracts/settings";
 import * as Schema from "effect/Schema";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

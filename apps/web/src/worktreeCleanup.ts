@@ -1,4 +1,4 @@
-import { normalizeProjectPathForComparison } from "@cod3/shared/path";
+import { normalizeProjectPathForComparison } from "@fieldpane/shared/path";
 
 import type { ThreadShell } from "./types";
 

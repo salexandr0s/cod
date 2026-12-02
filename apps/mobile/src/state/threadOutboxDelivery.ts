@@ -1,19 +1,19 @@
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../lib/changeRequestTerm";
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import * as Dialog from "../components/ui/Dialog";
 import {
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/client-runtime/state/shell";
 import {
   type AtomCommand,
   type AtomCommandResult,
   reportAtomCommandResult,
-} from "@cod3/client-runtime/state/runtime";
-import { threadFamilyRead, type ThreadFamilyRead } from "@cod3/client-runtime/state/threads";
-import { deriveThreadTitleSeed } from "@cod3/client-runtime/operations";
-import { managedRuntimeModeDenial } from "@cod3/client-runtime/contract-labels";
+} from "@fieldpane/client-runtime/state/runtime";
+import { threadFamilyRead, type ThreadFamilyRead } from "@fieldpane/client-runtime/state/threads";
+import { deriveThreadTitleSeed } from "@fieldpane/client-runtime/operations";
+import { managedRuntimeModeDenial } from "@fieldpane/client-runtime/contract-labels";
 import {
   AuthOrchestrationOperateScope,
   CommandId,
@@ -22,8 +22,8 @@ import {
   MessageId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type EnvironmentId,
-} from "@cod3/contracts";
-import { buildTemporaryWorktreeBranchName } from "@cod3/shared/git";
+} from "@fieldpane/contracts";
+import { buildTemporaryWorktreeBranchName } from "@fieldpane/shared/git";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";

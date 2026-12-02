@@ -18,7 +18,7 @@ import {
   type OrchestrationV2ProviderThread,
   OrchestrationV2UserInputQuestion,
   type OrchestrationV2ProviderTurn,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import * as PlatformError from "effect/PlatformError";
 import * as DateTime from "effect/DateTime";
@@ -39,16 +39,16 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as TestProviderHost from "@cod3/provider-testing/TestProviderHost";
-import * as ProviderContinuationRequests from "@cod3/provider-core/server/ProviderContinuationRequests";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
-import { handoffBudget } from "@cod3/provider-core/server/handoffBudget";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { AgentScope } from "@cod3/shared/AgentScope";
-import { toolOutputImages, compactDynamicToolOutput } from "@cod3/shared/toolOutput";
+import * as TestProviderHost from "@fieldpane/provider-testing/TestProviderHost";
+import * as ProviderContinuationRequests from "@fieldpane/provider-core/server/ProviderContinuationRequests";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
+import { handoffBudget } from "@fieldpane/provider-core/server/handoffBudget";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { AgentScope } from "@fieldpane/shared/AgentScope";
+import { toolOutputImages, compactDynamicToolOutput } from "@fieldpane/shared/toolOutput";
 import {
   makePiAdapterV2,
   PiAdapterV2Driver,
@@ -57,7 +57,7 @@ import {
 } from "./adapter.ts";
 import { makePiRpcConnection, type PiRpcRecord } from "./rpc.ts";
 import { loadMcpBridge } from "./mcpBridge.testkit.ts";
-import { PI_COD3_SERVICE_TIER_COMMAND } from "./mcpExtensionSource.ts";
+import { PI_FIELDPANE_SERVICE_TIER_COMMAND } from "./mcpExtensionSource.ts";
 import { turnItemOutputText } from "../../../client-runtime/src/work-log/itemDetail.ts";
 
 const layerTest = Layer.mergeAll(
@@ -187,7 +187,7 @@ interface FakePi {
     readonly model?: string;
     readonly thinking?: string;
   }) => void;
-  /** cod3 extension's service tier as each prompt was sent; Pi resets it with each session. */
+  /** fieldpane extension's service tier as each prompt was sent; Pi resets it with each session. */
   readonly promptServiceTiers: ReadonlyArray<string | null>;
   /** Pi reloads extensions without the adapter seeing it, e.g. a user extension's ctx.newSession(). */
   readonly reloadExtensions: (newSessionFile?: string) => void;
@@ -256,7 +256,7 @@ const makeFakePi: Effect.Effect<FakePi> = Effect.gen(function* () {
   let serviceTier: string | null = null;
   let promptDisposition = true;
   let currentModel = "default";
-  const serviceTierCommand = `/${PI_COD3_SERVICE_TIER_COMMAND}`;
+  const serviceTierCommand = `/${PI_FIELDPANE_SERVICE_TIER_COMMAND}`;
 
   const emit = (record: PiRpcRecord, chunkBytes?: number) =>
     Effect.gen(function* () {
@@ -2003,7 +2003,7 @@ describe("PiAdapterV2", () => {
       }).pipe(Effect.scoped, Effect.provide(layerTest)),
   );
 
-  it.effect("stops provider-initiated work that has no cod3 turn owner", () =>
+  it.effect("stops provider-initiated work that has no fieldpane turn owner", () =>
     Effect.gen(function* () {
       const fake = yield* makeFakePi;
       const { runtime, takeEvent } = yield* openRuntime(fake);
@@ -2064,7 +2064,7 @@ describe("PiAdapterV2", () => {
         Effect.provideService(AgentScope, {
           ...AgentScope.defaultValue(),
           wrap: ({ command, args }) =>
-            Effect.succeed({ command, args, unit: "cod3-pi-test.scope" }),
+            Effect.succeed({ command, args, unit: "fieldpane-pi-test.scope" }),
           stop: (unit) =>
             Effect.sync(() => void stopped.push({ unit, processReleased })).pipe(
               Effect.andThen(Deferred.succeed(scopeStopped, undefined)),
@@ -2073,7 +2073,7 @@ describe("PiAdapterV2", () => {
         }),
       );
       assert.deepStrictEqual(stopped, [
-        { unit: "cod3-pi-test.scope", processReleased: exit === "session" },
+        { unit: "fieldpane-pi-test.scope", processReleased: exit === "session" },
       ]);
     }).pipe(Effect.provide(layerTest)),
   );
@@ -2150,7 +2150,7 @@ describe("PiAdapterV2", () => {
     }).pipe(Effect.scoped, Effect.provide(layerTest)),
   );
 
-  it.effect("injects the cod3 MCP extension and bearer when a session exists", () =>
+  it.effect("injects the Fieldpane MCP extension and bearer when a session exists", () =>
     Effect.gen(function* () {
       yield* (yield* McpProviderSessions.McpProviderSessions).set({
         environmentId: EnvironmentId.make("environment-pi-mcp"),
@@ -2172,11 +2172,11 @@ describe("PiAdapterV2", () => {
       // A thread's long-lived process keeps Pi's startup model refresh unless the user opts out.
       assert.notInclude(spawn.args, "--offline");
       assert.isUndefined(spawn.env.PI_OFFLINE);
-      assert.isTrue(extensions.some((path) => path?.endsWith("pi-cod3-mcp-extension.ts")));
-      assert.equal(spawn.env.COD3_MCP_URL, "http://127.0.0.1:43123/mcp");
-      assert.equal(spawn.env.COD3_MCP_BEARER_TOKEN, "secret-pi-token");
-      assert.equal(spawn.env.COD3_PI_RUNTIME_MODE, "full-access");
-      assert.equal(spawn.env.COD3_THREAD_ID, THREAD_ID);
+      assert.isTrue(extensions.some((path) => path?.endsWith("pi-fieldpane-mcp-extension.ts")));
+      assert.equal(spawn.env.FIELDPANE_MCP_URL, "http://127.0.0.1:43123/mcp");
+      assert.equal(spawn.env.FIELDPANE_MCP_BEARER_TOKEN, "secret-pi-token");
+      assert.equal(spawn.env.FIELDPANE_PI_RUNTIME_MODE, "full-access");
+      assert.equal(spawn.env.FIELDPANE_THREAD_ID, THREAD_ID);
     }).pipe(Effect.scoped, Effect.provide(layerTest)),
   );
 
@@ -2810,15 +2810,15 @@ describe("PiAdapterV2", () => {
         fake
           .allRequests()
           .flatMap((request) =>
-            String(request["message"]).startsWith(`/${PI_COD3_SERVICE_TIER_COMMAND}`)
+            String(request["message"]).startsWith(`/${PI_FIELDPANE_SERVICE_TIER_COMMAND}`)
               ? [request["message"]]
               : [],
           ),
         [
-          `/${PI_COD3_SERVICE_TIER_COMMAND} priority`,
-          `/${PI_COD3_SERVICE_TIER_COMMAND} priority`,
-          `/${PI_COD3_SERVICE_TIER_COMMAND} ultrafast`,
-          `/${PI_COD3_SERVICE_TIER_COMMAND}`,
+          `/${PI_FIELDPANE_SERVICE_TIER_COMMAND} priority`,
+          `/${PI_FIELDPANE_SERVICE_TIER_COMMAND} priority`,
+          `/${PI_FIELDPANE_SERVICE_TIER_COMMAND} ultrafast`,
+          `/${PI_FIELDPANE_SERVICE_TIER_COMMAND}`,
         ],
       );
     }).pipe(Effect.scoped, Effect.provide(layerTest)),
@@ -3422,11 +3422,11 @@ describe("PiAdapterV2", () => {
             expected: { content, structuredContent: structured },
           },
           {
-            toolName: "mcp__cod3__preview_snapshot",
+            toolName: "mcp__fieldpane__preview_snapshot",
             result: {
               content,
               structuredContent: scriptResult,
-              details: { server: "cod3", tool: "preview_snapshot" },
+              details: { server: "fieldpane", tool: "preview_snapshot" },
             },
             expected: { content, structuredContent: { threadId: "child-thread" } },
           },
@@ -3441,7 +3441,7 @@ describe("PiAdapterV2", () => {
             expected: { content, structuredContent: { content: ["domain content"], ready: true } },
           },
           {
-            toolName: "mcp__cod3__preview_snapshot",
+            toolName: "mcp__fieldpane__preview_snapshot",
             result: {
               content: [
                 { type: "text", text: "first" },
@@ -3453,7 +3453,7 @@ describe("PiAdapterV2", () => {
                   { type: "text", text: "second" },
                 ],
               },
-              details: { server: "cod3", tool: "preview_snapshot" },
+              details: { server: "fieldpane", tool: "preview_snapshot" },
             },
             expected: {
               content: [
@@ -3627,7 +3627,9 @@ describe("PiAdapterV2", () => {
           const bridge = yield* Effect.promise(() =>
             loadMcpBridge({ modern: true, result: { content, structuredContent: metadata } }),
           );
-          const tool = bridge.tools.find((tool) => tool.name === "mcp__cod3__preview_snapshot")!;
+          const tool = bridge.tools.find(
+            (tool) => tool.name === "mcp__fieldpane__preview_snapshot",
+          )!;
           const result = yield* Effect.promise(() => tool.execute("screenshot", {}));
           assert.deepEqual(result.structuredContent, { content, structuredContent: metadata });
           yield* fake.emit(
@@ -4437,7 +4439,7 @@ describe("PiAdapterV2", () => {
       assert.deepEqual(forkedEntries(), []);
       assert.equal(missing._tag, "Failure");
 
-      // An adopted wake precedes its cod3 turn, but follows turn 1 and its steer.
+      // An adopted wake precedes its fieldpane turn, but follows turn 1 and its steer.
       fake.queueEntries(UNCAPTURED_TURN_TREE);
       yield* rollBackToFirst(uncapturedTurns(providerThread.id));
       assert.deepEqual(forkedEntries(), ["u2"]);
@@ -4486,7 +4488,7 @@ describe("PiAdapterV2", () => {
         leafId: "a3",
       };
 
-      // The adopted wake precedes cod3's first turn; its steer must be discarded with it.
+      // The adopted wake precedes Fieldpane's first turn; its steer must be discarded with it.
       fake.queueEntries(entries);
       yield* rollBackToStart(150);
       assert.deepEqual(forkedEntries(), ["u2"]);
@@ -7030,7 +7032,7 @@ describe("PiAdapterV2", () => {
               yield* fake.takeRequest("get_state");
             }
             yield* fake.emit({
-              type: "cod3.settle_probe",
+              type: "fieldpane.settle_probe",
               providerTurnId,
               settleProbeGeneration: 2,
               data: { isStreaming: false, isCompacting: false, pendingMessageCount: 0 },

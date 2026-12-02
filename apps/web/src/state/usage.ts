@@ -7,14 +7,14 @@ import {
   type UsageSummary,
   type UsageProviderKind,
   type UsageSummaryInput,
-} from "@cod3/contracts";
-import { refreshUsage, usageSummaryInput } from "@cod3/client-runtime/state/usage";
-import { resolveUsageAccess } from "@cod3/client-runtime/state/usage-access";
+} from "@fieldpane/contracts";
+import { refreshUsage, usageSummaryInput } from "@fieldpane/client-runtime/state/usage";
+import { resolveUsageAccess } from "@fieldpane/client-runtime/state/usage-access";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg } from "gt-react";
 import { useState } from "react";
 
-import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@cod3/shared/usageMerge";
+import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@fieldpane/shared/usageMerge";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentPresentations } from "./presentation";
 import { serverEnvironment } from "./server";

@@ -5,7 +5,7 @@
  *
  * @module provider-fx/server/skills
  */
-import type { ServerProviderSkill } from "@cod3/contracts";
+import type { ServerProviderSkill } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

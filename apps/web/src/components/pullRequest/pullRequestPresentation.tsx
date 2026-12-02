@@ -8,8 +8,8 @@ import type {
   PullRequestMergeability,
   PullRequestReviewDecision,
   PullRequestState,
-} from "@cod3/contracts";
-import { formatDiffCount } from "@cod3/client-runtime/diff-count";
+} from "@fieldpane/contracts";
+import { formatDiffCount } from "@fieldpane/client-runtime/diff-count";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

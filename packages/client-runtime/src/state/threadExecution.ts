@@ -5,7 +5,7 @@ import {
   latestUnheldRun,
   threadErrorSummary,
   usageLimitRunPresentedAsLatest,
-} from "@cod3/shared/orchestrationV2ThreadError";
+} from "@fieldpane/shared/orchestrationV2ThreadError";
 import {
   isOrchestrationV2WorkActive,
   isProviderNativeSubagentThread,
@@ -25,11 +25,11 @@ import {
   orchestrationV2RunWorkStartedAt,
   type RunId,
   type ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,
-} from "@cod3/shared/orchestrationV2PendingBackgroundWork";
+} from "@fieldpane/shared/orchestrationV2PendingBackgroundWork";
 import {
   DEFAULT_VARIANT_CHOICE_ID,
   getModelSelectionStringOptionValue,
@@ -37,9 +37,9 @@ import {
   getProviderOptionStatedValue,
   resolveSelectableModel,
   withLegacyUltracodeEffort,
-} from "@cod3/shared/model";
-import { unsentManualContinuationSource } from "@cod3/shared/orchestrationV2ManualContinuation";
-import { formatDuration } from "@cod3/shared/orchestrationTiming";
+} from "@fieldpane/shared/model";
+import { unsentManualContinuationSource } from "@fieldpane/shared/orchestrationV2ManualContinuation";
+import { formatDuration } from "@fieldpane/shared/orchestrationTiming";
 import * as DateTime from "effect/DateTime";
 
 import {

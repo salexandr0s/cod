@@ -7,10 +7,10 @@
       "layers": [
         {
           "glass": false,
-          "image-name": "text.svg",
-          "name": "cod3",
+          "image-name": "mark.svg",
+          "name": "Fieldpane",
           "position": {
-            "scale": 8,
+            "scale": 4,
             "translation-in-points": [0, 0]
           }
         }

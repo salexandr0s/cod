@@ -1,14 +1,14 @@
-import * as AzureDevOps from "@cod3/source-control-azure-devops/shared/definition";
-import * as Bitbucket from "@cod3/source-control-bitbucket/shared/definition";
-import { makeSourceControlDefinitionRegistry } from "@cod3/source-control-core/shared/definition";
-import * as CursorOrigin from "@cod3/source-control-cursor-origin/shared/definition";
-import * as Forgejo from "@cod3/source-control-forgejo/shared/definition";
-import * as GitCafe from "@cod3/source-control-gitcafe/shared/definition";
-import * as GitHub from "@cod3/source-control-github/shared/definition";
-import * as GitLab from "@cod3/source-control-gitlab/shared/definition";
-import * as TanStackSource from "@cod3/source-control-tanstack-source/shared/definition";
+import * as AzureDevOps from "@fieldpane/source-control-azure-devops/shared/definition";
+import * as Bitbucket from "@fieldpane/source-control-bitbucket/shared/definition";
+import { makeSourceControlDefinitionRegistry } from "@fieldpane/source-control-core/shared/definition";
+import * as CursorOrigin from "@fieldpane/source-control-cursor-origin/shared/definition";
+import * as Forgejo from "@fieldpane/source-control-forgejo/shared/definition";
+import * as GitCafe from "@fieldpane/source-control-gitcafe/shared/definition";
+import * as GitHub from "@fieldpane/source-control-github/shared/definition";
+import * as GitLab from "@fieldpane/source-control-gitlab/shared/definition";
+import * as TanStackSource from "@fieldpane/source-control-tanstack-source/shared/definition";
 
-export { canonicalizePullRequestUrl as canonicalizeGitCafePullRequestUrl } from "@cod3/source-control-gitcafe/shared/definition";
+export { canonicalizePullRequestUrl as canonicalizeGitCafePullRequestUrl } from "@fieldpane/source-control-gitcafe/shared/definition";
 
 /**
  * GitHub comes first as the client default for unknown hosts. GitCafe, TanStack Source and Origin

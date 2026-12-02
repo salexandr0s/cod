@@ -4,7 +4,7 @@ import {
   type UsageResolution,
   type UsageSource,
   type UsageSummaryInput,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 const CURRENCY = new Intl.NumberFormat("en-US", {
   style: "currency",

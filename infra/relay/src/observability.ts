@@ -33,7 +33,7 @@ export const RelayObservability = Effect.gen(function* () {
   const traces = yield* Axiom.Dataset("RelayTracesDataset", {
     name: relayResourceNameForStage("cod3-relay-traces", stage),
     kind: "otel:traces:v1",
-    description: "cod3 relay Worker HTTP request spans.",
+    description: "fieldpane relay Worker HTTP request spans.",
     retentionDays: 30,
     useRetentionPeriod: true,
   });
@@ -48,7 +48,7 @@ export const RelayObservability = Effect.gen(function* () {
 
   const mobileIngestToken = yield* Axiom.ApiToken("RelayMobileAxiomIngestToken", {
     name: relayResourceNameForStage("cod3-mobile-otel-ingest", stage),
-    description: "Owned by Alchemy. Scoped OTLP ingest token for cod3 mobile spans.",
+    description: "Owned by Alchemy. Scoped OTLP ingest token for Fieldpane mobile spans.",
     datasetCapabilities: Output.map(traces.name, (dataset) => ({
       [dataset]: { ingest: ["create" as const] },
     })),
@@ -66,14 +66,14 @@ export const RelayObservability = Effect.gen(function* () {
   const mobileLogs = yield* Axiom.Dataset("MobileLogsDataset", {
     name: relayResourceNameForStage("cod3-mobile-logs", stage),
     kind: "otel:logs:v1",
-    description: "cod3 mobile app errors, crashes, and log events from expo-observe.",
+    description: "fieldpane mobile app errors, crashes, and log events from expo-observe.",
     retentionDays: 30,
     useRetentionPeriod: true,
   });
   const mobileMetrics = yield* Axiom.Dataset("MobileMetricsDataset", {
     name: relayResourceNameForStage("cod3-mobile-metrics", stage),
     kind: "otel:metrics:v1",
-    description: "cod3 mobile app startup and update metrics from expo-observe.",
+    description: "fieldpane mobile app startup and update metrics from expo-observe.",
     retentionDays: 30,
     useRetentionPeriod: true,
   });

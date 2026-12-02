@@ -1,6 +1,6 @@
-import { isScratchProject } from "@cod3/client-runtime/state/projects";
-import { ProjectIconColor, type ProjectIconOverride } from "@cod3/contracts";
-import { isProjectFaviconFallbackUrl } from "@cod3/shared/projectFavicon";
+import { isScratchProject } from "@fieldpane/client-runtime/state/projects";
+import { ProjectIconColor, type ProjectIconOverride } from "@fieldpane/contracts";
+import { isProjectFaviconFallbackUrl } from "@fieldpane/shared/projectFavicon";
 import type { AppSymbolName } from "../components/ui/AppSymbol";
 
 export type ProjectIconGlyph =

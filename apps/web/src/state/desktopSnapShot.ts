@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import type { DesktopSnapShotState } from "@cod3/contracts";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import type { DesktopSnapShotState } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 import { msg } from "gt-react";

@@ -1,5 +1,5 @@
-import type { ThreadActivitySnapshot } from "@cod3/client-runtime/state/thread-activity-announcement";
-import type { RunId, OrchestrationV2RunStatus } from "@cod3/contracts";
+import type { ThreadActivitySnapshot } from "@fieldpane/client-runtime/state/thread-activity-announcement";
+import type { RunId, OrchestrationV2RunStatus } from "@fieldpane/contracts";
 
 export interface ThreadActivityInput {
   readonly approvalRequestId: string | null;

@@ -1,14 +1,18 @@
-import type { BrowserNavigationTarget, EnvironmentId, PreviewUrlResolution } from "@cod3/contracts";
-import { isLoopbackHost, normalizePreviewUrl } from "@cod3/shared/preview";
-import { isLocalLoopbackHost, isPrivateNetworkHost } from "@cod3/shared/hostClassification";
+import type {
+  BrowserNavigationTarget,
+  EnvironmentId,
+  PreviewUrlResolution,
+} from "@fieldpane/contracts";
+import { isLoopbackHost, normalizePreviewUrl } from "@fieldpane/shared/preview";
+import { isLocalLoopbackHost, isPrivateNetworkHost } from "@fieldpane/shared/hostClassification";
 
-import type { ConnectionTarget } from "@cod3/client-runtime/connection";
+import type { ConnectionTarget } from "@fieldpane/client-runtime/connection";
 
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isElectron } from "~/env";
 import { readPreparedConnection } from "~/state/session";
 
-export { normalizeHostname, isLocalLoopbackHost } from "@cod3/shared/hostClassification";
+export { normalizeHostname, isLocalLoopbackHost } from "@fieldpane/shared/hostClassification";
 
 const readEnvironmentUrl = (environmentId: EnvironmentId): URL => {
   const connection = readPreparedConnection(environmentId);

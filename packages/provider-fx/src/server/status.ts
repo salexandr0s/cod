@@ -2,10 +2,10 @@ import {
   type ServerProviderAuth,
   type ServerProviderModel,
   type ServerProviderSubProvider,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type { FxSettings } from "../settings.ts";
-import { createModelCapabilities } from "@cod3/shared/model";
-import { resolveSpawnCommand } from "@cod3/shared/shell";
+import { createModelCapabilities } from "@fieldpane/shared/model";
+import { resolveSpawnCommand } from "@fieldpane/shared/shell";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -37,7 +37,7 @@ import {
   providerProbeEnvironment,
   resolveProviderProbeTimeoutMs,
   spawnAndCollect,
-} from "@cod3/provider-core/server/snapshotProbe";
+} from "@fieldpane/provider-core/server/snapshotProbe";
 
 const fxPresentation = (fullAccess: boolean) => ({
   displayName: "fx",
@@ -145,7 +145,7 @@ export const buildInitialFxProviderSnapshot = (
       auth: { status: "unknown" },
       message: settings.enabled
         ? "Checking fx CLI availability..."
-        : "fx is disabled in cod3 settings.",
+        : "fx is disabled in Fieldpane settings.",
     }),
   );
 
@@ -298,7 +298,7 @@ export const checkFxProviderStatus = Effect.fn("checkFxProviderStatus")(function
       version: null,
       status: "warning",
       auth: { status: "unknown" },
-      message: "fx is disabled in cod3 settings.",
+      message: "fx is disabled in Fieldpane settings.",
     });
   }
 

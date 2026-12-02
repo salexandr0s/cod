@@ -3,9 +3,9 @@ import {
   SourceControlSignInError,
   type SourceControlSignInFailure,
   type SourceControlSignInPrompt,
-} from "@cod3/contracts";
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@cod3/source-control-core/shared/definition";
+} from "@fieldpane/contracts";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@fieldpane/source-control-core/shared/definition";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -19,7 +19,7 @@ import * as Schema from "effect/Schema";
 import * as Schedule from "effect/Schedule";
 import * as Semaphore from "effect/Semaphore";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
-import * as FeatureFlags from "@cod3/shared/FeatureFlags";
+import * as FeatureFlags from "@fieldpane/shared/FeatureFlags";
 
 import * as GitHubClient from "../shared/definition.ts";
 
@@ -87,7 +87,7 @@ export class GitHubAppSignIn extends Context.Service<
     readonly wait: (host: string) => Effect.Effect<void, SourceControlSignInError>;
     readonly cancel: (host: string) => Effect.Effect<void>;
   }
->()("@cod3/source-control-github/server/GitHubAppSignIn") {}
+>()("@fieldpane/source-control-github/server/GitHubAppSignIn") {}
 
 interface PendingSignIn {
   readonly deferred: Deferred.Deferred<void, SourceControlSignInError>;
@@ -162,7 +162,7 @@ export const make = Effect.gen(function* () {
     httpClient
       .execute(
         HttpClientRequest.post(`https://${host}${path}`).pipe(
-          HttpClientRequest.setHeaders({ accept: "application/json", "user-agent": "cod3" }),
+          HttpClientRequest.setHeaders({ accept: "application/json", "user-agent": "fieldpane" }),
           HttpClientRequest.bodyUrlParams(body),
         ),
       )

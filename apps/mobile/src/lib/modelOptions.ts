@@ -2,7 +2,7 @@ import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@cod3/client-runtime/state/provider-instance-display";
+} from "@fieldpane/client-runtime/state/provider-instance-display";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
 
@@ -11,19 +11,19 @@ import type {
   ModelSelection,
   ProjectId,
   RuntimeMode,
-  ServerConfig as Cod3ServerConfig,
-} from "@cod3/contracts";
+  ServerConfig as FieldpaneServerConfig,
+} from "@fieldpane/contracts";
 import {
   isManagedDriverAllowed,
   isProviderDriverKind,
   resolveProjectProviderInstanceEnabled,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   buildExplicitProviderOptionSelectionsFromDescriptors,
   getProviderOptionDescriptors,
-} from "@cod3/shared/model";
-import { resolveModelShortName } from "@cod3/client-runtime/provider-clients";
-import { resolveProvidersForCwd } from "@cod3/client-runtime/providerSkills";
+} from "@fieldpane/shared/model";
+import { resolveModelShortName } from "@fieldpane/client-runtime/provider-clients";
+import { resolveProvidersForCwd } from "@fieldpane/client-runtime/providerSkills";
 
 /** The contracts `disallowedProviderMessage` English, as translatable sentences. */
 function disallowedProviderText(organization: string | undefined, label: string): string {
@@ -59,11 +59,11 @@ export type ModelOption = {
   readonly capabilities: ModelCapabilities | null;
   readonly selection: ModelSelection;
   readonly providerUpdateRequired?: ProviderUpdateRequired;
-  readonly providerSubProviders?: Cod3ServerConfig["providers"][number]["subProviders"];
+  readonly providerSubProviders?: FieldpaneServerConfig["providers"][number]["subProviders"];
 };
 
 type ProviderUpdateRequired = Pick<
-  Cod3ServerConfig["providers"][number],
+  FieldpaneServerConfig["providers"][number],
   "driver" | "updateRequiredModels" | "versionAdvisory"
 >;
 
@@ -88,7 +88,7 @@ function providerDisplayLabel(provider: {
 }
 
 function isProviderEnabledForProject(
-  config: Cod3ServerConfig | null | undefined,
+  config: FieldpaneServerConfig | null | undefined,
   provider:
     | { readonly instanceId: ModelSelection["instanceId"]; readonly enabled: boolean }
     | undefined,
@@ -103,7 +103,7 @@ function isProviderEnabledForProject(
 }
 
 function isProjectDisabledOverride(
-  config: Cod3ServerConfig | null | undefined,
+  config: FieldpaneServerConfig | null | undefined,
   instanceId: ModelSelection["instanceId"],
   projectId: ProjectId | null,
 ): boolean {
@@ -117,7 +117,7 @@ function isProjectDisabledOverride(
 }
 
 function isDisabledForProject(
-  config: Cod3ServerConfig | null | undefined,
+  config: FieldpaneServerConfig | null | undefined,
   provider:
     | { readonly instanceId: ModelSelection["instanceId"]; readonly enabled: boolean }
     | undefined,
@@ -131,7 +131,7 @@ function isDisabledForProject(
 }
 
 function selectionDriver(
-  config: Cod3ServerConfig | null | undefined,
+  config: FieldpaneServerConfig | null | undefined,
   instanceId: ModelSelection["instanceId"],
 ): string | undefined {
   return (
@@ -142,7 +142,7 @@ function selectionDriver(
 
 /** Whether the environment's managed policy leaves this driver out; the server refuses its turns. */
 function isDriverDisallowed(
-  config: Cod3ServerConfig | null | undefined,
+  config: FieldpaneServerConfig | null | undefined,
   driver: string | undefined,
 ) {
   return (
@@ -178,7 +178,7 @@ function normalizeSelectionOptions(
 }
 
 /** The config as a project at `cwd` sees it, with that project's own provider models. */
-export function serverConfigForCwd<C extends Cod3ServerConfig | null | undefined>(
+export function serverConfigForCwd<C extends FieldpaneServerConfig | null | undefined>(
   config: C,
   cwd: string | null,
 ): C {
@@ -189,7 +189,7 @@ export function serverConfigForCwd<C extends Cod3ServerConfig | null | undefined
 
 /** Require explicit projectId or null so omissions cannot bypass project provider disablement. */
 export function isModelSelectionUnavailable(
-  config: Cod3ServerConfig | null | undefined,
+  config: FieldpaneServerConfig | null | undefined,
   selection: ModelSelection | null | undefined,
   projectId: ProjectId | null,
 ): boolean {
@@ -218,7 +218,7 @@ export function isModelSelectionUnavailable(
 }
 
 export function describeUnavailableModelSelection(
-  config: Cod3ServerConfig | null | undefined,
+  config: FieldpaneServerConfig | null | undefined,
   selection: ModelSelection,
   projectId: ProjectId | null,
 ): { readonly title: string; readonly detail: string } {
@@ -259,7 +259,7 @@ export function describeUnavailableModelSelection(
 }
 
 export function resolveSelectableModelSelection(
-  config: Cod3ServerConfig | null | undefined,
+  config: FieldpaneServerConfig | null | undefined,
   selection: ModelSelection | null,
   projectId: ProjectId | null,
 ): ModelSelection | null {
@@ -283,7 +283,7 @@ export function resolveSelectableModelSelection(
 }
 
 export function resolveDefaultableModelSelection(
-  config: Cod3ServerConfig | null | undefined,
+  config: FieldpaneServerConfig | null | undefined,
   selection: ModelSelection | null,
   projectId: ProjectId | null,
 ): ModelSelection | null {
@@ -329,7 +329,7 @@ export function withStoredThreadModelOptions(
 }
 
 export function buildModelOptions(
-  config: Cod3ServerConfig | null | undefined,
+  config: FieldpaneServerConfig | null | undefined,
   fallbackModelSelection: ModelSelection | null,
   providerInstanceId: ModelSelection["instanceId"] | undefined,
   projectId: ProjectId | null,
@@ -339,7 +339,7 @@ export function buildModelOptions(
   const lockedProvider = config?.providers.find(
     (provider) => provider.instanceId === providerInstanceId,
   );
-  const matchesLockedProvider = (provider: Cod3ServerConfig["providers"][number]) => {
+  const matchesLockedProvider = (provider: FieldpaneServerConfig["providers"][number]) => {
     if (providerInstanceId === undefined || provider.instanceId === providerInstanceId) return true;
     if (!lockedProvider || provider.driver !== lockedProvider.driver) return false;
     const groupKey = lockedProvider.continuation?.groupKey;

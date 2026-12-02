@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, type AgentSessionProjectCandidate } from "@cod3/contracts";
+import { EnvironmentId, ProjectId, type AgentSessionProjectCandidate } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -73,18 +73,18 @@ describe("partitionOnboardingProjects", () => {
 
 describe("groupOnboardingProjects", () => {
   it("groups clones by origin, keeps local repos separate, and folds non-git folders away", () => {
-    const main = candidate("/code/cod3", {
-      git: github("pingdotgg/cod3"),
+    const main = candidate("/code/fieldpane", {
+      git: github("pingdotgg/fieldpane"),
       threadCount: 79,
       lastActiveAt: "2026-08-21T12:00:00.000Z",
     });
-    const clone = candidate("/code/clones/cod3-2", {
-      git: github("pingdotgg/cod3"),
+    const clone = candidate("/code/clones/fieldpane-2", {
+      git: github("pingdotgg/fieldpane"),
       threadCount: 13,
       lastActiveAt: "2026-08-10T12:00:00.000Z",
     });
     const older = candidate("/code/fleet", {
-      git: github("cod3dotgg/fleet"),
+      git: github("fieldpanedotgg/fleet"),
       threadCount: 295,
       lastActiveAt: "2026-08-22T00:00:00.000Z",
     });
@@ -103,14 +103,14 @@ describe("groupOnboardingProjects", () => {
       })),
     ).toEqual([
       {
-        label: "cod3dotgg/fleet",
+        label: "fieldpanedotgg/fleet",
         paths: ["/code/fleet"],
         threadCount: 295,
         lastActiveAt: "2026-08-22T00:00:00.000Z",
       },
       {
-        label: "pingdotgg/cod3",
-        paths: ["/code/cod3", "/code/clones/cod3-2"],
+        label: "pingdotgg/fieldpane",
+        paths: ["/code/fieldpane", "/code/clones/fieldpane-2"],
         threadCount: 92,
         lastActiveAt: "2026-08-21T12:00:00.000Z",
       },

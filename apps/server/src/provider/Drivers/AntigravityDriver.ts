@@ -1,18 +1,18 @@
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
 import {
   AntigravitySettings,
   ProviderDriverKind,
   ProviderSetupError,
   RuntimeMode,
   settingsSecretLiteral,
-} from "@cod3/contracts";
-import { writeFileStringAtomically } from "@cod3/shared/atomicWrite";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { resolveSelfInvocation } from "@cod3/shared/nodeRuntime";
+} from "@fieldpane/contracts";
+import { writeFileStringAtomically } from "@fieldpane/shared/atomicWrite";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { resolveSelfInvocation } from "@fieldpane/shared/nodeRuntime";
 import {
   NodeRuntimeUnavailableError,
   nodeRuntimeUnavailableMessage,
-} from "@cod3/shared/nodeRuntime";
+} from "@fieldpane/shared/nodeRuntime";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -30,7 +30,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { HttpClient } from "effect/http";
 import * as AcpErrors from "effect-acp/errors";
 
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
 import {
   isAntigravityTextGenerationAvailable,
   makeAntigravityTextGeneration,
@@ -56,31 +56,31 @@ import {
   makeAntigravityAcpRuntime,
   type AntigravityAcpRuntimeInput,
 } from "../acp/AntigravityAcpSupport.ts";
-import type * as AcpSessionRuntime from "@cod3/provider-acp/server/AcpSessionRuntime";
-import type { ServerProviderDraft } from "@cod3/provider-core/server/snapshotProbe";
+import type * as AcpSessionRuntime from "@fieldpane/provider-acp/server/AcpSessionRuntime";
+import type { ServerProviderDraft } from "@fieldpane/provider-core/server/snapshotProbe";
 import {
   removeAntigravitySessionFiles,
   retireAntigravityRuntimeTempDirs,
 } from "../acp/AntigravitySessionFiles.ts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@cod3/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@fieldpane/provider-core/server/ProviderContinuationRequests";
 import {
   makeAntigravityAdapterV2,
   type AntigravityAdapterV2RuntimeInput,
 } from "../../orchestration-v2/Adapters/AntigravityAdapterV2.ts";
-import { makeAcpNativeLoggerFactory } from "@cod3/provider-acp/server/nativeLogging";
+import { makeAcpNativeLoggerFactory } from "@fieldpane/provider-acp/server/nativeLogging";
 import { ProviderDriverError } from "../Errors.ts";
 import { makeAntigravityProvider } from "../AntigravityProvider.ts";
 import { makeAntigravityUsageProbe } from "../antigravityUsageLimits.ts";
-import * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
-import * as ModelCatalog from "@cod3/provider-core/server/ModelCatalog";
+import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
+import * as ModelCatalog from "@fieldpane/provider-core/server/ModelCatalog";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@cod3/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@cod3/provider-core/server/instanceEnvironment";
-import { withInstanceIdentity } from "@cod3/provider-core/server/instanceIdentity";
+} from "@fieldpane/provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@fieldpane/provider-core/server/instanceEnvironment";
+import { withInstanceIdentity } from "@fieldpane/provider-core/server/instanceIdentity";
 import { discoverAntigravitySkills, resolveAntigravityUserHome } from "./AntigravitySkills.ts";
 
 const DRIVER = ProviderDriverKind.make("antigravity");
@@ -187,7 +187,7 @@ export const AntigravityDriver: ProviderDriver<
     );
     const profileDirectory = directories.profile;
     // Only a session reports whether agy offers Auto, so keep the last answer across restarts.
-    const runtimeModesPath = path.join(profileDirectory, "cod3-runtime-modes.json");
+    const runtimeModesPath = path.join(profileDirectory, "fieldpane-runtime-modes.json");
     const rememberedRuntimeModes = yield* fileSystem.readFileString(runtimeModesPath).pipe(
       Effect.map((contents) =>
         decodeRememberedRuntimeModes(contents).pipe(
@@ -379,7 +379,7 @@ export const AntigravityDriver: ProviderDriver<
       input: Pick<AntigravityAcpRuntimeInput, "onAuthorizationUrl">,
     ) {
       const cwd = yield* fileSystem
-        .makeTempDirectoryScoped({ prefix: "cod3-antigravity-setup-" })
+        .makeTempDirectoryScoped({ prefix: "fieldpane-antigravity-setup-" })
         .pipe(
           Effect.mapError(
             () =>
@@ -419,14 +419,14 @@ export const AntigravityDriver: ProviderDriver<
       };
     });
 
-    // The agy CLI ignores cod3's browser helper during ACP `authenticate`, so Google sign-in runs its
+    // The agy CLI ignores Fieldpane's browser helper during ACP `authenticate`, so Google sign-in runs its
     // remote-friendly `--login`, which stores the sign-in where the ACP process reads it.
     const codeLogin = Effect.fn("AntigravityDriver.codeLogin")(function* (input: {
       readonly onAuthorizationUrl: (url: string) => Effect.Effect<void, AcpErrors.AcpError>;
     }) {
       if (auth.authMethod !== "oauth-personal") return undefined;
       const cwd = yield* fileSystem
-        .makeTempDirectoryScoped({ prefix: "cod3-antigravity-login-" })
+        .makeTempDirectoryScoped({ prefix: "fieldpane-antigravity-login-" })
         .pipe(
           Effect.mapError(
             () =>

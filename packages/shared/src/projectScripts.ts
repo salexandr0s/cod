@@ -1,4 +1,4 @@
-import type { ProjectId, ProjectScript, ServerSettings } from "@cod3/contracts";
+import type { ProjectId, ProjectScript, ServerSettings } from "@fieldpane/contracts";
 
 type ProjectScriptSettings = Pick<
   ServerSettings,
@@ -41,10 +41,10 @@ export function projectScriptRuntimeEnv(
   input: ProjectScriptRuntimeEnvInput,
 ): Record<string, string> {
   const env: Record<string, string> = {
-    COD3_PROJECT_ROOT: input.project.cwd,
+    FIELDPANE_PROJECT_ROOT: input.project.cwd,
   };
   if (input.worktreePath) {
-    env.COD3_WORKTREE_PATH = input.worktreePath;
+    env.FIELDPANE_WORKTREE_PATH = input.worktreePath;
   }
   if (input.extraEnv) {
     return { ...env, ...input.extraEnv };

@@ -19,8 +19,8 @@ import {
 import {
   mergeToolCallState,
   parseSessionUpdateEvent,
-} from "@cod3/provider-acp/server/runtimeModel";
-import { acpToolCallDiffPatch } from "@cod3/provider-acp/server/adapter";
+} from "@fieldpane/provider-acp/server/runtimeModel";
+import { acpToolCallDiffPatch } from "@fieldpane/provider-acp/server/adapter";
 
 const isSessionNotification = Schema.is(AcpWireSchema.SessionNotification);
 
@@ -667,7 +667,7 @@ describe("Antigravity served reads", () => {
       },
     }).update;
 
-  it("credits a read cod3 served before the agent announced it", () => {
+  it("credits a read fieldpane served before the agent announced it", () => {
     const reads = makeAntigravityReadRepair();
     reads.attempted("/repo/a.ts", true);
     const announced = reads.repair({
@@ -733,15 +733,15 @@ describe("Antigravity served reads", () => {
     });
   });
 
-  it("drops agy's toolSummary from cod3 MCP call arguments only", () => {
-    const cod3Call = normalizeAntigravityToolCall(
+  it("drops agy's toolSummary from Fieldpane MCP call arguments only", () => {
+    const fieldpaneCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_cod3_send",
-            title: "Run mcp_cod3_send_to_user",
+            toolCallId: "call_fieldpane_send",
+            title: "Run mcp_fieldpane_send_to_user",
             kind: "other",
             status: "in_progress",
             rawInput: { message: "Hello", toolSummary: "Send greeting" },
@@ -749,7 +749,7 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(cod3Call.data.rawInput).toEqual({ message: "Hello" });
+    expect(fieldpaneCall.data.rawInput).toEqual({ message: "Hello" });
 
     const foreignCall = normalizeAntigravityToolCall(
       parseToolUpdate({

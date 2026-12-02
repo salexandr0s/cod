@@ -1,13 +1,17 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import { isAttachmentOnlyBootstrapPrompt } from "@cod3/shared/composerContextReferences";
-import { type ModelSelection, repositoryGroupingKeyOf, type ServerProvider } from "@cod3/contracts";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import { isAttachmentOnlyBootstrapPrompt } from "@fieldpane/shared/composerContextReferences";
+import {
+  type ModelSelection,
+  repositoryGroupingKeyOf,
+  type ServerProvider,
+} from "@fieldpane/contracts";
 import {
   buildNewThreadLink,
   parsePromptLinkRepository,
   PROMPT_LINK_MAX_PROMPT_LENGTH,
   type PromptLinkRepository,
-} from "@cod3/shared/promptLinks";
+} from "@fieldpane/shared/promptLinks";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";

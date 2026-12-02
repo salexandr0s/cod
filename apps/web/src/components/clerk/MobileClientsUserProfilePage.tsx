@@ -1,4 +1,4 @@
-import type { RelayClientDeviceRecord } from "@cod3/contracts/relay";
+import type { RelayClientDeviceRecord } from "@fieldpane/contracts/relay";
 import { T, useGT, useMessages } from "gt-react";
 import { SmartphoneIcon } from "lucide-react";
 
@@ -107,8 +107,8 @@ function EmptyMobileClients() {
         </EmptyTitle>
         <EmptyDescription>
           <T>
-            Install cod3 on your phone and sign in to cod3 Connect to get push notifications and
-            Live Activities.
+            Install Fieldpane on your phone and sign in to Fieldpane Connect to get push
+            notifications and Live Activities.
           </T>
         </EmptyDescription>
       </EmptyHeader>

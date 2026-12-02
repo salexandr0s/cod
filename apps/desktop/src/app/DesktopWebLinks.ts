@@ -1,3 +1,4 @@
+import type { DesktopPetPrompt } from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -18,15 +19,15 @@ export const isWebPageFile = (path: string) => /\.x?html?$/i.test(path);
 export class DesktopWebLinks extends Context.Service<
   DesktopWebLinks,
   {
-    readonly receive: (url: string) => Effect.Effect<void>;
+    readonly receive: (url: string | DesktopPetPrompt) => Effect.Effect<void>;
     readonly setRendererReady: (ready: boolean) => Effect.Effect<void>;
   }
->()("@cod3/desktop/app/DesktopWebLinks") {}
+>()("@fieldpane/desktop/app/DesktopWebLinks") {}
 
 const make = Effect.gen(function* () {
   const electronWindow = yield* ElectronWindow.ElectronWindow;
   const desktopWindow = yield* DesktopWindow.DesktopWindow;
-  const pending: Array<string> = [];
+  const pending: Array<string | DesktopPetPrompt> = [];
   let listening: Electron.WebContents | null = null;
   let detachListening: (() => void) | null = null;
   let rendererHasListened = false;

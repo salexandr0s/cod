@@ -1,4 +1,4 @@
-import { formatDayShort, formatHourShort } from "@cod3/shared/usageFormat";
+import { formatDayShort, formatHourShort } from "@fieldpane/shared/usageFormat";
 
 import { DEFAULT_LOCALE } from "../../i18n/locales";
 

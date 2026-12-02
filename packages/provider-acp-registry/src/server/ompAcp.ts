@@ -1,5 +1,5 @@
-import { type OrchestrationV2UserInputQuestion, TrimmedNonEmptyString } from "@cod3/contracts";
-import type { AcpAdapterV2Flavor } from "@cod3/provider-acp/server/adapter";
+import { type OrchestrationV2UserInputQuestion, TrimmedNonEmptyString } from "@fieldpane/contracts";
+import type { AcpAdapterV2Flavor } from "@fieldpane/provider-acp/server/adapter";
 import * as Schema from "effect/Schema";
 
 const isForm = Schema.is(

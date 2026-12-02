@@ -17,9 +17,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "known values only as whole words",
-      "cod3_feedback failed for cod3 and Bob, not bobcat",
-      ["cod3", "Bob", "x"],
-      "cod3_feedback failed for cod3 and [redacted], not bobcat",
+      "fieldpane_feedback failed for Fieldpane and Bob, not bobcat",
+      ["fieldpane", "Bob", "x"],
+      "fieldpane_feedback failed for Fieldpane and [redacted], not bobcat",
     ],
     [
       "URLs with credentials before emails inside them",
@@ -35,9 +35,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "long random runs, not long identifiers or paths",
-      "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW cod3_environment_preferences_update apps/server/src/persistence/Migrations/088",
+      "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW fieldpane_environment_preferences_update apps/server/src/persistence/Migrations/088",
       [],
-      "[redacted] cod3_environment_preferences_update apps/server/src/persistence/Migrations/088",
+      "[redacted] fieldpane_environment_preferences_update apps/server/src/persistence/Migrations/088",
     ],
     [
       "whole absolute paths",
@@ -59,9 +59,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "nothing that only looks like a path",
-      "See https://github.com/org/repo for cod3 thread send and cod3_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
+      "See https://github.com/org/repo for Fieldpane thread send and fieldpane_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
       [],
-      "See https://github.com/org/repo for cod3 thread send and cod3_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
+      "See https://github.com/org/repo for Fieldpane thread send and fieldpane_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
     ],
     [
       "quoted paths with spaces",
@@ -142,10 +142,10 @@ describe("scrubFeedback", () => {
       'Opened [redacted]\nand "[redacted]" then',
     ],
     [
-      "a two-letter username such as cod3",
-      "cod3 thread send failed for cod3",
-      ["cod3"],
-      "cod3 thread send failed for cod3",
+      "a two-letter username such as Fieldpane",
+      "fieldpane thread send failed for Fieldpane",
+      ["fieldpane"],
+      "fieldpane thread send failed for Fieldpane",
     ],
     ["a 1,200-character adversarial path", `/a/b${" x/".repeat(398)}`, [], "[redacted]"],
   ])("scrubs %s", (_, text, sensitive, expected) => {

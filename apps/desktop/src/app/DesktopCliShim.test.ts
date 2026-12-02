@@ -16,7 +16,7 @@ afterEach(() => {
 });
 
 const tempRoot = () => {
-  const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cod3-cli-shim-"));
+  const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "fieldpane-cli-shim-"));
   directories.push(root);
   return root;
 };
@@ -27,8 +27,8 @@ const writeExecutable = (path: string, content: string) => {
 };
 
 const writeShim = (root: string, target: CliShimTarget) => {
-  const shim = NodePath.join(root, "bin", "cod3");
-  writeExecutable(shim, renderCliShim({ target, shimPath: shim, cod3Home: `${root}/home` }));
+  const shim = NodePath.join(root, "bin", "fieldpane");
+  writeExecutable(shim, renderCliShim({ target, shimPath: shim, fieldpaneHome: `${root}/home` }));
   return shim;
 };
 
@@ -39,13 +39,13 @@ const run = (shim: string, args: ReadonlyArray<string>, env: NodeJS.ProcessEnv =
   });
 
 const REPORTER =
-  '#!/bin/sh\necho "node=$ELECTRON_RUN_AS_NODE cli=$COD3_CLI_PATH home=$COD3_HOME appimage=$APPIMAGE"\nprintf "%s\\n" "$@"\nexit 3\n';
+  '#!/bin/sh\necho "node=$ELECTRON_RUN_AS_NODE cli=$FIELDPANE_CLI_PATH home=$FIELDPANE_HOME appimage=$APPIMAGE"\nprintf "%s\\n" "$@"\nexit 3\n';
 
 const fakeAppImage = (canMount = true, app = REPORTER) => {
   const root = tempRoot();
   const image = NodePath.join(root, "image");
-  writeExecutable(NodePath.join(image, "cod3"), app);
-  const appImage = NodePath.join(root, "cod3.AppImage");
+  writeExecutable(NodePath.join(image, "fieldpane"), app);
+  const appImage = NodePath.join(root, "fieldpane.AppImage");
   writeExecutable(
     appImage,
     [
@@ -62,7 +62,7 @@ const fakeAppImage = (canMount = true, app = REPORTER) => {
       "",
     ].join("\n"),
   );
-  const shim = writeShim(root, { kind: "appimage", appImage, executableName: "cod3" });
+  const shim = writeShim(root, { kind: "appimage", appImage, executableName: "fieldpane" });
   return { root, image, appImage, shim };
 };
 
@@ -168,7 +168,7 @@ describe("renderCliShim", () => {
     expect(closedStdin.status).toBe(3);
   });
 
-  it("keeps the install's cod3 home under sudo, unless one is set", () => {
+  it("keeps the install's Fieldpane home under sudo, unless one is set", () => {
     const root = tempRoot();
     writeExecutable(NodePath.join(root, "app"), REPORTER);
     const shim = writeShim(root, {
@@ -177,22 +177,26 @@ describe("renderCliShim", () => {
       entry: "/bin.mjs",
     });
     expect(run(shim, []).stdout).toContain(`home=${root}/home`);
-    expect(run(shim, [], { COD3_HOME: "/elsewhere" }).stdout).toContain("home=/elsewhere");
-    const relative = NodeChildProcess.spawnSync("./bin/cod3", [], { cwd: root, encoding: "utf8" });
+    expect(run(shim, [], { FIELDPANE_HOME: "/elsewhere" }).stdout).toContain("home=/elsewhere");
+    expect(run(shim, [], { COD3_HOME: "/previous" }).stdout).toContain("home=/previous");
+    const relative = NodeChildProcess.spawnSync("./bin/fieldpane", [], {
+      cwd: root,
+      encoding: "utf8",
+    });
     expect(relative.stdout).toContain(`cli=${shim}`);
   });
 
   it("runs an installed app's server directly", () => {
     const root = tempRoot();
-    const executable = NodePath.join(root, "opt", "cod3", "cod3");
+    const executable = NodePath.join(root, "opt", "fieldpane", "fieldpane");
     writeExecutable(executable, REPORTER);
     const shim = writeShim(root, {
       kind: "direct",
       executable,
-      entry: "/opt/cod3's/app.asar/bin.mjs",
+      entry: "/opt/fieldpane's/app.asar/bin.mjs",
     });
     expect(run(shim, ["browser", "setup"]).stdout.split("\n").slice(1)).toEqual([
-      "/opt/cod3's/app.asar/bin.mjs",
+      "/opt/fieldpane's/app.asar/bin.mjs",
       "browser",
       "setup",
       "",
@@ -200,20 +204,24 @@ describe("renderCliShim", () => {
   });
 
   it("writes a Windows launcher that keeps cmd from reinterpreting paths", () => {
-    const executable = "C:\\Apps\\R&whoami&X 100%\\!CHANNEL!\\cod3.exe";
+    const executable = "C:\\Apps\\R&whoami&X 100%\\!CHANNEL!\\fieldpane.exe";
     const script = renderCliShim({
       target: { kind: "windows", executable, entry: "C:\\Apps\\server.asar\\bin.mjs" },
-      shimPath: "C:\\Users\\José\\.cod3\\bin\\cod3.cmd",
-      cod3Home: "C:\\Users\\José\\.cod3",
+      shimPath: "C:\\Users\\José\\.fieldpane\\bin\\fieldpane.cmd",
+      fieldpaneHome: "C:\\Users\\José\\.fieldpane",
     });
     const lines = script.split("\r\n");
     expect(lines).toContain("setlocal EnableExtensions DisableDelayedExpansion");
     expect(lines).toContain("chcp 65001 >nul");
-    expect(lines).toContain('if exist "C:\\Apps\\R&whoami&X 100%%\\!CHANNEL!\\cod3.exe" goto run');
+    expect(lines).toContain(
+      'if exist "C:\\Apps\\R&whoami&X 100%%\\!CHANNEL!\\fieldpane.exe" goto run',
+    );
     const bare = lines.filter(
       (line) => line.includes("whoami") && !/"[^"]*whoami[^"]*"/.test(line),
     );
     expect(bare).toEqual([]);
-    expect(lines).toContain('set "COD3_CLI_PATH=C:\\Users\\José\\.cod3\\bin\\cod3.cmd"');
+    expect(lines).toContain(
+      'set "FIELDPANE_CLI_PATH=C:\\Users\\José\\.fieldpane\\bin\\fieldpane.cmd"',
+    );
   });
 });

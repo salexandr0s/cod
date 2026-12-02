@@ -1,6 +1,6 @@
 import { RegistryContext } from "@effect/atom-react";
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import { EnvironmentId, ProjectId, ThreadId } from "@cod3/contracts";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import { EnvironmentId, ProjectId, ThreadId } from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";

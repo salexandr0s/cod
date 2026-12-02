@@ -1,6 +1,6 @@
-import type { EnvironmentId, UsageLimitsReport } from "@cod3/contracts";
-import type { TimestampFormat } from "@cod3/contracts/settings";
-import { limitsNotice } from "@cod3/shared/usageLimitsCopy";
+import type { EnvironmentId, UsageLimitsReport } from "@fieldpane/contracts";
+import type { TimestampFormat } from "@fieldpane/contracts/settings";
+import { limitsNotice } from "@fieldpane/shared/usageLimitsCopy";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { GaugeIcon } from "lucide-react";
 

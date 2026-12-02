@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "@effect/vitest";
 import { vi } from "vite-plus/test";
 
-import { ProviderInstanceId, type ProviderOptionSelection } from "@cod3/contracts";
-import { getProviderOptionDescriptors } from "@cod3/shared/model";
+import { ProviderInstanceId, type ProviderOptionSelection } from "@fieldpane/contracts";
+import { getProviderOptionDescriptors } from "@fieldpane/shared/model";
 
 import type { ModelOption } from "../../lib/modelOptions";
 import { appAtomRegistry } from "../../state/atom-registry";

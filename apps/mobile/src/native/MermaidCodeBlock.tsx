@@ -105,7 +105,7 @@ const EXPORT_LONGEST_SIDE = 3072;
 async function writeDiagramImage(xml: string, base64: string): Promise<string> {
   const file = new File(
     Paths.cache,
-    "cod3-diagrams",
+    "fieldpane-diagrams",
     `${(Hash.string(xml) >>> 0).toString(36)}.png`,
   );
   file.create({ intermediates: true, overwrite: true });

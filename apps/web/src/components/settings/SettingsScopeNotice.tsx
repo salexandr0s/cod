@@ -1,4 +1,4 @@
-import { resolveEnvironmentMachineKind, type EnvironmentId } from "@cod3/contracts";
+import { resolveEnvironmentMachineKind, type EnvironmentId } from "@fieldpane/contracts";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { ChevronRightIcon, LayersIcon } from "lucide-react";

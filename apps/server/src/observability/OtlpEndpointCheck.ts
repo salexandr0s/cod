@@ -1,5 +1,9 @@
-import type { OtlpEndpointCheckInput, OtlpEndpointCheckResult, OtlpSignal } from "@cod3/contracts";
-import { layerOtlpSerialization } from "@cod3/shared/observability";
+import type {
+  OtlpEndpointCheckInput,
+  OtlpEndpointCheckResult,
+  OtlpSignal,
+} from "@fieldpane/contracts";
+import { layerOtlpSerialization } from "@fieldpane/shared/observability";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -17,7 +21,7 @@ export class OtlpEndpointCheck extends Context.Service<
   {
     readonly check: (input: OtlpEndpointCheckInput) => Effect.Effect<OtlpEndpointCheckResult>;
   }
->()("cod3/observability/OtlpEndpointCheck") {}
+>()("fieldpane/observability/OtlpEndpointCheck") {}
 
 const emptyExport = (
   serialization: OtlpSerialization.OtlpSerialization["Service"],

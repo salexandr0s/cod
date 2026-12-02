@@ -1,4 +1,4 @@
-import type { SnapShotShortcut } from "@cod3/contracts";
+import type { SnapShotShortcut } from "@fieldpane/contracts";
 import { snapShotShortcutKeyLabels } from "../../lib/snapShotShortcut";
 import { Kbd, KbdGroup } from "../ui/kbd";
 

@@ -1,13 +1,13 @@
 import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon, PaperclipIcon } from "lucide-react";
-import { markdownImageSourceFragment } from "@cod3/client-runtime/markdown-images";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { markdownImageSourceFragment } from "@fieldpane/client-runtime/markdown-images";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import {
   SOURCE_CONTROL_MEDIA_ASSET,
   type AssetResource,
   type EnvironmentId,
   type ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { createContext, useContext } from "react";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 

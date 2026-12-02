@@ -1,5 +1,5 @@
-import type { ThreadCheckpointSummary } from "@cod3/client-runtime/state/thread-checkpoints";
-import { CheckpointRef, CheckpointScopeId, RunId } from "@cod3/contracts";
+import type { ThreadCheckpointSummary } from "@fieldpane/client-runtime/state/thread-checkpoints";
+import { CheckpointRef, CheckpointScopeId, RunId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

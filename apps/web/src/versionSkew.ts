@@ -3,9 +3,9 @@ import type {
   ServerConfig,
   ServerInstallation,
   ServerSelfUpdateCapability,
-} from "@cod3/contracts";
-import type { ServerUpdateState } from "@cod3/client-runtime/state/server";
-import { compareSemverVersions, parseSemver } from "@cod3/shared/semver";
+} from "@fieldpane/contracts";
+import type { ServerUpdateState } from "@fieldpane/client-runtime/state/server";
+import { compareSemverVersions, parseSemver } from "@fieldpane/shared/semver";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 
@@ -77,7 +77,7 @@ export function resolveVersionMismatch(
     clientVersion: normalizedClientVersion,
     serverVersion: normalizedServerVersion,
     hint: resolve(
-      msg("Version mismatch. Try syncing the client and server to the same cod3 version."),
+      msg("Version mismatch. Try syncing the client and server to the same Fieldpane version."),
     ),
   };
 }
@@ -107,15 +107,15 @@ export function manualServerUpdateCommand(
 ): string {
   const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
   if (installation?.kind === "npm-global") {
-    return `npm install --global --prefix ${quote(installation.prefix)} cod3@${targetVersion}`;
+    return `npm install --global --prefix ${quote(installation.prefix)} fieldpane@${targetVersion}`;
   }
   if (installation?.kind === "cod3-launcher") {
-    // An inherited COD3_HOME would otherwise send the update to a home the launcher is not in.
+    // An inherited FIELDPANE_HOME would otherwise send the update to a home the launcher is not in.
     return `${quote(installation.launcher)} update --base-dir ${quote(installation.baseDir)} ${targetVersion}`;
   }
   const runner =
     installation?.kind === "pnpm-dlx" ? "pnpm dlx" : installation?.kind === "bunx" ? "bunx" : "npx";
-  return `${runner} cod3@${targetVersion}`;
+  return `${runner} fieldpane@${targetVersion}`;
 }
 
 export function buildVersionMismatchDismissalKey(

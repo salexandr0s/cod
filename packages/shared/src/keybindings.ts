@@ -8,7 +8,7 @@ import {
   type ResolvedKeybindingRule,
   type ResolvedKeybindingsConfig,
   THREAD_JUMP_KEYBINDING_COMMANDS,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 export {
   EVENT_CODE_SHORTCUT_KEYS,

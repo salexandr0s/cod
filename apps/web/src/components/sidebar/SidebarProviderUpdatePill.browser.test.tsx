@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@cod3/contracts";
+import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { act, fakeTimers, render } from "../../../test/render";

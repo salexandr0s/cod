@@ -7,8 +7,8 @@ import {
   type ProviderInstanceId,
   type ServerProvider,
   type ServerProviderModel,
-} from "@cod3/contracts";
-import { createModelCapabilities, resolveSelectableModel } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import { createModelCapabilities, resolveSelectableModel } from "@fieldpane/shared/model";
 
 const EMPTY_CAPABILITIES: ModelCapabilities = createModelCapabilities({
   optionDescriptors: [],

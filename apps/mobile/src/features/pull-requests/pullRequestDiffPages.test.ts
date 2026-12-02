@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import type { PullRequestDiffResult } from "@cod3/contracts";
+import type { PullRequestDiffResult } from "@fieldpane/contracts";
 import type { ReviewParsedDiff } from "../review/reviewModel";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import * as reviewModel from "../review/reviewModel";
 import {
   combinePullRequestDiffPages,

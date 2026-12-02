@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@cod3/contracts";
+import { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 import {
   debouncedPullRequestCompletionSearch,
   detectPullRequestComposerTrigger,
@@ -7,7 +7,7 @@ import {
   pullRequestCompletions,
   type PullRequestCompletion,
   type PullRequestCompletionSupport,
-} from "@cod3/shared/pullRequestComposerTrigger";
+} from "@fieldpane/shared/pullRequestComposerTrigger";
 import { useState } from "react";
 import type { TextInputSelectionChangeEvent } from "react-native";
 

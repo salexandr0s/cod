@@ -1,5 +1,5 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@cod3/contracts";
+import type { ProviderReplayTranscript } from "@fieldpane/contracts";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {
@@ -28,9 +28,9 @@ export function assertKiroCompactionOutput(
     outbound.filter((frame) => field(frame, "method") === "_kiro/session/compact"),
     1,
   );
-  // Compaction drops cod3's instructions from Kiro's context, so the next prompt carries them again.
+  // Compaction drops Fieldpane's instructions from Kiro's context, so the next prompt carries them again.
   assert.deepEqual(
-    prompts.map((frame) => promptText(frame).startsWith("<cod3_code_instructions>")),
+    prompts.map((frame) => promptText(frame).startsWith("<fieldpane_code_instructions>")),
     [true, true],
   );
 

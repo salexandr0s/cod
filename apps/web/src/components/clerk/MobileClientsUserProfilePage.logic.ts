@@ -1,4 +1,4 @@
-import type { RelayClientDeviceRecord } from "@cod3/contracts/relay";
+import type { RelayClientDeviceRecord } from "@fieldpane/contracts/relay";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";
@@ -24,7 +24,7 @@ export function mobileClientPlatformLabel(device: RelayClientDeviceRecord): stri
       : device.iosMajorVersion === null
         ? "iOS"
         : `iOS ${device.iosMajorVersion}`;
-  return `${platform}${device.appVersion ? ` · cod3 ${device.appVersion}` : ""}`;
+  return `${platform}${device.appVersion ? ` · fieldpane ${device.appVersion}` : ""}`;
 }
 
 /** Components pass `useMessages()` so the detail follows a language switch. */

@@ -1,4 +1,4 @@
-import { BUILT_IN_THEMES } from "@cod3/shared/themePalettes";
+import { BUILT_IN_THEMES } from "@fieldpane/shared/themePalettes";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { MonitorIcon, MoonIcon, PaletteIcon, SunIcon } from "lucide-react";
 

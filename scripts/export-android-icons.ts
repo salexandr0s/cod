@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-// Android masks a 72dp safe area inside 108dp; full-bleed backgrounds and a separate wordmark avoid double silhouettes/cropping.
+// Android masks a 72dp safe area inside 108dp; full-bleed backgrounds and a separate mark avoid double silhouettes/cropping.
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -15,26 +15,14 @@ type IconVariant = "dev" | "nightly" | "prod";
 
 const ADAPTIVE_CANVAS = 432;
 const SPLASH_CANVAS = 1152;
-const TEXT = { x: 16, y: 25.5, width: 96, height: 75 };
-const WORDMARK_FRACTION = 0.48;
 const SVG_DENSITY = 300;
 const OUTPUT_DIRECTORY = "apps/mobile/assets";
-const BACKGROUNDS = { prod: "#10272B", dev: "#193E60", nightly: "#302744" } as const;
+const BACKGROUNDS = { prod: "#252825", dev: "#193E60", nightly: "#302744" } as const;
 
 export class AndroidIconRenderError extends Schema.TaggedError<AndroidIconRenderError>()(
   "AndroidIconRenderError",
   { layer: Schema.String, cause: Schema.Defect() },
 ) {}
-
-const wordmarkTransform = (size: number) => {
-  const scale = (size * WORDMARK_FRACTION) / TEXT.width;
-  const tx = (size - TEXT.width * scale) / 2 - TEXT.x * scale;
-  const ty = (size - TEXT.height * scale) / 2 - TEXT.y * scale;
-  return `translate(${tx.toFixed(3)} ${ty.toFixed(3)}) scale(${scale.toFixed(4)})`;
-};
-
-const canvasSvg = (size: number, inner: string) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="none">${inner}</svg>`;
 
 const rasterize = (layer: string, svg: string, width: number, height = width) =>
   Effect.tryPromise({
@@ -86,11 +74,11 @@ const renderForeground = Effect.fn("androidIcons.renderForeground")(function* (
   size: number,
   monochrome = false,
 ) {
-  const text = yield* readLayerSource(repositoryRoot, "prod", "text.svg");
-  const artwork = monochrome ? text.replace(/fill="#[0-9a-f]+"/gi, 'fill="white"') : text;
+  const mark = yield* readLayerSource(repositoryRoot, "prod", "mark.svg");
+  const artwork = monochrome ? mark.replace(/fill="#[0-9a-f]+"/gi, 'fill="white"') : mark;
   return yield* rasterize(
     "foreground",
-    canvasSvg(size, `<g transform="${wordmarkTransform(size)}">${artwork}</g>`),
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="-32 -32 320 320">${artwork}</svg>`,
     size,
   );
 });
@@ -109,10 +97,10 @@ const exportAndroidIcons = Effect.gen(function* () {
   const path = yield* Path.Path;
   const repositoryRoot = path.resolve(import.meta.dirname, "..");
   const mark = yield* renderForeground(repositoryRoot, ADAPTIVE_CANVAS);
-  const fish = yield* fs.readFileString(
-    path.join(repositoryRoot, "apps/mobile/assets/widget/Cod3Mark.svg"),
+  const widgetMark = yield* fs.readFileString(
+    path.join(repositoryRoot, "apps/mobile/assets/widget/FieldpaneMark.svg"),
   );
-  const notification = fish.replace("<path ", '<path fill="white" ');
+  const notification = widgetMark.replace("<path ", '<path fill="white" ');
   const outputs = [
     ["android-icon-foreground.png", mark],
     ["android-icon-mark.png", yield* renderForeground(repositoryRoot, ADAPTIVE_CANVAS, true)],

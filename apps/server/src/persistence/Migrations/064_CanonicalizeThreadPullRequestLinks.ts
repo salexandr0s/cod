@@ -1,4 +1,4 @@
-import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@cod3/contracts";
+import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@fieldpane/contracts";
 import { legacyThreadPullRequestKey } from "./legacyThreadPullRequestKey.ts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

@@ -1,5 +1,5 @@
-import { resolveEnvironmentMachineKind } from "@cod3/contracts";
-import { fileDisplayName } from "@cod3/shared/path";
+import { resolveEnvironmentMachineKind } from "@fieldpane/contracts";
+import { fileDisplayName } from "@fieldpane/shared/path";
 import { useLocation } from "@tanstack/react-router";
 import { CheckIcon, ChevronDownIcon, FolderIcon, LayersIcon } from "lucide-react";
 import { Fragment, useState, type ReactNode } from "react";

@@ -5,7 +5,7 @@ import {
   isWindowsDrivePath,
   normalizeProjectPathForComparison,
   normalizeProjectPathForDispatch,
-} from "@cod3/shared/path";
+} from "@fieldpane/shared/path";
 
 export { normalizeProjectPathForComparison };
 

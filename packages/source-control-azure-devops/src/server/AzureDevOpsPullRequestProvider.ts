@@ -1,10 +1,10 @@
-import { resolvePullRequestAuthorFilter, SourceControlProviderKind } from "@cod3/contracts";
+import { resolvePullRequestAuthorFilter, SourceControlProviderKind } from "@fieldpane/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Semaphore from "effect/Semaphore";
-import { rollupCheckStatuses } from "@cod3/source-control-core/server/pullRequestChecks";
-import type { PullRequestCapabilities, PullRequestViewerPermissions } from "@cod3/contracts";
+import { rollupCheckStatuses } from "@fieldpane/source-control-core/server/pullRequestChecks";
+import type { PullRequestCapabilities, PullRequestViewerPermissions } from "@fieldpane/contracts";
 
 import * as AzureDevOpsPullRequestCli from "./AzureDevOpsPullRequestCli.ts";
 import {
@@ -28,7 +28,7 @@ import {
   type ProviderChangeRequestSummary,
   type ProviderDiffSlice,
   type PullRequestProviderApi,
-} from "@cod3/source-control-core/server/PullRequestProvider";
+} from "@fieldpane/source-control-core/server/PullRequestProvider";
 import type {
   AzureDevOpsChangeEntry,
   AzureDevOpsItemContent,

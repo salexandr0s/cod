@@ -10,9 +10,9 @@ import {
   type OrchestrationV2AppThread,
   type ThreadId,
   type TurnItemId,
-} from "@cod3/contracts";
-import { mcpAppToolCallableByApp, type McpAppReference } from "@cod3/shared/mcpApp";
-import { mcpAppFromToolItem } from "@cod3/shared/toolOutput";
+} from "@fieldpane/contracts";
+import { mcpAppToolCallableByApp, type McpAppReference } from "@fieldpane/shared/mcpApp";
+import { mcpAppFromToolItem } from "@fieldpane/shared/toolOutput";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -21,7 +21,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
-import type * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
 import * as ProviderSessionManager from "../orchestration-v2/ProviderSessionManager.ts";
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import * as McpAppModelContext from "./McpAppModelContext.ts";
@@ -43,7 +43,7 @@ export class McpAppRequests extends Context.Service<
       input: McpAppUpdateModelContextInput,
     ) => Effect.Effect<void, McpAppRequestError>;
   }
->()("cod3/mcpApps/McpAppRequests") {}
+>()("fieldpane/mcpApps/McpAppRequests") {}
 
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 const utf8 = new TextEncoder();

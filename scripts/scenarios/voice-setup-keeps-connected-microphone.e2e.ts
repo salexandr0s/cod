@@ -1,8 +1,8 @@
 /// <reference lib="dom" />
-import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@cod3/contracts";
+import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@fieldpane/contracts";
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 declare global {
   interface Window {
@@ -18,9 +18,9 @@ declare global {
 test(
   "Voice setup keeps the current microphone after an older refresh finishes",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const project = await cod3.project("demo");
-    const thread = await cod3.thread({ project, title: "Voice notes", messages: ["first"] });
+  async ({ fieldpane, app, browser, screen }) => {
+    const project = await fieldpane.project("demo");
+    const thread = await fieldpane.thread({ project, title: "Voice notes", messages: ["first"] });
 
     const model = {
       id: "scenario-speech",
@@ -103,7 +103,7 @@ test(
       };
     });
 
-    await cod3.open(thread);
+    await fieldpane.open(thread);
     const threadPath = new URL(await browser.url()).pathname;
     const voice = screen.getByRole("button", "Start voice input");
     await voice.tap();

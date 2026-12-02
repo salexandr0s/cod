@@ -1,5 +1,5 @@
-import { parseScopedThreadKey, scopedThreadKey } from "@cod3/client-runtime/environment";
-import { type ScopedThreadRef } from "@cod3/contracts";
+import { parseScopedThreadKey, scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import { type ScopedThreadRef } from "@fieldpane/contracts";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { resolveStorage } from "./lib/storage";

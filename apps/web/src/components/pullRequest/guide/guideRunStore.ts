@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestRef } from "@cod3/contracts";
+import type { EnvironmentId, PullRequestRef } from "@fieldpane/contracts";
 import { create } from "zustand";
 
 import type { PullRequestDetailTab } from "~/rightPanelStore";

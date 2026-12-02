@@ -99,7 +99,7 @@ const program = Effect.gen(function* () {
   yield* agent.handlePrompt(() =>
     Effect.gen(function* () {
       if (mcpOverAcp) {
-        const connected = yield* agent.client.connectMcp({ serverId: "cod3" });
+        const connected = yield* agent.client.connectMcp({ serverId: "fieldpane" });
         yield* agent.client.messageMcp({
           connectionId: connected.connectionId,
           method: "tools/list",

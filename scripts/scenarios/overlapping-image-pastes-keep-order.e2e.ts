@@ -6,7 +6,7 @@ import {
   finishNextImageCompression,
   holdImageCompression,
 } from "./image-compression-hold.ts";
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 /** Copies a PNG over the 2000 px limit, so pasting it compresses; noise keeps it large. */
 const copyWidePng = (browser: Browser, noise: boolean) =>
@@ -30,11 +30,11 @@ const copyWidePng = (browser: Browser, noise: boolean) =>
 test(
   "An image pasted while an earlier pasted image prepares lands after it before a space in the prompt",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
+  async ({ fieldpane, app, browser, screen }) => {
     await holdImageCompression(browser);
-    const project = await cod3.project("demo");
-    const thread = await cod3.thread({ project, title: "Screenshots", messages: ["first"] });
-    await cod3.open(thread);
+    const project = await fieldpane.project("demo");
+    const thread = await fieldpane.thread({ project, title: "Screenshots", messages: ["first"] });
+    await fieldpane.open(thread);
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();
 
     const composer = screen.getByRole("textbox");

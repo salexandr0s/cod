@@ -91,7 +91,7 @@ fragment LinearPageInfo on PageInfo {
   endCursor
 }
 
-query Cod3Viewer {
+query FieldpaneViewer {
   viewer {
     ...LinearUser
   }
@@ -107,7 +107,7 @@ query Cod3Viewer {
   }
 }
 
-query Cod3Issues(
+query FieldpaneIssues(
   $first: Int!
   $after: String
   $filter: IssueFilter!
@@ -123,7 +123,7 @@ query Cod3Issues(
   }
 }
 
-query Cod3Issue($id: String!, $comments: Int!) {
+query FieldpaneIssue($id: String!, $comments: Int!) {
   issue(id: $id) {
     ...LinearIssue
     description
@@ -188,7 +188,7 @@ query Cod3Issue($id: String!, $comments: Int!) {
   }
 }
 
-query Cod3Comments($id: String!, $first: Int!, $after: String) {
+query FieldpaneComments($id: String!, $first: Int!, $after: String) {
   issue(id: $id) {
     comments(first: $first, after: $after, orderBy: createdAt) {
       nodes {
@@ -201,7 +201,7 @@ query Cod3Comments($id: String!, $first: Int!, $after: String) {
   }
 }
 
-query Cod3Team($key: String!) {
+query FieldpaneTeam($key: String!) {
   teams(first: 1, filter: { key: { eq: $key } }) {
     nodes {
       id
@@ -254,7 +254,7 @@ query Cod3Team($key: String!) {
   }
 }
 
-mutation Cod3IssueCreate($input: IssueCreateInput!) {
+mutation FieldpaneIssueCreate($input: IssueCreateInput!) {
   issueCreate(input: $input) {
     success
     issue {
@@ -264,31 +264,31 @@ mutation Cod3IssueCreate($input: IssueCreateInput!) {
   }
 }
 
-mutation Cod3IssueUpdate($id: String!, $input: IssueUpdateInput!) {
+mutation FieldpaneIssueUpdate($id: String!, $input: IssueUpdateInput!) {
   issueUpdate(id: $id, input: $input) {
     success
   }
 }
 
-mutation Cod3CommentCreate($input: CommentCreateInput!) {
+mutation FieldpaneCommentCreate($input: CommentCreateInput!) {
   commentCreate(input: $input) {
     success
   }
 }
 
-mutation Cod3ReactionCreate($input: ReactionCreateInput!) {
+mutation FieldpaneReactionCreate($input: ReactionCreateInput!) {
   reactionCreate(input: $input) {
     success
   }
 }
 
-mutation Cod3ReactionDelete($id: String!) {
+mutation FieldpaneReactionDelete($id: String!) {
   reactionDelete(id: $id) {
     success
   }
 }
 
-query Cod3IssueReactions($id: String!) {
+query FieldpaneIssueReactions($id: String!) {
   issue(id: $id) {
     reactions {
       ...LinearReaction
@@ -296,7 +296,7 @@ query Cod3IssueReactions($id: String!) {
   }
 }
 
-query Cod3CommentReactions($id: String!) {
+query FieldpaneCommentReactions($id: String!) {
   comment(id: $id) {
     issue {
       id

@@ -1,8 +1,8 @@
 import * as NodeOS from "node:os";
 
-import { parsePersistedServerObservabilitySettings } from "@cod3/shared/serverSettings";
-import { currentDesktopBootstrapToken } from "@cod3/shared/desktopBootstrapToken";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import { parsePersistedServerObservabilitySettings } from "@fieldpane/shared/serverSettings";
+import { currentDesktopBootstrapToken } from "@fieldpane/shared/desktopBootstrapToken";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -58,7 +58,7 @@ export class DesktopBackendConfiguration extends Context.Service<
     readonly resolvePrimaryLabel: Effect.Effect<string>;
     readonly currentBootstrapToken: Effect.Effect<string, PlatformError.PlatformError>;
   }
->()("@cod3/desktop/backend/DesktopBackendConfiguration") {}
+>()("@fieldpane/desktop/backend/DesktopBackendConfiguration") {}
 
 interface BackendObservabilitySettings {
   readonly otlpTracesUrl: Option.Option<string>;
@@ -73,32 +73,32 @@ const emptyBackendObservabilitySettings: BackendObservabilitySettings = {
 };
 
 const DESKTOP_BACKEND_ENV_NAMES = [
-  "COD3_PORT",
-  "COD3_MODE",
-  "COD3_NO_BROWSER",
-  "COD3_HOST",
-  "COD3_DESKTOP_WS_URL",
-  "COD3_DESKTOP_LAN_HOST",
-  "COD3_DESKTOP_HTTPS_ENDPOINTS",
-  "COD3_TAILSCALE_SERVE",
-  "COD3_TAILSCALE_SERVE_PORT",
+  "FIELDPANE_PORT",
+  "FIELDPANE_MODE",
+  "FIELDPANE_NO_BROWSER",
+  "FIELDPANE_HOST",
+  "FIELDPANE_DESKTOP_WS_URL",
+  "FIELDPANE_DESKTOP_LAN_HOST",
+  "FIELDPANE_DESKTOP_HTTPS_ENDPOINTS",
+  "FIELDPANE_TAILSCALE_SERVE",
+  "FIELDPANE_TAILSCALE_SERVE_PORT",
 ] as const;
 
 // Windows forwards these variables into WSL only through WSLENV.
 const WSL_FORWARDED_ENV_NAMES = [
   "OPENAI_API_KEY",
   "ANTHROPIC_API_KEY",
-  "COD3_TELEMETRY_ENABLED",
-  "COD3_FEATURE_FLAGS",
+  "FIELDPANE_TELEMETRY_ENABLED",
+  "FIELDPANE_FEATURE_FLAGS",
   // Otherwise the WSL server keeps exporting to endpoints from the bootstrap.
-  "COD3_OTEL_SDK_DISABLED",
+  "FIELDPANE_OTEL_SDK_DISABLED",
   "OTEL_SDK_DISABLED",
-  "COD3_OTLP_HEADERS",
-  "COD3_OTLP_PROTOCOL",
-  // Untranslated cod3 URLs must override bootstrap endpoints inside WSL, as they do on Windows.
-  "COD3_OTLP_TRACES_URL",
-  "COD3_OTLP_METRICS_URL",
-  "COD3_OTLP_LOGS_URL",
+  "FIELDPANE_OTLP_HEADERS",
+  "FIELDPANE_OTLP_PROTOCOL",
+  // Untranslated fieldpane URLs must override bootstrap endpoints inside WSL, as they do on Windows.
+  "FIELDPANE_OTLP_TRACES_URL",
+  "FIELDPANE_OTLP_METRICS_URL",
+  "FIELDPANE_OTLP_LOGS_URL",
   "OTEL_EXPORTER_OTLP_ENDPOINT",
   "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
   "OTEL_EXPORTER_OTLP_METRICS_ENDPOINT",
@@ -166,7 +166,7 @@ const logBackendObservabilitySettingsReadFailure = (
 };
 
 function resourceMonitorBinaryName(platform: NodeJS.Platform): string {
-  return platform === "win32" ? "cod3-resource-monitor.exe" : "cod3-resource-monitor";
+  return platform === "win32" ? "fieldpane-resource-monitor.exe" : "fieldpane-resource-monitor";
 }
 
 const resolveResourceMonitorPath = Effect.fn(
@@ -247,7 +247,7 @@ interface SharedBootstrapInput {
 }
 
 // Matches the server's DESKTOP_HOST_SCOPE_ENV.
-const DESKTOP_HOST_SCOPE_ENV = "COD3_DESKTOP_HOST_SCOPE";
+const DESKTOP_HOST_SCOPE_ENV = "FIELDPANE_DESKTOP_HOST_SCOPE";
 const HOST_SCOPE_FILE_NAME = "desktop-host-scope";
 const HOST_SCOPE_PATTERN = /^[0-9a-f]{32}$/;
 
@@ -293,7 +293,7 @@ interface WslPreflightSuccess {
   readonly windowsEntryPath: string;
   readonly runtime: WslPreflightRuntime;
   readonly resolvedPath: string;
-  readonly cod3Home: string | null;
+  readonly fieldpaneHome: string | null;
   readonly runtimeId?: string;
 }
 
@@ -423,13 +423,13 @@ const runWslPreflight = Effect.fn("desktop.backendConfiguration.wslPreflight")(f
 
   if (input.runtimeArchive !== null) {
     // Staged runtimes bundle Node and node-pty; provider PATH discovery must not require them.
-    // Probe first: the runtime cache lives under the login shell's COD3_HOME.
+    // Probe first: the runtime cache lives under the login shell's FIELDPANE_HOME.
     const stagedProbe = yield* wslEnv.probeRuntime(runningDistro);
     if (stagedProbe.ok) {
       const runtime = yield* wslEnv.prepareRuntime(
         runningDistro,
         input.runtimeArchive,
-        stagedProbe.cod3Home,
+        stagedProbe.fieldpaneHome,
       );
       if (runtime.ok) {
         yield* wslServerTree.cleanupLegacy;
@@ -437,9 +437,9 @@ const runWslPreflight = Effect.fn("desktop.backendConfiguration.wslPreflight")(f
           _tag: "Ready",
           runningDistro,
           windowsEntryPath: environment.backendEntryPath,
-          runtime: { kind: "executable", entryPath: `${runtime.linuxAppRoot}/cod3` },
+          runtime: { kind: "executable", entryPath: `${runtime.linuxAppRoot}/fieldpane` },
           resolvedPath: stagedProbe.resolvedPath,
-          cod3Home: stagedProbe.cod3Home,
+          fieldpaneHome: stagedProbe.fieldpaneHome,
           runtimeId: input.runtimeArchive.runtimeId,
         } as const;
       }
@@ -486,7 +486,7 @@ const runWslPreflight = Effect.fn("desktop.backendConfiguration.wslPreflight")(f
       linuxEntryPath: `${mounted.linuxAppRoot}/apps/server/dist/bin.mjs`,
     },
     resolvedPath: nodePtyResult.resolvedPath,
-    cod3Home: nodePtyResult.cod3Home,
+    fieldpaneHome: nodePtyResult.fieldpaneHome,
   } as const;
 });
 
@@ -539,7 +539,7 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
       mode: "desktop" as const,
       noBrowser: true,
       port: backendExposure.port,
-      cod3Home: environment.baseDir,
+      fieldpaneHome: environment.baseDir,
       host: backendExposure.bindHost,
       desktopBootstrapToken: input.bootstrapToken,
       desktopBootstrapSecret: input.bootstrapSecret,
@@ -572,8 +572,8 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
       env: {
         ...backendChildEnvPatch(),
         ELECTRON_RUN_AS_NODE: "1",
-        COD3_DESKTOP_SHELL_DISCOVERY_PENDING: "1",
-        COD3_CLI_PATH: Option.getOrUndefined(input.cliPath),
+        FIELDPANE_DESKTOP_SHELL_DISCOVERY_PENDING: "1",
+        FIELDPANE_CLI_PATH: Option.getOrUndefined(input.cliPath),
         [DESKTOP_HOST_SCOPE_ENV]: input.hostScope,
       },
       extendEnv: true,
@@ -611,7 +611,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
     mode: "desktop" as const,
     noBrowser: true,
     port: input.port,
-    // Omit cod3Home to keep the Linux backend from sharing the primary's Windows SQLite file.
+    // Omit fieldpaneHome to keep the Linux backend from sharing the primary's Windows SQLite file.
     host: wslBindHost,
     desktopBootstrapToken: input.bootstrapToken,
     desktopBootstrapSecret: input.bootstrapSecret,
@@ -681,12 +681,12 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
     }
   }
 
-  const parentEnvWithoutCod3Home: Record<string, string | undefined> = {};
+  const parentEnvWithoutFieldpaneHome: Record<string, string | undefined> = {};
   for (const [key, value] of Object.entries(env)) {
-    if (key === "COD3_HOME") continue;
-    parentEnvWithoutCod3Home[key] = value;
+    if (key === "FIELDPANE_HOME") continue;
+    parentEnvWithoutFieldpaneHome[key] = value;
   }
-  const wslEnv = mergeWslEnv(parentEnvWithoutCod3Home.WSLENV, forwardedEnvNames);
+  const wslEnv = mergeWslEnv(parentEnvWithoutFieldpaneHome.WSLENV, forwardedEnvNames);
 
   const baseConfig = {
     executablePath: "wsl.exe",
@@ -694,12 +694,12 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
       preflight._tag === "Ready" ? preflight.windowsEntryPath : environment.backendEntryPath,
     cwd: environment.backendCwd,
     env: {
-      ...parentEnvWithoutCod3Home,
+      ...parentEnvWithoutFieldpaneHome,
       ...backendChildEnvPatch(),
       ...forwardedEnv,
       ...(wslEnv !== undefined ? { WSLENV: wslEnv } : {}),
     },
-    // env already excludes COD3_HOME; merging the host env would restore it.
+    // env already excludes FIELDPANE_HOME; merging the host env would restore it.
     extendEnv: false,
     bootstrap,
     bootstrapDelivery: "stdin" as const,
@@ -749,7 +749,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
       "--exec",
       "env",
       `PATH=${launchPath}`,
-      ...(preflight.cod3Home === null ? [] : [`COD3_HOME=${preflight.cod3Home}`]),
+      ...(preflight.fieldpaneHome === null ? [] : [`FIELDPANE_HOME=${preflight.fieldpaneHome}`]),
       ...command,
       "--bootstrap-fd",
       "0",
@@ -758,7 +758,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
     preflightFailure: Option.none(),
     ...(preflight.runtimeId === undefined
       ? {}
-      : { wslRuntimeId: preflight.runtimeId, wslCod3Home: preflight.cod3Home }),
+      : { wslRuntimeId: preflight.runtimeId, wslFieldpaneHome: preflight.fieldpaneHome }),
   } satisfies DesktopBackendManager.DesktopBackendStartConfig;
 });
 

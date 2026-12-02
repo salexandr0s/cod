@@ -1,6 +1,6 @@
-import type { ScopedThreadRef } from "@cod3/contracts";
-import { withoutPromptLinkParams } from "@cod3/shared/promptLinks";
-import { parseThreadLinkPrompt } from "@cod3/shared/promptLinksCopy";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
+import { withoutPromptLinkParams } from "@fieldpane/shared/promptLinks";
+import { parseThreadLinkPrompt } from "@fieldpane/shared/promptLinksCopy";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { msg } from "gt-react";
 import { useEffect } from "react";
@@ -23,7 +23,7 @@ export function ThreadLinkPrompt({ threadRef }: { readonly threadRef: ScopedThre
     structuralSharing: true,
   });
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- places a ?prompt link into the composer once per location and strips it from the URL via the router
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- places a ?prompt link into the composer once per location and strips it from the URL via the router
   useEffect(() => {
     // A pending navigation shows the next location while the params still name this thread.
     if (!isThreadRoutePathname(location.pathname, threadRef)) return;

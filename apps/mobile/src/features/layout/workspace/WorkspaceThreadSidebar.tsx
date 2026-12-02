@@ -1,5 +1,8 @@
-import type { EnvironmentProject, EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
+import type {
+  EnvironmentProject,
+  EnvironmentThreadShell,
+} from "@fieldpane/client-runtime/state/shell";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { useNavigation, useNavigationState } from "@react-navigation/native";
 
 import { scopedThreadKey } from "../../../lib/scopedEntities";

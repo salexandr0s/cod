@@ -1,6 +1,6 @@
-import type { DesktopSshPasswordPromptRequest } from "@cod3/contracts";
-import { DesktopSshPasswordPromptResolutionInputSchema } from "@cod3/contracts";
-import type { SshPasswordRequest } from "@cod3/ssh/auth";
+import type { DesktopSshPasswordPromptRequest } from "@fieldpane/contracts";
+import { DesktopSshPasswordPromptResolutionInputSchema } from "@fieldpane/contracts";
+import type { SshPasswordRequest } from "@fieldpane/ssh/auth";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -67,7 +67,7 @@ export class DesktopSshPromptWindowUnavailableError extends Schema.TaggedError<D
 ) {
   override get message(): string {
     const request = this.requestId === null ? "before a request id was assigned" : this.requestId;
-    return `cod3 window is unavailable during ${this.stage} for SSH authentication to ${this.destination} (request: ${request}).`;
+    return `fieldpane window is unavailable during ${this.stage} for SSH authentication to ${this.destination} (request: ${request}).`;
   }
 }
 
@@ -190,7 +190,7 @@ export class DesktopSshPasswordPrompts extends Context.Service<
       input: DesktopSshPasswordPromptResolutionInput,
     ) => Effect.Effect<void, DesktopSshPasswordPromptResolveError>;
   }
->()("@cod3/desktop/ssh/DesktopSshPasswordPrompts") {}
+>()("@fieldpane/desktop/ssh/DesktopSshPasswordPrompts") {}
 
 interface PendingSshPasswordPrompt {
   readonly requestId: string;

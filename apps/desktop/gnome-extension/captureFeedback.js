@@ -54,7 +54,7 @@ export class CaptureFeedback {
       }
     } catch (error) {
       this._clearActors();
-      console.warn(`cod3 capture effects unavailable: ${error.message}`);
+      console.warn(`fieldpane capture effects unavailable: ${error.message}`);
     }
     return Boolean(this._actor);
   }
@@ -83,7 +83,7 @@ export class CaptureFeedback {
         session.pid,
         title,
       );
-    // A command-palette capture temporarily unmaps cod3. Wait for its new surface, not a sleep.
+    // A command-palette capture temporarily unmaps fieldpane. Wait for its new surface, not a sleep.
     const target =
       find() ??
       (await new Promise((resolve) => {
@@ -108,7 +108,7 @@ export class CaptureFeedback {
         check();
       }));
     if (this._owned(sender) !== session || !target)
-      throw new Error("cod3's window is not available for activation.");
+      throw new Error("Fieldpane's window is not available for activation.");
     session.target = target;
     Main.activateWindow(target, global.get_current_time());
   }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// GitHub archives avoid npm scanning delays; output <output-dir>/cod3/ and publishable cod3.tgz.
+// GitHub archives avoid npm scanning delays; output <output-dir>/fieldpane/ and publishable fieldpane.tgz.
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
@@ -11,13 +11,13 @@ import * as Schema from "effect/Schema";
 import { Command, Flag } from "effect/cli";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { fromJsonStringPretty } from "@cod3/shared/schemaJson";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { fromJsonStringPretty } from "@fieldpane/shared/schemaJson";
 import serverPackageJson from "../apps/server/package.json" with { type: "json" };
 
 import { windowsSystemTar } from "./lib/windows-tar.ts";
 
-export const NPM_LAUNCHER_PACKAGE_NAME = "cod3";
+export const NPM_LAUNCHER_PACKAGE_NAME = "fieldpane";
 
 const encodePackageJson = Schema.encodeEffect(fromJsonStringPretty(Schema.Unknown));
 
@@ -30,19 +30,19 @@ export class NpmLauncherCommandFailedError extends Schema.TaggedError<NpmLaunche
   }
 }
 
-/** engines requires import.meta.dirname and fetch. `cod3` is read back by npmReleaseDatabaseMigration. */
+/** engines requires import.meta.dirname and fetch. `fieldpane` is read back by npmReleaseDatabaseMigration. */
 export function npmLauncherPackageManifest(version: string, databaseMigration: number) {
   return {
     name: NPM_LAUNCHER_PACKAGE_NAME,
     version,
     description:
-      "cod3 CLI. Downloads the self-contained executable for this platform from the GitHub Release.",
+      "Fieldpane CLI. Downloads the self-contained executable for this platform from the GitHub Release.",
     license: serverPackageJson.license,
     repository: serverPackageJson.repository,
-    bin: { cod3: "./bin/cod3.mjs" },
+    bin: { fieldpane: "./bin/fieldpane.mjs" },
     files: ["bin", "dist"],
     engines: { node: ">=20.11" },
-    cod3: { databaseMigration },
+    fieldpane: { databaseMigration },
   };
 }
 
@@ -83,8 +83,11 @@ export const buildNpmLauncher = Effect.fn("buildNpmLauncher")(function* (input: 
       npmLauncherPackageManifest(input.version, yield* latestServerMigrationId()),
     )}\n`,
   );
-  yield* fs.copyFile(path.join(sourceDir, "cod3.mjs"), path.join(stageDir, "bin/cod3.mjs"));
-  yield* fs.chmod(path.join(stageDir, "bin/cod3.mjs"), 0o755);
+  yield* fs.copyFile(
+    path.join(sourceDir, "fieldpane.mjs"),
+    path.join(stageDir, "bin/fieldpane.mjs"),
+  );
+  yield* fs.chmod(path.join(stageDir, "bin/fieldpane.mjs"), 0o755);
   yield* fs.copyFile(path.join(sourceDir, "bin.mjs"), path.join(stageDir, "dist/bin.mjs"));
   const readme = yield* path.fromFileUrl(new URL("../apps/server/README.md", import.meta.url));
   if (yield* fs.exists(readme)) {
@@ -121,7 +124,7 @@ const command = Command.make(
     outputDir: Flag.String("output-dir").pipe(Flag.withDefault("npm-packages")),
   },
   buildNpmLauncher,
-).pipe(Command.withDescription("Build the cod3 npm launcher package."));
+).pipe(Command.withDescription("Build the Fieldpane npm launcher package."));
 
 if (import.meta.main) {
   Command.run(command, { version: "0.0.0" }).pipe(

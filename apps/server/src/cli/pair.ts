@@ -4,20 +4,20 @@ import {
   ExecutionEnvironmentDescriptor,
   ORCHESTRATION_PROTOCOL_VERSION,
   PortSchema,
-} from "@cod3/contracts";
-import { resolveWorktreeCod3Home } from "@cod3/shared/devHome";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { formatHostForUrl, isWildcardHost } from "@cod3/shared/hostClassification";
-import { DEFAULT_SIGNAL_EXPORT } from "@cod3/shared/observability";
-import { buildPairingAppLink } from "@cod3/shared/remote";
-import * as OtelEnvironment from "@cod3/shared/otelEnvironment";
+} from "@fieldpane/contracts";
+import { resolveWorktreeFieldpaneHome } from "@fieldpane/shared/devHome";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { formatHostForUrl, isWildcardHost } from "@fieldpane/shared/hostClassification";
+import { DEFAULT_SIGNAL_EXPORT } from "@fieldpane/shared/observability";
+import { buildPairingAppLink } from "@fieldpane/shared/remote";
+import * as OtelEnvironment from "@fieldpane/shared/otelEnvironment";
 import {
   buildTailscaleHttpsBaseUrl,
   DEFAULT_TAILSCALE_SERVE_PORT,
   ensureTailscaleServe,
   readTailscaleServeRootHolder,
   readTailscaleStatus,
-} from "@cod3/tailscale";
+} from "@fieldpane/tailscale";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -72,12 +72,12 @@ export class NoRunningServerError extends Schema.TaggedError<NoRunningServerErro
 ) {
   override get message(): string {
     return [
-      "No running cod3 server found.",
+      "No running Fieldpane server found.",
       ...this.checkedStatePaths.map((statePath) => `  checked ${statePath}`),
       ...(this.inLinkedWorktree
         ? ["In a linked worktree, pass --base-dir to pair with a server outside it."]
         : []),
-      `Start one with \`${this.serveCommand}\`, or connect this machine with cod3 Connect: \`${this.connectCommand}\`.`,
+      `Start one with \`${this.serveCommand}\`, or connect this machine with Fieldpane Connect: \`${this.connectCommand}\`.`,
     ].join("\n");
   }
 }
@@ -92,7 +92,7 @@ export class IncompatibleServerProtocolError extends Schema.TaggedError<Incompat
 ) {
   override get message(): string {
     return [
-      `The running cod3 server (${this.serverVersion}) speaks orchestration protocol ${String(this.serverProtocolVersion)}, but this CLI speaks protocol ${String(ORCHESTRATION_PROTOCOL_VERSION)}.`,
+      `The running Fieldpane server (${this.serverVersion}) speaks orchestration protocol ${String(this.serverProtocolVersion)}, but this CLI speaks protocol ${String(ORCHESTRATION_PROTOCOL_VERSION)}.`,
       `Pair with the matching CLI instead: \`${this.pairCommand}\`.`,
     ].join("\n");
   }
@@ -130,7 +130,7 @@ export class ServesOtherEnvironmentError extends Schema.TaggedError<ServesOtherE
   { servePort: Schema.Number },
 ) {
   override get message(): string {
-    return `Tailscale Serve on HTTPS port ${String(this.servePort)} already fronts a different cod3 server. Pass --tailscale-serve-port to publish this one on another port.`;
+    return `Tailscale Serve on HTTPS port ${String(this.servePort)} already fronts a different Fieldpane server. Pass --tailscale-serve-port to publish this one on another port.`;
   }
 }
 
@@ -166,7 +166,7 @@ export class ServePortOccupiedError extends Schema.TaggedError<ServePortOccupied
   { servePort: Schema.Number },
 ) {
   override get message(): string {
-    return `HTTPS port ${String(this.servePort)} on the tailnet already serves something that is not a cod3 server. Pass --tailscale-serve-port to publish this one on another port.`;
+    return `HTTPS port ${String(this.servePort)} on the tailnet already serves something that is not a Fieldpane server. Pass --tailscale-serve-port to publish this one on another port.`;
   }
 }
 
@@ -235,7 +235,7 @@ const formatPairOutput = (input: {
 type EnvironmentProbeResult =
   | { readonly _tag: "descriptor"; readonly descriptor: ExecutionEnvironmentDescriptor }
   | { readonly _tag: "unreachable" }
-  | { readonly _tag: "not-a-cod3-server" };
+  | { readonly _tag: "not-a-fieldpane-server" };
 
 const probeEnvironmentDescriptor: (
   baseUrl: string,
@@ -255,7 +255,7 @@ const probeEnvironmentDescriptor: (
     }
     const descriptor = yield* HttpClientResponse.filterStatusOk(response).pipe(
       Effect.flatMap(HttpClientResponse.schemaBodyJson(ExecutionEnvironmentDescriptor)),
-      Effect.mapError(() => ({ _tag: "not-a-cod3-server" }) as const),
+      Effect.mapError(() => ({ _tag: "not-a-fieldpane-server" }) as const),
     );
     return { _tag: "descriptor", descriptor } as const;
   },
@@ -279,15 +279,15 @@ const discoverPairTarget = Effect.fn("pair.discoverPairTarget")(function* (
     bases.push(yield* resolveBaseDir(explicitBaseDir));
   } else {
     // Same precedence as dev-runner: inside a linked worktree only its own
-    // `.cod3` counts. Minting opens the target database with this checkout's
+    // `.fieldpane` counts. Minting opens the target database with this checkout's
     // migrations, so falling back to the shared home could migrate the live
     // install with unreleased schema.
-    const worktreeHome = yield* resolveWorktreeCod3Home(yield* HostProcess.WorkingDirectory);
+    const worktreeHome = yield* resolveWorktreeFieldpaneHome(yield* HostProcess.WorkingDirectory);
     if (worktreeHome !== undefined) {
       bases.push(worktreeHome);
       inLinkedWorktree = true;
     } else {
-      const envHome = yield* Config.String("COD3_HOME").pipe(Config.option);
+      const envHome = yield* Config.String("FIELDPANE_HOME").pipe(Config.option);
       bases.push(yield* resolveBaseDir(Option.getOrUndefined(envHome)));
     }
   }
@@ -424,7 +424,7 @@ const resolveTailscalePairingBase = Effect.fn("pair.resolveTailscalePairingBase"
         return { baseUrl, notes };
       }
     }
-    if (existing._tag === "not-a-cod3-server") {
+    if (existing._tag === "not-a-fieldpane-server") {
       return yield* new ServePortOccupiedError({ servePort: input.servePort });
     }
 
@@ -489,7 +489,7 @@ const mintPairingLink = Effect.fn("pair.mintPairingLink")(function* (input: {
     return yield* environmentAuth.createPairingLink({
       scopes: input.scopes,
       subject: "one-time-token",
-      label: Option.getOrElse(input.label, () => "cod3 pair"),
+      label: Option.getOrElse(input.label, () => "fieldpane pair"),
       ...(Option.isSome(input.ttl) ? { ttl: input.ttl.value } : {}),
     });
   }).pipe(
@@ -537,7 +537,7 @@ export const pairCommand = Command.make("pair", {
   tailscaleServePort: tailscaleServePortFlag,
 }).pipe(
   Command.withDescription(
-    "Mint a pairing token for a running cod3 server and print it as a QR code.",
+    "Mint a pairing token for a running Fieldpane server and print it as a QR code.",
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
@@ -559,7 +559,7 @@ export const pairCommand = Command.make("pair", {
         return yield* new IncompatibleServerProtocolError({
           serverVersion: target.descriptor.serverVersion,
           serverProtocolVersion,
-          pairCommand: `npx cod3@${target.descriptor.serverVersion} pair${baseDirArgs}`,
+          pairCommand: `npx fieldpane@${target.descriptor.serverVersion} pair${baseDirArgs}`,
         });
       }
 
@@ -584,11 +584,11 @@ export const pairCommand = Command.make("pair", {
         pairingBaseUrl = resolveDirectPairingBaseUrl(target.state, yield* HostProcess.Platform);
         if (isLoopbackHost(new URL(pairingBaseUrl).hostname)) {
           notes.push(
-            "This URL is only reachable from this machine. To reach it from your other devices, run `cod3 up`, or re-run with --tailscale.",
+            "This URL is only reachable from this machine. To reach it from your other devices, run `fieldpane up`, or re-run with --tailscale.",
           );
         } else if (target.state.privateNetworkOnly) {
           notes.push(
-            "This URL works only from this machine's local network. From elsewhere, re-run with --tailscale or use cod3 Connect.",
+            "This URL works only from this machine's local network. From elsewhere, re-run with --tailscale or use Fieldpane Connect.",
           );
         }
         if (target.variant === "dev" && target.state.devUrl === undefined) {

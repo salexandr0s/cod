@@ -3,7 +3,7 @@ import {
   type PullRequestDetail,
   type PullRequestReaction,
   type PullRequestReactionContent,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

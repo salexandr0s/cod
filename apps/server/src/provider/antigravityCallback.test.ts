@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@cod3/contracts";
+import { ProviderInstanceId } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 

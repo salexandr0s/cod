@@ -1,6 +1,6 @@
-import { spawnAndCollect } from "@cod3/provider-core/server/snapshotProbe";
-import { defineSecretProviderDriver } from "@cod3/secret-provider-core/server/driver";
-import { resolveSpawnCommand } from "@cod3/shared/shell";
+import { spawnAndCollect } from "@fieldpane/provider-core/server/snapshotProbe";
+import { defineSecretProviderDriver } from "@fieldpane/secret-provider-core/server/driver";
+import { resolveSpawnCommand } from "@fieldpane/shared/shell";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -51,8 +51,8 @@ const readTogether = Effect.fn("OnePasswordDriver.readTogether")(function* (
   references: ReadonlyArray<string>,
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
-  const separator = `__cod3-secret-${yield* (yield* SecureRandom.SecureRandom).uuidV4()}__`;
-  const templatePath = yield* fileSystem.makeTempFileScoped({ prefix: "cod3-op-inject-" });
+  const separator = `__fieldpane-secret-${yield* (yield* SecureRandom.SecureRandom).uuidV4()}__`;
+  const templatePath = yield* fileSystem.makeTempFileScoped({ prefix: "fieldpane-op-inject-" });
   yield* fileSystem.writeFileString(
     templatePath,
     references.map((reference) => `{{ ${reference} }}${separator}`).join(""),

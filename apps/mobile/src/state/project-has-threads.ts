@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ProjectId } from "@cod3/contracts";
+import type { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentThreadShells, olderSettledThreads } from "./threads";

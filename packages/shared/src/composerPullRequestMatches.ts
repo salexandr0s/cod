@@ -1,4 +1,4 @@
-import type { ThreadPullRequestKey, ThreadPullRequestLink } from "@cod3/contracts";
+import type { ThreadPullRequestKey, ThreadPullRequestLink } from "@fieldpane/contracts";
 
 import { visibleThreadPullRequests } from "./threadPullRequests.ts";
 

@@ -1,4 +1,4 @@
-import { type EnvironmentId, type MessageId, type RuntimeRequestId } from "@cod3/contracts";
+import { type EnvironmentId, type MessageId, type RuntimeRequestId } from "@fieldpane/contracts";
 import { useState } from "react";
 import { type ComposerSubmissionIntent } from "../../composer-logic";
 import { type SessionPhase, type Thread } from "../../types";

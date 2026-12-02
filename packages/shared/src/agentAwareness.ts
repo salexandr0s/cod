@@ -6,7 +6,7 @@ import {
   type Project,
   type RuntimeRequestId,
   type ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 
 import {

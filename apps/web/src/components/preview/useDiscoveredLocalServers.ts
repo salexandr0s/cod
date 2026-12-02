@@ -1,7 +1,7 @@
-import type { DiscoveredLocalServer } from "@cod3/contracts";
-import { isLoopbackHost } from "@cod3/shared/preview";
+import type { DiscoveredLocalServer } from "@fieldpane/contracts";
+import { isLoopbackHost } from "@fieldpane/shared/preview";
 
-import type { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
 import { useDiscoveredPortsState } from "~/portDiscoveryState";
 

@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@cod3/contracts";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";

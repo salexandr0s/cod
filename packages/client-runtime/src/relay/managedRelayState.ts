@@ -1,7 +1,7 @@
 import { msg } from "gt-i18n";
 import { MarkedText, messageFromError, translatableMessage } from "../errors/translatable.ts";
-import type { EnvironmentId } from "@cod3/contracts";
-import { decodeRelayJwt } from "@cod3/shared/relayJwt";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import { decodeRelayJwt } from "@fieldpane/shared/relayJwt";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -50,7 +50,7 @@ export interface ManagedRelaySnapshotState<A> {
 }
 
 export interface ManagedRelayQueryEvent {
-  readonly operation: "environments" | "devices" | "cod3chat-link";
+  readonly operation: "environments" | "devices" | "fieldpanechat-link";
   readonly stage: "clerk-token" | "relay-request";
   readonly phase: "start" | "success" | "failure";
   readonly accountId: string;
@@ -135,14 +135,14 @@ export function createManagedRelaySession(input: ManagedRelaySessionInput): Mana
           try: () => readCachedClerkToken(nowMillis),
           catch: (cause) =>
             new ManagedRelaySessionError({
-              ...translatableMessage(msg("Could not obtain the cod3 Connect session token.")),
+              ...translatableMessage(msg("Could not obtain the Fieldpane Connect session token.")),
               cause,
             }),
         }).pipe(Effect.timeoutOption(CLERK_TOKEN_READ_TIMEOUT_MS));
         if (Option.isSome(token)) return token.value;
       }
       return yield* new ManagedRelaySessionError(
-        translatableMessage(msg("Timed out obtaining the cod3 Connect session token.")),
+        translatableMessage(msg("Timed out obtaining the Fieldpane Connect session token.")),
       );
     }),
   };
@@ -197,22 +197,22 @@ function readSessionClerkToken(
       (token): token is string => Boolean(token),
       () =>
         new ManagedRelaySessionError(
-          translatableMessage(msg("The cod3 Connect session token is unavailable.")),
+          translatableMessage(msg("The Fieldpane Connect session token is unavailable.")),
         ),
     ),
   );
 }
 
 const SIGN_IN_BEFORE = {
-  deregister: msg("Sign in to cod3 Connect before deregistering an environment."),
-  "link-cod3chat": msg("Sign in to cod3 Connect before linking T3 Chat."),
-  "unlink-cod3chat": msg("Sign in to cod3 Connect before unlinking T3 Chat."),
+  deregister: msg("Sign in to Fieldpane Connect before deregistering an environment."),
+  "link-fieldpanechat": msg("Sign in to Fieldpane Connect before linking T3 Chat."),
+  "unlink-fieldpanechat": msg("Sign in to Fieldpane Connect before unlinking T3 Chat."),
 };
 
 function requireSessionClerkToken(
   registry: AtomRegistry.AtomRegistry,
   accountId: string,
-  action: "deregister" | "link-cod3chat" | "unlink-cod3chat",
+  action: "deregister" | "link-fieldpanechat" | "unlink-fieldpanechat",
 ): Effect.Effect<string, ManagedRelaySessionError> {
   const session = registry.get(managedRelaySessionAtom);
   if (!session || session.accountId !== accountId) {
@@ -233,20 +233,28 @@ export const deregisterManagedRelayEnvironment = Effect.fn(
 });
 
 /** Returns the T3 Chat page URL where the signed-in user confirms the link. */
-export const createManagedRelayCod3ChatLinkRequest = Effect.fn(
-  "clientRuntime.managedRelaySession.createCod3ChatLinkRequest",
+export const createManagedRelayFieldpaneChatLinkRequest = Effect.fn(
+  "clientRuntime.managedRelaySession.createFieldpaneChatLinkRequest",
 )(function* (registry: AtomRegistry.AtomRegistry, input: { readonly accountId: string }) {
-  const clerkToken = yield* requireSessionClerkToken(registry, input.accountId, "link-cod3chat");
+  const clerkToken = yield* requireSessionClerkToken(
+    registry,
+    input.accountId,
+    "link-fieldpanechat",
+  );
   const relay = yield* ManagedRelay.ManagedRelayClient;
-  return (yield* relay.createCod3ChatLinkRequest({ clerkToken })).url;
+  return (yield* relay.createFieldpaneChatLinkRequest({ clerkToken })).url;
 });
 
-export const unlinkManagedRelayCod3Chat = Effect.fn(
-  "clientRuntime.managedRelaySession.unlinkCod3Chat",
+export const unlinkManagedRelayFieldpaneChat = Effect.fn(
+  "clientRuntime.managedRelaySession.unlinkFieldpaneChat",
 )(function* (registry: AtomRegistry.AtomRegistry, input: { readonly accountId: string }) {
-  const clerkToken = yield* requireSessionClerkToken(registry, input.accountId, "unlink-cod3chat");
+  const clerkToken = yield* requireSessionClerkToken(
+    registry,
+    input.accountId,
+    "unlink-fieldpanechat",
+  );
   const relay = yield* ManagedRelay.ManagedRelayClient;
-  yield* relay.unlinkCod3Chat({ clerkToken });
+  yield* relay.unlinkFieldpaneChat({ clerkToken });
 });
 
 function requireClerkToken(
@@ -257,7 +265,7 @@ function requireClerkToken(
   if (!session || session.accountId !== accountId) {
     return Effect.fail(
       new ManagedRelaySessionError(
-        translatableMessage(msg("Sign in to cod3 Connect before loading relay data.")),
+        translatableMessage(msg("Sign in to Fieldpane Connect before loading relay data.")),
       ),
     );
   }
@@ -276,7 +284,7 @@ function describeManagedRelayFailure(cause: Cause.Cause<unknown>): {
   }
   return error instanceof Error
     ? { ...messageFromError(error), traceId }
-    : { ...translatableMessage(msg("Could not load cod3 Connect data.")), traceId };
+    : { ...translatableMessage(msg("Could not load Fieldpane Connect data.")), traceId };
 }
 
 export function readManagedRelaySnapshotState<A>(
@@ -301,7 +309,7 @@ const logListingFailure =
       Effect.tapCause((cause) => {
         if (Cause.hasInterruptsOnly(cause)) return Effect.void;
         const { message, traceId } = describeManagedRelayFailure(cause);
-        return Effect.logError(`[cod3-cloud] Relay ${label} listing failed`).pipe(
+        return Effect.logError(`[fieldpane-cloud] Relay ${label} listing failed`).pipe(
           Effect.annotateLogs({ message, traceId }),
         );
       }),
@@ -387,11 +395,11 @@ export function createManagedRelayQueryManager(
       ),
   );
 
-  const cod3ChatLinkAtom = Atom.family((accountId: string) =>
+  const fieldpaneChatLinkAtom = Atom.family((accountId: string) =>
     runtime
       .atom((get) =>
         Effect.gen(function* () {
-          const base = { operation: "cod3chat-link" as const, accountId };
+          const base = { operation: "fieldpanechat-link" as const, accountId };
           const clerkToken = yield* observe(
             { ...base, stage: "clerk-token" },
             requireClerkToken(get, accountId),
@@ -399,29 +407,29 @@ export function createManagedRelayQueryManager(
           const relay = yield* ManagedRelay.ManagedRelayClient;
           return yield* observe(
             { ...base, stage: "relay-request" },
-            relay.getCod3ChatLink({ clerkToken }),
+            relay.getFieldpaneChatLink({ clerkToken }),
           );
         }),
       )
       .pipe(
         Atom.swr({ staleTime, revalidateOnMount: true }),
         Atom.setIdleTTL(idleTtl),
-        Atom.withLabel(`managed-relay:cod3chat-link:${accountId}`),
+        Atom.withLabel(`managed-relay:fieldpanechat-link:${accountId}`),
       ),
   );
 
   return {
     environmentsAtom,
     devicesAtom,
-    cod3ChatLinkAtom,
+    fieldpaneChatLinkAtom,
     refreshEnvironments(registry: AtomRegistry.AtomRegistry, accountId: string): void {
       registry.refresh(environmentsAtom(accountId));
     },
     refreshDevices(registry: AtomRegistry.AtomRegistry, accountId: string): void {
       registry.refresh(devicesAtom(accountId));
     },
-    refreshCod3ChatLink(registry: AtomRegistry.AtomRegistry, accountId: string): void {
-      registry.refresh(cod3ChatLinkAtom(accountId));
+    refreshFieldpaneChatLink(registry: AtomRegistry.AtomRegistry, accountId: string): void {
+      registry.refresh(fieldpaneChatLinkAtom(accountId));
     },
   };
 }

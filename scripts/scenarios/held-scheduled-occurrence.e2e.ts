@@ -4,8 +4,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { COD3_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./cod3.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./fieldpane.ts";
 
 const SettingsJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 const decodeSettings = Schema.decodeEffect(SettingsJson);
@@ -13,7 +13,7 @@ const encodeSettings = Schema.encodeEffect(SettingsJson);
 
 const threadRuntimeSettings = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
-  const settingsPath = (yield* Path.Path).join(COD3_HOME, "userdata/settings.json");
+  const settingsPath = (yield* Path.Path).join(FIELDPANE_HOME, "userdata/settings.json");
   const original = yield* fs.readFileString(settingsPath);
   const settings = yield* decodeSettings(original);
   return {
@@ -28,21 +28,21 @@ const threadRuntimeSettings = Effect.gen(function* () {
 test(
   "A recurring task reports when its queued occurrence is held",
   WEB,
-  async ({ cod3, app, screen }) => {
+  async ({ fieldpane, app, screen }) => {
     const settings = await runPromise(threadRuntimeSettings);
     try {
       // Supervised mode makes the approval recording wait for an answer, which holds its turn open.
       await runPromise(settings.supervise);
-      const project = await cod3.project("scheduled-hold");
-      await cod3.thread({ project, title: "Earlier work", messages: ["Start"] });
-      const thread = await cod3.thread({
+      const project = await fieldpane.project("scheduled-hold");
+      await fieldpane.thread({ project, title: "Earlier work", messages: ["Start"] });
+      const thread = await fieldpane.thread({
         project,
         title: "Waiting scheduled thread",
         messages: ["Ask a question"],
         model: "approval",
       });
 
-      await cod3.open("/settings/scheduled-tasks");
+      await fieldpane.open("/settings/scheduled-tasks");
       await screen.getByRole("button", "New task").tap();
       await screen.getByRole("textbox", "Name").fill("Held recurring task");
       await screen.getByRole("combobox", "Destination").tap();
@@ -54,7 +54,7 @@ test(
       await screen.getByRole("spinbutton", "Run every").fill("1");
       await screen.getByRole("button", "Create task").tap();
 
-      await cod3.open(thread);
+      await fieldpane.open(thread);
       await screen.getByRole("button", "Approve", { exact: true }).waitFor();
       await screen
         .getByRole("button", "Automation Held recurring task")

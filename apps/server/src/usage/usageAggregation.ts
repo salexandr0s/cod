@@ -7,9 +7,9 @@ import type {
   UsageModelSelector,
   UsageResolution,
   UsageTokenTotals,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
-import { EMPTY_TOTALS, type UsageRecord } from "@cod3/provider-core/server/usage";
+import { EMPTY_TOTALS, type UsageRecord } from "@fieldpane/provider-core/server/usage";
 import { cacheSavingsUsd, lookupRate, priceUsage, type RateTable } from "./usagePricing.ts";
 
 // en-CA gives ISO-ordered parts in the requested zone; Date getters are host-local.

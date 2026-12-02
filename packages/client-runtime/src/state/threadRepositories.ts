@@ -4,7 +4,7 @@ import {
   repositoryRewindCheckpoint,
   TASK_FOLDER_DEFAULT_REPOSITORIES_MAX,
   type TaskFolder,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type {
   CheckpointScopeId,
   OrchestrationV2Checkpoint,
@@ -15,8 +15,8 @@ import type {
   ThreadTurnRepositoryDiff,
   VcsStatusResult,
   WorkspaceFolder,
-} from "@cod3/contracts";
-import { isAbsolutePath } from "@cod3/shared/path";
+} from "@fieldpane/contracts";
+import { isAbsolutePath } from "@fieldpane/shared/path";
 
 type ChangedFiles = OrchestrationV2Checkpoint["files"];
 

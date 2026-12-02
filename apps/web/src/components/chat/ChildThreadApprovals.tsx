@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@cod3/contracts";
-import type { ChildThreadApproval } from "@cod3/client-runtime/state/thread-requests";
-import { fullAccessOverrideExplanation } from "@cod3/client-runtime/state/thread-requests";
+import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@fieldpane/contracts";
+import type { ChildThreadApproval } from "@fieldpane/client-runtime/state/thread-requests";
+import { fullAccessOverrideExplanation } from "@fieldpane/client-runtime/state/thread-requests";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 import { useEnvironmentScope } from "../../state/session";

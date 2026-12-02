@@ -5,9 +5,9 @@ import {
   ProviderDriverKind,
   type ProviderInstanceId,
   type ServerProviderModel,
-} from "@cod3/contracts";
-import { isReasoningControl } from "@cod3/client-runtime/model-traits";
-import { type CustomModelDefinition, normalizeCustomModelSlug } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import { isReasoningControl } from "@fieldpane/client-runtime/model-traits";
+import { type CustomModelDefinition, normalizeCustomModelSlug } from "@fieldpane/shared/model";
 
 import { useStableCallback } from "../../hooks/useStableCallback";
 import type { MessageResolver } from "../../i18n/messages";
@@ -190,7 +190,7 @@ export function ProviderModelsSection({
     : displayModels;
 
   // A model added or moved lands in a later commit, so each commit looks for the pending row.
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- scrolls the pending model's DOM row into view once a later commit renders it
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- scrolls the pending model's DOM row into view once a later commit renders it
   useEffect(() => {
     const slug = scrollToSlugRef.current;
     if (slug === null) return;

@@ -1,14 +1,14 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import type { ModelSelection, RuntimeMode, ScopedThreadRef } from "@cod3/contracts";
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import type { StartThreadTurnInput } from "@cod3/client-runtime/operations";
+import type { ModelSelection, RuntimeMode, ScopedThreadRef } from "@fieldpane/contracts";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import type { StartThreadTurnInput } from "@fieldpane/client-runtime/operations";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { useRef } from "react";
 
 import { newMessageId, newThreadId } from "~/lib/utils";
@@ -61,7 +61,7 @@ export function useSideChat(input: {
     const targetThreadId = newThreadId();
     const fork = await forkSideChat({
       environmentId: threadRef.environmentId,
-      // oxlint-disable-next-line cod3/no-untranslated-copy -- stored on the server as the thread title, shared by every viewer
+      // oxlint-disable-next-line fieldpane/no-untranslated-copy -- stored on the server as the thread title, shared by every viewer
       input: { sourceThreadId: threadRef.threadId, targetThreadId, title: "Side chat" },
     });
     if (fork._tag === "Failure") {

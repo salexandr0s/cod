@@ -117,7 +117,7 @@ export const resolveNightlyReleaseMetadata = (
     baseVersion,
     version,
     tag: `v${version}`,
-    name: `cod3 ${CHANNEL_RELEASE_LABELS[channel]} ${version} (${shortSha})`,
+    name: `fieldpane ${CHANNEL_RELEASE_LABELS[channel]} ${version} (${shortSha})`,
     shortSha,
   };
 };

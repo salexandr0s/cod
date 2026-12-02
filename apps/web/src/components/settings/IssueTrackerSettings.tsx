@@ -7,8 +7,8 @@ import {
   issueTrackerBindings,
   issueTrackerScopeOptions,
   issueTrackerSummary,
-} from "@cod3/client-runtime/state/issue-trackers";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/issue-trackers";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import { T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, ExternalLinkIcon, PlusIcon, XIcon } from "lucide-react";
 import { useState, type ElementType } from "react";
@@ -17,7 +17,7 @@ import type {
   IssueTrackerConnection,
   IssueTrackerConnectionList,
   ProjectId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import { useEnvironmentQuery } from "../../state/query";
 import { issueTrackerEnvironment } from "../../state/issueTrackers";

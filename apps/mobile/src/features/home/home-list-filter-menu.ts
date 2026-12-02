@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

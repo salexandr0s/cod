@@ -3,8 +3,12 @@ import {
   scopedProjectKey,
   scopedThreadKey,
   scopeProjectRef,
-} from "@cod3/client-runtime/environment";
-import type { DesktopPreviewFavicon, ScopedProjectRef, ScopedThreadRef } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/environment";
+import type {
+  DesktopPreviewFavicon,
+  ScopedProjectRef,
+  ScopedThreadRef,
+} from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";

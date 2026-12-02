@@ -1,6 +1,6 @@
-import type { EnvironmentSpeechModel } from "@cod3/contracts";
+import type { EnvironmentSpeechModel } from "@fieldpane/contracts";
 import { expect, it } from "vite-plus/test";
-import { recommendSpeechModels } from "@cod3/shared/speech";
+import { recommendSpeechModels } from "@fieldpane/shared/speech";
 
 import { filterSpeechModels } from "./speechModelBrowser";
 

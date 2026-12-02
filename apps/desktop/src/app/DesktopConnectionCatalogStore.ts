@@ -5,13 +5,13 @@ import {
   RelayConnectionTarget,
   SshConnectionProfile,
   SshConnectionTarget,
-} from "@cod3/client-runtime/connection";
+} from "@fieldpane/client-runtime/connection";
 import {
   ConnectionCatalogDocument as RuntimeConnectionCatalogDocument,
   type ConnectionCatalogDocument as RuntimeConnectionCatalogDocumentType,
-} from "@cod3/client-runtime/platform";
-import type { PersistedSavedEnvironmentRecord } from "@cod3/contracts";
-import { fromLenientJson } from "@cod3/shared/schemaJson";
+} from "@fieldpane/client-runtime/platform";
+import type { PersistedSavedEnvironmentRecord } from "@fieldpane/contracts";
+import { fromLenientJson } from "@fieldpane/shared/schemaJson";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -169,7 +169,7 @@ export class DesktopConnectionCatalogStore extends Context.Service<
       DesktopConnectionCatalogStoreWriteError | DesktopConnectionCatalogStoreProtectionError
     >;
   }
->()("@cod3/desktop/app/DesktopConnectionCatalogStore") {}
+>()("@fieldpane/desktop/app/DesktopConnectionCatalogStore") {}
 
 function decodeSecretBytes(
   catalogPath: string,

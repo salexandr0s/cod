@@ -1,10 +1,13 @@
-import { capitalizeTerm, sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import {
+  capitalizeTerm,
+  sourceControlClients,
+} from "@fieldpane/client-runtime/source-control-clients";
 import {
   COMPOSER_CONTEXT_PREVIEW_COMMENT_MAX_CHARS,
   COMPOSER_CONTEXT_REVIEW_DIFF_MAX_CHARS,
   COMPOSER_CONTEXT_REVIEW_TEXT_MAX_CHARS,
   COMPOSER_CONTEXT_TERMINAL_TEXT_MAX_CHARS,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type {
   ChatFileAttachment,
   ChatImageAttachment,
@@ -24,15 +27,15 @@ import type {
   TerminalContextRecord,
   ThreadContextRecord,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { decodeMsg, msg } from "gt-react";
-import { upgradeLegacyContextMessage } from "@cod3/shared/composerContextLegacy";
-import { encodeComposerContextFragment } from "@cod3/shared/composerContextClipboard";
+import { upgradeLegacyContextMessage } from "@fieldpane/shared/composerContextLegacy";
+import { encodeComposerContextFragment } from "@fieldpane/shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   sanitizeComposerContextLabel,
   toKindScopedComposerContextId,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 
 import {
   type ComposerContextReference,

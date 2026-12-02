@@ -1,5 +1,5 @@
-import type { EnvironmentServerConfig } from "@cod3/client-runtime/connection";
-import { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentServerConfig } from "@fieldpane/client-runtime/connection";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

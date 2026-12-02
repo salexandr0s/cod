@@ -1,13 +1,13 @@
 import { expect } from "e2e";
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "Moving the caret onto /mod leaves editing keys with the text",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    const project = await cod3.project("demo");
-    const thread = await cod3.thread({ project, title: "Caret control", messages: ["Hello"] });
-    await cod3.open(thread);
+  async ({ fieldpane, app, screen, browser }) => {
+    const project = await fieldpane.project("demo");
+    const thread = await fieldpane.thread({ project, title: "Caret control", messages: ["Hello"] });
+    await fieldpane.open(thread);
     const composer = screen.getByRole("textbox");
 
     await composer.pressSequentially("/mod ab");

@@ -1,7 +1,7 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import * as Option from "effect/Option";
-import type { ChangeRequest } from "@cod3/contracts";
+import type { ChangeRequest } from "@fieldpane/contracts";
 
 const Repository = Schema.Struct({
   full_name: Schema.String,

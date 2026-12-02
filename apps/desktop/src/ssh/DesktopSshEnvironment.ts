@@ -2,12 +2,12 @@ import type {
   DesktopDiscoveredSshHost,
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentTarget,
-} from "@cod3/contracts";
-import { CLI_RELEASE_BASE_URL_ENV } from "@cod3/shared/cliRelease";
-import * as NetService from "@cod3/shared/Net";
-import * as SshAuth from "@cod3/ssh/auth";
-import { resolveSshTarget } from "@cod3/ssh/command";
-import { discoverSshHosts } from "@cod3/ssh/config";
+} from "@fieldpane/contracts";
+import { CLI_RELEASE_BASE_URL_ENV } from "@fieldpane/shared/cliRelease";
+import * as NetService from "@fieldpane/shared/Net";
+import * as SshAuth from "@fieldpane/ssh/auth";
+import { resolveSshTarget } from "@fieldpane/ssh/command";
+import { discoverSshHosts } from "@fieldpane/ssh/config";
 import {
   SshCommandError,
   SshHostDiscoveryError,
@@ -16,8 +16,8 @@ import {
   SshPairingError,
   SshPasswordPromptError,
   SshReadinessError,
-} from "@cod3/ssh/errors";
-import * as SshTunnel from "@cod3/ssh/tunnel";
+} from "@fieldpane/ssh/errors";
+import * as SshTunnel from "@fieldpane/ssh/tunnel";
 import * as Context from "effect/Context";
 import type * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -72,18 +72,18 @@ export class DesktopSshEnvironment extends Context.Service<
     ) => Effect.Effect<void, DesktopSshEnvironmentOperationError>;
     readonly closeAllTunnels: Effect.Effect<void>;
   }
->()("@cod3/desktop/ssh/DesktopSshEnvironment") {}
+>()("@fieldpane/desktop/ssh/DesktopSshEnvironment") {}
 
 export interface DesktopSshEnvironmentLayerOptions {
-  readonly resolveCliRunner?: Effect.Effect<SshTunnel.RemoteCod3RunnerOptions>;
+  readonly resolveCliRunner?: Effect.Effect<SshTunnel.RemoteFieldpaneRunnerOptions>;
   readonly resolveLauncherId?: Effect.Effect<string | null>;
 }
 
 export const resolveDesktopSshCliRunner = (
   environment: DesktopEnvironment.DesktopEnvironment["Service"],
   env: NodeJS.ProcessEnv,
-): SshTunnel.RemoteCod3RunnerOptions => {
-  const devRemoteEntryPath = Option.getOrUndefined(environment.devRemoteCod3ServerEntryPath);
+): SshTunnel.RemoteFieldpaneRunnerOptions => {
+  const devRemoteEntryPath = Option.getOrUndefined(environment.devRemoteFieldpaneServerEntryPath);
   if (environment.isDevelopment && devRemoteEntryPath !== undefined) {
     return {
       nodeScriptPath: devRemoteEntryPath,
@@ -147,7 +147,7 @@ function toSshPasswordPromptError(
       break;
     case "DesktopSshPromptWindowUnavailableError":
     case "DesktopSshPromptPresentationError":
-      message = "cod3 window is not available for SSH authentication.";
+      message = "fieldpane window is not available for SSH authentication.";
       break;
     case "DesktopSshPromptTimedOutError":
       message = `SSH authentication timed out for ${cause.destination}.`;

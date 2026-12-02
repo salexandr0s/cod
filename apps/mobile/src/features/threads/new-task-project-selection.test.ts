@@ -1,7 +1,7 @@
-import { EnvironmentId, ProjectId } from "@cod3/contracts";
+import { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
 import { buildHomeProjectScopes, type HomeProjectScope } from "../home/homeThreadList";
 import {
   getProjectScopeSelectionTarget,
@@ -46,8 +46,8 @@ function makeProject(
 
 function makeScope(projects: ReadonlyArray<EnvironmentProject>): HomeProjectScope {
   return {
-    key: "github.io/github/salexandr0s/cod3",
-    title: "cod3",
+    key: "github.io/github/salexandr0s/fieldpane",
+    title: "Fieldpane",
     representative: projects[0]!,
     projects,
     projectRefs: projects.map((project) => ({
@@ -61,7 +61,7 @@ function makeScope(projects: ReadonlyArray<EnvironmentProject>): HomeProjectScop
 
 describe("getProjectScopeSelectionTarget", () => {
   it("chooses an open copy of a repository over an archived copy on the preferred machine", () => {
-    const repo = { repositoryKey: "github.io/github/salexandr0s/cod3" };
+    const repo = { repositoryKey: "github.io/github/salexandr0s/fieldpane" };
     const archived = {
       ...makeProject("archived-copy", "mac", repo),
       archivedAt: "2026-07-02T00:00:00.000Z",
@@ -84,8 +84,8 @@ describe("getProjectScopeSelectionTarget", () => {
   });
 
   it("prefers a connected copy of a project that spans environments", () => {
-    const mac = makeProject("cod3", "mac");
-    const server = makeProject("cod3", "server");
+    const mac = makeProject("fieldpane", "mac");
+    const server = makeProject("fieldpane", "server");
     const target = (connected: ReadonlyArray<string>, preferred: string | null = null) =>
       getProjectScopeSelectionTarget(
         makeScope([mac, server]),
@@ -127,75 +127,77 @@ describe("getProjectScopeSelectionTarget", () => {
 
 describe("newTaskFilteredProject", () => {
   it("never starts in an archived copy of the filtered project", () => {
-    const mac = { ...makeProject("cod3", "mac"), archivedAt: "2026-01-01T00:00:00.000Z" };
-    const server = makeProject("cod3", "server");
+    const mac = { ...makeProject("fieldpane", "mac"), archivedAt: "2026-01-01T00:00:00.000Z" };
+    const server = makeProject("fieldpane", "server");
     expect(
       newTaskFilteredProject(
         makeScope([mac, server]),
         null,
         new Set([mac.environmentId, server.environmentId]),
-        { environmentId: "mac", projectId: "cod3" },
+        { environmentId: "mac", projectId: "fieldpane" },
       ),
-    ).toEqual({ environmentId: "server", projectId: "cod3" });
+    ).toEqual({ environmentId: "server", projectId: "fieldpane" });
   });
 
   it("prefers the remembered copy of the filtered project", () => {
-    const mac = makeProject("cod3", "mac");
-    const server = makeProject("cod3", "server");
+    const mac = makeProject("fieldpane", "mac");
+    const server = makeProject("fieldpane", "server");
     const connected = new Set([mac.environmentId, server.environmentId]);
     const filtered = (last?: { readonly environmentId: string; readonly projectId: string }) =>
       newTaskFilteredProject(makeScope([mac, server]), null, connected, last);
-    expect(filtered({ environmentId: "server", projectId: "cod3" })).toEqual({
+    expect(filtered({ environmentId: "server", projectId: "fieldpane" })).toEqual({
       environmentId: "server",
-      projectId: "cod3",
+      projectId: "fieldpane",
     });
     expect(filtered({ environmentId: "server", projectId: "other" })).toEqual({
       environmentId: "mac",
-      projectId: "cod3",
+      projectId: "fieldpane",
     });
   });
 });
 
 describe("resolveEnvironmentProjectMatch", () => {
   it("follows the same repository onto the target machine", () => {
-    const selected = makeProject("cod3", "mac", {
-      repositoryKey: "github.io/github/salexandr0s/cod3",
+    const selected = makeProject("fieldpane", "mac", {
+      repositoryKey: "github.io/github/salexandr0s/fieldpane",
     });
     const target = [
       makeProject("other", "server", { repositoryKey: "github.io/github/salexandr0s/other" }),
-      makeProject("cod3-clone", "server", { repositoryKey: "github.io/github/salexandr0s/cod3" }),
+      makeProject("fieldpane-clone", "server", {
+        repositoryKey: "github.io/github/salexandr0s/fieldpane",
+      }),
     ];
     expect(resolveEnvironmentProjectMatch(target, selected)).toBe(target[1]);
     expect(isSameRepository(target[1]!, selected)).toBe(true);
   });
 
   it("falls back to workspace basename, then title, for unindexed projects", () => {
-    const selected = makeProject("cod3", "mac", { workspaceRoot: "/Users/me/cod3" });
+    const selected = makeProject("fieldpane", "mac", { workspaceRoot: "/Users/me/fieldpane" });
     const byBasename = [
       makeProject("other", "server"),
-      makeProject("srv", "server", { workspaceRoot: "/home/me/cod3" }),
+      makeProject("srv", "server", { workspaceRoot: "/home/me/fieldpane" }),
     ];
     expect(resolveEnvironmentProjectMatch(byBasename, selected)).toBe(byBasename[1]);
     expect(isSameRepository(byBasename[1]!, selected)).toBe(false);
 
     const byTitle = [
       makeProject("other", "server"),
-      makeProject("srv", "server", { title: "cod3" }),
+      makeProject("srv", "server", { title: "Fieldpane" }),
     ];
     expect(resolveEnvironmentProjectMatch(byTitle, selected)).toBe(byTitle[1]);
   });
 
   it("does not treat a known different repository as a basename or title match", () => {
-    const selected = makeProject("cod3", "mac", {
-      repositoryKey: "github.io/github/salexandr0s/cod3",
-      workspaceRoot: "/Users/me/cod3",
+    const selected = makeProject("fieldpane", "mac", {
+      repositoryKey: "github.io/github/salexandr0s/fieldpane",
+      workspaceRoot: "/Users/me/fieldpane",
     });
     const fork = makeProject("fork", "server", {
-      repositoryKey: "github.com/someone/cod3",
-      title: "cod3",
-      workspaceRoot: "/home/me/cod3",
+      repositoryKey: "github.com/someone/fieldpane",
+      title: "Fieldpane",
+      workspaceRoot: "/home/me/fieldpane",
     });
-    const unindexed = makeProject("unindexed", "server", { workspaceRoot: "/srv/cod3" });
+    const unindexed = makeProject("unindexed", "server", { workspaceRoot: "/srv/fieldpane" });
     expect(resolveEnvironmentProjectMatch([fork, unindexed], selected)).toBe(unindexed);
     expect(resolveEnvironmentProjectMatch([fork], selected)).toBe(fork);
     expect(isSameRepository(fork, selected)).toBe(false);
@@ -203,7 +205,7 @@ describe("resolveEnvironmentProjectMatch", () => {
 });
 
 describe("resolveDraftProjectSelection", () => {
-  const projects = [makeProject("cod3"), makeProject("cod3-2")];
+  const projects = [makeProject("fieldpane"), makeProject("fieldpane-2")];
   const draft = { incomingShareId: undefined, pickerClosed: false };
 
   it("opens the picker instead of auto-selecting the only project", () => {
@@ -232,7 +234,7 @@ describe("resolveDraftProjectSelection", () => {
 
   it("keeps the draft when the picker closes after a choice", () => {
     expect(
-      resolveDraftProjectSelection("environment:cod3-2", projects, [makeScope(projects)], {
+      resolveDraftProjectSelection("environment:fieldpane-2", projects, [makeScope(projects)], {
         ...draft,
         pickerClosed: true,
       }),
@@ -255,7 +257,7 @@ describe("resolveDraftProjectSelection", () => {
       incomingShareId: "share",
       pickerClosed: false,
       useLastProject: undefined,
-      lastProject: { environmentId: "environment", projectId: "cod3-2" },
+      lastProject: { environmentId: "environment", projectId: "fieldpane-2" },
     };
     expect(resolveDraftProjectSelection(null, projects, scopes, shareDraft)).toEqual({
       kind: "select",

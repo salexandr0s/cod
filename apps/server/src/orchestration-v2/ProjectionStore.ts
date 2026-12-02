@@ -1,24 +1,24 @@
-import type { ProjectThreadAwarenessV2Input } from "@cod3/shared/agentAwareness";
-import { applyOrchestrationV2ThreadVisit, pendingGuestMessageCount } from "@cod3/contracts";
+import type { ProjectThreadAwarenessV2Input } from "@fieldpane/shared/agentAwareness";
+import { applyOrchestrationV2ThreadVisit, pendingGuestMessageCount } from "@fieldpane/contracts";
 import { applyThreadPullRequestLinkUpdate } from "../sourceControl/threadPullRequests.ts";
 import { projectTurnItemForWire } from "./WireProjection.ts";
 import * as Stream from "effect/Stream";
-import * as NodeSqliteClient from "@cod3/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@fieldpane/shared/nodeSqliteClient";
 import { makeThreadFind } from "./ThreadFind.ts";
-import { unsentManualContinuationSource } from "@cod3/shared/orchestrationV2ManualContinuation";
+import { unsentManualContinuationSource } from "@fieldpane/shared/orchestrationV2ManualContinuation";
 import type {
   OrchestrationV2ThreadLinkMetadata,
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
   OrchestrationV2ThreadHistoryPage,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   latestRootProviderFailure,
   latestUnheldRun,
   runRanAfter,
   threadErrorSummary,
   usageLimitRunPresentedAsLatest,
-} from "@cod3/shared/orchestrationV2ThreadError";
+} from "@fieldpane/shared/orchestrationV2ThreadError";
 import { threadPullRequestsOf } from "../sourceControl/threadPullRequests.ts";
 import {
   anchorsModelSwitch,
@@ -53,7 +53,7 @@ import type {
   ProviderThreadId,
   ProviderTurnId,
   RunAttemptId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   IDLE_COMPACTION_TEXT,
   idleCompactionOf,
@@ -86,12 +86,12 @@ import {
   NodeId,
   ProjectId,
   ProviderInstanceId,
-} from "@cod3/contracts";
-import { createOrchestrationV2TurnItemVisibility } from "@cod3/shared/orchestrationV2Timeline";
+} from "@fieldpane/contracts";
+import { createOrchestrationV2TurnItemVisibility } from "@fieldpane/shared/orchestrationV2Timeline";
 import {
   deriveBlockedOnThreadWait,
   derivePendingBackgroundWork,
-} from "@cod3/shared/orchestrationV2PendingBackgroundWork";
+} from "@fieldpane/shared/orchestrationV2PendingBackgroundWork";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -101,8 +101,8 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import type * as Statement from "effect/sql/Statement";
 
-import { MCP_APP_OUTPUT_KEY } from "@cod3/shared/mcpApp";
-import { normalizeProjectPathForComparison } from "@cod3/shared/path";
+import { MCP_APP_OUTPUT_KEY } from "@fieldpane/shared/mcpApp";
+import { normalizeProjectPathForComparison } from "@fieldpane/shared/path";
 import { threadHtmlRenderAttachmentIds } from "../attachmentStore.ts";
 import { DELEGATED_TASK_MESSAGE_CONDITION } from "./delegatedTaskMessage.ts";
 import {
@@ -901,7 +901,7 @@ type ProjectionWindow = Omit<
 };
 
 export class ProjectionStoreV2 extends Context.Service<ProjectionStoreV2, ProjectionStoreV2Shape>()(
-  "cod3/orchestration-v2/ProjectionStore/ProjectionStoreV2",
+  "fieldpane/orchestration-v2/ProjectionStore/ProjectionStoreV2",
 ) {}
 
 // The provider batch owns the writer, so no other write can change these rows before it commits.
@@ -912,7 +912,7 @@ export interface ProviderBatchProjection {
 }
 export class ProviderBatchProjectionState extends Context.Reference<
   ProviderBatchProjection | undefined
->("cod3/orchestration-v2/ProjectionStore/ProviderBatchProjectionState", {
+>("fieldpane/orchestration-v2/ProjectionStore/ProviderBatchProjectionState", {
   defaultValue: () => undefined,
 }) {}
 
@@ -1860,7 +1860,7 @@ export function threadShellFromProjection(
         (left, right) =>
           DateTime.toEpochMillis(right.updatedAt) - DateTime.toEpochMillis(left.updatedAt),
       )[0] ?? null;
-  // cod3's own idle compactions stay out of the shell unless they fail, so thread lists,
+  // Fieldpane's own idle compactions stay out of the shell unless they fail, so thread lists,
   // notifications and the relay keep presenting the user's last turn.
   const runs = projection.runs.filter((run) => !isSilentRunForShell(run, projection));
   const latestRun =

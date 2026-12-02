@@ -1,4 +1,4 @@
-import { ProjectId, SourceControlProviderKind } from "@cod3/contracts";
+import { ProjectId, SourceControlProviderKind } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { pullRequestSyncKey } from "./pullRequestSyncKey.ts";

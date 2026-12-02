@@ -21,9 +21,9 @@ const defaultEnvironmentInput = {
   platform: "darwin",
   processArch: "arm64",
   appVersion: "1.2.3",
-  appPath: "/Applications/cod3.app/Contents/Resources/app.asar",
+  appPath: "/Applications/Fieldpane.app/Contents/Resources/app.asar",
   isPackaged: true,
-  resourcesPath: "/Applications/cod3.app/Contents/Resources",
+  resourcesPath: "/Applications/Fieldpane.app/Contents/Resources",
   runningUnderArm64Translation: false,
 } satisfies DesktopEnvironment.MakeDesktopEnvironmentInput;
 
@@ -40,7 +40,7 @@ interface ElectronAppCalls {
 const layerElectronApp = (calls: ElectronAppCalls) =>
   Layer.succeed(ElectronApp.ElectronApp, {
     metadata: Effect.die("unexpected metadata read"),
-    name: Effect.succeed("cod3"),
+    name: Effect.succeed("fieldpane"),
     systemLocale: Effect.succeed("en-US"),
     preferredSystemLanguages: Effect.succeed(["en-US"]),
     whenReady: Effect.void,
@@ -136,7 +136,7 @@ const withIdentity = <A, E, R>(
                     input.legacyPathExists === true && /cod3 \((Alpha|Dev)\)/.test(path),
                   ),
             readFileString: () =>
-              Effect.succeed(input.packageJson ?? '{"cod3CommitHash":"abcdef1234567890"}'),
+              Effect.succeed(input.packageJson ?? '{"fieldpaneCommitHash":"abcdef1234567890"}'),
           }),
         ),
         Layer.provideMerge(layerAssets(input.pngIconPath ?? Option.none())),
@@ -154,7 +154,7 @@ describe("DesktopAppIdentity", () => {
         const identity = yield* DesktopAppIdentity.DesktopAppIdentity;
         const userDataPath = yield* identity.resolveUserDataPath;
 
-        assert.equal(userDataPath, "/Users/alice/Library/Application Support/cod3-v2");
+        assert.equal(userDataPath, "/Users/alice/Library/Application Support/fieldpane-v2");
       }),
       { legacyPathExists: true },
     ),
@@ -200,11 +200,11 @@ describe("DesktopAppIdentity", () => {
 
         const runtimeName = calls.setName[0];
         assert.isDefined(runtimeName);
-        assert.equal(runtimeName, `cod3 ${stage}`);
+        assert.equal(runtimeName, `Fieldpane ${stage}`);
         assert.match(runtimeName.replaceAll(" ", ""), /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/);
         assert.equal(
           calls.setAboutPanelOptions[0]?.applicationName,
-          stage === "Beta" ? "cod3" : `cod3 (${stage})`,
+          stage === "Beta" ? "Fieldpane" : `Fieldpane (${stage})`,
         );
       }),
       { calls, environment },

@@ -8,7 +8,7 @@ import * as NodeURL from "node:url";
 import {
   sourceControlClients,
   type SourceControlIcon,
-} from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/client-runtime/source-control-clients";
 
 const appDirectory = NodePath.resolve(
   NodePath.dirname(NodeURL.fileURLToPath(import.meta.url)),

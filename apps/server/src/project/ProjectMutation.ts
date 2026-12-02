@@ -1,4 +1,4 @@
-import { type ProjectMutation } from "@cod3/contracts";
+import { type ProjectMutation } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 
 import { type ProjectCloneTracker } from "./ProjectCloneTracker.ts";

@@ -1,9 +1,9 @@
 /// <reference lib="dom" />
-import type { EnvironmentId, ProjectSearchEntriesInput } from "@cod3/contracts";
+import type { EnvironmentId, ProjectSearchEntriesInput } from "@fieldpane/contracts";
 import { expect } from "e2e";
 import type { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 const CITED = "cited-note.txt";
 const PICKED = "picker-note.txt";
@@ -11,12 +11,12 @@ const PICKED = "picker-note.txt";
 test(
   "A slow citation leaves the newer file picker choice active",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const project = await cod3.project("demo", {
+  async ({ fieldpane, app, browser, screen }) => {
+    const project = await fieldpane.project("demo", {
       [`notes/${CITED}`]: "Text from the earlier citation",
       [PICKED]: "Text from the newer choice",
     });
-    const thread = await cod3.thread({
+    const thread = await fieldpane.thread({
       project,
       title: "File preview order",
       messages: [`See :codex-file-citation{path="${CITED}" line_range_start="1"}`],
@@ -70,7 +70,7 @@ test(
     }, CITED);
 
     const activeTab = browser.locator('[data-active-tab="true"]');
-    await cod3.open(thread);
+    await fieldpane.open(thread);
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^cited-note\.txt/).tap();
     await browser.evaluate(async () => {

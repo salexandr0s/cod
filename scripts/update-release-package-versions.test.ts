@@ -8,7 +8,7 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import { Command } from "effect/cli";
 import * as TestConsole from "effect/testing/TestConsole";
-import { fromJsonStringPretty } from "@cod3/shared/schemaJson";
+import { fromJsonStringPretty } from "@fieldpane/shared/schemaJson";
 
 import {
   releasePackageFiles,

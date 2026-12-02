@@ -1,5 +1,5 @@
-import type { UsageProviderKind } from "@cod3/contracts";
-import type { DailyTotals } from "@cod3/shared/usageMerge";
+import type { UsageProviderKind } from "@fieldpane/contracts";
+import type { DailyTotals } from "@fieldpane/shared/usageMerge";
 
 import { PROVIDER_ORDER } from "./usageProviders";
 

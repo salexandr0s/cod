@@ -1,6 +1,6 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
-import { isZipError } from "@cod3/client-runtime/zip/error";
-import { ZIP_ERROR_MESSAGES } from "@cod3/client-runtime/zip/error-messages";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
+import { isZipError } from "@fieldpane/client-runtime/zip/error";
+import { ZIP_ERROR_MESSAGES } from "@fieldpane/client-runtime/zip/error-messages";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

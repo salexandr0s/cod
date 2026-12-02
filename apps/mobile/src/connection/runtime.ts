@@ -1,10 +1,10 @@
-import { Connection } from "@cod3/client-runtime/connection";
-import { ShellSnapshotLoader } from "@cod3/client-runtime/state/shell";
-import { PullRequestDiffLoader } from "@cod3/client-runtime/state/pull-requests";
+import { Connection } from "@fieldpane/client-runtime/connection";
+import { ShellSnapshotLoader } from "@fieldpane/client-runtime/state/shell";
+import { PullRequestDiffLoader } from "@fieldpane/client-runtime/state/pull-requests";
 import {
   BoundedThreadSnapshotLoader,
   ThreadHistoryController,
-} from "@cod3/client-runtime/state/threads";
+} from "@fieldpane/client-runtime/state/threads";
 import * as Layer from "effect/Layer";
 import { Atom } from "effect/reactivity";
 
@@ -61,7 +61,7 @@ export const connectionAtomRuntime: Atom.AtomRuntime<
   Layer.Success<ConnectionLayerSource>,
   Layer.Error<ConnectionLayerSource>
 > = hotSwappableAtomRuntime({
-  id: "cod3.mobile.connection-runtime",
+  id: "fieldpane.mobile.connection-runtime",
   hotModule: typeof module === "undefined" ? undefined : module.hot,
   registry: appAtomRegistry,
   layer: layerConnection,

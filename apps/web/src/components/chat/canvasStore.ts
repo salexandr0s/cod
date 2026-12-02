@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@cod3/contracts";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
 import { createStore } from "zustand";
 import type { ThreadPanelPresentation } from "../../rightPanelLayout";
 import type { DetailsCardMeasurement } from "./ChatCanvasContext";

@@ -5,39 +5,48 @@ import * as NodeDns from "node:dns";
 import * as NodeOS from "node:os";
 import * as NodeSea from "node:sea";
 
-export const Platform = Context.Reference<NodeJS.Platform>("@cod3/shared/HostProcess/Platform", {
-  defaultValue: () => process.platform,
-});
+export const Platform = Context.Reference<NodeJS.Platform>(
+  "@fieldpane/shared/HostProcess/Platform",
+  {
+    defaultValue: () => process.platform,
+  },
+);
 
 export const Architecture = Context.Reference<NodeJS.Architecture>(
-  "@cod3/shared/HostProcess/Architecture",
+  "@fieldpane/shared/HostProcess/Architecture",
   {
     defaultValue: () => process.arch,
   },
 );
 
-export const KernelRelease = Context.Reference<string>("@cod3/shared/HostProcess/KernelRelease", {
-  defaultValue: () => NodeOS.release(),
-});
-
-export const LinuxLibc = Context.Reference<"gnu" | "musl">("@cod3/shared/HostProcess/LinuxLibc", {
-  defaultValue: () => {
-    try {
-      const report = process.report?.getReport() as
-        | { header?: { glibcVersionRuntime?: unknown } }
-        | undefined;
-      return typeof report?.header?.glibcVersionRuntime === "string" ? "gnu" : "musl";
-    } catch {
-      return "musl";
-    }
+export const KernelRelease = Context.Reference<string>(
+  "@fieldpane/shared/HostProcess/KernelRelease",
+  {
+    defaultValue: () => NodeOS.release(),
   },
-});
+);
 
-export const Hostname = Context.Reference<string>("@cod3/shared/HostProcess/Hostname", {
+export const LinuxLibc = Context.Reference<"gnu" | "musl">(
+  "@fieldpane/shared/HostProcess/LinuxLibc",
+  {
+    defaultValue: () => {
+      try {
+        const report = process.report?.getReport() as
+          | { header?: { glibcVersionRuntime?: unknown } }
+          | undefined;
+        return typeof report?.header?.glibcVersionRuntime === "string" ? "gnu" : "musl";
+      } catch {
+        return "musl";
+      }
+    },
+  },
+);
+
+export const Hostname = Context.Reference<string>("@fieldpane/shared/HostProcess/Hostname", {
   defaultValue: () => NodeOS.hostname(),
 });
 
-export const Username = Context.Reference<string | null>("@cod3/shared/HostProcess/Username", {
+export const Username = Context.Reference<string | null>("@fieldpane/shared/HostProcess/Username", {
   defaultValue: () => {
     try {
       return NodeOS.userInfo().username.trim() || null;
@@ -47,43 +56,52 @@ export const Username = Context.Reference<string | null>("@cod3/shared/HostProce
   },
 });
 
-export const HomeDirectory = Context.Reference<string>("@cod3/shared/HostProcess/HomeDirectory", {
-  defaultValue: () => NodeOS.homedir(),
-});
+export const HomeDirectory = Context.Reference<string>(
+  "@fieldpane/shared/HostProcess/HomeDirectory",
+  {
+    defaultValue: () => NodeOS.homedir(),
+  },
+);
 
 export const Environment = Context.Reference<NodeJS.ProcessEnv>(
-  "@cod3/shared/HostProcess/Environment",
+  "@fieldpane/shared/HostProcess/Environment",
   {
     defaultValue: () => process.env,
   },
 );
 
 export const WorkingDirectory = Context.Reference<string>(
-  "@cod3/shared/HostProcess/WorkingDirectory",
+  "@fieldpane/shared/HostProcess/WorkingDirectory",
   {
     defaultValue: () => process.cwd(),
   },
 );
 
-export const ExecutablePath = Context.Reference<string>("@cod3/shared/HostProcess/ExecutablePath", {
-  defaultValue: () => process.execPath,
-});
+export const ExecutablePath = Context.Reference<string>(
+  "@fieldpane/shared/HostProcess/ExecutablePath",
+  {
+    defaultValue: () => process.execPath,
+  },
+);
 
 export const Arguments = Context.Reference<ReadonlyArray<string>>(
-  "@cod3/shared/HostProcess/Arguments",
+  "@fieldpane/shared/HostProcess/Arguments",
   {
     defaultValue: () => process.argv,
   },
 );
 
 /** Original shell command spelling; argv[0] and execPath instead identify the resolved binary. */
-export const InvokedAs = Context.Reference<string>("@cod3/shared/HostProcess/InvokedAs", {
+export const InvokedAs = Context.Reference<string>("@fieldpane/shared/HostProcess/InvokedAs", {
   defaultValue: () => process.argv0,
 });
 
-export const IsExecutable = Context.Reference<boolean>("@cod3/shared/HostProcess/IsExecutable", {
-  defaultValue: () => NodeSea.isSea(),
-});
+export const IsExecutable = Context.Reference<boolean>(
+  "@fieldpane/shared/HostProcess/IsExecutable",
+  {
+    defaultValue: () => NodeSea.isSea(),
+  },
+);
 
 export class HostnameLookupError extends Schema.TaggedError<HostnameLookupError>()(
   "HostnameLookupError",
@@ -96,7 +114,7 @@ export class HostnameLookupError extends Schema.TaggedError<HostnameLookupError>
 
 /** Includes hostname-resolved addresses absent from interfaces, such as Debian's 127.0.1.1 used by Firefox locks. */
 export const Addresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
-  "@cod3/shared/HostProcess/Addresses",
+  "@fieldpane/shared/HostProcess/Addresses",
   {
     // The enclosing operation owns the span for this inline handler.
     defaultValue: Effect.fnUntraced(function* () {
@@ -116,8 +134,11 @@ export const Addresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
   },
 );
 
-export const UserId = Context.Reference<number | undefined>("@cod3/shared/HostProcess/UserId", {
-  defaultValue: () => process.getuid?.(),
-});
+export const UserId = Context.Reference<number | undefined>(
+  "@fieldpane/shared/HostProcess/UserId",
+  {
+    defaultValue: () => process.getuid?.(),
+  },
+);
 
 export const isWindows = Effect.map(Platform, (platform) => platform === "win32");

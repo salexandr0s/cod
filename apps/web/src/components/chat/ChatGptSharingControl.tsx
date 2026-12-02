@@ -1,5 +1,5 @@
-import { usesChatGptSharing } from "@cod3/shared/usageLimits";
-import type { ServerProvider } from "@cod3/contracts";
+import { usesChatGptSharing } from "@fieldpane/shared/usageLimits";
+import type { ServerProvider } from "@fieldpane/contracts";
 import { T, useGT } from "gt-react";
 import { useId } from "react";
 import { OpenAI } from "../Icons";

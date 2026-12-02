@@ -2,8 +2,8 @@ import {
   resolveDeviceModelId,
   type DeviceAccessorySource,
   type DeviceModelSource,
-} from "@cod3/client-runtime/device/model";
-import type { DevicePlatform } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/device/model";
+import type { DevicePlatform } from "@fieldpane/contracts";
 import iphoneDuo from "./models/iphone-duo.glb?url";
 import iphone18Pro from "./models/iphone-18-pro.glb?url";
 import iphone18ProMax from "./models/iphone-18-pro-max.glb?url";

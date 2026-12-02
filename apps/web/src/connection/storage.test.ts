@@ -1,6 +1,9 @@
-import { ConnectionTransientError, PrimaryConnectionTarget } from "@cod3/client-runtime/connection";
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
-import { ConnectionCatalogDocument, Persistence } from "@cod3/client-runtime/platform";
+import {
+  ConnectionTransientError,
+  PrimaryConnectionTarget,
+} from "@fieldpane/client-runtime/connection";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
+import { ConnectionCatalogDocument, Persistence } from "@fieldpane/client-runtime/platform";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";

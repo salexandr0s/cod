@@ -7,7 +7,7 @@ import {
   ProjectId,
   ScheduledTaskId,
   type ScheduledTask,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   createDraft,
   editDraft,

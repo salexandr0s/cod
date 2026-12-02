@@ -4,7 +4,7 @@ import {
   type PreviewEvent,
   type PreviewListResult,
   type PreviewSessionSnapshot,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { createElement } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";

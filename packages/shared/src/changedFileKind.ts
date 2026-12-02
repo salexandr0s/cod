@@ -1,4 +1,4 @@
-import type { PullRequestChangeBreakdown } from "@cod3/contracts";
+import type { PullRequestChangeBreakdown } from "@fieldpane/contracts";
 
 export type ChangedFileKind = keyof NonNullable<PullRequestChangeBreakdown>;
 

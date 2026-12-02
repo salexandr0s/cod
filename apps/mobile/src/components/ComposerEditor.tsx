@@ -1,22 +1,22 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import * as Dialog from "./ui/Dialog";
-import { ComposerContextId } from "@cod3/contracts";
+import { ComposerContextId } from "@fieldpane/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
-import { settlePromise, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import { T, useGT } from "gt-react-native";
 import { useEffect, useState } from "react";
-import type { EnvironmentId } from "@cod3/contracts";
-import { encodeComposerContextFragment } from "@cod3/shared/composerContextClipboard";
-import { collectComposerContextReferences } from "@cod3/shared/composerContextReferences";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import { encodeComposerContextFragment } from "@fieldpane/shared/composerContextClipboard";
+import { collectComposerContextReferences } from "@fieldpane/shared/composerContextReferences";
 import {
   collectAssistantCitations,
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@cod3/shared/assistantCitations";
+} from "@fieldpane/shared/assistantCitations";
 import { AssistantCitationSheet } from "./AssistantCitationSheet";
-import { ComposerEditor as NativeComposerEditor } from "../native/Cod3ComposerEditor";
-import type { ComposerEditorProps as NativeComposerEditorProps } from "../native/Cod3ComposerEditor";
+import { ComposerEditor as NativeComposerEditor } from "../native/FieldpaneComposerEditor";
+import type { ComposerEditorProps as NativeComposerEditorProps } from "../native/FieldpaneComposerEditor";
 import {
   appendComposerDraftAttachments,
   composerContextImportsAtom,
@@ -77,7 +77,7 @@ export function ComposerEditor({
     ? preferencesResult.value.composerEnterBehavior
     : undefined;
   const contextHistory = createComposerDraftContextHistory();
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- releases the attachment file leases held for native text undo when the history is replaced or unmounts
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- releases the attachment file leases held for native text undo when the history is replaced or unmounts
   useEffect(() => () => contextHistory.dispose(), [contextHistory]);
   const changeText = (text: string) => {
     const restored = contextHistory.restore(
@@ -355,4 +355,4 @@ export type {
   ComposerEditorHandle,
   ComposerEditorSelection,
   ComposerTextPaste,
-} from "../native/Cod3ComposerEditor";
+} from "../native/FieldpaneComposerEditor";

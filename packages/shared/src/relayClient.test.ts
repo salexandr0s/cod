@@ -155,7 +155,7 @@ describe("RelayClient", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-cloudflared-test-",
+        prefix: "fieldpane-cloudflared-test-",
       });
       const directory = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64`;
       const lockPath = `${directory}/cloudflared.lock`;
@@ -197,7 +197,7 @@ describe("RelayClient", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-cloudflared-test-",
+        prefix: "fieldpane-cloudflared-test-",
       });
       const lockPath = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64/cloudflared.lock`;
       const owner = `${process.pid}-still-running`;
@@ -241,7 +241,7 @@ describe("RelayClient", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-cloudflared-test-",
+        prefix: "fieldpane-cloudflared-test-",
       });
       const lockPath = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64/cloudflared.lock`;
       yield* fileSystem.makeDirectory(lockPath.slice(0, lockPath.lastIndexOf("/")), {
@@ -263,7 +263,7 @@ describe("RelayClient", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-cloudflared-test-",
+        prefix: "fieldpane-cloudflared-test-",
       });
       const lockPath = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64/cloudflared.lock`;
       yield* fileSystem.makeDirectory(lockPath.slice(0, lockPath.lastIndexOf("/")), {
@@ -288,7 +288,7 @@ describe("RelayClient", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-cloudflared-test-",
+        prefix: "fieldpane-cloudflared-test-",
       });
       const lockPath = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64/cloudflared.lock`;
       const abandoned = "2147483647-exited-installer";
@@ -330,7 +330,7 @@ describe("RelayClient", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-cloudflared-test-",
+        prefix: "fieldpane-cloudflared-test-",
       });
       const lockPath = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64/cloudflared.lock`;
       const downloading = yield* Deferred.make<void>();
@@ -364,7 +364,7 @@ describe("RelayClient", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-cloudflared-test-",
+        prefix: "fieldpane-cloudflared-test-",
       });
       const lockPath = `${baseDir}/tools/cloudflared/${RelayClient.CLOUDFLARED_VERSION}/linux-x64/cloudflared.lock`;
       const acquired = yield* Deferred.make<void>();
@@ -427,7 +427,7 @@ describe("RelayClient", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-cloudflared-test-",
+          prefix: "fieldpane-cloudflared-test-",
         });
         const bytes = new TextEncoder().encode("test-cloudflared-binary");
         const manager = yield* RelayClient.makeCloudflaredRelayClient({
@@ -487,7 +487,7 @@ describe("RelayClient", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-cloudflared-test-",
+          prefix: "fieldpane-cloudflared-test-",
         });
         const scanning = yield* Deferred.make<void>();
         const manager = yield* RelayClient.makeCloudflaredRelayClient({
@@ -526,7 +526,7 @@ describe("RelayClient", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-cloudflared-test-",
+        prefix: "fieldpane-cloudflared-test-",
       });
       const manager = yield* RelayClient.makeCloudflaredRelayClient({
         baseDir,
@@ -565,7 +565,7 @@ describe("RelayClient", () => {
     return Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-cloudflared-test-",
+        prefix: "fieldpane-cloudflared-test-",
       });
       const manager = yield* RelayClient.makeCloudflaredRelayClient({
         baseDir,
@@ -603,7 +603,7 @@ describe("RelayClient", () => {
     return Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-cloudflared-test-",
+        prefix: "fieldpane-cloudflared-test-",
       });
       const binDir = `${baseDir}/bin`;
       const executablePath = `${binDir}/${executableName}`;
@@ -643,7 +643,7 @@ describe("RelayClient", () => {
         Effect.provideService(
           ConfigProvider.ConfigProvider,
           ConfigProvider.fromEnv({
-            env: { PATH: "", COD3_CLOUDFLARED_PATH: executablePath },
+            env: { PATH: "", FIELDPANE_CLOUDFLARED_PATH: executablePath },
           }),
         ),
         Effect.provideService(HostProcess.Environment, { PATH: "" }),
@@ -676,7 +676,7 @@ describe("RelayClient", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "cod3-cloudflared-test-",
+          prefix: "fieldpane-cloudflared-test-",
         });
         return yield* body(baseDir);
       }).pipe(
@@ -775,7 +775,7 @@ describe("RelayClient", () => {
             yield* writeExecutable(overridePath);
             versions[overridePath] = "2026.10.2";
             const manager = yield* RelayClient.makeCloudflaredRelayClient({ baseDir });
-            const env = { PATH: "", COD3_CLOUDFLARED_PATH: overridePath };
+            const env = { PATH: "", FIELDPANE_CLOUDFLARED_PATH: overridePath };
             const withEnv = Effect.provideService(
               ConfigProvider.ConfigProvider,
               ConfigProvider.fromEnv({ env }),
@@ -893,7 +893,7 @@ describe("RelayClient", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-cloudflared-test-",
+        prefix: "fieldpane-cloudflared-test-",
       });
       const { locked, renames } = yield* makeLockedRenames(fileSystem, {
         rename: "staging",

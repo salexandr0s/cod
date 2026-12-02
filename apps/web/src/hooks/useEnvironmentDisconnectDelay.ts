@@ -1,5 +1,5 @@
-import { deadlineAfter } from "@cod3/client-runtime/clock";
-import type { EnvironmentId } from "@cod3/contracts";
+import { deadlineAfter } from "@fieldpane/client-runtime/clock";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

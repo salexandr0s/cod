@@ -1,6 +1,6 @@
-import { ProviderDriverKind, type ServerProvider } from "@cod3/contracts";
+import { ProviderDriverKind, type ServerProvider } from "@fieldpane/contracts";
 import { MuseSettings } from "../settings.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Ref from "effect/Ref";
@@ -10,20 +10,20 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@cod3/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
+import * as ProviderLatestVersions from "@fieldpane/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
 import { makeMuseTextGeneration } from "./textGeneration.ts";
-import { ProviderDriverError } from "@cod3/provider-core/server/errors";
+import { ProviderDriverError } from "@fieldpane/provider-core/server/errors";
 import { makeMuseAdapterV2 } from "./adapter.ts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@cod3/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@fieldpane/provider-core/server/ProviderContinuationRequests";
 import { checkMuseProviderStatus, makePendingMuseProvider } from "./status.ts";
-import * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
-import { makeManagedServerProvider } from "@cod3/provider-core/server/managedProvider";
-import type { ProviderUsageLimitsReport } from "@cod3/provider-core/server/snapshot";
-import { makeUsageLimits } from "@cod3/provider-core/server/usageLimits";
+import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
+import { makeManagedServerProvider } from "@fieldpane/provider-core/server/managedProvider";
+import type { ProviderUsageLimitsReport } from "@fieldpane/provider-core/server/snapshot";
+import { makeUsageLimits } from "@fieldpane/provider-core/server/usageLimits";
 import { enrichMuseSnapshot, latestMuseVersion, museMaintenance } from "./maintenance.ts";
 import { makeMuseEnvironment } from "./sdk.ts";
 import { museUsageReader } from "./usage.ts";
@@ -32,18 +32,18 @@ import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@cod3/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@cod3/provider-core/server/instanceEnvironment";
+} from "@fieldpane/provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@fieldpane/provider-core/server/instanceEnvironment";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@cod3/provider-core/server/maintenanceResolver";
+} from "@fieldpane/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@cod3/provider-core/server/snapshotSettings";
-import { withInstanceIdentity } from "@cod3/provider-core/server/instanceIdentity";
+} from "@fieldpane/provider-core/server/snapshotSettings";
+import { withInstanceIdentity } from "@fieldpane/provider-core/server/instanceIdentity";
 
 const DRIVER_KIND = ProviderDriverKind.make("muse");
 const decodeMuseSettings = Schema.decodeSync(MuseSettings);

@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@cod3/contracts";
+import type { PreviewViewportSetting } from "@fieldpane/contracts";
 
 export async function commitViewportAndAspectRatio(
   setting: PreviewViewportSetting,

@@ -6,8 +6,8 @@ import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { unsetInheritedGitRepositoryEnv } from "@cod3/shared/testing/gitRepositoryEnv";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { unsetInheritedGitRepositoryEnv } from "@fieldpane/shared/testing/gitRepositoryEnv";
 
 class ReplayFixtureGitCommandError extends Schema.TaggedError<ReplayFixtureGitCommandError>()(
   "ReplayFixtureGitCommandError",
@@ -53,11 +53,11 @@ const makeCheckpointWorkspaceEffect = Effect.fn("makeCheckpointWorkspace")(funct
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const cwd = yield* fs.makeTempDirectory({
-    prefix: `cod3-orchestrator-v2-${fixtureName}-`,
+    prefix: `fieldpane-orchestrator-v2-${fixtureName}-`,
   });
   yield* runGit(cwd, ["init"]);
-  yield* runGit(cwd, ["config", "user.name", "cod3 Test"]);
-  yield* runGit(cwd, ["config", "user.email", "cod3-test@example.com"]);
+  yield* runGit(cwd, ["config", "user.name", "fieldpane Test"]);
+  yield* runGit(cwd, ["config", "user.email", "fieldpane-test@example.com"]);
   yield* fs.writeFileString(path.join(cwd, "README.md"), `# ${fixtureName}\n`);
   for (const [relativePath, contents] of Object.entries(files)) {
     const filePath = path.join(cwd, relativePath);

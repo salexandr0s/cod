@@ -1,4 +1,4 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@cod3/contracts";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { dispatchMenuAction, registerCommands, registerMenuAction } from "./dispatcher";

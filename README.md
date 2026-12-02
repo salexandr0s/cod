@@ -1,10 +1,10 @@
 <p align="center">
   <a href="https://github.com/salexandr0s/cod">
-    <img src="./assets/prod/cod3-black-web-icon-192x192.png" width="80" height="80" alt="cod3 logo" />
+    <img src="./assets/prod/fieldpane-black-web-icon-192x192.png" width="80" height="80" alt="fieldpane logo" />
   </a>
 </p>
 
-<h1 align="center">cod3</h1>
+<h1 align="center">Fieldpane</h1>
 
 <p align="center">The open-source control plane for coding agents.</p>
 
@@ -15,20 +15,20 @@
   <a href="https://discord.gg/jn4EGJjrvv">Discord</a>
 </p>
 
-cod3 runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
+Fieldpane runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
 
-It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, cod3 can control it.
+It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, Fieldpane can control it.
 
 <p align="center">
-  <img src="./.github/readme/hero.webp" width="100%" alt="The cod3 desktop app showing a project thread and its workspace controls" />
+  <img src="./.github/readme/hero.webp" width="100%" alt="The Fieldpane desktop app showing a project thread and its workspace controls" />
 </p>
 
 ## What you get
 
-- **Your subscriptions.** cod3 does not resell tokens. It drives the agents you are already signed in to.
+- **Your subscriptions.** Fieldpane does not resell tokens. It drives the agents you are already signed in to.
 - **Every agent in one place.** Change models in the middle of a thread. Let Claude hand a task to Codex.
 - **Desktop, web, and phone.** One server, and every client shows the same threads. There are apps for iOS and Android.
-- **Remote ready.** Run agents on any machine. Connect over your local network, Tailscale, or [cod3 Connect](./docs/user/remote-access.md).
+- **Remote ready.** Run agents on any machine. Connect over your local network, Tailscale, or [Fieldpane Connect](./docs/user/remote-access.md).
 - **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push, and open a pull request with one button.
 - **Fast.** Performance is a feature here. We measure it, and we treat a dropped frame as a bug.
 - **Open.** MIT licensed. If you don't like something, fork it.
@@ -48,13 +48,13 @@ To create a packaged desktop app, follow [Desktop artifacts](./docs/operations/0
 
 ### Sign in to an agent
 
-cod3 needs one agent that is installed and signed in. For example, install [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`, or install [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`.
+Fieldpane needs one agent that is installed and signed in. For example, install [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`, or install [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`.
 
-[Provider setup](./docs/user/install.md#providers) has the steps for each agent. [Install cod3](./docs/user/install.md) covers nightly builds, AppImage, WSL, and NixOS.
+[Provider setup](./docs/user/install.md#providers) has the steps for each agent. [Install Fieldpane](./docs/user/install.md) covers nightly builds, AppImage, WSL, and NixOS.
 
 ## "Wait, what are you selling me?"
 
-Nothing. We built cod3 because we wanted the best possible development experience with agents. We were inspired by existing solutions like the Codex desktop app, Conductor, Claude Desktop and Cursor Glass, but none met our bar.
+Nothing. We built Fieldpane because we wanted the best possible development experience with agents. We were inspired by existing solutions like the Codex desktop app, Conductor, Claude Desktop and Cursor Glass, but none met our bar.
 
 We wanted something performant, remote-ready, and truly open. If we ever go the wrong direction, we want you to have everything you need to fork and build the tool that you want.
 

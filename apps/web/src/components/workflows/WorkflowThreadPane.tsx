@@ -1,4 +1,4 @@
-import { type ScopedThreadRef } from "@cod3/contracts";
+import { type ScopedThreadRef } from "@fieldpane/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 

@@ -29,7 +29,7 @@ vi.mock(expoLinking.modulesCore, () => ({
   Platform: { select: (options: { readonly ios?: unknown }) => options.ios },
 }));
 vi.mock("expo-constants", () => ({
-  default: { executionEnvironment: "bare", expoConfig: { scheme: "cod3-dev" } },
+  default: { executionEnvironment: "bare", expoConfig: { scheme: "fieldpane-dev" } },
   ExecutionEnvironment: { Bare: "bare", Standalone: "standalone", StoreClient: "storeClient" },
 }));
 vi.mock("expo/internal/bundle-origin", () => ({ getBundleOrigin: () => null }));
@@ -69,7 +69,7 @@ it("reopens a remembered chat whose id has reserved characters at that same chat
   const url = await launchWorkspaceURL();
   expect(url).not.toBeNull();
 
-  const state = getStateFromPath(url!.replace(/^cod3-dev:\/\//, ""), {
+  const state = getStateFromPath(url!.replace(/^fieldpane-dev:\/\//, ""), {
     screens: { Thread: "threads/:environmentId/:threadId" },
   });
 

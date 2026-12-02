@@ -1,18 +1,18 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import type { ContextMenuSource } from "@cod3/contracts";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import type { ContextMenuSource } from "@fieldpane/contracts";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { m as resolveMessage } from "~/i18n/messages";
 import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";
 import { Spinner } from "~/components/ui/spinner";
 import { ArchiveIcon, ArchiveX, Trash2Icon } from "lucide-react";
-import { scopeThreadRef, scopedThreadKey } from "@cod3/client-runtime/environment";
-import { presentThreadShell } from "@cod3/client-runtime/state/shell";
+import { scopeThreadRef, scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import { presentThreadShell } from "@fieldpane/client-runtime/state/shell";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { useThreadActions } from "../../hooks/useThreadActions";
 import { readLocalApi } from "../../localApi";

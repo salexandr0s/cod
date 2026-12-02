@@ -2,7 +2,7 @@ import {
   errorDisplayMessage,
   findErrorTraceId,
   thrownErrorMessage,
-} from "@cod3/client-runtime/errors";
+} from "@fieldpane/client-runtime/errors";
 import {
   connectionErrorText,
   type ConnectionTarget,
@@ -10,22 +10,22 @@ import {
   RelayConnectionRegistration,
   RelayConnectionTarget,
   orchestrationProtocolCompatibilityError,
-} from "@cod3/client-runtime/connection";
-import { relayOfflineReasonMessage } from "@cod3/client-runtime/relay";
+} from "@fieldpane/client-runtime/connection";
+import { relayOfflineReasonMessage } from "@fieldpane/client-runtime/relay";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import {
   type EnvironmentId,
   resolveEnvironmentMachineKind,
   type ServerConfig,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type {
   RelayClientEnvironmentRecord,
   RelayEnvironmentStatusResponse,
-} from "@cod3/contracts/relay";
+} from "@fieldpane/contracts/relay";
 import * as Option from "effect/Option";
 import { T, useGT, useMessages } from "gt-react";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
@@ -145,7 +145,7 @@ export function CloudEnvironmentConnectRows({
       .map((environment) => environment.environmentId),
   );
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- fetches relay discovery when its inputs change, unless hidden polling covers it, and reports readiness
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- fetches relay discovery when its inputs change, unless hidden polling covers it, and reports readiness
   useEffect(() => {
     let active = true;
     // A single row belongs to a view that already listed the machines; listing again empties it.
@@ -178,13 +178,16 @@ export function CloudEnvironmentConnectRows({
       toastManager.add({
         type: "success",
         title: savedWithoutRelay.has(environment.environmentId)
-          ? gt("cod3 Connect route added")
+          ? gt("Fieldpane Connect route added")
           : gt("Environment added"),
         description: savedWithoutRelay.has(environment.environmentId)
-          ? gt("{environment} falls back to cod3 Connect when its other routes are unreachable.", {
-              environment: environment.label,
-            })
-          : gt("Connecting to {environment} through cod3 Connect.", {
+          ? gt(
+              "{environment} falls back to Fieldpane Connect when its other routes are unreachable.",
+              {
+                environment: environment.label,
+              },
+            )
+          : gt("Connecting to {environment} through Fieldpane Connect.", {
               environment: environment.label,
             }),
       });
@@ -195,9 +198,9 @@ export function CloudEnvironmentConnectRows({
     }
     const cause = squashAtomCommandFailure(result);
     const message =
-      thrownErrorMessage(cause, m) ?? gt("Could not connect the cod3 Connect environment.");
+      thrownErrorMessage(cause, m) ?? gt("Could not connect the Fieldpane Connect environment.");
     const traceId = findErrorTraceId(cause);
-    console.error("[cod3-connect] Could not connect environment", { message, traceId, cause });
+    console.error("[fieldpane-connect] Could not connect environment", { message, traceId, cause });
     toastManager.add({
       type: "error",
       title: gt("Could not connect environment"),
@@ -214,7 +217,7 @@ export function CloudEnvironmentConnectRows({
     return false;
   };
 
-  // Omit machines saved over other routes; onboarding selection must not add a cod3 Connect route.
+  // Omit machines saved over other routes; onboarding selection must not add a Fieldpane Connect route.
   const isVisibleEnvironment = (environmentId: EnvironmentId) =>
     (only === undefined || environmentId === only) &&
     environmentId !== primaryEnvironmentId &&
@@ -251,7 +254,7 @@ export function CloudEnvironmentConnectRows({
       }
     },
   );
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- auto-selects newly discovered machines from the discovery store and starts their relay connections
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- auto-selects newly discovered machines from the discovery store and starts their relay connections
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- Discovery results arrive from an external store and auto-selection starts relay connections, which mark themselves connecting.
     selectNewComputers(environmentsState.environments);
@@ -261,7 +264,7 @@ export function CloudEnvironmentConnectRows({
   const shouldRefreshWhileEmpty =
     refreshWhileEmpty && visibleEnvironments.length === 0 && !environmentsState.offline;
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- polls relay discovery on a timer, focus and visibility change while no machine is found
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- polls relay discovery on a timer, focus and visibility change while no machine is found
   useEffect(() => {
     if (!shouldRefreshWhileEmpty) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -319,7 +322,7 @@ export function CloudEnvironmentConnectRows({
       return (
         <div className={ITEM_ROW_CLASSNAME}>
           <p className="text-sm font-medium text-destructive">
-            <T>Could not load cod3 Connect environments</T>
+            <T>Could not load Fieldpane Connect environments</T>
           </p>
           <p className="mt-1 text-xs text-muted-foreground">{discoveryProblem}</p>
           <Button
@@ -382,23 +385,23 @@ export function CloudEnvironmentConnectRows({
             ? "bg-warning"
             : "bg-muted-foreground/35";
     const notAdded = savedWithoutRelay.has(environment.environmentId)
-      ? gt("Saved without cod3 Connect")
+      ? gt("Saved without Fieldpane Connect")
       : gt("Not added");
     const statusText =
       unsupported && !savedEnvironment
-        ? `cod3 Connect · ${notAdded} · ${gt("Client not supported")}`
+        ? `fieldpane Connect · ${notAdded} · ${gt("Client not supported")}`
         : offlineReason !== null
           ? offlineReason
           : savedConnection
             ? savedConnection.statusText
             : availability === "online"
-              ? `cod3 Connect · ${notAdded} · ${gt("Relay online")}`
+              ? `fieldpane Connect · ${notAdded} · ${gt("Relay online")}`
               : availability === "offline"
-                ? `cod3 Connect · ${notAdded} · ${gt("Relay offline")}`
+                ? `fieldpane Connect · ${notAdded} · ${gt("Relay offline")}`
                 : availability === "checking"
-                  ? `cod3 Connect · ${notAdded} · ${gt("Checking relay status…")}`
+                  ? `fieldpane Connect · ${notAdded} · ${gt("Checking relay status…")}`
                   : (errorDisplayMessage(Option.getOrNull(error), m) ??
-                    `cod3 Connect · ${notAdded} · ${gt("Relay status unavailable")}`);
+                    `fieldpane Connect · ${notAdded} · ${gt("Relay status unavailable")}`);
     if (selection) {
       return (
         <label

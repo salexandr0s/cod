@@ -1,4 +1,4 @@
-import type { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@cod3/contracts";
+import type { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@fieldpane/contracts";
 
 /** Tombstones prevent sync from re-adding hidden members. */
 export function visibleThreadPullRequests(

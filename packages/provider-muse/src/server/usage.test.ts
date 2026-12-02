@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderInstanceId } from "@cod3/contracts";
-import { totalTokens } from "@cod3/provider-core/server/usage";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { SpawnExecutableResolution } from "@cod3/shared/shell";
+import { ProviderInstanceId } from "@fieldpane/contracts";
+import { totalTokens } from "@fieldpane/provider-core/server/usage";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { SpawnExecutableResolution } from "@fieldpane/shared/shell";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
 import * as Fiber from "effect/Fiber";

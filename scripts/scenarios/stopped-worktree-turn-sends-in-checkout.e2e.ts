@@ -1,16 +1,16 @@
 import { expect } from "e2e";
 
-import { COD3_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./cod3.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./fieldpane.ts";
 
 test(
   "A worktree thread stopped mid-turn and moved to the project checkout runs its next message",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const project = await cod3.project("demo");
+  async ({ fieldpane, app, browser, screen }) => {
+    const project = await fieldpane.project("demo");
     // The question recording waits for an answer, so the turn is running in its new worktree.
     const started = await runPromise(
-      makeState(COD3_HOME).cli(
+      makeState(FIELDPANE_HOME).cli(
         [
           "thread",
           "start",
@@ -28,7 +28,7 @@ test(
         [2],
       ),
     );
-    await cod3.open(JSON.parse(started.stdout) as { threadId: string });
+    await fieldpane.open(JSON.parse(started.stdout) as { threadId: string });
 
     const stop = screen.getByRole("button", "Stop generation");
     await stop.waitFor({ timeout: 60_000 });

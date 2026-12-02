@@ -1,6 +1,6 @@
 import Constants from "expo-constants";
-import { type ReleaseChannel, releaseResourceAttributes } from "@cod3/shared/releaseResource";
-import * as RelayTracing from "@cod3/shared/relayTracing";
+import { type ReleaseChannel, releaseResourceAttributes } from "@fieldpane/shared/releaseResource";
+import * as RelayTracing from "@fieldpane/shared/relayTracing";
 
 import { hasTracingPublicConfig, resolveCloudPublicConfig } from "../cloud/publicConfig";
 
@@ -37,7 +37,7 @@ export function layerFromConfig(config: TracingConfig | null, resource: TracingR
       ? "dev"
       : RELEASE_CHANNEL_BY_VARIANT[resource.appVariant];
   return RelayTracing.layer(config, {
-    serviceName: "cod3-mobile",
+    serviceName: "fieldpane-mobile",
     serviceVersion: resource.serviceVersion,
     runtime: "react-native",
     serviceInstanceId: resource.serviceInstanceId,

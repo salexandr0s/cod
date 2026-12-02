@@ -3,7 +3,7 @@ import {
   PROVIDER_DISPLAY_NAMES,
   type ProviderDriverKind,
   type ServerProvider,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 function humanizeSlug(slug: string): string {
   return slug

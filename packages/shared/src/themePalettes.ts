@@ -1,6 +1,6 @@
 export const BUILT_IN_THEME_IDS = ["cod3-chat", "grove", "ocean", "ember", "iris"] as const;
 
-export const MOBILE_DEFAULT_THEME_ID = "cod3";
+export const MOBILE_DEFAULT_THEME_ID = "fieldpane";
 
 export const MOBILE_THEME_IDS = [MOBILE_DEFAULT_THEME_ID, ...BUILT_IN_THEME_IDS] as const;
 
@@ -107,7 +107,7 @@ export type ThemeDefinition = Readonly<{
   css?: string;
 }>;
 
-export const COD3_LIGHT_THEME_COLORS: ThemeColors = {
+export const FIELDPANE_LIGHT_THEME_COLORS: ThemeColors = {
   searchMatchBackground: "#ffde8b",
   searchMatchForeground: "#21180a",
   searchMatchActiveBackground: "#eea52b",
@@ -171,7 +171,7 @@ export const COD3_LIGHT_THEME_COLORS: ThemeColors = {
   terminalScrollbarHover: "#bdbdbd",
 };
 
-export const COD3_DARK_THEME_COLORS: ThemeColors = {
+export const FIELDPANE_DARK_THEME_COLORS: ThemeColors = {
   searchMatchBackground: "#8c6c1f",
   searchMatchForeground: "#f5f5f5",
   searchMatchActiveBackground: "#eea52b",
@@ -235,7 +235,7 @@ export const COD3_DARK_THEME_COLORS: ThemeColors = {
   terminalScrollbarHover: "#363636",
 };
 
-export const COD3_CHAT_THEME: ThemeDefinition = {
+export const FIELDPANE_CHAT_THEME: ThemeDefinition = {
   id: "cod3-chat",
   label: "T3 Chat",
   appearance: "light",
@@ -911,7 +911,7 @@ export const IRIS_THEME: ThemeDefinition = {
 };
 
 export const BUILT_IN_THEMES: ReadonlyArray<ThemeDefinition> = [
-  COD3_CHAT_THEME,
+  FIELDPANE_CHAT_THEME,
   GROVE_THEME,
   OCEAN_THEME,
   EMBER_THEME,

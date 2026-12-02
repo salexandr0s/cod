@@ -5,7 +5,7 @@ import type {
   AdvertisedEndpointReachability,
   AdvertisedEndpointSource,
   AdvertisedEndpointStatus,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 export interface CreateAdvertisedEndpointInput {
   readonly id: string;

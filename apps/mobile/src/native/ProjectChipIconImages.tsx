@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@cod3/contracts";
+import type { ProjectIconColor } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";

@@ -1,4 +1,8 @@
-import type { EnvironmentId, PullRequestRef, PullRequestReviewGuideStop } from "@cod3/contracts";
+import type {
+  EnvironmentId,
+  PullRequestRef,
+  PullRequestReviewGuideStop,
+} from "@fieldpane/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { ScrollTextIcon, TriangleAlertIcon } from "lucide-react";
 import { useEffect, useEffectEvent } from "react";
@@ -85,7 +89,7 @@ export function PullRequestGuideTab({
   const guide = data?.guide ?? null;
   const tourShown = active && guide !== null;
   const reportTourShown = useEffectEvent(() => onTourShown?.());
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- tells the parent once the loaded guide tour is on screen, which data arrival can cause
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- tells the parent once the loaded guide tour is on screen, which data arrival can cause
   useEffect(() => {
     if (tourShown) reportTourShown();
   }, [tourShown]);

@@ -7,7 +7,7 @@ import {
 } from "./captureConfigEdit.ts";
 import { readKdlNodes } from "./captureConfigKdl.ts";
 
-const app = "io.github.salexandr0s.Cod3";
+const app = "io.github.salexandr0s.Fieldpane";
 const binding = captureConfigBinding("niri", app, "Ctrl+Shift+2");
 
 describe("Niri capture config edits", () => {
@@ -104,7 +104,7 @@ describe("Hyprland capture config edits", () => {
   });
   it.each([
     "return {}",
-    '--[[\nhl.bind("CTRL + SHIFT + 2", hl.dsp.global("io.github.salexandr0s.Cod3:capture-window"))\n]]',
+    '--[[\nhl.bind("CTRL + SHIFT + 2", hl.dsp.global("io.github.salexandr0s.Fieldpane:capture-window"))\n]]',
   ])("does not guess how to edit complex Lua", (source) => {
     expect(() => editCaptureConfig(source, "hyprland-lua", app, "install")).toThrow("manual edit");
   });

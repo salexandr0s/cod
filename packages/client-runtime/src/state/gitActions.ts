@@ -1,4 +1,8 @@
-import type { GitRunStackedActionInput, GitStackedAction, VcsStatusResult } from "@cod3/contracts";
+import type {
+  GitRunStackedActionInput,
+  GitStackedAction,
+  VcsStatusResult,
+} from "@fieldpane/contracts";
 import { type ChangeRequestTerminology, sourceControlClients } from "../sourceControlClients.ts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";

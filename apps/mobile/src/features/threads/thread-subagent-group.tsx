@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useGT, useMessages } from "gt-react-native";
 import { StackActions, useNavigation } from "@react-navigation/native";
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
 import {
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@cod3/client-runtime/state/provider-instance-display";
-import { summarizeSubagentStatuses } from "@cod3/client-runtime/state/subagent-display";
-import { isActiveSubagentStatus } from "@cod3/client-runtime/state/subagentRuntime";
+} from "@fieldpane/client-runtime/state/provider-instance-display";
+import { summarizeSubagentStatuses } from "@fieldpane/client-runtime/state/subagent-display";
+import { isActiveSubagentStatus } from "@fieldpane/client-runtime/state/subagentRuntime";
 import type {
   EnvironmentId,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
   ServerConfig,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { Pressable, View, type ColorValue } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";
@@ -173,7 +173,7 @@ export function ThreadSubagentGroup(props: {
             ) : null}
           </View>
           <View className="min-w-0 flex-1 gap-0.5">
-            <Text numberOfLines={1} className="font-cod3-medium text-sm text-foreground">
+            <Text numberOfLines={1} className="font-fieldpane-medium text-sm text-foreground">
               {label}
             </Text>
             <Text

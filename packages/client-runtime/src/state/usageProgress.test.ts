@@ -3,7 +3,7 @@ import {
   UsageDay,
   type UsageProviderKind,
   type UsageSummary,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { usageEnvironmentProgress, usageLoadingState, usageProgress } from "./usageProgress.ts";

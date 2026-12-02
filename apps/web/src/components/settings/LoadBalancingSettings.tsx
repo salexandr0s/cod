@@ -1,4 +1,4 @@
-import { resolveEnvironmentMachineKind } from "@cod3/contracts";
+import { resolveEnvironmentMachineKind } from "@fieldpane/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

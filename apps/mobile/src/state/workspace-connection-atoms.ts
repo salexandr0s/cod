@@ -1,7 +1,7 @@
-import type { EnvironmentPresentation, NetworkStatus } from "@cod3/client-runtime/connection";
-import type { EnvironmentCatalogState } from "@cod3/client-runtime/state/connections";
-import type { EnvironmentId } from "@cod3/contracts";
-import { createEnvironmentSummaryAtoms } from "@cod3/client-runtime/state/presentation";
+import type { EnvironmentPresentation, NetworkStatus } from "@fieldpane/client-runtime/connection";
+import type { EnvironmentCatalogState } from "@fieldpane/client-runtime/state/connections";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import { createEnvironmentSummaryAtoms } from "@fieldpane/client-runtime/state/presentation";
 import { Atom } from "effect/reactivity";
 
 import { projectWorkspaceConnectionState } from "./workspaceModel";

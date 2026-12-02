@@ -4,8 +4,8 @@ import type {
   PullRequestRef,
   PullRequestStack,
   PullRequestMergeMethod,
-} from "@cod3/contracts";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/contracts";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import { RefreshCwIcon, TriangleAlertIcon } from "lucide-react";
 import { msg, T, useGT, Var } from "gt-react";
 import { useState } from "react";

@@ -2,13 +2,13 @@ import type {
   OrchestrationThreadSearchMatch,
   OrchestrationV2SearchThreadResult,
   ScopedThreadRef,
-} from "@cod3/contracts";
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
+} from "@fieldpane/contracts";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
 import {
   findSearchTokenRanges,
   messagePhrase,
   messageSearchTokens,
-} from "@cod3/shared/paletteSearch";
+} from "@fieldpane/shared/paletteSearch";
 import { create } from "zustand";
 import type { ThemeAppearance } from "~/themePalette";
 import type { ThreadFindPositionReader, ThreadFindStart } from "./threadFind";

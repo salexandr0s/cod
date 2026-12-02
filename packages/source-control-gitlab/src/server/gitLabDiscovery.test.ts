@@ -1,12 +1,12 @@
 import {
   parseGitRemoteHost,
   unknownRemoteProvider,
-} from "@cod3/source-control-core/shared/definition";
+} from "@fieldpane/source-control-core/shared/definition";
 import {
   probeSourceControlProvider,
   refineUnknownRemoteProvider,
-} from "@cod3/source-control-core/server/discovery";
-import { processOutput } from "@cod3/source-control-testing/TestSourceControlHost";
+} from "@fieldpane/source-control-core/server/discovery";
+import { processOutput } from "@fieldpane/source-control-testing/TestSourceControlHost";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

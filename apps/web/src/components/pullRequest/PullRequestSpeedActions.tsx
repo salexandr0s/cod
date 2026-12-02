@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { PullRequestAction, PullRequestSummary } from "@cod3/contracts";
+import type { PullRequestAction, PullRequestSummary } from "@fieldpane/contracts";
 import { msg, useGT, useMessages } from "gt-react";
 import { createContext, use, type ReactNode } from "react";
-import type { ChangeRequestTerminology } from "@cod3/client-runtime/source-control-clients";
+import type { ChangeRequestTerminology } from "@fieldpane/client-runtime/source-control-clients";
 
 import { m } from "~/i18n/messages";
 import { useShortcutModifierState } from "~/shortcutModifierState";

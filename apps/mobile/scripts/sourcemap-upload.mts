@@ -1,6 +1,6 @@
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
-import { mobileSourceMapKey, type MobilePlatform } from "@cod3/shared/mobileSourceMaps";
+import { mobileSourceMapKey, type MobilePlatform } from "@fieldpane/shared/mobileSourceMaps";
 import { AwsClient } from "aws4fetch";
 
 export interface SourceMapUpload {

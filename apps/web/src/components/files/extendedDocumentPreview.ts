@@ -1,9 +1,12 @@
 import { pipe } from "effect/Function";
-import { IMAGE_DIMENSIONS_HEADER_BYTES, readImageDimensions } from "@cod3/shared/imageDimensions";
+import {
+  IMAGE_DIMENSIONS_HEADER_BYTES,
+  readImageDimensions,
+} from "@fieldpane/shared/imageDimensions";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { decodeHTMLAttribute, decodeHTMLStrict as decodeEntities } from "entities";
 import type JSZip from "jszip";
-import { terminalOutputPlainText } from "@cod3/shared/terminalOutput";
+import { terminalOutputPlainText } from "@fieldpane/shared/terminalOutput";
 
 import { type OfficeWorkerResult, type NotebookCell } from "./officePreviewProtocol";
 import { PreviewError } from "./previewFailure";
@@ -545,7 +548,7 @@ const RTF_CHARACTERS = new Map([
   ["-", "\u00ad"],
   ["tab", "\t"],
   ["endash", "–"],
-  // oxlint-disable-next-line cod3/no-em-dash-copy -- Preserve the RTF document's punctuation.
+  // oxlint-disable-next-line fieldpane/no-em-dash-copy -- Preserve the RTF document's punctuation.
   ["emdash", "—"],
   ["bullet", "•"],
   ["lquote", "‘"],

@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import type { ThreadReferenceCopyTarget } from "@cod3/client-runtime/thread-reference";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import type { ThreadReferenceCopyTarget } from "@fieldpane/client-runtime/thread-reference";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
-} from "@cod3/shared/composerContextClipboard";
+} from "@fieldpane/shared/composerContextClipboard";
 import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";

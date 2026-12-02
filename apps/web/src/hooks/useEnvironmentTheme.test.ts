@@ -1,4 +1,4 @@
-import type { EnvironmentTheme } from "@cod3/contracts";
+import type { EnvironmentTheme } from "@fieldpane/contracts";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 const publishedThemes = vi.hoisted(() => ({

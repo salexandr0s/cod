@@ -3,7 +3,7 @@ import {
   EnvironmentId,
   ThreadId,
   type ContextMenuItem,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
@@ -80,7 +80,7 @@ vi.mock("../localApi", () => ({
     },
   }),
 }));
-vi.mock("@cod3/client-runtime/state/project-grouping", () => ({
+vi.mock("@fieldpane/client-runtime/state/project-grouping", () => ({
   deriveLogicalProjectKeyFromSettings: () => "project",
   derivePhysicalProjectKey: () => "project",
   selectProjectGroupingSettings: () => ({}),

@@ -5,10 +5,10 @@ import {
   type EnvironmentId,
   type UsageSummary,
   type UsageSummaryInput,
-} from "@cod3/contracts";
-import { refreshUsage, usageSummaryInput } from "@cod3/client-runtime/state/usage";
-import { resolveUsageAccess } from "@cod3/client-runtime/state/usage-access";
-import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@cod3/shared/usageMerge";
+} from "@fieldpane/contracts";
+import { refreshUsage, usageSummaryInput } from "@fieldpane/client-runtime/state/usage";
+import { resolveUsageAccess } from "@fieldpane/client-runtime/state/usage-access";
+import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@fieldpane/shared/usageMerge";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, useMessages } from "gt-react-native";
 import { useCallback, useMemo } from "react";

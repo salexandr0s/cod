@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { type EnvironmentId, managedPolicyDeniedMessage } from "@cod3/contracts";
+import { type EnvironmentId, managedPolicyDeniedMessage } from "@fieldpane/contracts";
 
 import {
   clearBrowserProfileData,

@@ -1,5 +1,7 @@
+import { petActivity } from "@fieldpane/client-runtime/pets";
+import { PetDock } from "../pets/PetDock";
 import { ChildThreadApprovals } from "./ChildThreadApprovals";
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import { useOpenThreadInspector } from "./thread-inspector-navigation";
 import { useSidebarWorkspaceTabs } from "../layout/workspace/useSystemWorkspaceTabBar";
 import { useWorkspaceTabs } from "../layout/workspace/WorkspaceTabsContext";
@@ -7,13 +9,13 @@ import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { AsyncResult, Atom } from "effect/reactivity";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import { mobilePreferencesAtom } from "../../state/preferences";
-import { parseThreadKey, threadKey } from "@cod3/client-runtime/state/entities";
-import { createThreadVisitTracker } from "@cod3/client-runtime/state/thread-visits";
+import { parseThreadKey, threadKey } from "@fieldpane/client-runtime/state/entities";
+import { createThreadVisitTracker } from "@fieldpane/client-runtime/state/thread-visits";
 import { useChildThreadInputs, useThreadReportedModelSelection } from "../../state/entities";
 import { UsageLimitRecoveryCard } from "./UsageLimitRecoveryCard";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
@@ -22,19 +24,19 @@ import {
   threadWokeAt,
   isThreadWokeUnseen,
   snoozeWakeLabel,
-} from "@cod3/client-runtime/state/thread-settled";
+} from "@fieldpane/client-runtime/state/thread-settled";
 import type { WorktreeSetupCardProps } from "./worktree-setup-card";
-import type { ComposerTextPaste } from "../../native/Cod3ComposerEditor.types";
-import { type EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import type { HandoffEndpoints } from "@cod3/client-runtime/handoff";
-import { queuedRunEditBlockedReason } from "@cod3/client-runtime/queued-run-edit";
+import type { ComposerTextPaste } from "../../native/FieldpaneComposerEditor.types";
+import { type EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import type { HandoffEndpoints } from "@fieldpane/client-runtime/handoff";
+import { queuedRunEditBlockedReason } from "@fieldpane/client-runtime/queued-run-edit";
 import {
   childThreadInputsTitle,
   type CodexFeedbackSubmission,
-} from "@cod3/client-runtime/state/threads";
+} from "@fieldpane/client-runtime/state/threads";
 import { useKeyboardScrollToEnd } from "@legendapp/list/keyboard";
-import { resolveProviderSkillsForCwd } from "@cod3/client-runtime/providerSkills";
+import { resolveProviderSkillsForCwd } from "@fieldpane/client-runtime/providerSkills";
 import type { LegendListRef } from "@legendapp/list/react-native";
 import { NativeLayoutObserver } from "../../native/NativeLayoutObserver";
 import {
@@ -47,20 +49,20 @@ import type {
   MessageId,
   RuntimeRequestId,
   ScopedThreadRef,
-  ServerConfig as Cod3ServerConfig,
+  ServerConfig as FieldpaneServerConfig,
   UsageLimitsReport,
   RunId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   appendCodexArtifactTemplateUsePrompt,
   type CodexArtifactTemplate,
-} from "@cod3/shared/codexArtifactTemplates";
+} from "@fieldpane/shared/codexArtifactTemplates";
 import {
   declinePendingApprovals,
   sendApprovalFeedback,
   type ApprovalResponder,
   type ThreadUserInputQuestion,
-} from "@cod3/client-runtime/state/thread-requests";
+} from "@fieldpane/client-runtime/state/thread-requests";
 import { useDeadlinePassed } from "../../lib/clock";
 import {
   BACKGROUND_WORK_STOP_RETRY_AFTER_MS,
@@ -69,17 +71,17 @@ import {
   limitRecoveryOwnsSnooze,
   presentPendingBackgroundWork,
   presentProviderGoal,
-} from "@cod3/client-runtime/state/thread-execution";
-import { resolveSubagentPillSegment } from "@cod3/client-runtime/state/thread-subagents";
+} from "@fieldpane/client-runtime/state/thread-execution";
+import { resolveSubagentPillSegment } from "@fieldpane/client-runtime/state/thread-subagents";
 import {
   formatModelSelectionEffort,
   type ProviderSubagentStatus,
-} from "@cod3/client-runtime/state/thread-execution";
-import { formatModelSlugName, resolveSelectableModel } from "@cod3/shared/model";
-import { isProviderNativeSubagentThread } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/thread-execution";
+import { formatModelSlugName, resolveSelectableModel } from "@fieldpane/shared/model";
+import { isProviderNativeSubagentThread } from "@fieldpane/contracts";
 import type { QueuedRunEdit } from "../../state/queued-run-edit";
 import type { FollowUpBehavior } from "../../lib/followUpBehavior";
-import type { ActiveTurnComposerAction } from "@cod3/client-runtime/state/composer-dispatch";
+import type { ActiveTurnComposerAction } from "@fieldpane/client-runtime/state/composer-dispatch";
 import * as Haptics from "expo-haptics";
 import {
   useCallback,
@@ -127,7 +129,7 @@ import {
 import { useNativeWorkspaceColumnsSupported } from "../../native/NativeWorkspaceColumns";
 import { useDeviceType, useNativeColumnLayoutMetrics } from "../../native/native-layout-metrics";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
-import { collectProviderUsageLimits } from "@cod3/shared/usageLimits";
+import { collectProviderUsageLimits } from "@fieldpane/shared/usageLimits";
 import type { ComposerEditorHandle } from "../../components/ComposerEditor";
 import type { StatusTone } from "../../components/StatusPill";
 import {
@@ -137,8 +139,8 @@ import {
   insertComposerDraftText,
 } from "../../state/use-composer-drafts";
 import { assistantCitationDraftWithinLimit } from "../../lib/composerContext";
-import { serializeAssistantCitation } from "@cod3/shared/assistantCitations";
-import type { AssistantCitation } from "@cod3/contracts";
+import { serializeAssistantCitation } from "@fieldpane/shared/assistantCitations";
+import type { AssistantCitation } from "@fieldpane/contracts";
 import { RenderErrorBoundary, RenderFailureView } from "../../components/RenderErrorBoundary";
 import {
   ANDROID_READING_MAX_WIDTH,
@@ -172,8 +174,8 @@ import { appAtomRegistry } from "../../state/atom-registry";
 import { threadStreamHaptics } from "./threadStreamHaptics";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { orchestrationEnvironment } from "../../state/orchestration";
-import type { PendingUserInputDraftAnswer } from "@cod3/client-runtime/state/pending-user-input";
-import type { RunStopPresentation } from "@cod3/client-runtime/state/thread-execution";
+import type { PendingUserInputDraftAnswer } from "@fieldpane/client-runtime/state/pending-user-input";
+import type { RunStopPresentation } from "@fieldpane/client-runtime/state/thread-execution";
 import type {
   PendingApproval,
   PendingUserInput,
@@ -222,8 +224,8 @@ import type { ThreadContentPresentation } from "./threadContentPresentation";
 import { resolveThreadFeedSubmissionAnchor } from "./thread-feed-scroll-position";
 import { useOpenLinkedThread } from "./useOpenLinkedThread";
 import { useGlobalVoiceInput } from "../voice-input/VoiceInputProvider";
-import type { OrchestrationV2ProviderSession } from "@cod3/contracts";
-import { voiceInputBlocksSubmission } from "@cod3/client-runtime/voice-input";
+import type { OrchestrationV2ProviderSession } from "@fieldpane/contracts";
+import { voiceInputBlocksSubmission } from "@fieldpane/client-runtime/voice-input";
 
 export interface ThreadDetailScreenProps {
   readonly header?: React.ReactNode;
@@ -292,7 +294,7 @@ export interface ThreadDetailScreenProps {
   readonly selectedThreadQueueCount: number;
   readonly queuedMessages: ReadonlyArray<QueuedThreadMessage>;
   readonly dispatchingMessageId: MessageId | null;
-  readonly serverConfig: Cod3ServerConfig | null;
+  readonly serverConfig: FieldpaneServerConfig | null;
   readonly layoutVariant?: LayoutVariant;
   readonly usesAutomaticContentInsets?: boolean;
   readonly onHeaderMaterialVisibilityChange?: (visible: boolean) => void;
@@ -471,7 +473,7 @@ function ThreadDetailBody(
   // Android can lose IME hide callbacks on backgrounding. Quarantine translation on resume unless focused input retained its keyboard.
   const [keyboardStateSuspect, setKeyboardStateSuspect] = useState(false);
   const ownedInputFocusedRef = useRef(false);
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- subscribes to AppState on Android to mark keyboard state suspect when the app resumes
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- subscribes to AppState on Android to mark keyboard state suspect when the app resumes
   useEffect(() => {
     if (Platform.OS !== "android") {
       return;
@@ -485,7 +487,7 @@ function ThreadDetailBody(
       subscription.remove();
     };
   }, []);
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- clears the suspect flag whenever the native keyboard reports a visibility or height change
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- clears the suspect flag whenever the native keyboard reports a visibility or height change
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- Any native keyboard report clears the suspect flag set when the app resumed.
     setKeyboardStateSuspect(false);
@@ -522,7 +524,7 @@ function ThreadDetailBody(
   const composerEditorRef = props.draftMode?.editorRef ?? defaultComposerEditorRef;
   const isProviderSubagent = isProviderNativeSubagentThread(props.selectedThread.source);
   const editingRunId = props.queuedRunEdit?.runId ?? null;
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- focuses the composer editor on the next animation frame when a queued run edit starts
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- focuses the composer editor on the next animation frame when a queued run edit starts
   useEffect(() => {
     if (editingRunId === null) return;
     const frame = requestAnimationFrame(() => composerEditorRef.current?.focus());
@@ -628,7 +630,7 @@ function ThreadDetailBody(
   const configLoaded = props.serverConfig !== null;
   const snoozed = configLoaded && effectiveSnoozed(props.selectedThread, { now: lifecycleNow });
   const snoozedUntil = props.selectedThread.snoozedUntil;
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- arms a timer that refreshes the lifecycle clock when the thread's snooze expires
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- arms a timer that refreshes the lifecycle clock when the thread's snooze expires
   useEffect(() => {
     if (!snoozed || snoozedUntil === null) return;
     const timer = setTimeout(
@@ -939,7 +941,7 @@ function ThreadDetailBody(
   const loadEarlierForJump = useEffectEvent(() => {
     if (jumpMessageId !== null) historyForJump?.onLoadThrough(jumpMessageId);
   });
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- requests earlier history from the server until the jump target message loads, or ends the jump
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- requests earlier history from the server until the jump target message loads, or ends the jump
   useEffect(() => {
     if (jumpMessageId === null || jumpMessageLoaded || contentPresentationKind !== "ready") return;
     if (historyForJump?.loading) return;
@@ -1207,7 +1209,7 @@ function ThreadDetailBody(
     [userInputCoverageApplies],
   );
   // A jump this thread never reached lets go when it closes.
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- aborts the thread scope, clears its timers and ends a pending message jump when the thread changes
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- aborts the thread scope, clears its timers and ends a pending message jump when the thread changes
   useEffect(() => {
     if (threadScope.current.signal.aborted) threadScope.current = new AbortController();
     const scope = threadScope.current;
@@ -1668,6 +1670,20 @@ function ThreadDetailBody(
                 pushes the resting content floor up by the same amount. */}
               <View onLayout={handleComposerOverlayLayout} className="w-full">
                 <View className="w-full self-center" style={{ maxWidth: contentMaxWidth }}>
+                  {AsyncResult.isSuccess(preferences) && preferences.value.pets?.enabled && (
+                    <PetDock
+                      threadId={props.selectedThread.id}
+                      environmentId={props.environmentId}
+                      prefs={preferences.value.pets}
+                      title={props.selectedThread.title || gt("New thread")}
+                      activity={petActivity({
+                        connected: props.connectionStateLabel === "connected",
+                        needsInput: !!props.activePendingApproval || !!props.activePendingUserInput,
+                        working: props.activeThreadBusy,
+                        runStatus: props.selectedThread.latestRun?.status,
+                      })}
+                    />
+                  )}
                   <FloatingWorkingControl
                     colorScheme={isDarkMode ? "dark" : "light"}
                     status={floatingStatus}

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Cod3Wordmark } from "../Cod3Wordmark";
+import { FieldpaneIcon } from "../FieldpaneIcon";
 
 export function StandalonePage({ children }: { readonly children: ReactNode }) {
   return (
@@ -23,8 +23,8 @@ export function StandalonePageHeader({
   return (
     <>
       <div className="flex items-baseline justify-between gap-3 text-muted-foreground">
-        <span className="flex items-baseline gap-1.5" role="img" aria-label="cod3">
-          <Cod3Wordmark className="h-3 w-auto shrink-0 text-foreground" aria-hidden />
+        <span className="flex items-baseline gap-1.5" role="img" aria-label="Fieldpane">
+          <FieldpaneIcon className="size-5 shrink-0 text-foreground" aria-hidden />
         </span>
         {context ? <span className="text-sm">{context}</span> : null}
       </div>

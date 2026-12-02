@@ -1,4 +1,4 @@
-import type { PullRequestState } from "@cod3/contracts";
+import type { PullRequestState } from "@fieldpane/contracts";
 
 interface ObservedPullRequest {
   readonly state: PullRequestState;

@@ -1,6 +1,6 @@
 import { View } from "react-native";
 
-import type { DailyTotals } from "@cod3/shared/usageMerge";
+import type { DailyTotals } from "@fieldpane/shared/usageMerge";
 
 import { buildChartDays, type UsageChartMetric } from "./usageChartData";
 import { useProviderColors } from "./usageProviders";

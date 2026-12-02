@@ -1,17 +1,17 @@
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import type { UnifiedSettings } from "@cod3/contracts";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import type { UnifiedSettings } from "@fieldpane/contracts";
 import { useStableCallback } from "../../hooks/useStableCallback";
-import { scopeProjectRef } from "@cod3/client-runtime/environment";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
+import { scopeProjectRef } from "@fieldpane/client-runtime/environment";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
 import { DEFAULT_INTERACTION_MODE } from "../../types";
 import { newDraftId, newThreadId } from "~/lib/utils";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@cod3/client-runtime/state/project-grouping";
+} from "@fieldpane/client-runtime/state/project-grouping";
 import { buildDraftThreadRouteParams } from "../../threadRoutes";
 import {
   type DraftCheckoutPullRequest,

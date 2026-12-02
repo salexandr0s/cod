@@ -1,4 +1,4 @@
-import { isTestChangedFile } from "@cod3/shared/changedFileKind";
+import { isTestChangedFile } from "@fieldpane/shared/changedFileKind";
 import type { ReviewParsedDiff } from "../review/reviewModel";
 
 export function filterPullRequestTestFiles(

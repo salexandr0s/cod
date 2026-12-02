@@ -1,6 +1,6 @@
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/models";
-import { scopedThreadKey, scopeThreadRef } from "@cod3/client-runtime/environment";
-import type { ContextMenuSource } from "@cod3/contracts";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/models";
+import { scopedThreadKey, scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import type { ContextMenuSource, EnvironmentMachineKind } from "@fieldpane/contracts";
 import { ChevronDownIcon, SquarePenIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo } from "react";
@@ -10,6 +10,7 @@ import { contextMenuSourceOf } from "../../contextMenuSource";
 import type { SidebarProjectSnapshot } from "../../sidebarProjectGrouping";
 import { useUiStateStore } from "../../uiStateStore";
 import { resolveSidebarFolderDot, resolveThreadLastVisitedAt } from "../Sidebar.logic";
+import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { ProjectFavicon } from "../ProjectFavicon";
 import { Button } from "../ui/button";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
@@ -35,6 +36,7 @@ export function sidebarFolderRowId(projectKey: string) {
 
 export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHeader(props: {
   group: SidebarProjectSnapshot;
+  machine?: EnvironmentMachineKind | undefined;
   revealRef?: React.RefCallback<HTMLElement> | undefined;
   collapsed: boolean;
   navigationParent?: string | undefined;
@@ -94,7 +96,11 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
             collapsed && "-rotate-90",
           )}
         />
-        <ProjectFavicon project={group} className="size-4 shrink-0" />
+        {props.machine && !group.projectIcon && !group.faviconPath ? (
+          <EnvironmentMachineIcon kind={props.machine} aria-hidden className="size-4 shrink-0" />
+        ) : (
+          <ProjectFavicon project={group} className="size-4 shrink-0" />
+        )}
         <span className="min-w-0 flex-1 truncate text-sm font-medium text-sidebar-foreground/90">
           {group.displayName}
         </span>

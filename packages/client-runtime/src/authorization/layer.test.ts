@@ -3,8 +3,8 @@ import {
   EnvironmentId,
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@cod3/contracts";
-import { type RelayEnvironmentConnectResponse } from "@cod3/contracts/relay";
+} from "@fieldpane/contracts";
+import { type RelayEnvironmentConnectResponse } from "@fieldpane/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -192,9 +192,9 @@ const makeHarness = Effect.fn("TestRemoteAuthorization.makeHarness")(function* (
     createEnvironmentLinkChallenge: unexpected,
     linkEnvironment: unexpected,
     unlinkEnvironment: unexpected,
-    getCod3ChatLink: unexpected,
-    createCod3ChatLinkRequest: unexpected,
-    unlinkCod3Chat: unexpected,
+    getFieldpaneChatLink: unexpected,
+    createFieldpaneChatLinkRequest: unexpected,
+    unlinkFieldpaneChat: unexpected,
     getEnvironmentStatus: unexpected,
     connectEnvironment: (request) =>
       Effect.gen(function* () {
@@ -228,7 +228,7 @@ const makeHarness = Effect.fn("TestRemoteAuthorization.makeHarness")(function* (
           ClientCapabilities.ClientPresentation,
           ClientCapabilities.ClientPresentation.of({
             metadata: {
-              label: "cod3 Test",
+              label: "fieldpane Test",
               deviceType: "mobile",
               os: "test",
             },
@@ -648,7 +648,7 @@ describe("RemoteEnvironmentAuthorization", () => {
     }),
   );
 
-  it.effect("uses the cod3 Connect token on a learned direct address without the relay", () =>
+  it.effect("uses the Fieldpane Connect token on a learned direct address without the relay", () =>
     Effect.gen(function* () {
       const cached = new TokenStore.RemoteDpopAccessToken({
         environmentId: ENVIRONMENT_ID,
@@ -826,7 +826,7 @@ describe("RemoteEnvironmentAuthorization", () => {
         for (const [, init] of exchanges) {
           expect(Object.fromEntries(tokenFields(init))).toMatchObject({
             subject_token: BOOTSTRAP.credential,
-            client_label: "cod3 Test",
+            client_label: "fieldpane Test",
             client_device_type: "mobile",
             client_os: "test",
           });

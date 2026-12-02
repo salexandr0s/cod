@@ -1,4 +1,4 @@
-import type { DiscoveredLocalServer } from "@cod3/contracts";
+import type { DiscoveredLocalServer } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { mergeServers } from "./useDiscoveredLocalServers";

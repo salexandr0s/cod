@@ -1,8 +1,8 @@
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
 import {
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@cod3/shared/projectFavicon";
+} from "@fieldpane/shared/projectFavicon";
 import { FolderCodeIcon } from "lucide-react";
 import type { ComponentType } from "react";
 import { createElement, lazy, Suspense, useState } from "react";

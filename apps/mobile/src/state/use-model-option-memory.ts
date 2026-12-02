@@ -1,4 +1,4 @@
-import type { ProviderOptionSelection } from "@cod3/contracts";
+import type { ProviderOptionSelection } from "@fieldpane/contracts";
 import { appAtomRegistry } from "./atom-registry";
 import {
   modelOptionMemoryAtom,

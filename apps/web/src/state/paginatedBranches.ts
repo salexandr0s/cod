@@ -1,4 +1,4 @@
-import type { VcsListRefsResult } from "@cod3/contracts";
+import type { VcsListRefsResult } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 

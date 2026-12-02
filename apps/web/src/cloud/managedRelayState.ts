@@ -1,25 +1,25 @@
 import { useAtomValue } from "@effect/atom-react";
 import {
   createManagedRelayQueryManager,
-  createManagedRelayCod3ChatLinkRequest,
+  createManagedRelayFieldpaneChatLinkRequest,
   deregisterManagedRelayEnvironment,
   ManagedRelay,
   managedRelaySessionAtom,
   readManagedRelaySnapshotState,
-  unlinkManagedRelayCod3Chat,
-} from "@cod3/client-runtime/relay";
+  unlinkManagedRelayFieldpaneChat,
+} from "@fieldpane/client-runtime/relay";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import {
   DEFAULT_MANAGED_TUNNEL_LIMIT,
-  COD3CHAT_PLAN_TUNNEL_LIMITS,
+  FIELDPANECHAT_PLAN_TUNNEL_LIMITS,
   type RelayClientDeviceRecord,
   type RelayClientEnvironmentRecord,
-  type RelayCod3ChatLinkResponse,
-} from "@cod3/contracts/relay";
-import type { EnvironmentId } from "@cod3/contracts";
+  type RelayFieldpaneChatLinkResponse,
+} from "@fieldpane/contracts/relay";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -60,39 +60,42 @@ const accountSerial = {
   key: (input: { readonly accountId: string }) => input.accountId,
 } as const;
 
-export const createManagedRelayCod3ChatLinkRequestCommand = createRuntimeCommand(
+export const createManagedRelayFieldpaneChatLinkRequestCommand = createRuntimeCommand(
   managedRelayAtomRuntime,
   {
-    label: "web:managed-relay:create-cod3chat-link-request",
+    label: "web:managed-relay:create-fieldpanechat-link-request",
     scheduler: managedRelayMutationScheduler,
     concurrency: accountSerial,
     execute: (input: { readonly accountId: string }, registry) =>
-      createManagedRelayCod3ChatLinkRequest(registry, input),
+      createManagedRelayFieldpaneChatLinkRequest(registry, input),
   },
 );
 
-export const unlinkManagedRelayCod3ChatCommand = createRuntimeCommand(managedRelayAtomRuntime, {
-  label: "web:managed-relay:unlink-cod3chat",
-  scheduler: managedRelayMutationScheduler,
-  concurrency: accountSerial,
-  execute: (input: { readonly accountId: string }, registry) =>
-    unlinkManagedRelayCod3Chat(registry, input),
-});
+export const unlinkManagedRelayFieldpaneChatCommand = createRuntimeCommand(
+  managedRelayAtomRuntime,
+  {
+    label: "web:managed-relay:unlink-fieldpanechat",
+    scheduler: managedRelayMutationScheduler,
+    concurrency: accountSerial,
+    execute: (input: { readonly accountId: string }, registry) =>
+      unlinkManagedRelayFieldpaneChat(registry, input),
+  },
+);
 
-const EMPTY_COD3CHAT_LINK_ATOM = Atom.make(
-  AsyncResult.success<RelayCod3ChatLinkResponse>({ available: false, link: null }),
-).pipe(Atom.keepAlive, Atom.withLabel("managed-relay:web:cod3chat-link:null"));
+const EMPTY_FIELDPANECHAT_LINK_ATOM = Atom.make(
+  AsyncResult.success<RelayFieldpaneChatLinkResponse>({ available: false, link: null }),
+).pipe(Atom.keepAlive, Atom.withLabel("managed-relay:web:fieldpanechat-link:null"));
 
-export function useManagedRelayCod3ChatLink() {
+export function useManagedRelayFieldpaneChatLink() {
   const session = useAtomValue(managedRelaySessionAtom);
   const accountId = session?.accountId ?? null;
   const atom = accountId
-    ? managedRelayQueryManager.cod3ChatLinkAtom(accountId)
-    : EMPTY_COD3CHAT_LINK_ATOM;
+    ? managedRelayQueryManager.fieldpaneChatLinkAtom(accountId)
+    : EMPTY_FIELDPANECHAT_LINK_ATOM;
   const snapshot = readManagedRelaySnapshotState(useAtomValue(atom));
   const refresh = () => {
     if (accountId) {
-      managedRelayQueryManager.refreshCod3ChatLink(appAtomRegistry, accountId);
+      managedRelayQueryManager.refreshFieldpaneChatLink(appAtomRegistry, accountId);
     }
   };
 
@@ -151,19 +154,19 @@ export function useManagedRelayDevices() {
 export type ManagedTunnelUpgrade = "link" | "pro" | "premier" | null;
 
 // Mirrors the relay's cap: a manual override is exact, otherwise the T3 Chat plan raises the default.
-function managedTunnelCap(cod3Chat: RelayCod3ChatLinkResponse): {
+function managedTunnelCap(fieldpaneChat: RelayFieldpaneChatLinkResponse): {
   readonly limit: number;
   readonly upgrade: ManagedTunnelUpgrade;
 } {
-  if (cod3Chat.maxTunnelsOverride !== undefined) {
-    return { limit: cod3Chat.maxTunnelsOverride, upgrade: null };
+  if (fieldpaneChat.maxTunnelsOverride !== undefined) {
+    return { limit: fieldpaneChat.maxTunnelsOverride, upgrade: null };
   }
-  if (!cod3Chat.available) return { limit: DEFAULT_MANAGED_TUNNEL_LIMIT, upgrade: null };
-  switch (cod3Chat.link?.plan) {
+  if (!fieldpaneChat.available) return { limit: DEFAULT_MANAGED_TUNNEL_LIMIT, upgrade: null };
+  switch (fieldpaneChat.link?.plan) {
     case "premier":
-      return { limit: COD3CHAT_PLAN_TUNNEL_LIMITS.premier, upgrade: null };
+      return { limit: FIELDPANECHAT_PLAN_TUNNEL_LIMITS.premier, upgrade: null };
     case "pro":
-      return { limit: COD3CHAT_PLAN_TUNNEL_LIMITS.pro, upgrade: "premier" };
+      return { limit: FIELDPANECHAT_PLAN_TUNNEL_LIMITS.pro, upgrade: "premier" };
     case "free":
       return { limit: DEFAULT_MANAGED_TUNNEL_LIMIT, upgrade: "pro" };
     case undefined:
@@ -176,20 +179,23 @@ export function refreshManagedTunnelUsage() {
   const accountId = appAtomRegistry.get(managedRelaySessionAtom)?.accountId;
   if (!accountId) return;
   managedRelayQueryManager.refreshEnvironments(appAtomRegistry, accountId);
-  managedRelayQueryManager.refreshCod3ChatLink(appAtomRegistry, accountId);
+  managedRelayQueryManager.refreshFieldpaneChatLink(appAtomRegistry, accountId);
 }
 
 /** Managed tunnels on this account and its cap. Null fields are still loading or failed. */
 export function useManagedTunnelUsage() {
   const environments = useManagedRelayEnvironments();
-  const cod3Chat = useManagedRelayCod3ChatLink();
+  const fieldpaneChat = useManagedRelayFieldpaneChatLink();
   const used =
     environments.accountId === null
       ? null
       : (environments.data?.filter(
           (environment) => environment.endpoint.providerKind === "cloudflare_tunnel",
         ).length ?? null);
-  const cap = cod3Chat.accountId !== null && cod3Chat.data ? managedTunnelCap(cod3Chat.data) : null;
+  const cap =
+    fieldpaneChat.accountId !== null && fieldpaneChat.data
+      ? managedTunnelCap(fieldpaneChat.data)
+      : null;
   return {
     used,
     limit: cap?.limit ?? null,

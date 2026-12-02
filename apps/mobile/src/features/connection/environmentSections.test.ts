@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@cod3/contracts";
-import type { RelayClientEnvironmentRecord } from "@cod3/contracts/relay";
+import { EnvironmentId } from "@fieldpane/contracts";
+import type { RelayClientEnvironmentRecord } from "@fieldpane/contracts/relay";
 import { describe, expect, it } from "vite-plus/test";
 import type { ConnectedEnvironmentSummary } from "../../state/remote-runtime-types";
 import { splitEnvironmentSections } from "./environmentSections";
@@ -36,7 +36,7 @@ function cloudEnvironment(environmentId: string): RelayClientEnvironmentRecord {
 }
 
 describe("mobile environment settings sections", () => {
-  it("keeps saved relay-managed connections under cod3 Connect", () => {
+  it("keeps saved relay-managed connections under Fieldpane Connect", () => {
     const local = connectedEnvironment({
       environmentId: "environment-local",
       isRelayManaged: false,

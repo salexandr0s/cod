@@ -1,4 +1,4 @@
-import type { EnvironmentMachineKind } from "@cod3/contracts";
+import type { EnvironmentMachineKind } from "@fieldpane/contracts";
 import { msg, useMessages } from "gt-react-native";
 
 import { SymbolView, type AppSymbolName } from "./ui/AppSymbol";

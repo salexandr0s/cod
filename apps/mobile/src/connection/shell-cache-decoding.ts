@@ -1,5 +1,5 @@
-import { StoredOrchestrationShellSnapshot } from "@cod3/client-runtime/platform";
-import { deferPullRequests, detachPullRequests } from "@cod3/client-runtime/state/shell";
+import { StoredOrchestrationShellSnapshot } from "@fieldpane/client-runtime/platform";
+import { deferPullRequests, detachPullRequests } from "@fieldpane/client-runtime/state/shell";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";

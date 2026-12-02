@@ -5,7 +5,7 @@ import * as Schema from "effect/Schema";
 import * as Base64 from "effect/encoding/Base64";
 
 import * as GitHubAppAccess from "./GitHubAppAccess.ts";
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
 
 export interface CascadeLayer {
   readonly number: number;
@@ -52,7 +52,7 @@ export const cascadeRebaseStack = Effect.fn("cascadeRebaseStack")(function* (inp
   const first = input.layers[0];
   if (first === undefined) return 0;
   const directory = yield* fileSystem
-    .makeTempDirectoryScoped({ prefix: "cod3-stack-rebase-" })
+    .makeTempDirectoryScoped({ prefix: "fieldpane-stack-rebase-" })
     .pipe(
       Effect.mapError(
         (cause) =>
@@ -73,7 +73,7 @@ export const cascadeRebaseStack = Effect.fn("cascadeRebaseStack")(function* (inp
     GIT_CONFIG_KEY_0: `http.${remote}.extraheader`,
     GIT_CONFIG_VALUE_0: authorization,
     GIT_CONFIG_KEY_1: "user.name",
-    GIT_CONFIG_VALUE_1: "cod3",
+    GIT_CONFIG_VALUE_1: "fieldpane",
     GIT_CONFIG_KEY_2: "user.email",
     GIT_CONFIG_VALUE_2: "noreply@t3.codes",
   };

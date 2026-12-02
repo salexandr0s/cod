@@ -1,4 +1,4 @@
-import type { ScopedThreadRef, ThreadId } from "@cod3/contracts";
+import type { ScopedThreadRef, ThreadId } from "@fieldpane/contracts";
 
 /** Base UI updates omit undefined; clear actions with defined actionProps and empty children, treated as
  * invisible. */

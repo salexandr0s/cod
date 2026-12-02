@@ -1,6 +1,6 @@
-import type { RunId, ScreenReaderAnnouncements } from "@cod3/contracts";
+import type { RunId, ScreenReaderAnnouncements } from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
-import { searchToolLabelParts } from "@cod3/shared/toolActivity";
+import { searchToolLabelParts } from "@fieldpane/shared/toolActivity";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";
@@ -186,7 +186,7 @@ export interface TurnDetailMemory {
 }
 
 /** The heading every agent message has in the timeline. */
-const MESSAGE_AUTHOR = "cod3";
+const MESSAGE_AUTHOR = "Fieldpane";
 
 /**
  * Decides which of the turn's messages and steps a screen reader hears next.

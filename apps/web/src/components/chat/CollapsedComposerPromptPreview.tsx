@@ -1,8 +1,8 @@
-import { isProviderSkillUserInvocable } from "@cod3/client-runtime/providerSkills";
-import type { ServerProviderSkill } from "@cod3/contracts";
-import { assistantCitationLabel } from "@cod3/shared/assistantCitations";
-import { formatProviderSkillDisplayName } from "@cod3/shared/inlineSkills";
-import { fileDisplayName } from "@cod3/shared/path";
+import { isProviderSkillUserInvocable } from "@fieldpane/client-runtime/providerSkills";
+import type { ServerProviderSkill } from "@fieldpane/contracts";
+import { assistantCitationLabel } from "@fieldpane/shared/assistantCitations";
+import { formatProviderSkillDisplayName } from "@fieldpane/shared/inlineSkills";
+import { fileDisplayName } from "@fieldpane/shared/path";
 import {
   CircleDashedIcon,
   ImageIcon,

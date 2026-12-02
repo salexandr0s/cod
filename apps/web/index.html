@@ -228,10 +228,10 @@
             "cod3-ember": "ember",
             "cod3-iris": "iris",
           };
-          const isLegacyCod3ChatDark = storedTheme === "cod3-chat-dark";
+          const isLegacyFieldpaneChatDark = storedTheme === "cod3-chat-dark";
           const themeId =
             storedTheme === null ? "" : (LEGACY_THEME_IDS[storedTheme] ?? storedTheme);
-          const legacyMode = isLegacyCod3ChatDark ? "dark" : null;
+          const legacyMode = isLegacyFieldpaneChatDark ? "dark" : null;
           const builtInModes = BUILT_IN_THEME_MODES[themeId] ?? null;
           const customTheme = builtInModes ? null : findCustomTheme(themeId);
           const themeModes =
@@ -681,13 +681,13 @@
       if (desktopDisplayName) document.title = desktopDisplayName;
     </script>
     <!-- vite.config.ts stamps the web build's channel into this title. -->
-    <title>cod3</title>
+    <title>Fieldpane</title>
   </head>
   <body>
     <div id="root">
       <div id="boot-shell">
-        <div id="boot-shell-card" aria-label="cod3 splash screen">
-          <img id="boot-shell-logo" src="/apple-touch-icon.png" alt="cod3" />
+        <div id="boot-shell-card" aria-label="Fieldpane splash screen">
+          <img id="boot-shell-logo" src="/apple-touch-icon.png" alt="Fieldpane" />
         </div>
       </div>
     </div>

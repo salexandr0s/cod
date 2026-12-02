@@ -1,5 +1,5 @@
-import type { ModelSelection, ProviderInstanceId, RuntimeMode } from "@cod3/contracts";
-import { createModelSelection } from "@cod3/shared/model";
+import type { ModelSelection, ProviderInstanceId, RuntimeMode } from "@fieldpane/contracts";
+import { createModelSelection } from "@fieldpane/shared/model";
 import { T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, memo, useId, useRef, useState } from "react";
 

@@ -1,6 +1,6 @@
-import { threadPullRequestLinkMode } from "@cod3/client-runtime/thread-pull-request-compatibility";
-import type { PullRequestDetail } from "@cod3/contracts";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { threadPullRequestLinkMode } from "@fieldpane/client-runtime/thread-pull-request-compatibility";
+import type { PullRequestDetail } from "@fieldpane/contracts";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { useMemo } from "react";

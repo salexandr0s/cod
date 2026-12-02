@@ -1,4 +1,4 @@
-import { PROJECT_TRACKED_FOLDERS_MAX, type WorkspaceScannedFolder } from "@cod3/contracts";
+import { PROJECT_TRACKED_FOLDERS_MAX, type WorkspaceScannedFolder } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { appendTrackedFolders, suggestedTrackedFolders } from "./projectTrackedFolders.ts";

@@ -12,8 +12,8 @@ import {
   type WorktreeMcpStatusResult,
   type VcsListRefsInput,
   type VcsListRefsResult,
-} from "@cod3/contracts";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
+} from "@fieldpane/contracts";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -49,7 +49,7 @@ export class WorktreeMcpService extends Context.Service<
       },
     ) => Effect.Effect<VcsListRefsResult, GitCommandError | PlatformError.PlatformError>;
   }
->()("cod3/mcp/WorktreeMcpService") {}
+>()("fieldpane/mcp/WorktreeMcpService") {}
 
 function failure(code: WorktreeMcpFailure["code"], message: string): WorktreeMcpFailure {
   return new WorktreeMcpFailure({ code, message });
@@ -87,7 +87,7 @@ const make = Effect.gen(function* () {
       ? Effect.fail(
           failure(
             "thread_credential_required",
-            "Worktree handoff and status act as the calling cod3 thread, so they need an agent running inside cod3.",
+            "Worktree handoff and status act as the calling Fieldpane thread, so they need an agent running inside Fieldpane.",
           ),
         )
       : Effect.succeed(scope as McpThreadInvocationScope);

@@ -25,9 +25,9 @@ import {
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   DesktopTelemetryControlMessage,
   type DesktopTelemetryControlMessage as DesktopTelemetryControlMessageValue,
-} from "@cod3/contracts";
-import { isRunningDatabaseMigrations } from "@cod3/shared/databaseMigrationLog";
-import { waitForHttpReady as waitForHttpReadyShared } from "@cod3/shared/httpReadiness";
+} from "@fieldpane/contracts";
+import { isRunningDatabaseMigrations } from "@fieldpane/shared/databaseMigrationLog";
+import { waitForHttpReady as waitForHttpReadyShared } from "@fieldpane/shared/httpReadiness";
 
 import * as DesktopObservability from "../app/DesktopObservability.ts";
 import * as DesktopTelemetryPublisher from "../telemetry/DesktopTelemetryPublisher.ts";
@@ -75,7 +75,7 @@ export type DesktopBackendBootstrapDelivery = "fd3" | "stdin";
 export interface DesktopBackendStartConfig extends BackendProcessContext {
   readonly args: ReadonlyArray<string>;
   readonly env: Record<string, string | undefined>;
-  /** False passes env verbatim, preventing the Windows COD3_HOME from leaking into WSL. */
+  /** False passes env verbatim, preventing the Windows FIELDPANE_HOME from leaking into WSL. */
   readonly extendEnv: boolean;
   readonly bootstrap: DesktopBackendBootstrapValue;
   readonly bootstrapDelivery: DesktopBackendBootstrapDelivery;
@@ -84,7 +84,7 @@ export interface DesktopBackendStartConfig extends BackendProcessContext {
   readonly preflightFailure: Option.Option<PreflightFailure>;
   readonly runningDistro?: string;
   readonly wslRuntimeId?: string;
-  readonly wslCod3Home?: string | null;
+  readonly wslFieldpaneHome?: string | null;
 }
 
 export interface PreflightFailure {
@@ -1007,7 +1007,7 @@ export const makeBackendInstance = Effect.fn("makeBackendInstance")(function* (
               yield* wslEnvironment.pruneRuntimes(
                 config.value.runningDistro,
                 config.value.wslRuntimeId,
-                config.value.wslCod3Home ?? null,
+                config.value.wslFieldpaneHome ?? null,
               );
             }
           }),

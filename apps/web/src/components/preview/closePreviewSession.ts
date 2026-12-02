@@ -1,10 +1,10 @@
-import type { AtomCommandResult } from "@cod3/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@fieldpane/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   PreviewCloseInput,
   PreviewSessionSnapshot,
   ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import { rendersServerTabNatively } from "~/browser/previewRuntime";
 import { useClosedViewStore } from "~/closedViewStore";

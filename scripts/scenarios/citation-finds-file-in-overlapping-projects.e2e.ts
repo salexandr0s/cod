@@ -1,8 +1,8 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { COD3_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./cod3.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./fieldpane.ts";
 
 const FILE = "quarterly-handoff.txt";
 const CONTENT = "Handoff notes from the shared file";
@@ -10,19 +10,19 @@ const CONTENT = "Handoff notes from the shared file";
 test(
   "A citation finds one file listed by two overlapping projects",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const repository = await cod3.project("reports", { [`docs/${FILE}`]: CONTENT });
+  async ({ fieldpane, app, browser, screen }) => {
+    const repository = await fieldpane.project("reports", { [`docs/${FILE}`]: CONTENT });
     const nested = `${repository}/docs`;
-    const project = await cod3.project("planning");
-    const thread = await cod3.thread({
+    const project = await fieldpane.project("planning");
+    const thread = await fieldpane.thread({
       project,
       title: "Find the report",
       messages: [`See :codex-file-citation{path="${FILE}" line_range_start="1"}`],
     });
-    const { cli } = makeState(COD3_HOME);
+    const { cli } = makeState(FIELDPANE_HOME);
     await runPromise(cli(["project", "add", nested, "--title", "Report docs"]));
     try {
-      await cod3.open(thread);
+      await fieldpane.open(thread);
       await screen.getByRole("button", /^Agent See/).tap();
       await screen.getByRole("link", /^quarterly-handoff\.txt/).tap();
 

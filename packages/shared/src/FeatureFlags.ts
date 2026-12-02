@@ -10,19 +10,19 @@ import * as HostProcess from "./HostProcess.ts";
  * One comma-separated list, such as `tanstack_source,github_app_client_id=Iv23…`. A bare name
  * turns a flag on. Read once when the server starts; changing it takes a restart.
  */
-const VARIABLE = "COD3_FEATURE_FLAGS";
+const VARIABLE = "FIELDPANE_FEATURE_FLAGS";
 
 const config = Config.all({
   secretProviders: Config.Boolean("secret_providers").pipe(Config.withDefault(false)),
   tanstackSource: Config.Boolean("tanstack_source").pipe(Config.withDefault(false)),
-  /** The public client ID of the cod3 for GitHub app; unset turns its sign-in off. */
+  /** The public client ID of the Fieldpane for GitHub app; unset turns its sign-in off. */
   githubAppClientId: Config.option(Config.String("github_app_client_id")),
 });
 
 export type FeatureFlagValues = Config.Success<typeof config>;
 
 export class FeatureFlags extends Context.Service<FeatureFlags, FeatureFlagValues>()(
-  "@cod3/shared/FeatureFlags",
+  "@fieldpane/shared/FeatureFlags",
 ) {}
 
 /** The `name=value` pairs of a flags list, with a bare name read as `true`. */

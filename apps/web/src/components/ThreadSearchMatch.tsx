@@ -1,11 +1,11 @@
 import { T, useGT, useMessages } from "gt-react";
-import { searchMatchHintLabel } from "@cod3/shared/paletteSearchCopy";
+import { searchMatchHintLabel } from "@fieldpane/shared/paletteSearchCopy";
 import {
   findSearchTokenRanges,
   splitSearchText,
   type SearchMatchHint,
   type SearchRange,
-} from "@cod3/shared/paletteSearch";
+} from "@fieldpane/shared/paletteSearch";
 
 /** `text` with each range in semibold foreground. */
 export function HighlightedSearchText(props: { text: string; ranges: ReadonlyArray<SearchRange> }) {

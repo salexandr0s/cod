@@ -3,12 +3,12 @@
 import * as NodeFSP from "node:fs/promises";
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "Project documents puts the checkout's checklist first and saves a checked task",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
+  async ({ fieldpane, app, screen, browser }) => {
     await browser.setViewport({ width: 1440, height: 900 });
     const files = {
       "GOAL.md": "# Goal\n\nMake the first release easy to verify.\n",
@@ -32,13 +32,13 @@ test(
       "docs/Technical Requirements.md": "# Technical requirements\n\nSupport remote checkouts.\n",
       "docs/unrelated.md": "# Other notes\n",
     };
-    const project = await cod3.project("Project kickoff", files);
-    const thread = await cod3.thread({
+    const project = await fieldpane.project("Project kickoff", files);
+    const thread = await fieldpane.thread({
       project,
       title: "Prepare the desktop build",
       messages: ["Review the project checklist."],
     });
-    await cod3.open(thread);
+    await fieldpane.open(thread);
     await screen.getByRole("button", "Toggle right panel").tap();
     const docs = screen.getByRole("region", "Project documents");
     await docs.getByRole("button", "docs/Checklist.md").waitFor();
@@ -69,7 +69,7 @@ test(
       localStorage.setItem("cod3:theme-appearance-mode", "dark");
       return null;
     });
-    await cod3.open(thread);
+    await fieldpane.open(thread);
     await expect(docs.getByRole("button", "docs/Checklist.md")).toHaveAttribute(
       "aria-current",
       "page",

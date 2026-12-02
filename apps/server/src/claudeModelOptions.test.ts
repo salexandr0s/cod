@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import { ProviderInstanceId, type ModelSelection } from "@cod3/contracts";
+import { ProviderInstanceId, type ModelSelection } from "@fieldpane/contracts";
 
 import { compileClaudeModelSelection } from "./claudeModelOptions.ts";
 import {

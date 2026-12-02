@@ -1,5 +1,5 @@
-import { resolveLinkedThreadOpen } from "@cod3/client-runtime/linked-thread";
-import type { EnvironmentId, ScopedThreadRef } from "@cod3/contracts";
+import { resolveLinkedThreadOpen } from "@fieldpane/client-runtime/linked-thread";
+import type { EnvironmentId, ScopedThreadRef } from "@fieldpane/contracts";
 
 import { useEnvironments } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";

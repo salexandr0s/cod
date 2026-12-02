@@ -1,7 +1,12 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import type { EnvironmentId, OrchestrationV2ThreadShell, Project, ThreadId } from "@cod3/contracts";
-import { ProviderInstanceId, RuntimeRequestId } from "@cod3/contracts";
+import type {
+  EnvironmentId,
+  OrchestrationV2ThreadShell,
+  Project,
+  ThreadId,
+} from "@fieldpane/contracts";
+import { ProviderInstanceId, RuntimeRequestId } from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 
 import { projectThreadAwarenessV2 } from "./agentAwareness.ts";
@@ -9,7 +14,7 @@ import { projectThreadAwarenessV2 } from "./agentAwareness.ts";
 const NOW = "2026-05-22T12:00:00.000Z";
 
 const project = {
-  title: "cod3",
+  title: "Fieldpane",
 } satisfies Pick<Project, "title">;
 
 describe("projectThreadAwarenessV2", () => {

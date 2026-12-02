@@ -1,4 +1,4 @@
-import { ProjectMonogramText } from "@cod3/contracts";
+import { ProjectMonogramText } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 import { lucideIconNames } from "./lib/lucideIconByName";

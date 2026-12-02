@@ -1,4 +1,4 @@
-import type { CodexSettings } from "@cod3/contracts";
+import type { CodexSettings } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
@@ -9,8 +9,8 @@ import {
   type TranscriptUsageFormat,
   type UsageRecord,
   type UsageSpeed,
-} from "@cod3/provider-core/server/usage";
-import type { UsageTokenTotals } from "@cod3/contracts";
+} from "@fieldpane/provider-core/server/usage";
+import type { UsageTokenTotals } from "@fieldpane/contracts";
 
 import * as CodexUsageHistory from "../../usage/CodexUsageHistory.ts";
 import { resolveCodexHomeLayout } from "./CodexHomeLayout.ts";

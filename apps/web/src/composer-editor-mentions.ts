@@ -1,12 +1,12 @@
-import { collectComposerModelMentions } from "@cod3/client-runtime/composer-model-mentions";
-import type { AssistantCitation } from "@cod3/contracts";
-import { collectAssistantCitations } from "@cod3/shared/assistantCitations";
-import { collectComposerContextReferences } from "@cod3/shared/composerContextReferences";
+import { collectComposerModelMentions } from "@fieldpane/client-runtime/composer-model-mentions";
+import type { AssistantCitation } from "@fieldpane/contracts";
+import { collectAssistantCitations } from "@fieldpane/shared/assistantCitations";
+import { collectComposerContextReferences } from "@fieldpane/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   type ComposerInlineToken,
-} from "@cod3/shared/composerInlineTokens";
+} from "@fieldpane/shared/composerInlineTokens";
 import { markdownMathRanges } from "~/markdown/wordsHast";
 
 export type ComposerPromptSegment =

@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import { Atom, AtomRegistry } from "effect/reactivity";

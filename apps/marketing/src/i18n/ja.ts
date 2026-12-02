@@ -2,13 +2,13 @@ import type { Messages } from "./en";
 
 export const ja: Messages = {
   layout: {
-    defaultTitle: "cod3",
-    defaultDescription: "cod3。オープンソースのコーディングエージェント制御プレーン。",
+    defaultTitle: "Fieldpane",
+    defaultDescription: "Fieldpane。オープンソースのコーディングエージェント制御プレーン。",
     socialImageAlt:
-      "cod3：オープンソースのコーディングエージェント制御プレーン。Claude Code、Codex、Cursor、OpenCode、Grok、Antigravity に対応。",
-    homeLabel: "cod3 ホーム",
+      "Fieldpane：オープンソースのコーディングエージェント制御プレーン。Claude Code、Codex、Cursor、OpenCode、Grok、Antigravity に対応。",
+    homeLabel: "Fieldpane ホーム",
     download: "ダウンロード",
-    starsLabel: "GitHub で cod3 にスターを付ける（{stars} スター）",
+    starsLabel: "GitHub で Fieldpane にスターを付ける（{stars} スター）",
     githubStars: "GitHub スター {stars}",
     language: "言語",
     mitLicensed: "MIT ライセンス",
@@ -19,8 +19,8 @@ export const ja: Messages = {
     security: "セキュリティ",
   },
   home: {
-    title: "cod3 | オープンソースのコーディングエージェント制御プレーン",
-    description: "cod3。オープンソースのコーディングエージェント制御プレーン。",
+    title: "Fieldpane | オープンソースのコーディングエージェント制御プレーン",
+    description: "Fieldpane。オープンソースのコーディングエージェント制御プレーン。",
     heroTitle: ["オープンソースの", "コーディングエージェント", "制御プレーン。"],
     heroSub:
       "Claude Code、Codex、Antigravity、OpenCode、Cursor、Grok をひとつの画面からオーケストレーション。サブスクリプションは手持ちのものをそのまま。まるごとフォークも自由です。",
@@ -31,14 +31,15 @@ export const ja: Messages = {
     downloadForAndroid: "Android 版をダウンロード",
     sourceLink: "コードを盗もう（合法的に）",
     alsoOnPhone: "スマホでも使えます：",
-    screenshotAlt: "ひとつのスレッドで Claude、Codex、Muse、Gemini のサブエージェントを動かす cod3",
+    screenshotAlt:
+      "ひとつのスレッドで Claude、Codex、Muse、Gemini のサブエージェントを動かす Fieldpane",
     endorsementsTitle: "開発者が語るフォーク元の T3 Code",
     endorsementsSub: "温かいツイートまでいただいています。",
     endorsementsLabel: "開発者の声",
     readPost: "X で {handle} の投稿を読む",
     harnessTitle: "サブスクは持ち込みで",
     harnessBody:
-      "cod3 はトークンの上乗せ販売を行いません。すでにお持ちの認証情報で、Claude Code、Codex、Antigravity、OpenCode、Cursor、Grok をつなぐだけ。cod3 は制御プレーンのみを提供。プランは今のままで。",
+      "Fieldpane はトークンの上乗せ販売を行いません。すでにお持ちの認証情報で、Claude Code、Codex、Antigravity、OpenCode、Cursor、Grok をつなぐだけ。Fieldpane は制御プレーンのみを提供。プランは今のままで。",
     googleSignIn: "Google でサインイン",
     harnessPoints: [
       "キーの再販なし。使用量の上限なし。",
@@ -46,7 +47,7 @@ export const ja: Messages = {
       "対応エージェントは毎週追加。",
     ],
     gitVisualLabel:
-      "cod3 の Git ワークフローの図：diff を確認し、変更をコミットしてプッシュし、プルリクエストを作成する。",
+      "Fieldpane の Git ワークフローの図：diff を確認し、変更をコミットしてプッシュし、プルリクエストを作成する。",
     prReady: "準備完了",
     prCommits: "3 コミット",
     viewDiff: "diff を表示",
@@ -75,15 +76,15 @@ export const ja: Messages = {
     browseSource: "ソースを見る",
     ctaTitle: "あなたのエージェントに、ターミナルよりふさわしい場所を。",
     ctaSub:
-      "cod3 は無料、オープンソースで、高速です。インストールしたら、お使いのハーネスをつなぐだけ。すぐに仕事に取り掛かれます。",
+      "Fieldpane は無料、オープンソースで、高速です。インストールしたら、お使いのハーネスをつなぐだけ。すぐに仕事に取り掛かれます。",
     otherPlatforms: "ほかのプラットフォーム",
   },
   download: {
-    title: "cod3 をダウンロード（macOS、Windows、Linux）| cod3",
+    title: "Fieldpane をダウンロード（macOS、Windows、Linux）| Fieldpane",
     description:
-      "公式の cod3 デスクトップアプリ（macOS、Windows、Linux）や、iOS・Android アプリをダウンロードできます。",
+      "公式の Fieldpane デスクトップアプリ（macOS、Windows、Linux）や、iOS・Android アプリをダウンロードできます。",
     breadcrumb: "ダウンロード",
-    heading: "cod3 をダウンロード",
+    heading: "Fieldpane をダウンロード",
     channelLabel: "リリースチャンネル",
     stable: "安定版",
     nightly: "Nightly",

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { converter } from "culori/fn";
-import { BUILT_IN_THEMES } from "@cod3/shared/themePalettes";
+import { BUILT_IN_THEMES } from "@fieldpane/shared/themePalettes";
 
 import { CONTEXT_CHIP_ACCENTS, contextChipColorVariable } from "./lib/contextChipAccents";
 import { appAtomRegistry } from "./rpc/atomRegistry";
@@ -25,7 +25,7 @@ import {
   resolveDesktopTheme,
   resolveThemeAppearance,
   serializeThemeFile,
-  COD3_CHAT_THEME,
+  FIELDPANE_CHAT_THEME,
   GROVE_THEME,
   updateCustomTheme,
   updateThemeColorFamily,
@@ -300,11 +300,11 @@ describe("theme files", () => {
       canvas: canonical("#101827"),
       text: canonical("#eef5ff"),
     });
-    expect(getThemeModes(COD3_CHAT_THEME)).toEqual(["light", "dark"]);
-    expect(resolveThemeAppearance(COD3_CHAT_THEME.id, true, true)).toBe("dark");
-    expect(resolveDesktopTheme(COD3_CHAT_THEME.id, true)).toBe("system");
-    expect(resolveThemeAppearance(COD3_CHAT_THEME.id, false, false, "dark")).toBe("dark");
-    expect(resolveDesktopTheme(COD3_CHAT_THEME.id, false, "dark")).toBe("dark");
+    expect(getThemeModes(FIELDPANE_CHAT_THEME)).toEqual(["light", "dark"]);
+    expect(resolveThemeAppearance(FIELDPANE_CHAT_THEME.id, true, true)).toBe("dark");
+    expect(resolveDesktopTheme(FIELDPANE_CHAT_THEME.id, true)).toBe("system");
+    expect(resolveThemeAppearance(FIELDPANE_CHAT_THEME.id, false, false, "dark")).toBe("dark");
+    expect(resolveDesktopTheme(FIELDPANE_CHAT_THEME.id, false, "dark")).toBe("dark");
     expect(JSON.parse(serializeThemeFile(theme)).variants.dark).toMatchObject({
       canvas: canonical("#101827"),
       text: canonical("#eef5ff"),

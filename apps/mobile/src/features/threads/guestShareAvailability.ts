@@ -1,4 +1,4 @@
-import { managedCapabilityDenial, type ServerConfig } from "@cod3/contracts";
+import { managedCapabilityDenial, type ServerConfig } from "@fieldpane/contracts";
 
 export function canShareWithGuest(
   permitted: boolean,

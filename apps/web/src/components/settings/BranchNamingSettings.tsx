@@ -1,6 +1,6 @@
 import { msg, useGT, useMessages } from "gt-react";
 import { useRef } from "react";
-import { BranchNamingMode, DEFAULT_SERVER_SETTINGS } from "@cod3/contracts";
+import { BranchNamingMode, DEFAULT_SERVER_SETTINGS } from "@fieldpane/contracts";
 
 import { Input } from "../ui/input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
@@ -92,7 +92,7 @@ export function BranchNamingSettings() {
           settingKeys={["branchNamePrefix"]}
           title={gt("Branch prefix")}
           description={gt(
-            "For example, cod3 or cod3/ produces cod3/add-search. Leave empty for no prefix.",
+            "For example, Fieldpane or fieldpane/ produces fieldpane/add-search. Leave empty for no prefix.",
           )}
           resetAction={
             prefixMixed ||

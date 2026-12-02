@@ -6,7 +6,7 @@ import {
   ORCHESTRATION_PROTOCOL_VERSION,
   SETTINGS_SECRET_REFERENCES_CAPABILITY,
   type ExecutionEnvironmentDescriptor,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import { ConnectionBlockedError } from "./model.ts";
 
@@ -31,7 +31,7 @@ export function orchestrationProtocolCompatibilityError(
     : new ConnectionBlockedError({
         reason: "unsupported",
         ...translatableDetail(
-          msg("This client requires a newer server. Update cod3 on {host} to connect.", {
+          msg("This client requires a newer server. Update Fieldpane on {host} to connect.", {
             host: descriptor.label,
           }),
         ),

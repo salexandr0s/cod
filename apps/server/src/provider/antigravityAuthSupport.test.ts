@@ -6,8 +6,8 @@ import * as TestClock from "effect/testing/TestClock";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderInstanceId } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import { ProviderInstanceId } from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -18,7 +18,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as Ndjson from "effect/encoding/Ndjson";
 import * as AcpErrors from "effect-acp/errors";
-import { symlinksSupported } from "@cod3/shared/testing/symlinks";
+import { symlinksSupported } from "@fieldpane/shared/testing/symlinks";
 
 import {
   ANTIGRAVITY_AUTH_BROWSER_MARKER,
@@ -49,10 +49,10 @@ const decodeJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown
 describe("Antigravity process environment", () => {
   const profile: AntigravityProfile = {
     platform: "linux",
-    geminiHome: "/cod3/userdata/providers/antigravity/profile",
-    acpDirectory: "/cod3/userdata/providers/antigravity/profile/antigravity-acp",
-    tokenPath: "/cod3/userdata/providers/antigravity/profile/antigravity-acp/acp_token.json",
-    tempDirectory: "/cod3/userdata/providers/antigravity/profile/antigravity-acp/tmp",
+    geminiHome: "/fieldpane/userdata/providers/antigravity/profile",
+    acpDirectory: "/fieldpane/userdata/providers/antigravity/profile/antigravity-acp",
+    tokenPath: "/fieldpane/userdata/providers/antigravity/profile/antigravity-acp/acp_token.json",
+    tempDirectory: "/fieldpane/userdata/providers/antigravity/profile/antigravity-acp/tmp",
     browserCommand: "managed-browser-helper",
   };
 
@@ -209,7 +209,7 @@ describe("Antigravity process environment", () => {
       const deepestMember =
         "google3\\cloud\\developer_experience\\antigravity_extensions\\acp_server\\_private__agy_acp_server_bin.lazy_imports_info.json";
       const directories = yield* resolveAntigravityInstanceDirectories(
-        "C:\\Users\\a-twenty-char-person\\.cod3\\userdata",
+        "C:\\Users\\a-twenty-char-person\\.fieldpane\\userdata",
         ProviderInstanceId.make("antigravity"),
       );
       const extracted = (tempDirectory: string) =>
@@ -582,11 +582,11 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         profileDirectory: path.join(directory, "profile"),
         baseEnv: { PATH: path.dirname(process.execPath) },
       });
-      expect(profile.browserCommand).not.toContain("/packaged/cod3");
+      expect(profile.browserCommand).not.toContain("/packaged/fieldpane");
       expect(yield* fs.exists(profile.acpDirectory)).toBe(true);
     }).pipe(
       Effect.provideService(HostProcess.IsExecutable, true),
-      Effect.provideService(HostProcess.ExecutablePath, "/packaged/cod3"),
+      Effect.provideService(HostProcess.ExecutablePath, "/packaged/fieldpane"),
     ),
   );
 
@@ -819,7 +819,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
           stdout: Stream.empty,
           stderr: Stream.encodeText(
             Stream.make(
-              `${ANTIGRAVITY_AUTH_BROWSER_MARKER}"https://example.invalid/cod3-antigravity-browser-preflight"\n`,
+              `${ANTIGRAVITY_AUTH_BROWSER_MARKER}"https://example.invalid/fieldpane-antigravity-browser-preflight"\n`,
             ),
           ),
           all: Stream.empty,

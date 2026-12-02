@@ -9,10 +9,14 @@ import type {
   ServerSettings,
   SourceControlDiscoveryResult,
   SourceControlRepositoryInfo,
-} from "@cod3/contracts";
-import { SourceControlProviderKind } from "@cod3/contracts";
-import { cloneUrlRepositoryPath } from "@cod3/shared/cloneUrl";
-import { isAbsolutePath, isExplicitRelativePath, newProjectFolderName } from "@cod3/shared/path";
+} from "@fieldpane/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
+import { cloneUrlRepositoryPath } from "@fieldpane/shared/cloneUrl";
+import {
+  isAbsolutePath,
+  isExplicitRelativePath,
+  newProjectFolderName,
+} from "@fieldpane/shared/path";
 import * as Arr from "effect/Array";
 import * as Option from "effect/Option";
 import * as Order from "effect/Order";

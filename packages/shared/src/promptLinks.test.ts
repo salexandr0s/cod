@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -41,14 +41,14 @@ describe("sanitizeLinkedPrompt", () => {
 describe("parseNewThreadLink", () => {
   it("reads a shared prompt with its optional repository and model", () => {
     const result = parseNewThreadLink(
-      "?prompt=Rate+me&repo=https://github.com/pingdotgg/cod3.git&provider=Codex&model=gpt-5",
+      "?prompt=Rate+me&repo=https://github.com/pingdotgg/fieldpane.git&provider=Codex&model=gpt-5",
     );
     expect(result).toEqual({
       ok: true,
       value: {
         kind: "new",
         prompt: { text: "Rate me", hiddenCharacters: 0 },
-        repository: { owner: "pingdotgg", name: "cod3" },
+        repository: { owner: "pingdotgg", name: "fieldpane" },
         provider: "codex",
         model: "gpt-5",
       },
@@ -57,15 +57,15 @@ describe("parseNewThreadLink", () => {
 
   it("reads a pull request link, whose prompt is optional", () => {
     for (const pr of [
-      "pingdotgg/cod3/42",
-      "pingdotgg/cod3%2342",
-      "https://github.com/pingdotgg/cod3/pull/42/files",
+      "pingdotgg/fieldpane/42",
+      "pingdotgg/fieldpane%2342",
+      "https://github.com/pingdotgg/fieldpane/pull/42/files",
     ]) {
       expect(parseNewThreadLink(`?pr=${pr}`)).toEqual({
         ok: true,
         value: {
           kind: "pull-request",
-          pullRequest: { owner: "pingdotgg", name: "cod3", number: 42 },
+          pullRequest: { owner: "pingdotgg", name: "fieldpane", number: 42 },
           prompt: null,
         },
       });
@@ -96,7 +96,7 @@ describe("link round trips", () => {
   it("builds a link that parses back to the same prompt", () => {
     const link = buildNewThreadLink({
       prompt: "Swear count & rating?",
-      repository: { owner: "pingdotgg", name: "cod3" },
+      repository: { owner: "pingdotgg", name: "fieldpane" },
       provider: "claudeAgent",
       model: "opus",
     });
@@ -116,13 +116,13 @@ describe("link round trips", () => {
     const path = promptLinkAppPath(link);
     expect(path).toBe("/env-1/mcp%3A1");
     const deepLink = promptLinkDeepLink(path!);
-    expect(deepLink).toBe("cod3://threads/env-1/mcp%3A1");
+    expect(deepLink).toBe("fieldpane://threads/env-1/mcp%3A1");
     expect(promptLinkAppPath(deepLink)).toBe(path);
   });
 
   it("maps app scheme and hosted links to in-app paths, and nothing else", () => {
-    expect(promptLinkAppPath("cod3://new?prompt=hi")).toBe("/new?prompt=hi");
-    expect(promptLinkAppPath("cod3-dev://threads/env-1/thread-1")).toBe("/env-1/thread-1");
+    expect(promptLinkAppPath("fieldpane://new?prompt=hi")).toBe("/new?prompt=hi");
+    expect(promptLinkAppPath("fieldpane-dev://threads/env-1/thread-1")).toBe("/env-1/thread-1");
     expect(promptLinkAppPath("https://app.t3.codes/env-1/thread-1?prompt=go")).toBe(
       "/env-1/thread-1?prompt=go",
     );

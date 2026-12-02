@@ -3,8 +3,8 @@ import {
   BearerConnectionTarget,
   type ConnectionCatalogEntry,
   type ConnectionRoute,
-} from "@cod3/client-runtime/connection";
-import { EnvironmentId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/connection";
+import { EnvironmentId } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

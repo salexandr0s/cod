@@ -1,5 +1,5 @@
-import { ServerSettings, SourceControlProviderKind } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import { ServerSettings, SourceControlProviderKind } from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -8,8 +8,8 @@ import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as TestSourceControlHost from "@cod3/source-control-testing/TestSourceControlHost";
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@fieldpane/source-control-testing/TestSourceControlHost";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
 
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubAppSignIn from "./GitHubAppSignIn.ts";

@@ -1,7 +1,7 @@
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@cod3/contracts";
+import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { deriveProviderInstanceEntries } from "../../providerInstances";
-import { hasDismissedResumeCompaction } from "@cod3/client-runtime/state/context-window";
+import { hasDismissedResumeCompaction } from "@fieldpane/client-runtime/state/context-window";
 import { hasAvailableCompactionProvider } from "./compaction.logic";
 
 function claudeProvider(input: {

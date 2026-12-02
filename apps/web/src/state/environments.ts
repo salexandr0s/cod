@@ -3,9 +3,9 @@ import {
   connectionCatalogDisplayUrl,
   hasRelayRoute,
   type EnvironmentPresentation as BaseEnvironmentPresentation,
-} from "@cod3/client-runtime/connection";
-import { Discovery } from "@cod3/client-runtime/relay";
-import type { EnvironmentId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/connection";
+import { Discovery } from "@fieldpane/client-runtime/relay";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { useState } from "react";
 
@@ -107,7 +107,7 @@ export function useRelayEnvironmentDiscovery(): Discovery.RelayEnvironmentDiscov
 }
 
 /**
- * The account's cod3 Connect machines for a view that keeps one in front of the user. A refresh
+ * The account's Fieldpane Connect machines for a view that keeps one in front of the user. A refresh
  * empties the list until it answers; the machines last seen stay meanwhile.
  */
 export function useRetainedRelayEnvironments() {

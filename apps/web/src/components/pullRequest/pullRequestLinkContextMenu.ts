@@ -1,8 +1,8 @@
-import type { ContextMenuItem, ContextMenuSource } from "@cod3/contracts";
+import type { ContextMenuItem, ContextMenuSource } from "@fieldpane/contracts";
 import {
   type SourceControlDefinition,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/client-runtime/source-control-clients";
 
 import { msg } from "gt-react";
 

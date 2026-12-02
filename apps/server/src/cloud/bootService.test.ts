@@ -1,10 +1,10 @@
-import { DESKTOP_UPDATE_RESTART_MARKER_FILE } from "@cod3/contracts";
+import { DESKTOP_UPDATE_RESTART_MARKER_FILE } from "@fieldpane/contracts";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Cross-process launcher contention uses real filesystem leases and IPC barriers.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeSqlite from "node:sqlite";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Duration from "effect/Duration";
@@ -59,25 +59,27 @@ const windowsTaskOptions = {
   conhostPath: "C:\\Windows\\System32\\conhost.exe",
 };
 
-it("reads the served cod3 home and log back out of a rendered unit, plist, or task", () => {
+it("reads the served Fieldpane home and log back out of a rendered unit, plist, or task", () => {
   const plan = (baseDir: string) => ({
-    program: [`${baseDir}/runtime/versions/1.2.3/cod3`, "__service-launcher"],
+    program: [`${baseDir}/runtime/versions/1.2.3/fieldpane`, "__service-launcher"],
     baseDir,
     logPath: `${baseDir}/userdata/logs/boot-service.log`,
     unitPath: "/home/theo/.config/systemd/user/cod3.service",
   });
 
   expect(
-    BootService.bootServiceBaseDirOf(BootService.renderBootServiceUnit(plan("/home/theo/.cod3"))),
-  ).toBe("/home/theo/.cod3");
+    BootService.bootServiceBaseDirOf(
+      BootService.renderBootServiceUnit(plan("/home/theo/.fieldpane")),
+    ),
+  ).toBe("/home/theo/.fieldpane");
   expect(
     BootService.bootServiceBaseDirOf(
-      BootService.renderBootServiceUnit(plan("/home/theo/cod3 Data/100%")),
+      BootService.renderBootServiceUnit(plan("/home/theo/fieldpane Data/100%")),
     ),
-  ).toBe("/home/theo/cod3 Data/100%");
+  ).toBe("/home/theo/fieldpane Data/100%");
   expect(
-    serviceUnitLogPathOf(BootService.renderBootServiceUnit(plan("/home/theo/cod3 Data/100%"))),
-  ).toBe("/home/theo/cod3 Data/100%/userdata/logs/boot-service.log");
+    serviceUnitLogPathOf(BootService.renderBootServiceUnit(plan("/home/theo/fieldpane Data/100%"))),
+  ).toBe("/home/theo/fieldpane Data/100%/userdata/logs/boot-service.log");
   expect(
     serviceUnitLogPathOf(
       BootService.renderBootServicePlist(plan("/Users/theo/a&b"), {
@@ -96,17 +98,20 @@ it("reads the served cod3 home and log back out of a rendered unit, plist, or ta
   ).toBe("/Users/theo/a&b");
   expect(
     BootService.bootServiceBaseDirOf(
-      BootService.renderBootServiceTask(plan("C:\\Users\\theo\\cod3 a&b\\"), windowsTaskOptions),
+      BootService.renderBootServiceTask(
+        plan("C:\\Users\\theo\\fieldpane a&b\\"),
+        windowsTaskOptions,
+      ),
     ),
-  ).toBe("C:\\Users\\theo\\cod3 a&b\\");
+  ).toBe("C:\\Users\\theo\\fieldpane a&b\\");
   expect(BootService.bootServiceBaseDirOf("[Service]\nExecStart=/x\n")).toBeUndefined();
 });
 
 it("protects the server unit from agents under CPU and memory pressure", () => {
   const unit = BootService.renderBootServiceUnit({
-    program: ["/home/theo/.cod3/runtime/versions/1.2.3/cod3", "__service-launcher"],
-    baseDir: "/home/theo/.cod3",
-    logPath: "/home/theo/.cod3/userdata/logs/boot-service.log",
+    program: ["/home/theo/.fieldpane/runtime/versions/1.2.3/fieldpane", "__service-launcher"],
+    baseDir: "/home/theo/.fieldpane",
+    logPath: "/home/theo/.fieldpane/userdata/logs/boot-service.log",
     unitPath: "/home/theo/.config/systemd/user/cod3.service",
   });
   const service = unit.slice(unit.indexOf("[Service]"), unit.indexOf("[Install]"));
@@ -122,7 +127,7 @@ it("protects the server unit from agents under CPU and memory pressure", () => {
 });
 
 it.each([
-  ["a unit", "/home/theo/cod3 Data/100%$x", BootService.renderBootServiceUnit],
+  ["a unit", "/home/theo/fieldpane Data/100%$x", BootService.renderBootServiceUnit],
   [
     "a plist",
     "/Users/theo/a&b <c>",
@@ -131,12 +136,12 @@ it.each([
   ],
   [
     "a task",
-    "C:\\Users\\theo\\cod3 a&b <c>",
+    "C:\\Users\\theo\\fieldpane a&b <c>",
     (plan: BootService.BootServicePlan) =>
       BootService.renderBootServiceTask(plan, windowsTaskOptions),
   ],
 ] as const)("reads the launcher back out of %s", (_, baseDir, render) => {
-  const program = `${baseDir}/runtime/versions/1.2.3/cod3`;
+  const program = `${baseDir}/runtime/versions/1.2.3/fieldpane`;
   expect(
     BootService.bootServiceProgramOf(
       render({ program: [program, "__service-launcher"], baseDir, logPath: "/log", unitPath: "" }),
@@ -146,15 +151,15 @@ it.each([
 
 // systemd rejects a unit whose executable has a control character, quote or backslash, even quoted.
 it.each([
-  ["a double quote", '/home/theo/cod3 "Data"'],
-  ["a single quote", "/home/theo/Theo's cod3"],
-  ["a backslash", "/home/theo/cod3\\Data"],
-  ["a newline", "/home/theo/cod3\nData"],
-])("renders a loadable unit, or refuses, for a cod3 home with %s", (_, baseDir) => {
+  ["a double quote", '/home/theo/fieldpane "Data"'],
+  ["a single quote", "/home/theo/Theo's fieldpane"],
+  ["a backslash", "/home/theo/fieldpane\\Data"],
+  ["a newline", "/home/theo/fieldpane\nData"],
+])("renders a loadable unit, or refuses, for a Fieldpane home with %s", (_, baseDir) => {
   let unit: string;
   try {
     unit = BootService.renderBootServiceUnit({
-      program: [`${baseDir}/runtime/versions/1.2.3/cod3`, "__service-launcher"],
+      program: [`${baseDir}/runtime/versions/1.2.3/fieldpane`, "__service-launcher"],
       baseDir,
       logPath: `${baseDir}/userdata/logs/boot-service.log`,
       unitPath: "/home/theo/.config/systemd/user/cod3.service",
@@ -191,7 +196,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const home = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-boot-service-test-" });
+  const home = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-boot-service-test-" });
   const managerUnitDir = path.join(
     managerXdgConfigHome !== undefined && path.isAbsolute(managerXdgConfigHome)
       ? managerXdgConfigHome
@@ -199,7 +204,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
     "systemd",
     "user",
   );
-  const baseDir = path.join(home, ".cod3");
+  const baseDir = path.join(home, ".fieldpane");
   const statePath = path.join(baseDir, "runtime", "service-state.json");
   const runtime = pinnedRuntimePaths(path, baseDir, "1.2.3", platform);
   yield* fs.makeDirectory(path.dirname(runtime.entryPath), { recursive: true });
@@ -317,7 +322,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
                 ],
               })
             : input.args[0] === "--version"
-              ? `cod3 v${/versions[\\/]([^\\/]+)[\\/]/.exec(input.command)?.[1] ?? "1.2.3"}\n`
+              ? `fieldpane v${/versions[\\/]([^\\/]+)[\\/]/.exec(input.command)?.[1] ?? "1.2.3"}\n`
               : input.command === "schtasks" && input.args.includes("/XML")
                 ? control.task?.enabled === false
                   ? disabledServiceTask(control.task.xml)
@@ -360,7 +365,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
     cliVersion = "1.2.3",
     serviceBaseDir = baseDir,
     insideService = false,
-    hostExecPath = "/usr/bin/cod3",
+    hostExecPath = "/usr/bin/fieldpane",
     underSudo = false,
     serviceInstallBinDir: string | null | undefined = installBinDir,
   ) =>
@@ -392,7 +397,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
                 HOME: home,
                 ...(serviceInstallBinDir === undefined || serviceInstallBinDir === null
                   ? {}
-                  : { COD3_INSTALL_BIN_DIR: serviceInstallBinDir }),
+                  : { FIELDPANE_INSTALL_BIN_DIR: serviceInstallBinDir }),
                 ...(xdgConfigHome === undefined ? {} : { XDG_CONFIG_HOME: xdgConfigHome }),
                 USERPROFILE: home,
                 LOCALAPPDATA: path.join(home, "AppData", "Local"),
@@ -403,7 +408,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
                   : { PATH: environmentPath }),
                 ...(insideService
                   ? {
-                      COD3_BOOT_SERVICE_UNIT:
+                      FIELDPANE_BOOT_SERVICE_UNIT:
                         platform === "win32" ? "cod3-task.xml" : "cod3.service",
                     }
                   : {}),
@@ -599,7 +604,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const fs = yield* FileSystem.FileSystem;
-      const shellConfigHome = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-xdg-config-" });
+      const shellConfigHome = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-xdg-config-",
+      });
       const { makeService, home, control } = yield* makeHarness(
         "linux",
         undefined,
@@ -699,7 +706,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     "preserves the custom install bin directory in the installed service on %s",
     (platform) =>
       Effect.gen(function* () {
-        const installBinDir = '/custom/cod3\t& <100%>/"quoted"\\bin';
+        const installBinDir = '/custom/fieldpane\t& <100%>/"quoted"\\bin';
         const { service, makeService, fs } = yield* makeHarness(
           platform,
           "",
@@ -711,8 +718,8 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         const unit = yield* fs.readFileString(plan.unitPath);
         expect(unit).toContain(
           platform === "linux"
-            ? 'Environment=COD3_INSTALL_BIN_DIR="/custom/cod3\t& <100%%>/\\"quoted\\"\\\\bin"'
-            : '<key>COD3_INSTALL_BIN_DIR</key>\n    <string>/custom/cod3\t&amp; &lt;100%&gt;/"quoted"\\bin</string>',
+            ? 'Environment=FIELDPANE_INSTALL_BIN_DIR="/custom/fieldpane\t& <100%%>/\\"quoted\\"\\\\bin"'
+            : '<key>FIELDPANE_INSTALL_BIN_DIR</key>\n    <string>/custom/fieldpane\t&amp; &lt;100%&gt;/"quoted"\\bin</string>',
         );
         expect((yield* service.status).current).toBe(true);
 
@@ -770,7 +777,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const fs = yield* FileSystem.FileSystem;
-      const configRoot = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-xdg-config-" });
+      const configRoot = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-xdg-config-" });
       const xdgConfigHome = {
         unset: undefined,
         empty: "",
@@ -810,7 +817,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         activeVersion: "1.2.3",
       });
       expect(plan.program).toEqual([runtime.entryPath, "__service-launcher"]);
-      expect(yield* fs.readFileString(plan.unitPath)).not.toContain("COD3_INSTALL_BIN_DIR");
+      expect(yield* fs.readFileString(plan.unitPath)).not.toContain("FIELDPANE_INSTALL_BIN_DIR");
       expect(yield* fs.readFileString(plan.unitPath)).toContain(
         `ExecStart=${runtime.entryPath} __service-launcher`,
       );
@@ -973,7 +980,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         const path = yield* Path.Path;
         const envPath = path.join(baseDir, SERVICE_ENV_FILE);
         const envBytes = new TextEncoder().encode(
-          '# user configuration\r\nCOD3_TOKEN="literal $HOME # token"',
+          '# user configuration\r\nFIELDPANE_TOKEN="literal $HOME # token"',
         );
         yield* fs.writeFile(envPath, envBytes);
         yield* service.install();
@@ -990,7 +997,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           protocol: SERVICE_LAUNCHER_PROTOCOL,
           activeVersion: "1.2.4",
         });
-        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.4/cod3");
+        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.4/fieldpane");
         expect(
           commands.filter(
             (command) =>
@@ -1012,7 +1019,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           protocol: SERVICE_LAUNCHER_PROTOCOL,
           activeVersion: "1.2.5",
         });
-        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.5/cod3");
+        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.5/fieldpane");
         expect((yield* latest.status).current).toBe(true);
         expect(
           yield* fs.exists(path.join(path.dirname(statePath), SERVICE_RESTART_PENDING_FILE)),
@@ -1030,7 +1037,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         const unit = yield* fs.readFileString(plan.unitPath);
         yield* fs.writeFileString(
           plan.unitPath,
-          unit.replace("versions/1.2.3/cod3", "versions/1.2.2/cod3"),
+          unit.replace("versions/1.2.3/fieldpane", "versions/1.2.2/fieldpane"),
         );
         yield* fs.writeFileString(
           statePath,
@@ -1158,7 +1165,7 @@ process.disconnect();
           protocol: SERVICE_LAUNCHER_PROTOCOL,
           activeVersion: "1.2.4",
         });
-        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.4/cod3");
+        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.4/fieldpane");
         expect(
           yield* fs.readFileString(
             path.join(path.dirname(statePath), SERVICE_RESTART_PENDING_FILE),
@@ -1271,7 +1278,7 @@ process.disconnect();
       control.active = true;
 
       const fs = yield* FileSystem.FileSystem;
-      const otherHome = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-doctor-other-" });
+      const otherHome = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-doctor-other-" });
       const other = yield* makeService(undefined, "1.2.3", otherHome);
       commands.length = 0;
       expect(yield* other.withStopped(Effect.sync(() => control.active))).toBe(true);
@@ -1279,15 +1286,15 @@ process.disconnect();
     }),
   );
 
-  it.effect("restart and install leave a service that serves another cod3 home alone", () =>
+  it.effect("restart and install leave a service that serves another Fieldpane home alone", () =>
     Effect.gen(function* () {
       const { service, fs, baseDir, commands, makeService } = yield* makeHarness();
       const plan = yield* service.install();
       const unit = yield* fs.readFileString(plan.unitPath);
       const path = yield* Path.Path;
-      const otherHome = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-other-home-" });
+      const otherHome = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-other-home-" });
 
-      const other = yield* makeService(undefined, "1.2.3", path.join(otherHome, ".cod3"));
+      const other = yield* makeService(undefined, "1.2.3", path.join(otherHome, ".fieldpane"));
       commands.length = 0;
       expect(yield* other.restart).toBe("skipped");
       const refused = yield* other.install().pipe(Effect.flip);
@@ -1298,7 +1305,11 @@ process.disconnect();
       expect(commands).toEqual([]);
       expect((yield* other.status).otherBaseDir).toBe(baseDir);
 
-      const quoted = yield* makeService(undefined, "1.2.3", path.join(otherHome, 'cod3 "Data"'));
+      const quoted = yield* makeService(
+        undefined,
+        "1.2.3",
+        path.join(otherHome, 'fieldpane "Data"'),
+      );
       commands.length = 0;
       const unloadable = yield* quoted.install().pipe(Effect.flip);
       expect(unloadable._tag).toBe("BootServiceBaseDirUnsupportedError");
@@ -1308,12 +1319,12 @@ process.disconnect();
     }),
   );
 
-  it.effect("treats a symlinked cod3 home path as the same home", () =>
+  it.effect("treats a symlinked Fieldpane home path as the same home", () =>
     Effect.gen(function* () {
       const { service, fs, baseDir, commands, makeService } = yield* makeHarness();
       yield* service.install();
       const path = yield* Path.Path;
-      const linkDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-symlink-home-" });
+      const linkDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-symlink-home-" });
       const aliasDir = path.join(linkDir, "a$$b");
       yield* fs.symlink(baseDir, aliasDir);
 
@@ -1334,8 +1345,8 @@ process.disconnect();
     Effect.gen(function* () {
       const { fs, commands, invocations, control, makeService } = yield* makeHarness();
       const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-handoff-" });
-      const baseDir = path.join(home, "cod3 Data 100%", "${UNSET}", "$literal");
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-handoff-" });
+      const baseDir = path.join(home, "fieldpane Data 100%", "${UNSET}", "$literal");
       const outside = yield* makeService(undefined, "1.2.3", baseDir);
       const plan = yield* outside.install();
       const statePath = path.join(baseDir, "runtime", "service-state.json");
@@ -1359,12 +1370,12 @@ process.disconnect();
         "--quiet",
         `--property=StandardOutput=append:${plan.logPath}`,
         `--property=StandardError=append:${plan.logPath}`,
-        "--setenv=COD3_BOOT_SERVICE_UNIT=",
+        "--setenv=FIELDPANE_BOOT_SERVICE_UNIT=",
         pinnedRuntimePaths(path, baseDir, "1.2.4", "linux").entryPath,
         "service",
         "install",
         "--base-dir",
-        path.join(home, "cod3 Data 100%", "$${UNSET}", "$$literal"),
+        path.join(home, "fieldpane Data 100%", "$${UNSET}", "$$literal"),
         "--allow-downgrade",
       ]);
 
@@ -1582,8 +1593,8 @@ process.disconnect();
         activeVersion: "1.2.3",
       });
       expect(commands.filter((command) => command.startsWith("schtasks "))).toEqual([
-        `schtasks /Create /XML ${plan.unitPath} /TN cod3-PC-theo /F`,
-        "schtasks /Run /TN cod3-PC-theo",
+        `schtasks /Create /XML ${plan.unitPath} /TN fieldpane-PC-theo /F`,
+        "schtasks /Run /TN fieldpane-PC-theo",
       ]);
       // No launcher holds the lock here.
       expect(yield* service.status).toMatchObject({
@@ -1593,7 +1604,7 @@ process.disconnect();
       });
 
       // A task that Task Scheduler refuses to delete stays installed, so a retry finds it.
-      control.failCommand = "schtasks /Delete /TN cod3-PC-theo /F";
+      control.failCommand = "schtasks /Delete /TN fieldpane-PC-theo /F";
       expect((yield* service.uninstall.pipe(Effect.flip))._tag).toBe("BootServiceCommandError");
       expect((yield* service.status).installed).toBe(true);
       control.failCommand = undefined;
@@ -1601,9 +1612,9 @@ process.disconnect();
       commands.length = 0;
       expect(yield* service.uninstall).toBe(true);
       expect(commands).toEqual([
-        "schtasks /Change /TN cod3-PC-theo /DISABLE",
-        "schtasks /End /TN cod3-PC-theo",
-        "schtasks /Delete /TN cod3-PC-theo /F",
+        "schtasks /Change /TN fieldpane-PC-theo /DISABLE",
+        "schtasks /End /TN fieldpane-PC-theo",
+        "schtasks /Delete /TN fieldpane-PC-theo /F",
       ]);
       expect(control.task).toBeUndefined();
       expect((yield* service.status).installed).toBe(false);
@@ -1643,11 +1654,11 @@ process.disconnect();
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
       expect(commands.filter((command) => !command.includes("/Query"))).toEqual([
-        "schtasks /Change /TN cod3-PC-theo /DISABLE",
-        "schtasks /End /TN cod3-PC-theo",
+        "schtasks /Change /TN fieldpane-PC-theo /DISABLE",
+        "schtasks /End /TN fieldpane-PC-theo",
         "repair",
-        "schtasks /Change /TN cod3-PC-theo /ENABLE",
-        "schtasks /Run /TN cod3-PC-theo",
+        "schtasks /Change /TN fieldpane-PC-theo /ENABLE",
+        "schtasks /Run /TN fieldpane-PC-theo",
       ]);
     }),
   );
@@ -1668,9 +1679,9 @@ process.disconnect();
       const inside = yield* makeService(undefined, "1.2.4", undefined, true);
       const relayMarker = `${plan.baseDir}/runtime/${DESKTOP_UPDATE_RESTART_MARKER_FILE}`;
       const handoff = [
-        `schtasks /Create /XML ${plan.unitPath} /TN cod3-PC-theo /F`,
-        "schtasks /End /TN cod3-PC-theo",
-        "schtasks /Run /TN cod3-PC-theo",
+        `schtasks /Create /XML ${plan.unitPath} /TN fieldpane-PC-theo /F`,
+        "schtasks /End /TN fieldpane-PC-theo",
+        "schtasks /Run /TN fieldpane-PC-theo",
       ];
       commands.length = 0;
 

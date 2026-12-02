@@ -1,4 +1,4 @@
-import type { PullRequestReviewPosition } from "@cod3/contracts";
+import type { PullRequestReviewPosition } from "@fieldpane/contracts";
 
 import { HUNK_HEADER, headerPath } from "./pullRequestReviewGuideNormalize.ts";
 

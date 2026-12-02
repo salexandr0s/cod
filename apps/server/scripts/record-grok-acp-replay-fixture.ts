@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { type ProviderReplayEntry } from "@cod3/contracts";
-import { GrokSettings } from "@cod3/provider-grok/settings";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { resolveSelfInvocation } from "@cod3/shared/nodeRuntime";
+import { type ProviderReplayEntry } from "@fieldpane/contracts";
+import { GrokSettings } from "@fieldpane/provider-grok/settings";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { resolveSelfInvocation } from "@fieldpane/shared/nodeRuntime";
 import * as Clock from "effect/Clock";
 import * as Console from "effect/Console";
 import * as Config from "effect/Config";
@@ -15,26 +15,26 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 
-import * as TestProviderHost from "@cod3/provider-testing/TestProviderHost";
+import * as TestProviderHost from "@fieldpane/provider-testing/TestProviderHost";
 import {
   GROK_DEFAULT_INSTANCE_ID,
   GROK_PROVIDER,
   grokLaunchRuntimeMode,
   makeGrokAdapterV2,
-} from "@cod3/provider-grok/testing";
-import { ACP_PROTOCOL } from "@cod3/provider-acp/server/adapter";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import type * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@cod3/provider-core/server/ProviderContinuationRequests";
+} from "@fieldpane/provider-grok/testing";
+import { ACP_PROTOCOL } from "@fieldpane/provider-acp/server/adapter";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import type * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@fieldpane/provider-core/server/ProviderContinuationRequests";
 import * as ProviderAdapterRegistry from "../src/orchestration-v2/ProviderAdapterRegistry.ts";
 import { provideDeterministicTestRuntime } from "../src/orchestration-v2/testkit/DeterministicRuntime.ts";
 import { ORCHESTRATOR_REPLAY_FIXTURES } from "../src/orchestration-v2/testkit/fixtures/index.ts";
 import { materializeFixtureInput } from "../src/orchestration-v2/testkit/fixtures/shared.ts";
 import { runOrchestratorV2Scenario } from "../src/orchestration-v2/testkit/OrchestratorScenario.ts";
 import * as ProviderReplayHarness from "../src/orchestration-v2/testkit/ProviderReplayHarness.ts";
-import { checkpointWorkspace } from "@cod3/provider-testing/replayWorkspace";
-import { makeGrokAcpRuntime } from "@cod3/provider-grok/testing";
-import { buildRuntimeInstructions } from "@cod3/provider-core/server/runtimeInstructions";
+import { checkpointWorkspace } from "@fieldpane/provider-testing/replayWorkspace";
+import { makeGrokAcpRuntime } from "@fieldpane/provider-grok/testing";
+import { buildRuntimeInstructions } from "@fieldpane/provider-core/server/runtimeInstructions";
 import * as Result from "effect/Result";
 
 const wallClock = Clock.Clock.defaultValue();
@@ -154,7 +154,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   readonly droppedFrames: number;
 } {
   const entries: Array<ProviderReplayEntry> = [];
-  const cod3Requests = new Map<string, string>();
+  const fieldpaneRequests = new Map<string, string>();
   const agentRequests = new Map<string, string>();
   let droppedFrames = 0;
   for (const { direction, message } of wire) {
@@ -166,7 +166,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
       }
       const isRequest = message.id !== undefined && message.id !== null;
       if (isRequest) {
-        (direction === "outgoing" ? cod3Requests : agentRequests).set(
+        (direction === "outgoing" ? fieldpaneRequests : agentRequests).set(
           String(message.id),
           message.method,
         );
@@ -183,10 +183,10 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
       });
       continue;
     }
-    const pending = direction === "outgoing" ? agentRequests : cod3Requests;
+    const pending = direction === "outgoing" ? agentRequests : fieldpaneRequests;
     const method = pending.get(String(message.id));
     if (method === undefined) {
-      // Grok answers internal requests on this stream; cod3 drops them before replay.
+      // Grok answers internal requests on this stream; fieldpane drops them before replay.
       droppedFrames += 1;
       continue;
     }
@@ -205,7 +205,8 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   return { entries, droppedFrames };
 }
 
-const COD3_INSTRUCTIONS_BODY = /<cod3_code_instructions>\n[\s\S]*?\n<\/cod3_code_instructions>/u;
+const FIELDPANE_INSTRUCTIONS_BODY =
+  /<fieldpane_code_instructions>\n[\s\S]*?\n<\/fieldpane_code_instructions>/u;
 
 function normalizeOutboundFrame(frame: Record<string, unknown>, runtimeInstructions: string) {
   const params = isRecord(frame.params) ? frame.params : undefined;
@@ -241,8 +242,8 @@ function normalizeOutboundFrame(frame: Record<string, unknown>, runtimeInstructi
               ? {
                   ...part,
                   text: part.text.replace(
-                    COD3_INSTRUCTIONS_BODY,
-                    "<cod3_code_instructions>\n<any>\n</cod3_code_instructions>",
+                    FIELDPANE_INSTRUCTIONS_BODY,
+                    "<fieldpane_code_instructions>\n<any>\n</fieldpane_code_instructions>",
                   ),
                 }
               : part,
@@ -374,7 +375,7 @@ function normalizeEntries(input: {
 const DEFAULT_GROK_SETTINGS = Schema.decodeSync(GrokSettings)({});
 
 const RecorderEnv = Config.all({
-  COD3_GROK_BIN: Config.String("COD3_GROK_BIN").pipe(
+  FIELDPANE_GROK_BIN: Config.String("FIELDPANE_GROK_BIN").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
@@ -417,7 +418,10 @@ const recordScenario = Effect.fn("recordGrokScenario")(function* (fixtureName: s
   };
 
   const tee = makeWireTee();
-  const settings = { ...DEFAULT_GROK_SETTINGS, binaryPath: recorderEnv.COD3_GROK_BIN ?? "grok" };
+  const settings = {
+    ...DEFAULT_GROK_SETTINGS,
+    binaryPath: recorderEnv.FIELDPANE_GROK_BIN ?? "grok",
+  };
   const layerRegistry = ProviderAdapterRegistry.layerFromAdaptersEffect(
     Effect.gen(function* () {
       const environment = yield* HostProcess.Environment;
@@ -528,7 +532,7 @@ const recordScenario = Effect.fn("recordGrokScenario")(function* (fixtureName: s
       generatedBy: "live-grok-recorder",
       grokVersion: initializeMeta.agentVersion ?? "unknown",
       normalization:
-        "Session ids are fixed UUIDs, the workspace is <workspace>, HOME is /home/grok-replay and the recording user is grok-replay. cod3-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. Personal skills, machine identity, account settings and announcement broadcasts are removed, as are responses to Grok-internal request ids that cod3's protocol drops. Timestamps are kept as recorded.",
+        "Session ids are fixed UUIDs, the workspace is <workspace>, HOME is /home/grok-replay and the recording user is grok-replay. fieldpane-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. Personal skills, machine identity, account settings and announcement broadcasts are removed, as are responses to Grok-internal request ids that Fieldpane's protocol drops. Timestamps are kept as recorded.",
       droppedFrames,
     },
     entries: [

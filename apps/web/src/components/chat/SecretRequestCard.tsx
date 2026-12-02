@@ -13,18 +13,18 @@ import {
   type SecretRequestItem,
   type SecretRequestReply,
   type SecretRequestSource,
-} from "@cod3/client-runtime/secret-request";
+} from "@fieldpane/client-runtime/secret-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   OrchestrationV2ProjectedTurnItem,
   SecretProviderId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { hasFeatureFlag } from "@cod3/client-runtime/state/server";
+import { hasFeatureFlag } from "@fieldpane/client-runtime/state/server";
 import { T, useGT, useMessages, Var } from "gt-react";
 import {
   CheckIcon,

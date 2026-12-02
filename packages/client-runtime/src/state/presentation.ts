@@ -5,7 +5,7 @@ import {
   type EnvironmentId,
   type ServerConfig,
   type ServerProvider,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

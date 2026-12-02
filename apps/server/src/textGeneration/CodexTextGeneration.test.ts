@@ -4,8 +4,8 @@ import {
   ProviderDriverKind,
   type ModelSelection,
   type ServerProvider,
-} from "@cod3/contracts";
-import type { ProviderInstance } from "@cod3/provider-core/server/driver";
+} from "@fieldpane/contracts";
+import type { ProviderInstance } from "@fieldpane/provider-core/server/driver";
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -21,17 +21,17 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
-import { createModelSelection } from "@cod3/shared/model";
+import { createModelSelection } from "@fieldpane/shared/model";
 import { expect } from "vite-plus/test";
 
-import { CodexSettings, ProviderInstanceId } from "@cod3/contracts";
+import { CodexSettings, ProviderInstanceId } from "@fieldpane/contracts";
 
 import * as ServerConfig from "../config.ts";
 import { makeProcessProbe, processProbeSource } from "../testUtils/processProbe.ts";
 import * as TextGeneration from "./TextGeneration.ts";
 import * as TextGenerators from "./TextGenerators.ts";
 import { makeCodexTextGeneration } from "./CodexTextGeneration.ts";
-import { writeFakeCli } from "@cod3/provider-testing/fakeCli";
+import { writeFakeCli } from "@fieldpane/provider-testing/fakeCli";
 const decodeCodexSettings = Schema.decodeSync(CodexSettings);
 
 const DEFAULT_TEST_MODEL_SELECTION = createModelSelection(
@@ -40,7 +40,7 @@ const DEFAULT_TEST_MODEL_SELECTION = createModelSelection(
 );
 
 const layerCodexTextGenerationTest = ServerConfig.ServerConfig.layerTest(process.cwd(), {
-  prefix: "cod3-codex-text-generation-test-",
+  prefix: "fieldpane-codex-text-generation-test-",
 }).pipe(Layer.provideMerge(NodeServices.layer));
 
 interface FakeCodexInput {
@@ -216,7 +216,7 @@ function withFakeCodexEnv<A, E, R>(
 ) {
   return Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-codex-text-" });
+    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-codex-text-" });
     const codexPath = yield* makeFakeCodexBinary(tempDir, input);
     const config = decodeCodexSettings({
       binaryPath: codexPath,
@@ -423,11 +423,11 @@ it.layer(layerCodexTextGenerationTest)("CodexTextGeneration", (it) => {
     withFakeCodexEnv(
       {
         output: JSON.stringify({ title: "Remove default shapes" }),
-        launchArgs: `-c 'mcp_servers.cod3.url="http://127.0.0.1:1/mcp"' -c 'mcp_servers.cod3.enabled=true'`,
-        mcpServers: [{ name: "cod3", enabled: true }],
-        requireMcpServersOff: ["cod3"],
+        launchArgs: `-c 'mcp_servers.fieldpane.url="http://127.0.0.1:1/mcp"' -c 'mcp_servers.fieldpane.enabled=true'`,
+        mcpServers: [{ name: "fieldpane", enabled: true }],
+        requireMcpServersOff: ["fieldpane"],
         requireArg:
-          "--config features.apps=false --config mcp_servers.cod3.enabled=false --ephemeral",
+          "--config features.apps=false --config mcp_servers.fieldpane.enabled=false --ephemeral",
       },
       (textGeneration) =>
         Effect.gen(function* () {
@@ -526,9 +526,9 @@ it.layer(layerCodexTextGenerationTest)("CodexTextGeneration", (it) => {
     ),
   );
 
-  it.effect("identifies codex exec as cod3", () =>
+  it.effect("identifies codex exec as Fieldpane", () =>
     withFakeCodexEnv(
-      { output: JSON.stringify({ title: "Live title" }), requireOriginator: "cod3" },
+      { output: JSON.stringify({ title: "Live title" }), requireOriginator: "fieldpane" },
       (textGeneration) =>
         Effect.gen(function* () {
           const result = yield* textGeneration.generateThreadTitle({

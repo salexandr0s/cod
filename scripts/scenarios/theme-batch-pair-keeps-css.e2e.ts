@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "Importing light and dark theme files together keeps their shared custom CSS",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    await cod3.project("demo");
-    await cod3.open("/settings/appearance");
+  async ({ fieldpane, app, screen, browser }) => {
+    await fieldpane.project("demo");
+    await fieldpane.open("/settings/appearance");
     await screen.getByRole("button", "Add theme", { exact: true }).tap();
     const dialog = screen.getByRole("dialog", "Add a theme");
     await browser.evaluate(() => {

@@ -1,10 +1,14 @@
-import { threadChipCopyTarget } from "@cod3/client-runtime/thread-reference";
-import { type ComposerContextClipboardFragment, EnvironmentId, ThreadId } from "@cod3/contracts";
+import { threadChipCopyTarget } from "@fieldpane/client-runtime/thread-reference";
+import {
+  type ComposerContextClipboardFragment,
+  EnvironmentId,
+  ThreadId,
+} from "@fieldpane/contracts";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
-} from "@cod3/shared/composerContextClipboard";
-import { threadContextRecord } from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextClipboard";
+import { threadContextRecord } from "@fieldpane/shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 
 import { importPastedComposerText } from "./composerInlineTokenPaste";
@@ -17,7 +21,7 @@ const clipboard = (data: Record<string, string>) => ({
   getData: (type: string) => data[type] ?? "",
 });
 const chip = (title: string) =>
-  `[${title}](cod3-context://v1/thread/${threadContextRecord(thread, title).contextId})`;
+  `[${title}](fieldpane-context://v1/thread/${threadContextRecord(thread, title).contextId})`;
 
 /** Imports every record it is offered, as the composer does for a thread its agent can read. */
 const importAll =
@@ -42,9 +46,9 @@ describe("importPastedComposerText", () => {
     expect(imported.map((fragment) => fragment.records)).toEqual([target.fragment!.records]);
   });
 
-  it("makes a chip of a v2 link pasted without cod3's clipboard format", () => {
+  it("makes a chip of a v2 link pasted without Fieldpane's clipboard format", () => {
     const text = importPastedComposerText(
-      clipboard({ "text/plain": "[Login](cod3-thread://v2/env-1/thread-1)" }),
+      clipboard({ "text/plain": "[Login](fieldpane-thread://v2/env-1/thread-1)" }),
       importAll([]),
     );
     expect(text).toBe(chip("Login"));

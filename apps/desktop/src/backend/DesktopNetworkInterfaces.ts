@@ -1,6 +1,6 @@
 import * as NodeOS from "node:os";
 
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -37,7 +37,7 @@ export class DesktopNetworkInterfaces extends Context.Service<
   {
     readonly read: Effect.Effect<NetworkInterfaces>;
   }
->()("@cod3/desktop/backend/DesktopNetworkInterfaces") {}
+>()("@fieldpane/desktop/backend/DesktopNetworkInterfaces") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

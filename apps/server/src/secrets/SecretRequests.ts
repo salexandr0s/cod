@@ -11,8 +11,8 @@ import {
   type SecretReference,
   type SecretRequestAnswerInput,
   type ThreadId,
-} from "@cod3/contracts";
-import * as SecretResolver from "@cod3/secret-provider-core/server/SecretResolver";
+} from "@fieldpane/contracts";
+import * as SecretResolver from "@fieldpane/secret-provider-core/server/SecretResolver";
 
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -98,7 +98,7 @@ export class SecretRequests extends Context.Service<
       readonly value: string;
     }) => Effect.Effect<string, SecretRequestError>;
   }
->()("cod3/secrets/SecretRequests") {}
+>()("fieldpane/secrets/SecretRequests") {}
 
 const make = Effect.gen(function* () {
   const store = yield* ServerSecretStore.ServerSecretStore;

@@ -1,4 +1,4 @@
-import { ThreadId } from "@cod3/contracts";
+import { ThreadId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { resolveMobileMarkdownMediaSource } from "./markdownMediaSource";
 

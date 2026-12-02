@@ -6,7 +6,7 @@ import {
   type OrchestrationV2ShellStreamItem,
   ThreadId,
   type ThreadPullRequestLink,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
@@ -954,9 +954,9 @@ describe("environment shell synchronization", () => {
     Effect.gen(function* () {
       const link = (number: number): ThreadPullRequestLink => ({
         host: "github.com",
-        repository: "pingdotgg/cod3",
+        repository: "pingdotgg/fieldpane",
         number,
-        url: `https://github.com/pingdotgg/cod3/pull/${number}`,
+        url: `https://github.com/pingdotgg/fieldpane/pull/${number}`,
         source: "agent",
         linkedAt: "2026-06-20T00:00:00.000Z",
         snapshot: null,
@@ -1049,9 +1049,9 @@ describe("environment shell synchronization", () => {
     Effect.gen(function* () {
       const link = (number: number): ThreadPullRequestLink => ({
         host: "github.com",
-        repository: "pingdotgg/cod3",
+        repository: "pingdotgg/fieldpane",
         number,
-        url: `https://github.com/pingdotgg/cod3/pull/${number}`,
+        url: `https://github.com/pingdotgg/fieldpane/pull/${number}`,
         source: "agent",
         linkedAt: "2026-06-20T00:00:00.000Z",
         snapshot: null,

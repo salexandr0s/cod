@@ -18,11 +18,11 @@ import * as TestClock from "effect/testing/TestClock";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import { beforeEach } from "vite-plus/test";
-import { buildProviderOptionSelectionsFromDescriptors } from "@cod3/shared/model";
-import { settingsSecretLiteral } from "@cod3/contracts";
+import { buildProviderOptionSelectionsFromDescriptors } from "@fieldpane/shared/model";
+import { settingsSecretLiteral } from "@fieldpane/contracts";
 
 import { OpenCodeSettings } from "../settings.ts";
-import type { ProviderCompatibilityLookup } from "@cod3/provider-core/server/compatibility";
+import type { ProviderCompatibilityLookup } from "@fieldpane/provider-core/server/compatibility";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import * as OpenCodeServerOwner from "./OpenCodeServerOwner.ts";
 import {
@@ -40,7 +40,7 @@ import {
   OPENCODE_2_RESPONSES,
   replayOpenCodeServer,
 } from "./probeResponses.fixture.ts";
-import { DEFAULT_VARIANT_CHOICE_ID } from "@cod3/shared/model";
+import { DEFAULT_VARIANT_CHOICE_ID } from "@fieldpane/shared/model";
 const decodeOpenCodeSettings = Schema.decodeSync(OpenCodeSettings);
 
 const DEFAULT_VERSION_STDOUT = "opencode 1.14.19\n";

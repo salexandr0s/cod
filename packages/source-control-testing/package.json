@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/source-control-testing",
+  "name": "@fieldpane/source-control-testing",
   "private": true,
   "type": "module",
   "exports": {
@@ -16,10 +16,10 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
-    "@cod3/shared": "workspace:*",
-    "@cod3/source-control-core": "workspace:*",
     "@effect/platform-node": "catalog:",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
+    "@fieldpane/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

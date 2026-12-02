@@ -4,8 +4,8 @@ import {
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-} from "@cod3/contracts";
-import { makeEnvironmentHttpApiClient } from "@cod3/client-runtime/rpc";
+} from "@fieldpane/contracts";
+import { makeEnvironmentHttpApiClient } from "@fieldpane/client-runtime/rpc";
 import {
   RelayCloudEnvironmentHealthProofPayload,
   RelayEnvironmentHealthResponse,
@@ -18,7 +18,7 @@ import {
   type RelayEnvironmentConnectResponse,
   type RelayEnvironmentStatusResponse,
   type RelayManagedEndpoint,
-} from "@cod3/contracts/relay";
+} from "@fieldpane/contracts/relay";
 import {
   normalizeRelayIssuer,
   RELAY_HEALTH_REQUEST_TYP,
@@ -26,8 +26,8 @@ import {
   RELAY_MINT_REQUEST_TYP,
   RELAY_MINT_RESPONSE_TYP,
   verifyRelayJwt,
-} from "@cod3/shared/relayJwt";
-import { stableStringify } from "@cod3/shared/relaySigning";
+} from "@fieldpane/shared/relayJwt";
+import { stableStringify } from "@fieldpane/shared/relaySigning";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Signature from "effect/crypto/Signature";
@@ -149,7 +149,7 @@ export class EnvironmentConnector extends Context.Service<
       readonly environmentId: string;
     }) => Effect.Effect<RelayEnvironmentStatusResponse, EnvironmentConnectorError>;
   }
->()("cod3-relay/environments/EnvironmentConnector") {}
+>()("fieldpane-relay/environments/EnvironmentConnector") {}
 
 const isEnvironmentHealthError = Schema.is(
   Schema.Union([
@@ -646,7 +646,7 @@ const make = Effect.gen(function* () {
         );
       const environmentClient = yield* makeEnvironmentClient(endpoint.httpBaseUrl);
       const decoded = yield* environmentClient.connect
-        .cod3MintCredential({ payload: { proof } })
+        .fieldpaneMintCredential({ payload: { proof } })
         .pipe(
           withoutRedirects,
           Effect.catch((cause) =>

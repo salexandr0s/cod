@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "The right panel shortcut closes and reopens the Issues panel",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    await cod3.project("demo");
-    await cod3.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
+  async ({ fieldpane, app, browser, screen }) => {
+    await fieldpane.project("demo");
+    await fieldpane.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
 
     const toggle = screen.getByRole("button", "Toggle right panel");
     await screen.getByRole("button", { name: "Toggle right panel", pressed: true }).waitFor();

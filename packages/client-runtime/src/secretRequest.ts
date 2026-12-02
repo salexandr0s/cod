@@ -8,8 +8,8 @@ import {
   type SecretRequestAnswerInput,
   type ServerConfig,
   type ServerSettings,
-} from "@cod3/contracts";
-import { builtInSecretProviderDefinitions } from "@cod3/secret-provider-definitions/registry";
+} from "@fieldpane/contracts";
+import { builtInSecretProviderDefinitions } from "@fieldpane/secret-provider-definitions/registry";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { mFallback, msg } from "gt-i18n";

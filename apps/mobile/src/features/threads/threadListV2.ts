@@ -8,30 +8,37 @@ import {
   resolveSnoozePresets,
   snoozeWakeLabel,
   threadWokeAt,
-} from "@cod3/client-runtime/state/thread-settled";
-import { hasUnseenRunFailure, type SnoozePreset } from "@cod3/client-runtime/state/thread-settled";
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import { resolveThreadProviderStack } from "@cod3/client-runtime/state/models";
+} from "@fieldpane/client-runtime/state/thread-settled";
+import {
+  hasUnseenRunFailure,
+  type SnoozePreset,
+} from "@fieldpane/client-runtime/state/thread-settled";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import { resolveThreadProviderStack } from "@fieldpane/client-runtime/state/models";
 import {
   threadSearchMatchKey,
   threadSearchSubject,
-} from "@cod3/client-runtime/state/thread-search";
-import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@cod3/shared/paletteSearch";
+} from "@fieldpane/client-runtime/state/thread-search";
+import {
+  foldSearchQuery,
+  rankSearchItems,
+  scoreThreadSearch,
+} from "@fieldpane/shared/paletteSearch";
 import {
   createInboxReturnTracker,
   isThreadWorking,
   sortInboxThreadsByReturn,
   sortWorkingThreadsBySend,
-} from "@cod3/client-runtime/state/thread-inbox";
+} from "@fieldpane/client-runtime/state/thread-inbox";
 import {
   sortActiveThreadsByOrderKey,
   resolveSettledThreadTimestamp,
   resolveThreadActivityTimestamp,
   sortPinnedThreadsByOrderKey,
   sortSettledThreads,
-} from "@cod3/client-runtime/state/thread-sort";
-import { isListedThreadLineage, type EnvironmentId, type ProjectId } from "@cod3/contracts";
-import type { SnoozePresetSetting } from "@cod3/contracts/settings";
+} from "@fieldpane/client-runtime/state/thread-sort";
+import { isListedThreadLineage, type EnvironmentId, type ProjectId } from "@fieldpane/contracts";
+import type { SnoozePresetSetting } from "@fieldpane/contracts/settings";
 import type { MenuAction } from "@react-native-menu/menu";
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";

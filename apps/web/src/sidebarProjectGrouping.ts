@@ -1,4 +1,8 @@
-import type { EnvironmentId, ScopedProjectRef, SidebarProjectGroupingMode } from "@cod3/contracts";
+import type {
+  EnvironmentId,
+  ScopedProjectRef,
+  SidebarProjectGroupingMode,
+} from "@fieldpane/contracts";
 import {
   buildProjectGroups,
   derivePhysicalProjectKey,
@@ -6,7 +10,7 @@ import {
   resolveScratchProjectScopeKey,
   selectGroupDefaultProject,
   type ProjectGroupingSettings,
-} from "@cod3/client-runtime/state/project-grouping";
+} from "@fieldpane/client-runtime/state/project-grouping";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "./i18n/messages";

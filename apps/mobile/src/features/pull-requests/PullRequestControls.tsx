@@ -1,9 +1,9 @@
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import Animated from "react-native-reanimated";
 import { PR_ROW_LAYOUT } from "./pullRequestAnimations";
 import { useNavigation } from "@react-navigation/native";
-import type { PullRequestDetail } from "@cod3/contracts";
+import type { PullRequestDetail } from "@fieldpane/contracts";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useGT } from "gt-react-native";
 import type { ReactNode } from "react";
@@ -71,8 +71,8 @@ export function PullRequestCardRow(props: {
         <Text
           className={
             props.destructive
-              ? "text-sm font-cod3-medium text-danger-foreground"
-              : "text-sm font-cod3-medium"
+              ? "text-sm font-fieldpane-medium text-danger-foreground"
+              : "text-sm font-fieldpane-medium"
           }
         >
           {props.title}

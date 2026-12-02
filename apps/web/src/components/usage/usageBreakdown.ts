@@ -1,10 +1,10 @@
-import type { UsageTokenTotals } from "@cod3/contracts";
+import type { UsageTokenTotals } from "@fieldpane/contracts";
 import {
   isModelCostUnknown,
   type CategoryCost,
   type ModelTotals,
   type SpeedCost,
-} from "@cod3/shared/usageMerge";
+} from "@fieldpane/shared/usageMerge";
 
 import { msg } from "gt-react";
 

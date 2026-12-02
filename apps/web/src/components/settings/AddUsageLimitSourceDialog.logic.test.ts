@@ -1,5 +1,5 @@
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@cod3/contracts";
-import { applyServerSettingsPatch } from "@cod3/shared/serverSettings";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@fieldpane/contracts";
+import { applyServerSettingsPatch } from "@fieldpane/shared/serverSettings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { sourceIdFromUrl } from "./AddUsageLimitSourceDialog.logic";

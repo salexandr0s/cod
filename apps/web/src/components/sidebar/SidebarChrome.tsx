@@ -1,16 +1,17 @@
 import {
   ArrowLeftIcon,
-  ArrowRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   BookOpenIcon,
   ChartNoAxesColumnIcon,
   SettingsIcon,
 } from "lucide-react";
-import type { EnvironmentMachineKind } from "@cod3/contracts";
+import type { EnvironmentMachineKind } from "@fieldpane/contracts";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import type { ReactNode } from "react";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
-import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { useLocation, useNavigate } from "@tanstack/react-router";
 
 import { useAtomValue } from "@effect/atom-react";
 import { useEnvironmentIdentificationMode } from "../../hooks/useSettings";
@@ -23,7 +24,6 @@ import {
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { cn } from "../../lib/utils";
 import { useIssuesSupported, usePullRequestsSupported } from "../../state/environments";
-import { Cod3Wordmark } from "../Cod3Wordmark";
 import {
   resolveEnvironmentIdentificationPillLabel,
   resolveSidebarStageBackdropVariant,
@@ -73,7 +73,7 @@ export const SidebarChromeHeader = memo(function SidebarChromeHeader({
   return (
     <div
       className={cn(
-        "relative flex h-[var(--workspace-topbar-height)] shrink-0 flex-row items-center gap-2 pr-3",
+        "relative flex h-[var(--workspace-topbar-height)] shrink-0 flex-row items-center pr-3 md:pl-(--workspace-titlebar-content-left)",
         isElectron && "drag-region",
       )}
     >
@@ -85,21 +85,7 @@ export const SidebarChromeHeader = memo(function SidebarChromeHeader({
           aria-label={gt("Toggle main sidebar")}
         />
       </div>
-      <div
-        className={cn(
-          "relative z-10 flex h-8 min-w-0 flex-1 items-center gap-x-2 overflow-hidden py-0.5",
-          !environment?.label && "flex-wrap content-start",
-        )}
-      >
-        <div className="flex shrink-0 items-center gap-1">
-          <SidebarBrand onBackdrop={backdropVariant !== null} />
-          {isElectron ? (
-            <div className="hidden items-center md:flex">
-              <HistoryNavigationButton direction="back" onBackdrop={backdropVariant !== null} />
-              <HistoryNavigationButton direction="forward" onBackdrop={backdropVariant !== null} />
-            </div>
-          ) : null}
-        </div>
+      <div className="relative z-10 flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
         {pillLabel ? (
           <div className="ml-1 flex h-7 items-center">
             <Badge data-environment-identification="pill" size="sm" variant="secondary">
@@ -112,7 +98,7 @@ export const SidebarChromeHeader = memo(function SidebarChromeHeader({
             <TooltipTrigger
               render={<span />}
               className={cn(
-                "ms-auto flex h-6 min-w-0 items-center gap-1.5 text-xs [-webkit-app-region:no-drag]",
+                "ms-auto me-1 flex h-6 min-w-0 items-center gap-1.5 text-xs [-webkit-app-region:no-drag]",
                 backdropVariant
                   ? "rounded-md bg-black/45 px-1.5 text-white"
                   : "text-sidebar-muted-foreground",
@@ -129,11 +115,17 @@ export const SidebarChromeHeader = memo(function SidebarChromeHeader({
           </Tooltip>
         )}
       </div>
+      {isElectron && (
+        <div className="relative z-10 hidden shrink-0 items-center gap-1 md:flex">
+          <HistoryNavigationButton direction="back" onBackdrop={backdropVariant !== null} />
+          <HistoryNavigationButton direction="forward" onBackdrop={backdropVariant !== null} />
+        </div>
+      )}
     </div>
   );
 });
 
-export function SidebarBrandWidthProbe({
+export function SidebarTitlebarWidthProbe({
   isElectron,
   onWidthChange,
 }: {
@@ -152,10 +144,12 @@ export function SidebarBrandWidthProbe({
       className="pointer-events-none invisible fixed top-0 left-0 flex w-max border-r border-transparent pr-3"
       ref={observeWidth}
     >
-      <div className="ml-[var(--workspace-titlebar-content-left)] flex gap-1">
-        <Cod3Wordmark aria-hidden className="h-3.5 w-auto shrink-0" />
-        {isElectron ? <div className="w-[calc(2*var(--workspace-titlebar-control-size))]" /> : null}
-      </div>
+      <div
+        className={cn(
+          "ml-[var(--workspace-titlebar-content-left)]",
+          isElectron && "w-[calc(2*var(--workspace-titlebar-control-size)+0.25rem)]",
+        )}
+      />
     </div>
   );
 }
@@ -175,7 +169,7 @@ function HistoryNavigationButton({
     keybindings,
     direction === "back" ? "navigation.back" : "navigation.forward",
   );
-  const Icon = direction === "back" ? ArrowLeftIcon : ArrowRightIcon;
+  const Icon = direction === "back" ? ChevronLeftIcon : ChevronRightIcon;
   return (
     <Tooltip>
       <TooltipTrigger
@@ -189,37 +183,17 @@ function HistoryNavigationButton({
             disabled={!enabled}
             onClick={() => navigateHistory(direction)}
             size="icon-sm"
-            variant={onBackdrop ? "media-navigation" : "ghost"}
+            variant={onBackdrop ? "media-navigation" : "ghost-muted"}
           />
         }
       >
-        <Icon className="size-3.5" />
+        <Icon aria-hidden className="size-4" />
       </TooltipTrigger>
       <TooltipPopup side="bottom">
         {label}
         {shortcutLabel ? ` (${shortcutLabel})` : ""}
       </TooltipPopup>
     </Tooltip>
-  );
-}
-
-function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
-  const gt = useGT();
-  const { isMobile, setOpenMobile } = useSidebar();
-  return (
-    <Link
-      aria-label={gt("cod3 home")}
-      className={cn(
-        "relative z-10 flex h-7 w-fit min-w-0 shrink-0 items-center overflow-hidden rounded-md outline-hidden ring-ring focus-visible:ring-2 focus-visible:ring-inset md:ml-[var(--workspace-titlebar-content-left)]",
-        onBackdrop ? "text-white" : "text-foreground",
-      )}
-      onClick={() => {
-        if (isMobile) setOpenMobile(false);
-      }}
-      to="/"
-    >
-      <Cod3Wordmark aria-label="cod3" className="h-3.5 w-auto shrink-0" />
-    </Link>
   );
 }
 

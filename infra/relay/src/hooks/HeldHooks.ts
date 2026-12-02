@@ -46,7 +46,7 @@ export class HeldHooks extends Context.Service<
       readonly environmentPublicKey: string;
     }) => Effect.Effect<boolean, PersistenceError | HookInbox.HookInboxError>;
   }
->()("cod3-relay/hooks/HeldHooks") {}
+>()("fieldpane-relay/hooks/HeldHooks") {}
 
 const make = Effect.gen(function* () {
   const links = yield* EnvironmentLinks.EnvironmentLinks;

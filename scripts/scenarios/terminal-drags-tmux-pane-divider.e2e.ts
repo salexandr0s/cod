@@ -5,9 +5,9 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./cod3.ts";
+import { runPromise, test, WEB } from "./fieldpane.ts";
 
-const SOCKET = `cod3-scenario-divider-${process.pid}`;
+const SOCKET = `fieldpane-scenario-divider-${process.pid}`;
 
 const tmux = (...args: ReadonlyArray<string>) =>
   runPromise(
@@ -23,9 +23,9 @@ const paneWidths = async () =>
 test(
   "Dragging a tmux pane divider in the web terminal resizes the panes",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const project = await cod3.project("demo");
-    const thread = await cod3.thread({ project, title: "Panes", messages: ["hello"] });
+  async ({ fieldpane, app, browser, screen }) => {
+    const project = await fieldpane.project("demo");
+    const thread = await fieldpane.thread({ project, title: "Panes", messages: ["hello"] });
     const read = (file: string) =>
       runPromise(
         Effect.gen(function* () {
@@ -33,7 +33,7 @@ test(
           return yield* fs.readFileString(`${project}/${file}`);
         }).pipe(Effect.orElseSucceed(() => "")),
       );
-    await cod3.open(thread);
+    await fieldpane.open(thread);
 
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const terminal = screen.getByLabel("Terminal input");

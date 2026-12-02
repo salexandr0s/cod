@@ -6,14 +6,14 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   DEFAULT_CLIENT_SETTINGS,
   DEFAULT_UNIFIED_SETTINGS,
   type UnifiedSettings,
-} from "@cod3/contracts/settings";
+} from "@fieldpane/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
-import { createModelSelection } from "@cod3/shared/model";
+import { createModelSelection } from "@fieldpane/shared/model";
 import { deriveEffectiveComposerModelState } from "./composerDraftStore";
 import { getComposerProviderState } from "./components/chat/composerProviderState";
 import { resolveComposerProviderSelection } from "./components/ChatView.logic";

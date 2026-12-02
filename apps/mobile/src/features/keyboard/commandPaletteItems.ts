@@ -1,4 +1,4 @@
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
 import {
   foldSearchQuery,
   PALETTE_SECONDARY_LIMIT,
@@ -10,7 +10,7 @@ import {
   type SearchRange,
   type SearchTermsMatch,
   type ThreadSearchSubject,
-} from "@cod3/shared/paletteSearch";
+} from "@fieldpane/shared/paletteSearch";
 
 export interface CommandPaletteItem {
   readonly key: string;

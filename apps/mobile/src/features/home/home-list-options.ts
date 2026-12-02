@@ -1,5 +1,5 @@
-import type { EnvironmentId, SidebarProjectGroupingMode } from "@cod3/contracts";
-import { DEFAULT_SIDEBAR_PROJECT_SORT_ORDER } from "@cod3/contracts";
+import type { EnvironmentId, SidebarProjectGroupingMode } from "@fieldpane/contracts";
+import { DEFAULT_SIDEBAR_PROJECT_SORT_ORDER } from "@fieldpane/contracts";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { createContext, createElement, useContext, useState, type PropsWithChildren } from "react";

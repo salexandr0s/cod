@@ -13,7 +13,7 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { afterAll, expect } from "vite-plus/test";
 import * as NodeChildProcess from "node:child_process";
 
-import { ManagedPolicyFileError } from "@cod3/shared/managedPolicyFile";
+import { ManagedPolicyFileError } from "@fieldpane/shared/managedPolicyFile";
 
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as DesktopManagedPolicy from "../app/DesktopManagedPolicy.ts";
@@ -25,7 +25,7 @@ import {
   buildWslRuntimePruneScript,
   buildWslRuntimeProbeScript,
   parseResolvedPath,
-  parseCod3Home,
+  parseFieldpaneHome,
   parseWslRuntimeRoot,
   windowsToWslPathImpl,
 } from "./DesktopWslEnvironment.ts";
@@ -90,7 +90,7 @@ const readField = (stdout: string, field: string) => {
   return line.slice(field.length + 1).trim();
 };
 
-const SERVER_ENTRY_SOURCE = '#!/bin/sh\necho "cod3 wsl runtime test server 0.0.0"\n';
+const SERVER_ENTRY_SOURCE = '#!/bin/sh\necho "fieldpane wsl runtime test server 0.0.0"\n';
 
 describe("WSL runtime cache", () => {
   it.each([
@@ -120,12 +120,12 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
       [
         "set -eu",
         "work=$(mktemp -d)",
-        'stage="$work/stage/cod3-0.0.0-linux-x64"',
+        'stage="$work/stage/fieldpane-0.0.0-linux-x64"',
         'mkdir -p "$stage/node_modules/node-pty/build/Release" "$work/home"',
-        `printf '%s' ${sh(serverEntry)} > "$stage/cod3"`,
-        'chmod +x "$stage/cod3"',
+        `printf '%s' ${sh(serverEntry)} > "$stage/fieldpane"`,
+        'chmod +x "$stage/fieldpane"',
         `printf '%s' 'pty-native-payload' > "$stage/node_modules/node-pty/build/Release/pty.node"`,
-        `tar -czf "$work/wsl-runtime.tar.gz" -C "$work/stage" cod3-0.0.0-linux-x64`,
+        `tar -czf "$work/wsl-runtime.tar.gz" -C "$work/stage" fieldpane-0.0.0-linux-x64`,
         `printf 'work:%s\\n' "$work"`,
         `printf 'archiveSha:%s\\n' "$(sha256sum "$work/wsl-runtime.tar.gz" | cut -d ' ' -f 1)"`,
       ].join("\n"),
@@ -141,24 +141,24 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
     const installScript = (
       archive = archivePath,
       sha = archiveSha,
-      cod3Home: string | null = null,
+      fieldpaneHome: string | null = null,
     ) =>
       [
         `HOME=${sh(`${work}/home`)}`,
         "export HOME",
-        buildWslRuntimeInstallScript(archive, runtimeId, sha, cod3Home),
+        buildWslRuntimeInstallScript(archive, runtimeId, sha, fieldpaneHome),
       ].join("\n");
     return {
       work,
       archivePath,
       archiveSha,
       runtimeId,
-      runtimeParent: `${work}/home/.cod3/wsl-runtime`,
-      runtimeRoot: `${work}/home/.cod3/wsl-runtime/${runtimeId}`,
-      serverEntry: `${work}/home/.cod3/wsl-runtime/${runtimeId}/cod3`,
+      runtimeParent: `${work}/home/.fieldpane/wsl-runtime`,
+      runtimeRoot: `${work}/home/.fieldpane/wsl-runtime/${runtimeId}`,
+      serverEntry: `${work}/home/.fieldpane/wsl-runtime/${runtimeId}/fieldpane`,
       installScript,
-      install: (archive?: string, sha?: string, cod3Home?: string | null) =>
-        runShell(installScript(archive, sha, cod3Home)),
+      install: (archive?: string, sha?: string, fieldpaneHome?: string | null) =>
+        runShell(installScript(archive, sha, fieldpaneHome)),
     };
   };
 
@@ -204,24 +204,24 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
     expect(provider.stdout).toBe("linux-node-provider\n");
   });
 
-  it("stages the runtime under the login shell's COD3_HOME and reports it to the launcher", () => {
+  it("stages the runtime under the login shell's FIELDPANE_HOME and reports it to the launcher", () => {
     const fixture = createFixture();
-    const cod3Home = `${fixture.work}/home/.config/cod3 home`;
-    const install = fixture.install(undefined, undefined, cod3Home);
+    const fieldpaneHome = `${fixture.work}/home/.config/fieldpane home`;
+    const install = fixture.install(undefined, undefined, fieldpaneHome);
     expect(install.status, install.stderr).toBe(0);
     expect(parseWslRuntimeRoot(install.stdout)).toBe(
-      `${cod3Home}/wsl-runtime/${fixture.runtimeId}`,
+      `${fieldpaneHome}/wsl-runtime/${fixture.runtimeId}`,
     );
-    expect(runShell(`test ! -e ${sh(`${fixture.work}/home/.cod3`)}`).status).toBe(0);
+    expect(runShell(`test ! -e ${sh(`${fixture.work}/home/.fieldpane`)}`).status).toBe(0);
 
     const probe = runShell(
       [
-        `bash() { ( export COD3_HOME=${sh(cod3Home)}; eval "$2" ); }`,
+        `bash() { ( export FIELDPANE_HOME=${sh(fieldpaneHome)}; eval "$2" ); }`,
         buildWslRuntimeProbeScript(),
       ].join("\n"),
     );
     expect(probe.status, probe.stderr).toBe(0);
-    expect(parseCod3Home(probe.stdout)).toBe(cod3Home);
+    expect(parseFieldpaneHome(probe.stdout)).toBe(fieldpaneHome);
   });
 
   it("keeps the inherited PATH when bash is unavailable", () => {
@@ -284,7 +284,7 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
         "set -eu",
         `printf '%s' ${sh(brokenEntry)} > ${sh(fixture.serverEntry)}`,
         `chmod +x ${sh(fixture.serverEntry)}`,
-        `sha256sum ${sh(fixture.serverEntry)} | cut -d ' ' -f 1 > ${sh(`${fixture.runtimeRoot}/.cod3-wsl-runtime-ready`)}`,
+        `sha256sum ${sh(fixture.serverEntry)} | cut -d ' ' -f 1 > ${sh(`${fixture.runtimeRoot}/.fieldpane-wsl-runtime-ready`)}`,
       ].join("\n"),
     );
     expect(corrupt.status, corrupt.stderr).toBe(0);
@@ -322,9 +322,9 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
         ': > "$work/tar-calls"',
         'PATH="$work/bin:$PATH"',
         "export PATH",
-        `cat > "$work/install.sh" <<'COD3_INSTALL_SCRIPT'`,
+        `cat > "$work/install.sh" <<'FIELDPANE_INSTALL_SCRIPT'`,
         fixture.installScript(),
-        "COD3_INSTALL_SCRIPT",
+        "FIELDPANE_INSTALL_SCRIPT",
         // Keep runtime roots out of both racers' argv so their /proc scans cannot match themselves.
         'sh "$work/install.sh" > "$work/first.out" 2>&1 &',
         "first=$!",
@@ -396,13 +396,13 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
         "set -eu",
         `runtime_parent=${sh(fixture.runtimeParent)}`,
         'mkdir -p "$runtime_parent/sha256-current" "$runtime_parent/sha256-previous"',
-        'printf ready > "$runtime_parent/sha256-current/.cod3-wsl-runtime-ready"',
-        'printf ready > "$runtime_parent/sha256-previous/.cod3-wsl-runtime-ready"',
+        'printf ready > "$runtime_parent/sha256-current/.fieldpane-wsl-runtime-ready"',
+        'printf ready > "$runtime_parent/sha256-previous/.fieldpane-wsl-runtime-ready"',
         `touch -d "10 minutes ago" ${sh(fixture.runtimeRoot)}`,
         'touch -d "1 minute ago" "$runtime_parent/sha256-previous"',
-        `cat > ${sh(`${fixture.work}/select.sh`)} <<'COD3_SELECT_SCRIPT'`,
+        `cat > ${sh(`${fixture.work}/select.sh`)} <<'FIELDPANE_SELECT_SCRIPT'`,
         fixture.installScript(),
-        "COD3_SELECT_SCRIPT",
+        "FIELDPANE_SELECT_SCRIPT",
         `sh ${sh(`${fixture.work}/select.sh`)}`,
         `HOME=${sh(`${fixture.work}/home`)}`,
         "export HOME",
@@ -500,7 +500,7 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
         expect(prepared).toEqual({ ok: true, linuxAppRoot: fixture.runtimeRoot });
         const version = runShell(`${sh(fixture.serverEntry)} --version`);
         expect(version.status, version.stderr).toBe(0);
-        expect(version.stdout).toBe("cod3 wsl runtime test server 0.0.0\n");
+        expect(version.stdout).toBe("fieldpane wsl runtime test server 0.0.0\n");
       }).pipe(Effect.provide(layerWslEnvironment(`${fixture.work}/home`)));
     });
   });
@@ -511,9 +511,9 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
         "set -eu",
         "work=$(mktemp -d)",
         'home="$work/home"',
-        'runtime_parent="$home/.cod3/wsl-runtime"',
+        'runtime_parent="$home/.fieldpane/wsl-runtime"',
         'mkdir -p "$runtime_parent"',
-        'make_ready() { mkdir -p "$runtime_parent/$1"; printf ready > "$runtime_parent/$1/.cod3-wsl-runtime-ready"; }',
+        'make_ready() { mkdir -p "$runtime_parent/$1"; printf ready > "$runtime_parent/$1/.fieldpane-wsl-runtime-ready"; }',
         "make_ready sha256-current",
         "make_ready sha256-previous",
         "make_ready sha256-active",

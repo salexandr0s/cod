@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@cod3/contracts";
+import type { ProjectIconColor } from "@fieldpane/contracts";
 import { projectIconColorClassName } from "../projectIconColors";
 import { cn } from "~/lib/utils";
 

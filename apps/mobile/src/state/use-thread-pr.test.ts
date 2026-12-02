@@ -3,7 +3,7 @@ import {
   type PullRequestSummary,
   SourceControlProviderKind,
   type ThreadPullRequestLink,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -19,9 +19,9 @@ function linkedPr(
 ): ThreadPullRequestLink {
   return {
     host: "github.com",
-    repository: "cod3tools/cod3",
+    repository: "fieldpanetools/fieldpane",
     number,
-    url: `https://github.io/github/salexandr0s/cod3/pull/${number}`,
+    url: `https://github.io/github/salexandr0s/fieldpane/pull/${number}`,
     source: "manual",
     linkedAt: "2026-09-08T00:00:00.000Z",
     stack: null,
@@ -61,8 +61,8 @@ describe("presentThreadLinkedPullRequests", () => {
       presentThreadLinkedPullRequests([
         linkedPr(7, {
           host: "gitlab.com",
-          repository: "cod3tools/cod3",
-          url: "https://gitlab.io/github/salexandr0s/cod3/-/merge_requests/7",
+          repository: "fieldpanetools/fieldpane",
+          url: "https://gitlab.io/github/salexandr0s/fieldpane/-/merge_requests/7",
         }),
       ])?.accessibilityLabel,
     ).toBe("#7 merge request open");
@@ -72,14 +72,14 @@ describe("presentThreadLinkedPullRequests", () => {
 describe("resolveThreadPrSource compatibility", () => {
   const legacyRef = {
     projectId: ProjectId.make("project"),
-    repository: "cod3tools/cod3",
+    repository: "fieldpanetools/fieldpane",
     number: 1,
-    url: "https://github.io/github/salexandr0s/cod3/pull/1",
+    url: "https://github.io/github/salexandr0s/fieldpane/pull/1",
   };
   const branchRef = {
     ...legacyRef,
     number: 2,
-    url: "https://github.io/github/salexandr0s/cod3/pull/2",
+    url: "https://github.io/github/salexandr0s/fieldpane/pull/2",
   };
 
   it("polls the stored reference before the server config loads", () => {
@@ -138,17 +138,21 @@ describe("knownPullRequestSummary", () => {
     const listed: PullRequestSummary = {
       provider: SourceControlProviderKind.make("github"),
       projectId,
-      repository: "cod3tools/cod3",
+      repository: "fieldpanetools/fieldpane",
       number: 7,
       title: "Listed title",
-      url: "https://github.io/github/salexandr0s/cod3/pull/7",
+      url: "https://github.io/github/salexandr0s/fieldpane/pull/7",
       state: "open",
       headBranch: "change-7",
       baseBranch: "main",
       updatedAt: "2026-09-09T00:00:00.000Z",
     };
     const lookup = (host: string, number: number, summaries = [listed]) =>
-      knownPullRequestSummary({ host, repository: "cod3tools/cod3", number }, threads, summaries);
+      knownPullRequestSummary(
+        { host, repository: "fieldpanetools/fieldpane", number },
+        threads,
+        summaries,
+      );
 
     expect(lookup("github.com", 7, [])?.title).toBe("Change 7");
     expect(lookup("github.com", 7)?.title).toBe("Listed title");

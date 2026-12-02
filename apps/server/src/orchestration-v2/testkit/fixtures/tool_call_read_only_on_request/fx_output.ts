@@ -1,5 +1,5 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@cod3/contracts";
+import type { ProviderReplayTranscript } from "@fieldpane/contracts";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {
@@ -47,5 +47,5 @@ export function assertToolCallReadOnlyOnRequestFxOutput(
     };
     return frame.method === "session/request_permission" ? [frame.params?.toolCall?.kind] : [];
   });
-  assert.deepEqual(permissionKinds, ["edit"], "fx must ask cod3 before its own write");
+  assert.deepEqual(permissionKinds, ["edit"], "fx must ask fieldpane before its own write");
 }

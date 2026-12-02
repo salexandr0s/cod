@@ -1,4 +1,4 @@
-import type { DesktopPreviewRecordingInput } from "@cod3/contracts";
+import type { DesktopPreviewRecordingInput } from "@fieldpane/contracts";
 
 import { readPreviewAnnotationTheme } from "./annotationTheme";
 

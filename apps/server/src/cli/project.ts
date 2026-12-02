@@ -6,9 +6,9 @@ import {
   type ProjectMutation,
   type ProjectSnapshot,
   ProjectId,
-} from "@cod3/contracts";
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
-import * as HostProcess from "@cod3/shared/HostProcess";
+} from "@fieldpane/contracts";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Console from "effect/Console";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -32,7 +32,7 @@ import * as ProjectFaviconResolver from "../project/ProjectFaviconResolver.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
 import * as ProjectService from "../project/ProjectService.ts";
 import { projectMutationOperation } from "../project/ProjectMutation.ts";
-import * as Cod3ProjectFileLoader from "../project/Cod3ProjectFileLoader.ts";
+import * as FieldpaneProjectFileLoader from "../project/FieldpaneProjectFileLoader.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import { discoverFolders, mergeProjectFolders } from "../workspace/WorkspaceFolders.ts";
@@ -204,7 +204,7 @@ const makeProjectCliRuntimeLayer = (layerProjectService: typeof RuntimeLayer.lay
     Layer.provideMerge(
       ProjectFaviconResolver.layer.pipe(
         Layer.provide(WorkspacePaths.layer),
-        Layer.provide(Cod3ProjectFileLoader.layer),
+        Layer.provide(FieldpaneProjectFileLoader.layer),
       ),
     ),
     Layer.provideMerge(WorkspacePaths.layer),

@@ -1,6 +1,11 @@
-import { scopeProjectRef } from "@cod3/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import type { EnvironmentId, ModelSelection, ProjectId, ScopedProjectRef } from "@cod3/contracts";
+import { scopeProjectRef } from "@fieldpane/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import type {
+  EnvironmentId,
+  ModelSelection,
+  ProjectId,
+  ScopedProjectRef,
+} from "@fieldpane/contracts";
 import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../composerDraftStore";
 
 type ComposerModelSelectionState = Pick<

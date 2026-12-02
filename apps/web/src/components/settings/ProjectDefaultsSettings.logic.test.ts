@@ -1,6 +1,6 @@
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@cod3/contracts";
-import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@cod3/contracts/settings";
-import { createModelSelection } from "@cod3/shared/model";
+import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@fieldpane/contracts";
+import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@fieldpane/contracts/settings";
+import { createModelSelection } from "@fieldpane/shared/model";
 import { describe, expect, it } from "vite-plus/test";
 
 import { providerInstanceEntriesFor } from "../../providerInstances";

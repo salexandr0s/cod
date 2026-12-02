@@ -1,5 +1,5 @@
-import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@cod3/contracts";
-import { serializeAssistantCitation } from "@cod3/shared/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@fieldpane/contracts";
+import { serializeAssistantCitation } from "@fieldpane/shared/assistantCitations";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

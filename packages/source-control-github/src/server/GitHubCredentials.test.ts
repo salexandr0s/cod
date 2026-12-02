@@ -7,10 +7,14 @@ import * as Redacted from "effect/Redacted";
 import { HttpClient } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
 
-import { DEFAULT_SERVER_SETTINGS, SecretProviderId, SecretProviderKind } from "@cod3/contracts";
-import type * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
-import { applyServerSettingsPatch } from "@cod3/shared/serverSettings";
-import * as TestSourceControlHost from "@cod3/source-control-testing/TestSourceControlHost";
+import {
+  DEFAULT_SERVER_SETTINGS,
+  SecretProviderId,
+  SecretProviderKind,
+} from "@fieldpane/contracts";
+import type * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
+import { applyServerSettingsPatch } from "@fieldpane/shared/serverSettings";
+import * as TestSourceControlHost from "@fieldpane/source-control-testing/TestSourceControlHost";
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 
 const TOKEN_VARIABLES = [

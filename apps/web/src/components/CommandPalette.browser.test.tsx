@@ -1,5 +1,5 @@
-import { threadKey } from "@cod3/client-runtime/state/entities";
-import { EnvironmentId, ProjectId, ThreadId } from "@cod3/contracts";
+import { threadKey } from "@fieldpane/client-runtime/state/entities";
+import { EnvironmentId, ProjectId, ThreadId } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -23,8 +23,8 @@ const entities = vi.hoisted(() => ({
 vi.mock("../state/server", async (original) => {
   const actual = await original<typeof import("../state/server")>();
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@cod3/shared/keybindings");
-  const { THREAD_JUMP_KEYBINDING_COMMANDS } = await import("@cod3/contracts");
+  const { compileResolvedKeybindingsConfig } = await import("@fieldpane/shared/keybindings");
+  const { THREAD_JUMP_KEYBINDING_COMMANDS } = await import("@fieldpane/contracts");
   // The default jump bindings are desktop-only; these hold in the browser too.
   const jumpBindings = compileResolvedKeybindingsConfig(
     THREAD_JUMP_KEYBINDING_COMMANDS.map((command, index) => ({
@@ -100,7 +100,7 @@ describe("CommandPalette open intents", () => {
         <div
           data-thread-context-drop="true"
           ref={(node) => {
-            node?.addEventListener("cod3-thread-context-drop", onDrop);
+            node?.addEventListener("fieldpane-thread-context-drop", onDrop);
           }}
           style={{ position: "fixed", bottom: 0, width: 300, height: 100 }}
         >

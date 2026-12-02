@@ -3,11 +3,11 @@ import {
   ProviderDriverKind,
   type ProviderInstallState,
   type ServerProviderCompatibilityAdvisory,
-} from "@cod3/contracts";
-import { cliArchiveTarCommand, parseChecksums } from "@cod3/shared/cliRelease";
-import { compareSemverVersions } from "@cod3/shared/semver";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { resolveCommandPath, resolveSpawnCommand } from "@cod3/shared/shell";
+} from "@fieldpane/contracts";
+import { cliArchiveTarCommand, parseChecksums } from "@fieldpane/shared/cliRelease";
+import { compareSemverVersions } from "@fieldpane/shared/semver";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { resolveCommandPath, resolveSpawnCommand } from "@fieldpane/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -169,7 +169,7 @@ interface CodexInstallationService {
 export class CodexInstallation extends Context.Service<
   CodexInstallation,
   CodexInstallationService
->()("cod3/provider/CodexInstallation") {
+>()("fieldpane/provider/CodexInstallation") {
   static readonly layer = Layer.effect(
     CodexInstallation,
     Effect.gen(function* () {
@@ -388,7 +388,7 @@ export const makeCodexInstallation = Effect.fn("makeCodexInstallation")(function
       return executable;
     },
     Effect.mapError(
-      wrapFailure("resolve", "Codex is not installed in cod3. Install it to continue."),
+      wrapFailure("resolve", "Codex is not installed in Fieldpane. Install it to continue."),
     ),
   );
   const acquire = Effect.fn("CodexInstallation.acquire")(function* () {

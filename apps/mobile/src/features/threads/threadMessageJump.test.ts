@@ -1,4 +1,4 @@
-import { MessageId } from "@cod3/contracts";
+import { MessageId } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { pendingThreadMessageJump, requestThreadMessageJump } from "./threadMessageJump";

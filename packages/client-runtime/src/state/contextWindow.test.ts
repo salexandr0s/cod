@@ -6,11 +6,11 @@ import {
   RunId,
   type ServerProvider,
   type ServerSettings,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   CLAUDE_RESUME_COMPACTION_NEVER_ANSWER,
   formatClaudeResumeCompactionQuestion,
-} from "@cod3/shared/claudeCompaction";
+} from "@fieldpane/shared/claudeCompaction";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

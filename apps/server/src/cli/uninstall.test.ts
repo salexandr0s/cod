@@ -10,8 +10,8 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as TestConsole from "effect/testing/TestConsole";
 import { Command } from "effect/cli";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as NetService from "@cod3/shared/Net";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as NetService from "@fieldpane/shared/Net";
 import { afterEach, expect, vi } from "vite-plus/test";
 
 import packageJson from "../../package.json" with { type: "json" };
@@ -32,7 +32,7 @@ it.live("reports failure when the Windows cleanup shell cannot start", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-uninstall-shell-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-uninstall-shell-" });
     const runtimeDir = path.join(baseDir, "runtime");
     yield* fs.makeDirectory(runtimeDir);
     vi.spyOn(BootService, "layer").mockReturnValue(
@@ -88,91 +88,96 @@ it.live("reports failure when the Windows cleanup shell cannot start", () =>
   }).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(NodeServices.layer, NetService.layer))),
 );
 
-it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))("cod3 uninstall command", (it) => {
-  it.effect.each([
-    {
-      label: "names another home's service it leaves installed",
-      otherFromRead: 1,
-      removed: [],
-      output: "--base-dir '/home/me/.cod3'",
-    },
-    {
-      label: "leaves a service that serves another home by the time it is removed",
-      otherFromRead: 2,
-      removed: [],
-      output: "Left the background service: it now serves another cod3 home.",
-    },
-  ])("$label", (input) =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-uninstall-cli-test-" });
-      const uninstalls: Array<true> = [];
-      let reads = 0;
-      vi.spyOn(BootService, "layer").mockReturnValue(
-        Layer.succeed(
-          BootService.BootService,
-          BootService.BootService.of({
-            status: Effect.sync(() => ({
-              supported: true,
-              installed: true,
-              current: true,
-              installedBaseDir: "/home/me/.cod3",
-              ...(++reads >= input.otherFromRead ? { otherBaseDir: "/home/me/.cod3" } : {}),
-              unitPath: "/home/me/.config/systemd/user/cod3.service",
-              logPath: "/home/me/.cod3/userdata/logs/boot-service.log",
-            })),
-            withStopped: (operation) => operation,
-            restart: Effect.die("unexpected restart"),
-            install: () => Effect.die("unexpected install"),
-            uninstall: Effect.sync(() => {
-              uninstalls.push(true);
-              return true;
+it.layer(Layer.mergeAll(NodeServices.layer, NetService.layer))(
+  "fieldpane uninstall command",
+  (it) => {
+    it.effect.each([
+      {
+        label: "names another home's service it leaves installed",
+        otherFromRead: 1,
+        removed: [],
+        output: "--base-dir '/home/me/.fieldpane'",
+      },
+      {
+        label: "leaves a service that serves another home by the time it is removed",
+        otherFromRead: 2,
+        removed: [],
+        output: "Left the background service: it now serves another Fieldpane home.",
+      },
+    ])("$label", (input) =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const baseDir = yield* fs.makeTempDirectoryScoped({
+          prefix: "fieldpane-uninstall-cli-test-",
+        });
+        const uninstalls: Array<true> = [];
+        let reads = 0;
+        vi.spyOn(BootService, "layer").mockReturnValue(
+          Layer.succeed(
+            BootService.BootService,
+            BootService.BootService.of({
+              status: Effect.sync(() => ({
+                supported: true,
+                installed: true,
+                current: true,
+                installedBaseDir: "/home/me/.fieldpane",
+                ...(++reads >= input.otherFromRead ? { otherBaseDir: "/home/me/.fieldpane" } : {}),
+                unitPath: "/home/me/.config/systemd/user/cod3.service",
+                logPath: "/home/me/.fieldpane/userdata/logs/boot-service.log",
+              })),
+              withStopped: (operation) => operation,
+              restart: Effect.die("unexpected restart"),
+              install: () => Effect.die("unexpected install"),
+              uninstall: Effect.sync(() => {
+                uninstalls.push(true);
+                return true;
+              }),
             }),
-          }),
-        ),
-      );
-
-      const output = yield* Command.runWith(uninstallCommand, { version: packageJson.version })([
-        "--base-dir",
-        baseDir,
-        "--yes",
-      ]).pipe(
-        Effect.andThen(TestConsole.logLines),
-        Effect.map((lines) => lines.join("\n")),
-        Effect.provideService(HostProcess.Environment, {}),
-        Effect.provideService(HostProcess.IsExecutable, false),
-        Effect.provide(
-          Layer.mergeAll(
-            ConfigProvider.layer(ConfigProvider.fromEnv({ env: {} })),
-            Layer.fresh(TestConsole.layer),
           ),
-        ),
-      );
-      assert.deepStrictEqual(uninstalls, input.removed);
-      assert.include(output, input.output);
-    }),
-  );
-});
+        );
 
-it.layer(NodeServices.layer)("cod3 uninstall launcher", (it) => {
+        const output = yield* Command.runWith(uninstallCommand, { version: packageJson.version })([
+          "--base-dir",
+          baseDir,
+          "--yes",
+        ]).pipe(
+          Effect.andThen(TestConsole.logLines),
+          Effect.map((lines) => lines.join("\n")),
+          Effect.provideService(HostProcess.Environment, {}),
+          Effect.provideService(HostProcess.IsExecutable, false),
+          Effect.provide(
+            Layer.mergeAll(
+              ConfigProvider.layer(ConfigProvider.fromEnv({ env: {} })),
+              Layer.fresh(TestConsole.layer),
+            ),
+          ),
+        );
+        assert.deepStrictEqual(uninstalls, input.removed);
+        assert.include(output, input.output);
+      }),
+    );
+  },
+);
+
+it.layer(NodeServices.layer)("fieldpane uninstall launcher", (it) => {
   it.effect("claims only a launcher that points into this home's runtime tree", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       // macOS spells the temp folder /var but resolves it to /private/var.
       const root = yield* fs
-        .makeTempDirectoryScoped({ prefix: "cod3-uninstall-" })
+        .makeTempDirectoryScoped({ prefix: "fieldpane-uninstall-" })
         .pipe(Effect.flatMap(fs.realPath));
       const versionsDir = path.join(root, "runtime/versions");
-      const exe = path.join(versionsDir, "1.0.0/cod3");
-      const otherExe = path.join(root, "other/runtime/versions/1.0.0/cod3");
-      const copy = path.join(root, "copy/cod3");
+      const exe = path.join(versionsDir, "1.0.0/fieldpane");
+      const otherExe = path.join(root, "other/runtime/versions/1.0.0/fieldpane");
+      const copy = path.join(root, "copy/fieldpane");
       for (const file of [exe, otherExe, copy]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
       }
-      const ours = path.join(root, "bin/cod3");
-      const theirs = path.join(root, "other/bin/cod3");
+      const ours = path.join(root, "bin/fieldpane");
+      const theirs = path.join(root, "other/bin/fieldpane");
       yield* fs.makeDirectory(path.dirname(ours), { recursive: true });
       yield* fs.makeDirectory(path.dirname(theirs), { recursive: true });
       yield* fs.symlink(exe, ours);
@@ -184,7 +189,7 @@ it.layer(NodeServices.layer)("cod3 uninstall launcher", (it) => {
       assert.isUndefined(yield* findOwnedLauncher({ launchedAs: undefined, versionsDir }));
       // A script launcher execs by absolute path, so argv0 names the executable.
       const scriptDir = path.join(root, "script-bin");
-      const script = path.join(scriptDir, "cod3");
+      const script = path.join(scriptDir, "fieldpane");
       yield* fs.makeDirectory(scriptDir);
       yield* fs.writeFileString(script, posixLauncherScript(exe), { mode: 0o755 });
       assert.equal(
@@ -193,12 +198,12 @@ it.layer(NodeServices.layer)("cod3 uninstall launcher", (it) => {
         ),
         script,
       );
-      const editedScript = path.join(scriptDir, "cod3-edited");
+      const editedScript = path.join(scriptDir, "fieldpane-edited");
       yield* fs.writeFileString(editedScript, `${posixLauncherScript(exe)}# mine\n`);
 
       // On Windows, only the shim exactly as written is ours; a user's wrapper stays.
       const shimDir = path.join(root, "win-bin");
-      const shim = path.join(shimDir, "cod3.cmd");
+      const shim = path.join(shimDir, "fieldpane.cmd");
       yield* fs.makeDirectory(shimDir);
       const windowsOwner = (contents: string) =>
         fs
@@ -213,25 +218,25 @@ it.layer(NodeServices.layer)("cod3 uninstall launcher", (it) => {
 
       // npx can run another version than the installed one, so uninstall also reads the
       // recorded launchers: through a symlinked home, and dangling after a prune.
-      const throughAlias = path.join(root, "bin/cod3-alias");
-      const pruned = path.join(root, "bin/cod3-pruned");
-      const scriptThroughAlias = path.join(scriptDir, "cod3-alias");
-      const prunedScript = path.join(scriptDir, "cod3-pruned");
+      const throughAlias = path.join(root, "bin/fieldpane-alias");
+      const pruned = path.join(root, "bin/fieldpane-pruned");
+      const scriptThroughAlias = path.join(scriptDir, "fieldpane-alias");
+      const prunedScript = path.join(scriptDir, "fieldpane-pruned");
       yield* fs.symlink(root, path.join(root, "alias"));
-      yield* fs.symlink(path.join(root, "alias/runtime/versions/1.0.0/cod3"), throughAlias);
-      yield* fs.symlink(path.join(versionsDir, "0.9.0/cod3"), pruned);
+      yield* fs.symlink(path.join(root, "alias/runtime/versions/1.0.0/fieldpane"), throughAlias);
+      yield* fs.symlink(path.join(versionsDir, "0.9.0/fieldpane"), pruned);
       yield* fs.writeFileString(
         scriptThroughAlias,
-        posixLauncherScript(path.join(root, "alias/runtime/versions/1.0.0/cod3")),
+        posixLauncherScript(path.join(root, "alias/runtime/versions/1.0.0/fieldpane")),
         { mode: 0o755 },
       );
       yield* fs.writeFileString(
         prunedScript,
-        posixLauncherScript(path.join(versionsDir, "0.9.0/cod3")),
+        posixLauncherScript(path.join(versionsDir, "0.9.0/fieldpane")),
         { mode: 0o755 },
       );
       // Another program inside a version is not a launcher.
-      const sibling = path.join(root, "bin/cod3-sibling");
+      const sibling = path.join(root, "bin/fieldpane-sibling");
       yield* fs.symlink(path.join(versionsDir, "1.0.0/node"), sibling);
       yield* fs.writeFileString(
         path.join(root, "runtime/launchers"),
@@ -260,11 +265,14 @@ it.layer(NodeServices.layer)("cod3 uninstall launcher", (it) => {
         ]);
       }
 
-      // On Windows only an unedited cod3.cmd is ours; a hand-edited wrapper belongs to the user.
-      const cmd = path.join(root, "bin/cod3.cmd");
+      // On Windows only an unedited fieldpane.cmd is ours; a hand-edited wrapper belongs to the user.
+      const cmd = path.join(root, "bin/fieldpane.cmd");
       const edited = path.join(root, "bin/edited.cmd");
       yield* fs.writeFileString(cmd, `@echo off\r\n"${exe}" %*`);
-      yield* fs.writeFileString(edited, `@echo off\r\nset "COD3_HOME=D:\\other"\r\n"${exe}" %*`);
+      yield* fs.writeFileString(
+        edited,
+        `@echo off\r\nset "FIELDPANE_HOME=D:\\other"\r\n"${exe}" %*`,
+      );
       yield* fs.writeFileString(path.join(root, "runtime/launchers"), `${cmd}\r\n${edited}\r\n`);
       assert.deepStrictEqual(
         yield* findRecordedLaunchers(versionsDir).pipe(
@@ -277,15 +285,15 @@ it.layer(NodeServices.layer)("cod3 uninstall launcher", (it) => {
 });
 
 it.live.runIf(HostProcess.Platform.defaultValue() === "win32")(
-  "cod3 uninstall has cmd.exe remove the runtime directory, preserving spaces and literal environment-variable syntax",
+  "fieldpane uninstall has cmd.exe remove the runtime directory, preserving spaces and literal environment-variable syntax",
   () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-uninstall-" });
-      const runtimeDir = path.join(root, "cod3 home %COMSPEC% !COMSPEC! & data", "runtime");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-uninstall-" });
+      const runtimeDir = path.join(root, "Fieldpane home %COMSPEC% !COMSPEC! & data", "runtime");
       yield* fs.makeDirectory(path.join(runtimeDir, "versions", "1.0.0"), { recursive: true });
-      yield* fs.writeFileString(path.join(runtimeDir, "versions", "1.0.0", "cod3.exe"), "");
+      yield* fs.writeFileString(path.join(runtimeDir, "versions", "1.0.0", "fieldpane.exe"), "");
 
       const child = spawnWindowsRemoval(
         yield* Config.String("ComSpec").pipe(Config.withDefault("cmd.exe")),

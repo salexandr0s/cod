@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@cod3/contracts";
+import type { PreviewAnnotationPayload } from "@fieldpane/contracts";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { capturePreviewAnnotationScreenshot } from "./previewAnnotation";

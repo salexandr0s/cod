@@ -1,4 +1,8 @@
-import type { ModelCapabilities, ProviderDriverKind, ServerProviderModel } from "@cod3/contracts";
+import type {
+  ModelCapabilities,
+  ProviderDriverKind,
+  ServerProviderModel,
+} from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 
@@ -31,7 +35,7 @@ export class ModelCatalog extends Context.Service<
     readonly bundled: (driverKind: ProviderDriverKind) => ProviderCatalog | undefined;
     readonly refreshInBackground: Effect.Effect<void>;
   }
->()("@cod3/provider-core/server/ModelCatalog") {}
+>()("@fieldpane/provider-core/server/ModelCatalog") {}
 
 export const catalogServerModel = (
   catalog: ProviderCatalog,

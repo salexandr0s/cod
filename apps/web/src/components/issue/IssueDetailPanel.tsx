@@ -1,6 +1,6 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { issueEventSentence, issueWriteAccess } from "@cod3/client-runtime/issue-presentation";
-import { createIssueCommentPager } from "@cod3/client-runtime/state/issues";
+import { issueEventSentence, issueWriteAccess } from "@fieldpane/client-runtime/issue-presentation";
+import { createIssueCommentPager } from "@fieldpane/client-runtime/state/issues";
 import {
   issueAssigneeHeld,
   issueAssigneesAfterPicks,
@@ -9,9 +9,12 @@ import {
   issuePicksFor,
   issueWriteAfterPicks,
   noIssuePicks,
-} from "@cod3/client-runtime/issue-selection";
-import { isSelected, toggleSelection } from "@cod3/client-runtime/pull-request-selection";
-import { executeAtomQuery, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/issue-selection";
+import { isSelected, toggleSelection } from "@fieldpane/client-runtime/pull-request-selection";
+import {
+  executeAtomQuery,
+  squashAtomCommandFailure,
+} from "@fieldpane/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   IssueAssigneeCandidate,
@@ -26,7 +29,7 @@ import type {
   IssueRef,
   PullRequestRef,
   ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   CheckIcon,
   ChevronDownIcon,

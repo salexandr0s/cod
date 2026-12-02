@@ -1,11 +1,11 @@
-import { ProjectId } from "@cod3/contracts";
+import { ProjectId } from "@fieldpane/contracts";
 import {
   getLatestThreadForProject,
   sortActiveThreadsByOrderKey,
   sortPinnedThreadsByOrderKey,
   sortThreads,
-} from "@cod3/client-runtime/state/thread-sort";
-import { formatHourShort, formatRelativeHourShort } from "@cod3/shared/usageFormat";
+} from "@fieldpane/client-runtime/state/thread-sort";
+import { formatHourShort, formatRelativeHourShort } from "@fieldpane/shared/usageFormat";
 import { describe, test } from "vite-plus/test";
 
 const projectId = ProjectId.make("benchmark-project");

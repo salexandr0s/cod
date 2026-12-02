@@ -1,4 +1,4 @@
-import { ThreadId, type DesktopPreviewTabState } from "@cod3/contracts";
+import { ThreadId, type DesktopPreviewTabState } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { useBrowserSurfaceStore } from "~/browser/browserSurfaceStore";

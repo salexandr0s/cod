@@ -112,14 +112,18 @@ describe("resolveNewTaskLocalWorkspaceSelection", () => {
     expect(
       resolveNewTaskLocalWorkspaceSelection({
         branches: [
-          { name: "feature/split", current: true, worktreePath: "/repo/.cod3/worktrees/split" },
+          {
+            name: "feature/split",
+            current: true,
+            worktreePath: "/repo/.fieldpane/worktrees/split",
+          },
           { name: "main", current: false, worktreePath: "/repo" },
         ],
         projectCwd: "/repo",
       }),
     ).toEqual({
       branch: "feature/split",
-      worktreePath: "/repo/.cod3/worktrees/split",
+      worktreePath: "/repo/.fieldpane/worktrees/split",
       awaitsCurrentBranch: false,
     });
   });
@@ -131,7 +135,7 @@ describe("resolveNewTaskBranchWorktreePath", () => {
       resolveNewTaskBranchWorktreePath({
         workspaceMode: "worktree",
         projectCwd: "/repo",
-        branchWorktreePath: "/repo/.cod3/worktrees/feature",
+        branchWorktreePath: "/repo/.fieldpane/worktrees/feature",
       }),
     ).toBeNull();
   });

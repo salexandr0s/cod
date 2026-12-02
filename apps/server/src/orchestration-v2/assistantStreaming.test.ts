@@ -1,5 +1,5 @@
-import { MessageId, ProviderDriverKind, ThreadId } from "@cod3/contracts";
-import type * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
+import { MessageId, ProviderDriverKind, ThreadId } from "@fieldpane/contracts";
+import type * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 import { assert, describe, expect, it, vi } from "vite-plus/test";
 import { makeAssistantStreamingFilter, splitBufferedAssistantText } from "./assistantStreaming.ts";

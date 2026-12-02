@@ -1,20 +1,20 @@
 import { expect } from "e2e";
 
-import { COD3_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./cod3.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./fieldpane.ts";
 
 test(
   "A queued message shows its @-file mention by name, not as a raw link",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    const project = await cod3.project("demo", { "src/foo.ts": "export {};\n" });
-    const thread = await cod3.thread({
+  async ({ fieldpane, app, screen, browser }) => {
+    const project = await fieldpane.project("demo", { "src/foo.ts": "export {};\n" });
+    const thread = await fieldpane.thread({
       project,
       title: "Long work",
       messages: ["Show me around"],
       model: "showcase",
     });
-    await cod3.open(thread);
+    await fieldpane.open(thread);
 
     const composer = screen.getByRole("textbox");
     await composer.pressSequentially("Review @foo");
@@ -23,7 +23,7 @@ test(
 
     // The showcase recording streams for several seconds, long enough to queue behind its turn.
     await runPromise(
-      makeState(COD3_HOME).cli(["thread", "send", thread.threadId, "Show me again"]),
+      makeState(FIELDPANE_HOME).cli(["thread", "send", thread.threadId, "Show me again"]),
     );
     await screen.getByText("Working for", { exact: false }).waitFor();
     // Enter steers by default; the alternate send queues.

@@ -33,7 +33,7 @@ export class CloudflareApiPause extends Context.Service<
     readonly pausedUntilMillis: Effect.Effect<number>;
     readonly pauseUntil: (untilMillis: number) => Effect.Effect<void>;
   }
->()("cod3-relay/environments/CloudflareApiPause") {}
+>()("fieldpane-relay/environments/CloudflareApiPause") {}
 
 const make = Effect.gen(function* () {
   const db = yield* RelayDb.RelayDb;

@@ -1,6 +1,6 @@
-import { type EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
-import type { MarkedText } from "@cod3/client-runtime/errors";
-import { EnvironmentId, ThreadId, type ServerConfig } from "@cod3/contracts";
+import { type EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
+import type { MarkedText } from "@fieldpane/client-runtime/errors";
+import { EnvironmentId, ThreadId, type ServerConfig } from "@fieldpane/contracts";
 
 export interface EnvironmentRuntimeState {
   readonly connectionState: EnvironmentConnectionPhase;

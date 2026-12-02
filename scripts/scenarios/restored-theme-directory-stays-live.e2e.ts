@@ -2,17 +2,17 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { COD3_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./cod3.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./fieldpane.ts";
 
 test(
   "Appearance reflects new edits after the environment theme directory is restored",
   WEB,
-  async ({ cod3, app, screen }) => {
-    await cod3.project("theme-directory");
-    const themes = `${COD3_HOME}/userdata/themes`;
-    const previous = `${COD3_HOME}/themes-before-restore`;
-    const restored = `${COD3_HOME}/themes-to-restore`;
+  async ({ fieldpane, app, screen }) => {
+    await fieldpane.project("theme-directory");
+    const themes = `${FIELDPANE_HOME}/userdata/themes`;
+    const previous = `${FIELDPANE_HOME}/themes-before-restore`;
+    const restored = `${FIELDPANE_HOME}/themes-to-restore`;
     const file = "restore-fixture.json";
     const contents = (name: string) =>
       JSON.stringify({
@@ -30,7 +30,7 @@ test(
       }),
     );
     try {
-      await cod3.open("/settings/appearance");
+      await fieldpane.open("/settings/appearance");
       await screen.getByRole("button", "Use Original Palette theme", { exact: true }).waitFor();
       await runPromise(
         Effect.gen(function* () {

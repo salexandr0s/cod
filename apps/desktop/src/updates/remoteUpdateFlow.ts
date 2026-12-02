@@ -1,4 +1,4 @@
-import type { DesktopUpdateRemoteOutcome, DesktopUpdateState } from "@cod3/contracts";
+import type { DesktopUpdateRemoteOutcome, DesktopUpdateState } from "@fieldpane/contracts";
 
 export type RemoteDesktopUpdateStep =
   | { readonly action: "check" }

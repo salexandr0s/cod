@@ -1,4 +1,4 @@
-import type { ActiveTurnComposerAction } from "@cod3/client-runtime/state/composer-dispatch";
+import type { ActiveTurnComposerAction } from "@fieldpane/client-runtime/state/composer-dispatch";
 
 export type FollowUpBehavior = Extract<ActiveTurnComposerAction, "queue" | "steer">;
 

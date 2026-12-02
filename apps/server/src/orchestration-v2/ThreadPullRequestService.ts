@@ -6,8 +6,8 @@ import {
   type PullRequestSummary,
   type ThreadId,
   type ThreadLinkedPullRequest,
-} from "@cod3/contracts";
-import { makeDrainableWorker } from "@cod3/shared/DrainableWorker";
+} from "@fieldpane/contracts";
+import { makeDrainableWorker } from "@fieldpane/shared/DrainableWorker";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -43,7 +43,7 @@ class ThreadPullRequestServiceV2 extends Context.Service<
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
     readonly drain: Effect.Effect<void>;
   }
->()("cod3/orchestration-v2/ThreadPullRequestService/ThreadPullRequestServiceV2") {}
+>()("fieldpane/orchestration-v2/ThreadPullRequestService/ThreadPullRequestServiceV2") {}
 
 function samePullRequest(
   left: ThreadLinkedPullRequest | null | undefined,

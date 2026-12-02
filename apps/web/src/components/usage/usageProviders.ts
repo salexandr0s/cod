@@ -1,6 +1,6 @@
-import type { UsageProviderKind } from "@cod3/contracts";
+import type { UsageProviderKind } from "@fieldpane/contracts";
 
-import { ProviderDriverKind } from "@cod3/contracts";
+import { ProviderDriverKind } from "@fieldpane/contracts";
 
 import type { UsageMetric } from "./usageShortcuts";
 

@@ -1,9 +1,9 @@
-import { ComposerContextId, EnvironmentId } from "@cod3/contracts";
+import { ComposerContextId, EnvironmentId } from "@fieldpane/contracts";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextClipboardHtml,
   encodeComposerContextFragment,
-} from "@cod3/shared/composerContextClipboard";
+} from "@fieldpane/shared/composerContextClipboard";
 import { expect, it } from "vite-plus/test";
 
 import { copySnapshot } from "./copySnapshot";

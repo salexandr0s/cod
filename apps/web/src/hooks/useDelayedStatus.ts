@@ -2,7 +2,7 @@ import {
   delayedStatusDeadline,
   shownDelayedStatus,
   stepDelayedStatus,
-} from "@cod3/client-runtime/delayed-status";
+} from "@fieldpane/client-runtime/delayed-status";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import { visibleLinkedThreads } from "@cod3/client-runtime/state/threads";
-import { AuthOrchestrationOperateScope, threadIssueKeysEqual } from "@cod3/contracts";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import { visibleLinkedThreads } from "@fieldpane/client-runtime/state/threads";
+import { AuthOrchestrationOperateScope, threadIssueKeysEqual } from "@fieldpane/contracts";
 import type {
   EnvironmentId,
   IssueDetail,
   IssueRef,
   ScopedThreadRef,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { Link2Icon, Link2OffIcon, MessageSquareIcon } from "lucide-react";
 import { msg, T, useGT } from "gt-react";
 import { useState } from "react";

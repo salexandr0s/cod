@@ -7,11 +7,11 @@ import {
   type ProjectScopedServerSettingKey,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
-} from "@cod3/shared/projectSettings";
+} from "@fieldpane/shared/projectSettings";
 
 import { msg } from "gt-react-native";
 

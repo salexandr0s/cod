@@ -11,9 +11,9 @@ export function enableCliCompileCache(): void {
     if (NodeSea.isSea()) return;
     const cacheRoot =
       process.env.XDG_CACHE_HOME ||
-      // oxlint-disable-next-line cod3/no-global-process-runtime -- Runs before the CLI's Effect runtime loads.
+      // oxlint-disable-next-line fieldpane/no-global-process-runtime -- Runs before the CLI's Effect runtime loads.
       (process.platform === "linux" ? NodePath.join(NodeOS.homedir(), ".cache") : NodeOS.tmpdir());
-    const directory = NodePath.join(cacheRoot, "cod3", "compile-cache");
+    const directory = NodePath.join(cacheRoot, "fieldpane", "compile-cache");
     if (process.env.APPIMAGE) {
       // AppImage paths change each launch. Older shims cached anyway, filling Node's engine folders.
       for (const entry of NodeFS.readdirSync(directory, { withFileTypes: true })) {

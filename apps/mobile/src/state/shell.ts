@@ -1,13 +1,13 @@
-import { enabledEnvironmentIds } from "@cod3/client-runtime/state/connections";
+import { enabledEnvironmentIds } from "@fieldpane/client-runtime/state/connections";
 import {
   createEnvironmentShellAtoms,
   createEnvironmentShellSummaryAtom,
   createEnvironmentSnapshotAtom,
   EMPTY_SHELL_STATE,
   type EnvironmentShellState,
-} from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/client-runtime/state/shell";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 

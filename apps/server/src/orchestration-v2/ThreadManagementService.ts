@@ -1,7 +1,7 @@
 import type {
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type {
   ActiveThreadListEntry,
   ProjectionRecordField,
@@ -42,10 +42,10 @@ import {
   type ScheduledTaskId,
   ThreadId,
   type TurnItemId,
-} from "@cod3/contracts";
-import { delegatedTaskProgress } from "@cod3/provider-core/server/subagentProjection";
-import { threadTranscriptHeader } from "@cod3/shared/threadTranscript";
-import { AgentScope } from "@cod3/shared/AgentScope";
+} from "@fieldpane/contracts";
+import { delegatedTaskProgress } from "@fieldpane/provider-core/server/subagentProjection";
+import { threadTranscriptHeader } from "@fieldpane/shared/threadTranscript";
+import { AgentScope } from "@fieldpane/shared/AgentScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -566,7 +566,7 @@ export interface ThreadManagementServiceShape {
 export class ThreadManagementService extends Context.Service<
   ThreadManagementService,
   ThreadManagementServiceShape
->()("cod3/orchestration-v2/ThreadManagementService") {}
+>()("fieldpane/orchestration-v2/ThreadManagementService") {}
 
 export const ACTIVE_RUN_STATUSES = [
   "preparing",

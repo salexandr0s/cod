@@ -1,4 +1,4 @@
-import { SecretProviderId } from "@cod3/contracts";
+import { SecretProviderId } from "@fieldpane/contracts";
 import * as Result from "effect/Result";
 import { describe, expect, it } from "vite-plus/test";
 

@@ -1,22 +1,22 @@
-# cod3 Connect Relay
+# Fieldpane Connect Relay
 
 > [!NOTE]
-> Sign in to cod3 Connect from the app under Settings > Sharing & access.
+> Sign in to Fieldpane Connect from the app under Settings > Sharing & access.
 
-The relay is the hosted control plane for cod3 Connect. It helps clients discover and connect to
+The relay is the hosted control plane for Fieldpane Connect. It helps clients discover and connect to
 remote environments, manages the cloud-side records needed for those connections, and delivers
 optional mobile notifications and Live Activities.
 
-The relay is intentionally not in the hot path for normal cod3 traffic. After a client connects,
+The relay is intentionally not in the hot path for normal Fieldpane traffic. After a client connects,
 regular API and WebSocket traffic goes directly between that client and the selected environment.
-See the [cod3 Connect architecture note](../../docs/internals/06_cod3-connect.md) for the larger system
+See the [Fieldpane Connect architecture note](../../docs/internals/06_fieldpane-connect.md) for the larger system
 design.
 
 ## Responsibilities
 
 The relay currently owns:
 
-- Linking cod3 environments to a cloud account.
+- Linking Fieldpane environments to a cloud account.
 - Provisioning and tracking managed environment endpoints.
 - Issuing short-lived credentials used to connect clients to linked environments.
 - Listing linked environments and registered mobile devices for an account.
@@ -76,11 +76,11 @@ dependencies represented at their boundary rather than mocking internal behavior
 
 ## Deployment
 
-The relay deploys with the Alchemy CLI (`vp run --filter cod3-relay deploy` is `alchemy deploy`
+The relay deploys with the Alchemy CLI (`vp run --filter fieldpane-relay deploy` is `alchemy deploy`
 in this directory):
 
 ```sh
-vp run --filter cod3-relay deploy
+vp run --filter fieldpane-relay deploy
 ```
 
 The stack provisions the Cloudflare Worker and queues, managed endpoint resources, database
@@ -97,8 +97,8 @@ PlanetScale branch and runtime role for local development, so deploy `prod` befo
 developer stages:
 
 ```sh
-vp run --filter cod3-relay deploy -- --stage prod
-vp run --filter cod3-relay deploy -- --env-file .env.local
+vp run --filter fieldpane-relay deploy -- --stage prod
+vp run --filter fieldpane-relay deploy -- --env-file .env.local
 ```
 
 Alchemy defaults personal deployments to the `dev_$USER` stage. Relay custom domains apply the same
@@ -113,7 +113,7 @@ domain override.
 The stack's `PublishClientConfig` action ([`src/clientConfig.ts`](./src/clientConfig.ts)) writes the
 deployed relay URL and tracing configuration into the repository-root `.env`, so subsequent source
 builds point at the relay that was just deployed without copying values manually. It runs only when
-one of those outputs changed, and `COD3_RELAY_CLIENT_CONFIG_ENV` redirects it to another file.
+one of those outputs changed, and `FIELDPANE_RELAY_CLIENT_CONFIG_ENV` redirects it to another file.
 
 ### Deployment CI
 
@@ -160,8 +160,8 @@ The `production` GitHub environment must define these Actions secrets:
 - `CLERK_SECRET_KEY`
 - `APNS_PRIVATE_KEY`
 - `FCM_SERVICE_ACCOUNT` when Android push is enabled
-- `COD3CHAT_LINK_SECRET`, optional, shared with T3 Chat's `COD3_LINK_SECRET`. Without it the
-  T3 Chat account link is off. Local and preview stages can set `COD3CHAT_URL` to point
+- `FIELDPANECHAT_LINK_SECRET`, optional, shared with T3 Chat's `FIELDPANE_LINK_SECRET`. Without it the
+  T3 Chat account link is off. Local and preview stages can set `FIELDPANECHAT_URL` to point
   at another T3 Chat deployment; production uses `https://t3.chat`.
 
 The account-scoped repository credentials are consumed by Alchemy while provisioning relay stages; they
@@ -172,6 +172,6 @@ and hosted web builds.
 
 See:
 
-- [cod3 Connect setup](../../docs/operations/02_connect-setup.md) for Clerk keys, JWT templates, and sign-up restrictions.
+- [Fieldpane Connect setup](../../docs/operations/02_connect-setup.md) for Clerk keys, JWT templates, and sign-up restrictions.
 - [Relay Observability](../../docs/operations/05_relay-observability.md) for deployment tracing and diagnostics.
-- [cod3 Connect architecture](../../docs/internals/06_cod3-connect.md) for environment linking and trust boundaries.
+- [Fieldpane Connect architecture](../../docs/internals/06_fieldpane-connect.md) for environment linking and trust boundaries.

@@ -1,18 +1,18 @@
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlInstallHintText } from "@cod3/client-runtime/contract-labels";
-import { isSourceControlProviderOffered } from "@cod3/client-runtime/operations/projects";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+import { sourceControlInstallHintText } from "@fieldpane/client-runtime/contract-labels";
+import { isSourceControlProviderOffered } from "@fieldpane/client-runtime/operations/projects";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import {
   readHostCredentialSettings,
   sourceControlClients,
   type SourceControlDefinition,
   type SourceControlHostCredentials,
-} from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/client-runtime/source-control-clients";
 import type {
   EnvironmentId,
   SettingsSecretValue,
   SourceControlProviderDiscoveryItem,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { useNavigation } from "@react-navigation/native";
@@ -408,7 +408,7 @@ export function SourceControlHostFieldsForm(props: {
         <View key={field.key} className="gap-1.5">
           {field.secret ? (
             <>
-              <Text className="text-2xs font-cod3-bold tracking-[0.8px] uppercase text-foreground-muted">
+              <Text className="text-2xs font-fieldpane-bold tracking-[0.8px] uppercase text-foreground-muted">
                 {field.label}
               </Text>
               <SecretTextInput

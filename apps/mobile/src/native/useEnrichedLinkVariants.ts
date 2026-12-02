@@ -3,10 +3,10 @@ import { useMemo } from "react";
 import {
   assistantCitationLabel,
   parseAssistantCitationHref,
-} from "@cod3/shared/assistantCitations";
+} from "@fieldpane/shared/assistantCitations";
 import { Image } from "react-native";
 import type { LinkPillContent, MarkdownStyle } from "react-native-enriched-markdown";
-import type { ComposerContextRecord } from "@cod3/contracts";
+import type { ComposerContextRecord } from "@fieldpane/contracts";
 import { contextChipAccent, contextChipPresentation } from "../lib/composerChipPresentation";
 import { CONTEXT_CHIP_ICON_SOURCES } from "../lib/contextChipIcons.generated";
 import { FONT_FAMILIES } from "../lib/fontFamilies";
@@ -26,7 +26,7 @@ import {
   enrichedSkillReference,
   enrichedThreadLinkPresentation,
 } from "../lib/enrichedLinkPresentation";
-import { formatProviderSkillDisplayName } from "@cod3/shared/inlineSkills";
+import { formatProviderSkillDisplayName } from "@fieldpane/shared/inlineSkills";
 
 function chipCustomization(
   chip: ReturnType<typeof enrichedContextLinkPresentation>,

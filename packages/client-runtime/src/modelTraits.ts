@@ -1,10 +1,10 @@
-import type { ModelSelection, ProviderOptionDescriptor } from "@cod3/contracts";
+import type { ModelSelection, ProviderOptionDescriptor } from "@fieldpane/contracts";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentLabel,
   getProviderOptionCurrentValue,
   isClaudeUltrathinkPrompt,
-} from "@cod3/shared/model";
+} from "@fieldpane/shared/model";
 import { REASONING_EFFORT_OPTION_IDS } from "./state/threadExecution.ts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";

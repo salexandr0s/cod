@@ -1,4 +1,4 @@
-import * as NetService from "@cod3/shared/Net";
+import * as NetService from "@fieldpane/shared/Net";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -63,7 +63,7 @@ export const make = Effect.gen(function* () {
     }
     return yield* new CliError.UserError({
       cause:
-        "Windows is already using every port cod3 tried. Pass --port or set COD3_PORT to a port Windows is not using.",
+        "Windows is already using every port fieldpane tried. Pass --port or set FIELDPANE_PORT to a port Windows is not using.",
     });
   });
 });

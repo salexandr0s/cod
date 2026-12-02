@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/provider-acp",
+  "name": "@fieldpane/provider-acp",
   "private": true,
   "type": "module",
   "exports": {
@@ -45,9 +45,9 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
-    "@cod3/provider-core": "workspace:*",
-    "@cod3/shared": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/provider-core": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
     "diff": "8.0.3",
     "effect": "catalog:"
   },

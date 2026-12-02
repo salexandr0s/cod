@@ -1,8 +1,8 @@
 import {
   resolveWorktreeRepositorySelection,
   type WorktreeRepositoryChoice,
-} from "@cod3/client-runtime/state/thread-repositories";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/client-runtime/state/thread-repositories";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
 import { FolderGitIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 import { memo, useState } from "react";

@@ -8,29 +8,29 @@ import {
   type ToolActivityIcon,
   type OrchestrationV2TurnItem,
   type ThreadId,
-} from "@cod3/contracts";
-import type { ToolCallVisibility } from "@cod3/contracts/settings";
+} from "@fieldpane/contracts";
+import type { ToolCallVisibility } from "@fieldpane/contracts/settings";
 import {
-  resolveCod3McpSummaryAction,
-  resolveCod3McpToolDefinition,
-  type Cod3McpToolDefinition,
-  type Cod3McpToolSummaryAction,
-} from "@cod3/shared/cod3McpToolPresentation";
-import { classifyMarkdownImageSource } from "@cod3/client-runtime/markdown-images";
-import { resolveMediaSource } from "@cod3/client-runtime/media-source";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
-import { isWorkspaceImagePreviewPath } from "@cod3/shared/mediaPreview";
-import { formatTokens } from "@cod3/shared/usageFormat";
-import { classifyToolActivity } from "@cod3/shared/toolActivity";
-import { toolOutputIndicatesFailure } from "@cod3/shared/toolOutput";
+  resolveFieldpaneMcpSummaryAction,
+  resolveFieldpaneMcpToolDefinition,
+  type FieldpaneMcpToolDefinition,
+  type FieldpaneMcpToolSummaryAction,
+} from "@fieldpane/shared/fieldpaneMcpToolPresentation";
+import { classifyMarkdownImageSource } from "@fieldpane/client-runtime/markdown-images";
+import { resolveMediaSource } from "@fieldpane/client-runtime/media-source";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
+import { isWorkspaceImagePreviewPath } from "@fieldpane/shared/mediaPreview";
+import { formatTokens } from "@fieldpane/shared/usageFormat";
+import { classifyToolActivity } from "@fieldpane/shared/toolActivity";
+import { toolOutputIndicatesFailure } from "@fieldpane/shared/toolOutput";
 
 import {
-  summarizeCod3ToolCalls,
-  cod3ToolResultIndicatesFailure,
-  type Cod3ToolSummaryCall,
-} from "@cod3/client-runtime/cod3ToolSummary";
+  summarizeFieldpaneToolCalls,
+  fieldpaneToolResultIndicatesFailure,
+  type FieldpaneToolSummaryCall,
+} from "@fieldpane/client-runtime/fieldpaneToolSummary";
 import { mFallback, msg } from "gt-i18n";
-import { cod3ToolSentence } from "./cod3ToolSentences.ts";
+import { fieldpaneToolSentence } from "./fieldpaneToolSentences.ts";
 import type { MFunctionType } from "gt-i18n/types";
 
 export type WorkLogToolLifecycleStatus = RuntimeItemStatus | "stopped" | "idle";
@@ -87,7 +87,7 @@ export function contextCompactionLabel(
 }
 
 export interface WorkLogPresentationEntry {
-  readonly questionAnswer?: import("@cod3/contracts").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@fieldpane/contracts").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly label: string;
@@ -148,7 +148,7 @@ function workEntryToolName(
     return `${data.server}.${data.tool}`;
   }
   if (typeof data?.toolName === "string") return data.toolName;
-  return resolveCod3McpToolDefinition(entry.toolTitle) ? entry.toolTitle : entry.label;
+  return resolveFieldpaneMcpToolDefinition(entry.toolTitle) ? entry.toolTitle : entry.label;
 }
 
 function workEntryToolInput(
@@ -171,7 +171,7 @@ function workEntryToolOutput(
     : (data?.output ?? data?.result ?? data?.rawOutput ?? data?.content);
 }
 
-function cod3ToolStatusKey(status: string | undefined) {
+function fieldpaneToolStatusKey(status: string | undefined) {
   return status === "inProgress" ||
     status === "completed" ||
     status === "failed" ||
@@ -181,8 +181,8 @@ function cod3ToolStatusKey(status: string | undefined) {
     : "other";
 }
 
-function resolveCod3McpToolPresentation(
-  definition: Cod3McpToolDefinition | null,
+function resolveFieldpaneMcpToolPresentation(
+  definition: FieldpaneMcpToolDefinition | null,
   status: string | undefined,
   data: unknown,
   resolve: MFunctionType,
@@ -214,9 +214,9 @@ function resolveCod3McpToolPresentation(
     number > 0
       ? number
       : null;
-  const sentence = cod3ToolSentence(definition.labels);
-  const statusKey = cod3ToolStatusKey(status);
-  // A tool added to the shared table after `cod3ToolSentences.ts` was generated.
+  const sentence = fieldpaneToolSentence(definition.labels);
+  const statusKey = fieldpaneToolStatusKey(status);
+  // A tool added to the shared table after `fieldpaneToolSentences.ts` was generated.
   const [action, running, completed] = definition.labels;
   const fallbackVerb =
     status === "inProgress"
@@ -300,14 +300,16 @@ export function resolveWorkEntryToolPresentation(
   fallbackStatus?: "inProgress" | "completed",
   resolve: MFunctionType = mFallback,
 ) {
-  const definition = resolveCod3McpToolDefinition(
+  const definition = resolveFieldpaneMcpToolDefinition(
     workEntryToolName(entry),
     workEntryToolInput(entry),
   );
   const status = entry.toolLifecycleStatus ?? fallbackStatus;
-  return resolveCod3McpToolPresentation(
+  return resolveFieldpaneMcpToolPresentation(
     definition,
-    definition && cod3ToolResultIndicatesFailure(workEntryToolOutput(entry)) ? "failed" : status,
+    definition && fieldpaneToolResultIndicatesFailure(workEntryToolOutput(entry))
+      ? "failed"
+      : status,
     entry.toolData,
     resolve,
   );
@@ -342,8 +344,8 @@ function workEntryIndicatesToolFailureFromOutput(
   // "that exit code 2 is expected" as a failed tool.
   if (!workLogEntryIsToolLike(entry) || entry.itemType === "reasoning") return false;
   if (
-    resolveCod3McpToolDefinition(workEntryToolName(entry)) &&
-    cod3ToolResultIndicatesFailure(workEntryToolOutput(entry))
+    resolveFieldpaneMcpToolDefinition(workEntryToolName(entry)) &&
+    fieldpaneToolResultIndicatesFailure(workEntryToolOutput(entry))
   ) {
     return true;
   }
@@ -648,7 +650,7 @@ function joinClauses(items: ReadonlyArray<string>, resolve: MFunctionType): stri
   );
 }
 
-function cod3ToolSummaryCall(entry: WorkLogPresentationEntry): Cod3ToolSummaryCall {
+function fieldpaneToolSummaryCall(entry: WorkLogPresentationEntry): FieldpaneToolSummaryCall {
   return {
     input: workEntryToolInput(entry),
     output: workEntryToolOutput(entry),
@@ -663,7 +665,7 @@ function cod3ToolSummaryCall(entry: WorkLogPresentationEntry): Cod3ToolSummaryCa
   };
 }
 
-function summaryActionPriority(action: ToolGroupAction | Cod3McpToolSummaryAction): number {
+function summaryActionPriority(action: ToolGroupAction | FieldpaneMcpToolSummaryAction): number {
   switch (action) {
     case "command":
     case "edit":
@@ -726,35 +728,39 @@ export function summarizeToolGroup(
   }
   entries = toolEntries;
   const groups = new Map<
-    ToolGroupAction | Cod3McpToolSummaryAction,
+    ToolGroupAction | FieldpaneMcpToolSummaryAction,
     {
       action: ToolGroupAction;
-      cod3Action: Cod3McpToolSummaryAction | null;
+      fieldpaneAction: FieldpaneMcpToolSummaryAction | null;
       entries: WorkLogPresentationEntry[];
     }
   >();
   const sources = new Map<string, ToolActivitySource>();
   for (const entry of entries) {
-    const cod3Action = resolveCod3McpSummaryAction(
+    const fieldpaneAction = resolveFieldpaneMcpSummaryAction(
       workEntryToolName(entry),
-      cod3ToolSummaryCall(entry).input,
+      fieldpaneToolSummaryCall(entry).input,
     );
-    if (entry.toolSource && cod3Action === null) {
+    if (entry.toolSource && fieldpaneAction === null) {
       sources.set(entry.toolSource.key, entry.toolSource);
       continue;
     }
     const action = toolGroupAction(entry);
-    const key = cod3Action ?? action;
+    const key = fieldpaneAction ?? action;
     const group = groups.get(key);
     if (group) group.entries.push(entry);
-    else groups.set(key, { action, cod3Action, entries: [entry] });
+    else groups.set(key, { action, fieldpaneAction, entries: [entry] });
   }
   const summaries = [...groups].map(([action, group], index) => ({
     index,
     count: group.entries.length,
     priority: summaryActionPriority(action),
-    ...(group.cod3Action
-      ? summarizeCod3ToolCalls(group.cod3Action, group.entries.map(cod3ToolSummaryCall), resolve)
+    ...(group.fieldpaneAction
+      ? summarizeFieldpaneToolCalls(
+          group.fieldpaneAction,
+          group.entries.map(fieldpaneToolSummaryCall),
+          resolve,
+        )
       : {
           label: toolGroupActionLabel(
             group.action,
@@ -788,7 +794,7 @@ export function summarizeToolGroup(
   const sourcedCount = entries.filter(
     (entry) =>
       entry.toolSource !== undefined &&
-      resolveCod3McpToolDefinition(workEntryToolName(entry)) === null,
+      resolveFieldpaneMcpToolDefinition(workEntryToolName(entry)) === null,
   ).length;
   const remainingCount =
     entries.length - sourcedCount - selected.reduce((count, group) => count + group.count, 0);

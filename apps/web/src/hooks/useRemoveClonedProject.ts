@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { useRouter } from "@tanstack/react-router";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import type { ScopedProjectRef } from "@cod3/contracts";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import type { ScopedProjectRef } from "@fieldpane/contracts";
 import { msg } from "gt-react";
 
 import { useComposerDraftStore } from "../composerDraftStore";

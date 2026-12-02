@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@cod3/contracts";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@fieldpane/contracts";
 
 import type { PendingNewTask } from "../../state/pending-new-tasks-model";
 import type { ThreadListV2ListItem } from "../threads/threadListV2";

@@ -1,4 +1,8 @@
-import { CustomModelSetting, makeProviderSettingsSchema, TrimmedString } from "@cod3/contracts";
+import {
+  CustomModelSetting,
+  makeProviderSettingsSchema,
+  TrimmedString,
+} from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

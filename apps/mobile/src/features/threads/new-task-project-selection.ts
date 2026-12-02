@@ -1,11 +1,15 @@
-import type { EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
-import { availableScratchWorkspaceRoot } from "@cod3/client-runtime/operations/projects";
+import type { EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
+import { availableScratchWorkspaceRoot } from "@fieldpane/client-runtime/operations/projects";
 import {
   isPickableProjectMember,
   isRepositoryRootProject,
-} from "@cod3/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import { repositoryGroupingKeyOf, type EnvironmentId, type ServerConfig } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import {
+  repositoryGroupingKeyOf,
+  type EnvironmentId,
+  type ServerConfig,
+} from "@fieldpane/contracts";
 
 import { scopedProjectKey } from "../../lib/scopedEntities";
 import type { HomeProjectScope } from "../home/homeThreadList";

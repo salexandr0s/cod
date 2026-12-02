@@ -7,12 +7,12 @@ import {
   type ServerProvider,
   type ServerSettings,
   type ThreadTokenUsageSnapshot,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   CLAUDE_RESUME_COMPACTION_NEVER_ANSWER,
   COMPACTION_SUGGESTION_MIN_TOKENS,
   isClaudeResumeCompactionQuestion,
-} from "@cod3/shared/claudeCompaction";
+} from "@fieldpane/shared/claudeCompaction";
 import * as DateTime from "effect/DateTime";
 
 import { resolvePendingHandoff } from "../handoff.ts";

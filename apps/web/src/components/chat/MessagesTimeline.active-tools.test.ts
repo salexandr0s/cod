@@ -1,4 +1,4 @@
-import { RunId } from "@cod3/contracts";
+import { RunId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
   deriveMessagesTimelineRows,

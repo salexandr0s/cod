@@ -1,11 +1,11 @@
-import type { EnvironmentId, RunId, ThreadId } from "@cod3/contracts";
+import type { EnvironmentId, RunId, ThreadId } from "@fieldpane/contracts";
 import { msg } from "gt-react-native";
-import { assistantCitationsToPlainText } from "@cod3/shared/assistantCitations";
+import { assistantCitationsToPlainText } from "@fieldpane/shared/assistantCitations";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@cod3/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@cod3/shared/composerInlineTokens";
+} from "@fieldpane/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@fieldpane/shared/composerInlineTokens";
 
 export const REMOVE_QUEUED_MESSAGE_ACCESSIBILITY_LABEL = msg("Remove queued message");
 

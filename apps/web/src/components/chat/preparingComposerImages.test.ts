@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import { EnvironmentId, ProviderDriverKind, ThreadId } from "@cod3/contracts";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import { EnvironmentId, ProviderDriverKind, ThreadId } from "@fieldpane/contracts";
 import { expect, it } from "vite-plus/test";
 
 import { composerTargetKey, useComposerDraftStore } from "../../composerDraftStore";

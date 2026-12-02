@@ -16,15 +16,15 @@ import {
   EnvironmentHttpUnauthorizedError,
   EnvironmentId,
   WS_METHODS,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   type RelayEnvironmentLinkResponse,
   type RelayManagedEndpointProviderKind,
-} from "@cod3/contracts/relay";
-import { EnvironmentRegistry, EnvironmentSupervisor } from "@cod3/client-runtime/connection";
-import { request, runStream } from "@cod3/client-runtime/rpc";
-import { ManagedRelay, relayRequestFailureDetail } from "@cod3/client-runtime/relay";
-import { executeConnectedEnvironmentHttpRequest } from "@cod3/client-runtime/state/environmentHttpAuth";
+} from "@fieldpane/contracts/relay";
+import { EnvironmentRegistry, EnvironmentSupervisor } from "@fieldpane/client-runtime/connection";
+import { request, runStream } from "@fieldpane/client-runtime/rpc";
+import { ManagedRelay, relayRequestFailureDetail } from "@fieldpane/client-runtime/relay";
+import { executeConnectedEnvironmentHttpRequest } from "@fieldpane/client-runtime/state/environmentHttpAuth";
 
 import { m } from "../i18n/messages";
 import { resolveCloudPublicConfig } from "./publicConfig";
@@ -69,7 +69,7 @@ const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelayClientA
     if (status.status === "unsupported") {
       return yield* new CloudEnvironmentLinkError({
         message: m(
-          msg("cod3 cannot install the relay client automatically on {platform}-{arch}.", {
+          msg("Fieldpane cannot install the relay client automatically on {platform}-{arch}.", {
             platform: status.platform,
             arch: status.arch,
           }),
@@ -110,10 +110,13 @@ const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelayClientA
         message:
           installedStatus.status === "unsupported"
             ? m(
-                msg("cod3 cannot install the relay client automatically on {platform}-{arch}.", {
-                  platform: installedStatus.platform,
-                  arch: installedStatus.arch,
-                }),
+                msg(
+                  "Fieldpane cannot install the relay client automatically on {platform}-{arch}.",
+                  {
+                    platform: installedStatus.platform,
+                    arch: installedStatus.arch,
+                  },
+                ),
               )
             : m(msg("The relay client is still unavailable after installation.")),
       });
@@ -285,7 +288,7 @@ export const readCloudLinkState: (input: {
     );
   });
 
-/** Runs the environment's cod3 Connect reachability check now; the link state then reports it. */
+/** Runs the environment's Fieldpane Connect reachability check now; the link state then reports it. */
 export const checkCloudReachability: (input: {
   readonly target: CloudLinkTarget;
 }) => Effect.Effect<EnvironmentConnectReachability, CloudEnvironmentLinkError, CloudLinkServices> =
@@ -300,8 +303,8 @@ export const checkCloudReachability: (input: {
         request: ({ client, headers }) => client.checkReachability({ headers }),
       },
       {
-        message: msg("Could not check cod3 Connect."),
-        withDetail: msg("Could not check cod3 Connect: {detail}"),
+        message: msg("Could not check Fieldpane Connect."),
+        withDetail: msg("Could not check Fieldpane Connect: {detail}"),
       },
     );
   });
@@ -369,7 +372,7 @@ export const unlinkEnvironmentFromCloud: (input: {
           decodedRelayClientError(
             m(
               msg(
-                "Disconnected locally, but cod3 Connect did not confirm it removed this environment",
+                "Disconnected locally, but Fieldpane Connect did not confirm it removed this environment",
               ),
             ),
           ),
@@ -398,7 +401,7 @@ export const linkEnvironmentToCloud: (input: {
   const configuredRelayUrl = relayUrl();
   if (!configuredRelayUrl) {
     return yield* new CloudEnvironmentLinkError({
-      message: m(msg("{name} is not configured.", { name: "COD3_RELAY_URL" })),
+      message: m(msg("{name} is not configured.", { name: "FIELDPANE_RELAY_URL" })),
     });
   }
   const managedTunnelsEnabled = (input.mode ?? "managed") === "managed";

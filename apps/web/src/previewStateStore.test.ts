@@ -1,10 +1,10 @@
-import { scopedThreadKey, scopeThreadRef } from "@cod3/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@fieldpane/client-runtime/environment";
 import {
   type EnvironmentId,
   type PreviewEvent,
   type PreviewSessionSnapshot,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

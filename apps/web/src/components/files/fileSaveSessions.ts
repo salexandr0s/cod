@@ -1,5 +1,5 @@
-import { AuthFilesystemWriteScope, type EnvironmentId } from "@cod3/contracts";
-import { type AtomCommandResult, runAtomCommand } from "@cod3/client-runtime/state/runtime";
+import { AuthFilesystemWriteScope, type EnvironmentId } from "@fieldpane/contracts";
+import { type AtomCommandResult, runAtomCommand } from "@fieldpane/client-runtime/state/runtime";
 import { useEffect } from "react";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";
@@ -166,7 +166,7 @@ export function useFileSaveSession(
   { environmentId, cwd, relativePath }: FileSaveTarget,
   onPendingChange: FilePendingListener,
 ): void {
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- the lease is a mount-scoped external resource; React runs every unmount cleanup before mount setups, so a surface switch flushes before the next surface recovers.
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- the lease is a mount-scoped external resource; React runs every unmount cleanup before mount setups, so a surface switch flushes before the next surface recovers.
   useEffect(
     () => fileSaveSessions.acquire({ environmentId, cwd, relativePath }, onPendingChange),
     [environmentId, cwd, relativePath, onPendingChange],

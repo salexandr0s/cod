@@ -34,14 +34,16 @@ export class DesktopUserDataInitializationError extends Schema.TaggedError<Deskt
 export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPath")(
   function* (input: {
     readonly appDataDirectory: string;
+    readonly userDataPathOverride?: string;
     readonly isDevelopment: boolean;
     readonly platform: NodeJS.Platform;
   }) {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
+    if (input.userDataPathOverride) return path.resolve(input.userDataPathOverride);
     const names = input.isDevelopment
-      ? { current: "cod3-dev", legacy: "cod3 (Dev)" }
-      : { current: "cod3-v2", legacy: "cod3 (Alpha)" };
+      ? { current: "fieldpane-dev", previous: "cod3-dev", legacy: "cod3 (Dev)" }
+      : { current: "fieldpane-v2", previous: "cod3-v2", legacy: "cod3 (Alpha)" };
     const destinationPath = path.join(input.appDataDirectory, names.current);
     const legacyPath = path.join(input.appDataDirectory, names.legacy);
     const inspect = (resourcePath: string) =>
@@ -52,6 +54,8 @@ export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPa
             DesktopUserDataInitializationError.fromFileSystem(cause, "inspect", resourcePath),
           ),
         );
+    const previousPath = path.join(input.appDataDirectory, names.previous);
+    if (!(yield* inspect(destinationPath)) && (yield* inspect(previousPath))) return previousPath;
     if (input.isDevelopment) {
       return (yield* inspect(legacyPath)) ? legacyPath : destinationPath;
     }

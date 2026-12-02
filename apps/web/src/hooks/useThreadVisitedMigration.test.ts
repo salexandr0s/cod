@@ -1,7 +1,7 @@
-import { scopeThreadRef, scopedThreadKey } from "@cod3/client-runtime/environment";
-import { runAtomCommand } from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import { EnvironmentId } from "@cod3/contracts";
+import { scopeThreadRef, scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import { runAtomCommand } from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -13,7 +13,7 @@ const state = vi.hoisted(() => ({
   localVisits: {} as Record<string, string>,
 }));
 
-vi.mock("@cod3/client-runtime/state/runtime", () => ({ runAtomCommand: vi.fn() }));
+vi.mock("@fieldpane/client-runtime/state/runtime", () => ({ runAtomCommand: vi.fn() }));
 vi.mock("../uiStateStore", () => ({
   useUiStateStore: { getState: () => ({ threadLastVisitedAtById: state.localVisits }) },
 }));

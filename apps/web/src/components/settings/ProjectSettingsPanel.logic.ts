@@ -1,4 +1,4 @@
-import type { ProjectIconOverride } from "@cod3/contracts";
+import type { ProjectIconOverride } from "@fieldpane/contracts";
 
 import type {
   SidebarProjectGroupMember,

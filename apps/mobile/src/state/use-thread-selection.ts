@@ -8,12 +8,15 @@ import {
   type OrchestrationV2ThreadShell,
   type ScopedProjectRef,
   type ScopedThreadRef,
-} from "@cod3/contracts";
-import { presentThreadShell, type EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/contracts";
+import {
+  presentThreadShell,
+  type EnvironmentThreadShell,
+} from "@fieldpane/client-runtime/state/shell";
 import {
   deriveLatestThreadRun,
   deriveThreadRuntime,
-} from "@cod3/client-runtime/state/thread-execution";
+} from "@fieldpane/client-runtime/state/thread-execution";
 import * as Option from "effect/Option";
 
 import { scopedThreadKey } from "../lib/scopedEntities";

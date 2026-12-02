@@ -1,4 +1,4 @@
-import { EnvironmentId, MessageId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 

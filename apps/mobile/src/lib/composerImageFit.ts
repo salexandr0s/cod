@@ -1,9 +1,12 @@
-import { PROVIDER_SEND_TURN_MAX_IMAGE_BYTES } from "@cod3/contracts";
+import { PROVIDER_SEND_TURN_MAX_IMAGE_BYTES } from "@fieldpane/contracts";
 import {
   downscalableImageMimeType,
   fitImageAttachmentSize,
-} from "@cod3/client-runtime/image-attachment-size";
-import { IMAGE_DIMENSIONS_HEADER_BYTES, readImageDimensions } from "@cod3/shared/imageDimensions";
+} from "@fieldpane/client-runtime/image-attachment-size";
+import {
+  IMAGE_DIMENSIONS_HEADER_BYTES,
+  readImageDimensions,
+} from "@fieldpane/shared/imageDimensions";
 import { estimateBase64ByteSize } from "./base64";
 
 const PHOTO_JPEG_QUALITY = 0.85;

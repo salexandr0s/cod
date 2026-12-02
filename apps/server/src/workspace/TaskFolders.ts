@@ -1,3 +1,4 @@
+import { readProjectConfig } from "../project/readProjectConfig.ts";
 import {
   GitCommandError,
   type ProjectId,
@@ -9,13 +10,15 @@ import {
   type ThreadId,
   type VcsCreateWorktreeInput,
   type VcsCreateWorktreeResult,
-  COD3_PROJECT_FILE_NAME,
-} from "@cod3/contracts";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
-import { flattenTemporaryWorktreeBranchName, isTemporaryWorktreeBranch } from "@cod3/shared/git";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as KeyedLock from "@cod3/shared/KeyedLock";
-import { parseCod3ProjectFile } from "@cod3/shared/cod3ProjectFile";
+} from "@fieldpane/contracts";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
+import {
+  flattenTemporaryWorktreeBranchName,
+  isTemporaryWorktreeBranch,
+} from "@fieldpane/shared/git";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as KeyedLock from "@fieldpane/shared/KeyedLock";
+import { parseFieldpaneProjectFile } from "@fieldpane/shared/fieldpaneProjectFile";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -179,7 +182,7 @@ export class TaskFolders extends Context.Service<
       readonly recreate: (checkout: TaskFolderCheckout) => Effect.Effect<void, E>;
     }) => Effect.Effect<void, TaskFolderError | E>;
   }
->()("cod3/workspace/TaskFolders") {}
+>()("fieldpane/workspace/TaskFolders") {}
 
 const isTaskFolderError = Schema.is(TaskFolderError);
 
@@ -288,10 +291,10 @@ const make = Effect.gen(function* () {
     (cause: unknown): TaskFolderError =>
       new TaskFolderError({ operation, detail: `${prefix}: ${failureDetail(cause)}`, cause });
 
-  // A project that lays its own thread folder out says so in its `cod3.json`.
+  // A project that lays its own thread folder out says so in its `fieldpane.json`.
   const worktreeLayout = (projectRoot: string) =>
-    fileSystem.readFileString(path.join(projectRoot, COD3_PROJECT_FILE_NAME)).pipe(
-      Effect.map((contents) => parseCod3ProjectFile(contents)?.worktreeLayout ?? null),
+    readProjectConfig(fileSystem, projectRoot).pipe(
+      Effect.map((contents) => parseFieldpaneProjectFile(contents)?.worktreeLayout ?? null),
       Effect.orElseSucceed(() => null),
     );
   // One at a time per project: the commands share the project folder, and its workspace files.
@@ -316,12 +319,12 @@ const make = Effect.gen(function* () {
             ...hostEnvironment,
             // A `GIT_DIR` the server inherited would point the command's Git at another repository.
             ...VcsProcess.unsetInheritedRepositoryEnv(hostEnvironment, hostPlatform),
-            COD3_PROJECT_ROOT: taskFolder.projectRoot,
-            COD3_WORKTREE_ROOT: taskFolder.root,
-            COD3_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
-            COD3_WORKTREE_BRANCH: branch,
-            COD3_WORKTREE_BASE: baseBranch ?? "",
-            COD3_WORKTREE_REPOSITORIES: repositories.join("\n"),
+            FIELDPANE_PROJECT_ROOT: taskFolder.projectRoot,
+            FIELDPANE_WORKTREE_ROOT: taskFolder.root,
+            FIELDPANE_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
+            FIELDPANE_WORKTREE_BRANCH: branch,
+            FIELDPANE_WORKTREE_BASE: baseBranch ?? "",
+            FIELDPANE_WORKTREE_REPOSITORIES: repositories.join("\n"),
           },
           timeoutMs: LAYOUT_COMMAND_TIMEOUT_MS,
         })

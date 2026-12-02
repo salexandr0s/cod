@@ -5,12 +5,12 @@ import {
   AuthRelayConfigureScope,
   EnvironmentId,
   type EnvironmentCloudLinkStateResult,
-} from "@cod3/contracts";
-import { ManagedRelay } from "@cod3/client-runtime/relay";
+} from "@fieldpane/contracts";
+import { ManagedRelay } from "@fieldpane/client-runtime/relay";
 import {
   RelayEnvironmentLinkLimitExceededError,
   type RelayManagedEndpointProviderKind,
-} from "@cod3/contracts/relay";
+} from "@fieldpane/contracts/relay";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { useLayoutEffect } from "react";

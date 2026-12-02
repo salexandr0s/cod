@@ -1,4 +1,4 @@
-import { MessageId, RunId } from "@cod3/contracts";
+import { MessageId, RunId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import type { TimelineEntry } from "../../session-logic";
 import {

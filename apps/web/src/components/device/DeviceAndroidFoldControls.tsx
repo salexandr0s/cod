@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import * as Schema from "effect/Schema";
-import type { DeviceHubAccess } from "@cod3/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@fieldpane/client-runtime/state/deviceHubAccess";
 import { useAtomMount, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { T, useGT } from "gt-react";
 import { useRef, useState } from "react";

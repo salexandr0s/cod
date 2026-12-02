@@ -1,6 +1,6 @@
-import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@cod3/contracts";
-import { toKindScopedComposerContextId } from "@cod3/shared/composerContextReferences";
-import { threadTranscriptHeader } from "@cod3/shared/threadTranscript";
+import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@fieldpane/contracts";
+import { toKindScopedComposerContextId } from "@fieldpane/shared/composerContextReferences";
+import { threadTranscriptHeader } from "@fieldpane/shared/threadTranscript";
 import * as DateTime from "effect/DateTime";
 
 export function threadContextAttachment(

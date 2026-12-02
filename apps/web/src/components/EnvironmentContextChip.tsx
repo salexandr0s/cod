@@ -1,4 +1,4 @@
-import { type EnvironmentContextRecord, resolveEnvironmentMachineKind } from "@cod3/contracts";
+import { type EnvironmentContextRecord, resolveEnvironmentMachineKind } from "@fieldpane/contracts";
 
 import { useGT } from "gt-react";
 
@@ -36,7 +36,7 @@ export function EnvironmentContextChip(props: {
         }
       />
       <TooltipPopup side="top">
-        {environment ? gt("cod3 environment") : gt("Machine not in this app")}
+        {environment ? gt("Fieldpane environment") : gt("Machine not in this app")}
       </TooltipPopup>
     </Tooltip>
   );

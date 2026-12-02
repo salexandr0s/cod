@@ -1,5 +1,7 @@
-import type { ProjectEntry } from "@cod3/contracts";
-import { scoreQueryMatch } from "@cod3/shared/searchRanking";
+import { isProviderSkillUserInvocable } from "@fieldpane/client-runtime/providerSkills";
+import { SKILL_MENTION_PATTERN } from "@fieldpane/shared/composerInlineTokens";
+import type { ProjectEntry, ServerProviderSkill } from "@fieldpane/contracts";
+import { scoreQueryMatch } from "@fieldpane/shared/searchRanking";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
@@ -134,6 +136,29 @@ export function buildCatalog(entries: readonly ProjectEntry[], manifestText?: st
   };
 }
 
+export function findInvocableCatalogSkill(
+  item: CatalogItem,
+  assistant: Assistant,
+  skills: ReadonlyArray<ServerProviderSkill>,
+) {
+  const edition =
+    item.editions.find((entry) => entry.assistant === assistant) ??
+    item.editions.find((entry) => entry.assistant === null);
+  // Claude invokes a directory by its name. Codex uses the declared name, which can differ.
+  const name = assistant === "claude" ? item.title : (edition?.name ?? item.title);
+  const available = skills.filter(isProviderSkillUserInvocable);
+  const skill =
+    available.find((entry) => entry.name === name) ??
+    (assistant === "codex" && name === item.title
+      ? available.find((entry) =>
+          entry.path.replaceAll("\\", "/").endsWith(`/${item.title}/SKILL.md`),
+        )
+      : undefined);
+  if (!skill) return undefined;
+  const [mention] = `$${skill.name}`.matchAll(SKILL_MENTION_PATTERN);
+  return mention?.[2] === skill.name ? skill : undefined;
+}
+
 export function searchCatalog(
   catalog: ReturnType<typeof buildCatalog>,
   query: string,
@@ -186,7 +211,7 @@ export function searchCatalog(
         .sort((a, b) => a.rank - b.rank);
       const best = ranked[0];
       return best && Number.isFinite(best.rank)
-        ? [{ ...item, editions, first: best.edition, rank: best.rank }]
+        ? [{ ...item, first: best.edition, rank: best.rank }]
         : [];
     })
     .sort((a, b) => a.rank - b.rank);

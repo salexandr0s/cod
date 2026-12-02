@@ -1,14 +1,14 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "Thread search finds a curly apostrophe next to a two-character Chinese word",
   WEB,
-  async ({ cod3, app, screen }) => {
-    const project = await cod3.project("demo");
-    const thread = await cod3.thread({ project, title: "Weekly notes", messages: ["Start"] });
-    await cod3.open(thread);
+  async ({ fieldpane, app, screen }) => {
+    const project = await fieldpane.project("demo");
+    const thread = await fieldpane.thread({ project, title: "Weekly notes", messages: ["Start"] });
+    await fieldpane.open(thread);
 
     // Search reads what the user wrote; messages the CLI sends count as an agent's.
     const composer = screen.getByRole("textbox");
@@ -16,6 +16,7 @@ test(
     await composer.press("Enter");
     await expect(screen.getByText("second fixture turn complete", { exact: false })).toBeVisible();
 
+    await screen.getByRole("button", "Search threads", { exact: true }).tap();
     await screen.getByRole("combobox", "Search threads").fill("部署 John’s");
     await expect(screen.getByRole("listbox", "Thread search results")).toContainText(
       "John’s service",

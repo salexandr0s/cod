@@ -1,5 +1,5 @@
-import { providerClients } from "@cod3/client-runtime/provider-clients";
-import type { EnvironmentId, UsageLimitsReport } from "@cod3/contracts";
+import { providerClients } from "@fieldpane/client-runtime/provider-clients";
+import type { EnvironmentId, UsageLimitsReport } from "@fieldpane/contracts";
 import { T, useGT } from "gt-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 

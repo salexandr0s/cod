@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@cod3/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@fieldpane/provider-core/server/snapshotProbe";
 import {
   type CustomModelSetting,
   type ModelCapabilities,
@@ -6,10 +6,10 @@ import {
   type ServerProviderAuth,
   type ServerProviderModel,
   type ServerProviderSlashCommand,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type { GrokSettings } from "../settings.ts";
 import type * as EffectAcpSchema from "effect-acp/compat";
-import { causeErrorTag } from "@cod3/shared/observability";
+import { causeErrorTag } from "@fieldpane/shared/observability";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -20,10 +20,10 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import { createModelCapabilities } from "@cod3/shared/model";
-import { resolveSpawnCommand } from "@cod3/shared/shell";
+import { createModelCapabilities } from "@fieldpane/shared/model";
+import { resolveSpawnCommand } from "@fieldpane/shared/shell";
 
-import * as ProviderLatestVersions from "@cod3/provider-core/server/ProviderLatestVersions";
+import * as ProviderLatestVersions from "@fieldpane/provider-core/server/ProviderLatestVersions";
 import {
   AUTH_PROBE_TIMEOUT_MS,
   buildServerProvider,
@@ -33,11 +33,11 @@ import {
   providerModelsFromSettings,
   spawnAndCollect,
   type ServerProviderDraft,
-} from "@cod3/provider-core/server/snapshotProbe";
+} from "@fieldpane/provider-core/server/snapshotProbe";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   type ProviderMaintenanceCapabilities,
-} from "@cod3/provider-core/server/maintenanceResolver";
+} from "@fieldpane/provider-core/server/maintenanceResolver";
 import {
   GROK_DEFAULT_MODEL_SLUG,
   GROK_SUPPORTED_RUNTIME_MODES,
@@ -45,7 +45,7 @@ import {
   makeGrokAcpRuntime,
   resolveGrokAcpBaseModelId,
 } from "./acpSupport.ts";
-import { sessionModelStateFromInitialize } from "@cod3/provider-acp/server/runtimeModel";
+import { sessionModelStateFromInitialize } from "@fieldpane/provider-acp/server/runtimeModel";
 import { discoverGrokSkills } from "./skills.ts";
 import { grokProbeEnvironment } from "./probeEnvironment.ts";
 
@@ -92,7 +92,7 @@ export const buildInitialGrokProviderSnapshot = Effect.fn(
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Grok is disabled in cod3 settings.",
+        message: "Grok is disabled in Fieldpane settings.",
       },
     });
   }
@@ -386,7 +386,7 @@ const discoverGrokMetadataViaAcpInitialize = Effect.fn(
     grokSettings,
     environment,
     cwd: process.cwd(),
-    clientInfo: { name: "cod3-provider-probe", version: "0.0.0" },
+    clientInfo: { name: "fieldpane-provider-probe", version: "0.0.0" },
   });
   const initialized = yield* acp.initialize();
   return {
@@ -418,7 +418,7 @@ export const checkGrokProviderStatus = Effect.fn("checkGrokProviderStatus")(func
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Grok is disabled in cod3 settings.",
+        message: "Grok is disabled in Fieldpane settings.",
       },
     });
   }

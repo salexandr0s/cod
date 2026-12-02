@@ -1,4 +1,4 @@
-import { minuteTick } from "@cod3/client-runtime/clock";
+import { minuteTick } from "@fieldpane/client-runtime/clock";
 import { useSyncExternalStore } from "react";
 
 export function useNowMinute(): string {

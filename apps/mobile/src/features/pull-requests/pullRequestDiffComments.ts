@@ -1,4 +1,4 @@
-import type { PullRequestReviewPosition, PullRequestReviewThread } from "@cod3/contracts";
+import type { PullRequestReviewPosition, PullRequestReviewThread } from "@fieldpane/contracts";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

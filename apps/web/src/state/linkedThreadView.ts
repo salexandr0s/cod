@@ -1,12 +1,12 @@
 import { useAtom, useAtomSet, useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey, scopeThreadRef } from "@cod3/client-runtime/environment";
-import type { SideThreadOpenIntent } from "@cod3/client-runtime/side-thread";
+import { scopedThreadKey, scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import type { SideThreadOpenIntent } from "@fieldpane/client-runtime/side-thread";
 import {
   connectLinkedEnvironment,
   type LinkedThreadOpen,
   resolveLinkedThreadOpen,
-} from "@cod3/client-runtime/linked-thread";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/linked-thread";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@fieldpane/contracts";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { AsyncResult, Atom } from "effect/reactivity";
 

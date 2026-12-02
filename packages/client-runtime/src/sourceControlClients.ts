@@ -1,12 +1,12 @@
-import { builtInSourceControlDefinitions } from "@cod3/source-control-definitions/registry";
+import { builtInSourceControlDefinitions } from "@fieldpane/source-control-definitions/registry";
 import {
   HostCredentialSettings,
   readSourceControlHostSettings,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
-} from "@cod3/source-control-core/shared/definition";
-import type { ServerSettings, SourceControlAppAccessInput } from "@cod3/contracts";
-import { parseGitRemoteRepository } from "@cod3/shared/git";
+} from "@fieldpane/source-control-core/shared/definition";
+import type { ServerSettings, SourceControlAppAccessInput } from "@fieldpane/contracts";
+import { parseGitRemoteRepository } from "@fieldpane/shared/git";
 
 export {
   isMonochromeSourceControlIcon,
@@ -21,7 +21,7 @@ export {
   type SourceControlDefinition,
   type SourceControlHostCredentials,
   type SourceControlIcon,
-} from "@cod3/source-control-core/shared/definition";
+} from "@fieldpane/source-control-core/shared/definition";
 
 export const sourceControlClients = builtInSourceControlDefinitions;
 

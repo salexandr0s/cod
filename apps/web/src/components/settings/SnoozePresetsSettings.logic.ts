@@ -1,5 +1,5 @@
-import type { SnoozePresetSetting } from "@cod3/contracts/settings";
-import { resolveSnoozePreset } from "@cod3/client-runtime/state/thread-settled";
+import type { SnoozePresetSetting } from "@fieldpane/contracts/settings";
+import { resolveSnoozePreset } from "@fieldpane/client-runtime/state/thread-settled";
 import * as Equal from "effect/Equal";
 
 /**

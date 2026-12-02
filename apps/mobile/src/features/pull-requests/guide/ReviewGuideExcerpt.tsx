@@ -2,8 +2,12 @@ import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import type { FileDiffMetadata } from "@pierre/diffs";
-import type { PullRequestReviewGuideExcerpt } from "@cod3/contracts";
-import { excerptRows, fileDiffRows, rowsToPatch } from "@cod3/client-runtime/review-guide-tour";
+import type { PullRequestReviewGuideExcerpt } from "@fieldpane/contracts";
+import {
+  excerptRows,
+  fileDiffRows,
+  rowsToPatch,
+} from "@fieldpane/client-runtime/review-guide-tour";
 import { AppText as Text } from "../../../components/ui/AppText";
 import { SymbolView } from "../../../components/ui/AppSymbol";
 import { resolveNativeReviewDiffView } from "../../diffs/nativeReviewDiffSurface";

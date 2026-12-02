@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@cod3/contracts";
+import type { ServerProviderSkill } from "@fieldpane/contracts";
 
 export function matchesSlashSkillQuery(skill: ServerProviderSkill, query: string): boolean {
   if (!skill.enabled) return false;

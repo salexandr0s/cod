@@ -178,7 +178,7 @@ function AgentActivity(
   const deepLinkRow = attentionRow ?? row0;
   const deepLink =
     deepLinkRow && deepLinkRow.deepLink.startsWith("/") && !deepLinkRow.deepLink.startsWith("//")
-      ? `cod3://${deepLinkRow.deepLink.slice(1)}`
+      ? `fieldpane://${deepLinkRow.deepLink.slice(1)}`
       : null;
   const linkModifiers = deepLink ? [widgetURL(deepLink)] : [];
 
@@ -252,10 +252,8 @@ function AgentActivity(
   // tint it through the container's foreground style, which the template image
   // inherits.
   const renderLogo = (height: number, color: Foreground, modifiers: typeof linkModifiers = []) => (
-    <HStack
-      modifiers={[frame({ width: height * 1.5, height }), foregroundStyle(color), ...modifiers]}
-    >
-      <Image assetName="Cod3Mark" modifiers={[resizable()]} />
+    <HStack modifiers={[frame({ width: height, height }), foregroundStyle(color), ...modifiers]}>
+      <Image assetName="FieldpaneMark" modifiers={[resizable()]} />
     </HStack>
   );
 
@@ -372,12 +370,12 @@ function AgentActivity(
       >
         {attentionRow
           ? attentionRow.phase === "waiting_for_approval"
-            ? // oxlint-disable-next-line cod3/no-untranslated-copy -- fallback for a Live Activity without translated text
+            ? // oxlint-disable-next-line fieldpane/no-untranslated-copy -- fallback for a Live Activity without translated text
               (text?.approval ?? "Approval")
-            : // oxlint-disable-next-line cod3/no-untranslated-copy -- fallback for a Live Activity without translated text
+            : // oxlint-disable-next-line fieldpane/no-untranslated-copy -- fallback for a Live Activity without translated text
               (text?.input ?? "Input")
           : failedRow
-            ? // oxlint-disable-next-line cod3/no-untranslated-copy -- fallback for a Live Activity without translated text
+            ? // oxlint-disable-next-line fieldpane/no-untranslated-copy -- fallback for a Live Activity without translated text
               (text?.failed ?? "Failed")
             : activeLabel}
       </Text>

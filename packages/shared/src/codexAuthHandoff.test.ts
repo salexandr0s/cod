@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, ProviderInstanceId } from "@cod3/contracts";
+import { EnvironmentId, ProviderInstanceId } from "@fieldpane/contracts";
 import {
   codexAuthorizationRequest,
   codexAuthDeliveryUrl,

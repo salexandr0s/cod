@@ -62,8 +62,8 @@ export function WorkLogLabel({
       ellipsizeMode="tail"
       className={cn(
         "min-w-0 flex-1 text-sm text-foreground-muted",
-        tone === "danger" && "font-cod3-medium text-adaptive-rose-600-400",
-        tone === "warning" && "font-cod3-medium text-warning-foreground",
+        tone === "danger" && "font-fieldpane-medium text-adaptive-rose-600-400",
+        tone === "warning" && "font-fieldpane-medium text-warning-foreground",
       )}
     >
       {children}

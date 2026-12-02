@@ -1,6 +1,6 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import { assert, describe, it } from "@effect/vitest";
-import { GitCommandError } from "@cod3/contracts";
+import { GitCommandError } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -9,13 +9,13 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import { ChildProcessSpawner } from "effect/process";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as TestSourceControlHost from "@cod3/source-control-testing/TestSourceControlHost";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as TestSourceControlHost from "@fieldpane/source-control-testing/TestSourceControlHost";
 
 import * as GitCafeApi from "./GitCafeApi.ts";
 import * as GitCafeCredentials from "./GitCafeCredentials.ts";
 import * as GitCafeSourceControlProvider from "./GitCafeSourceControlProvider.ts";
-import { userFacingSourceControlDetail } from "@cod3/source-control-core/server/SourceControlProvider";
+import { userFacingSourceControlDetail } from "@fieldpane/source-control-core/server/SourceControlProvider";
 
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 const decodeJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));

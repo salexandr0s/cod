@@ -1,6 +1,10 @@
-import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@cod3/client-runtime/environment";
-import type { ScopedThreadRef } from "@cod3/contracts";
-import type { ClientSettings } from "@cod3/contracts/settings";
+import {
+  scopedThreadKey,
+  scopeProjectRef,
+  scopeThreadRef,
+} from "@fieldpane/client-runtime/environment";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
+import type { ClientSettings } from "@fieldpane/contracts/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 

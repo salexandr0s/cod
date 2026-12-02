@@ -1,5 +1,5 @@
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
-import { ProviderCredentialError } from "@cod3/provider-core/server/errors";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
+import { ProviderCredentialError } from "@fieldpane/provider-core/server/errors";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

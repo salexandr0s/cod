@@ -5,17 +5,21 @@ import {
   holdImageCompression,
   pasteWideScreenshot,
 } from "./image-compression-hold.ts";
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "A thread draft discarded while its pasted image compresses stays discarded and can be restored",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
+  async ({ fieldpane, app, browser, screen }) => {
     await holdImageCompression(browser);
-    const project = await cod3.project("demo");
-    const source = await cod3.thread({ project, title: "Screenshot work", messages: ["first"] });
-    await cod3.thread({ project, title: "Other work", messages: ["first"] });
-    await cod3.open(source);
+    const project = await fieldpane.project("demo");
+    const source = await fieldpane.thread({
+      project,
+      title: "Screenshot work",
+      messages: ["first"],
+    });
+    await fieldpane.thread({ project, title: "Other work", messages: ["first"] });
+    await fieldpane.open(source);
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();
 
     const composer = screen.getByRole("textbox");

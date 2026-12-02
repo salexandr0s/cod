@@ -1,20 +1,25 @@
 import {
   AntigravitySettings,
+  projectSkillDirectory,
+  type ServerProvider,
+  type ProjectId,
+  type ServerSettings,
+  resolveProjectProviderInstanceEnabled,
   ClaudeSettings,
   CodexSettings,
   isProviderDriverKind,
   ProviderDriverKind,
-} from "@cod3/contracts";
-import { acpRegistryClient } from "@cod3/provider-acp-registry/client";
-import { makeProviderClientRegistry, type ProviderIcon } from "@cod3/provider-core/client";
-import { modelShortName } from "@cod3/provider-core/modelShortName";
-import { cursorClient } from "@cod3/provider-cursor/client";
-import { fxClient } from "@cod3/provider-fx/client";
-import { grokClient } from "@cod3/provider-grok/client";
-import { kiroClient } from "@cod3/provider-kiro/client";
-import { museClient } from "@cod3/provider-muse/client";
-import { openCodeClient } from "@cod3/provider-opencode/client";
-import { piClient } from "@cod3/provider-pi/client";
+} from "@fieldpane/contracts";
+import { acpRegistryClient } from "@fieldpane/provider-acp-registry/client";
+import { makeProviderClientRegistry, type ProviderIcon } from "@fieldpane/provider-core/client";
+import { modelShortName } from "@fieldpane/provider-core/modelShortName";
+import { cursorClient } from "@fieldpane/provider-cursor/client";
+import { fxClient } from "@fieldpane/provider-fx/client";
+import { grokClient } from "@fieldpane/provider-grok/client";
+import { kiroClient } from "@fieldpane/provider-kiro/client";
+import { museClient } from "@fieldpane/provider-muse/client";
+import { openCodeClient } from "@fieldpane/provider-opencode/client";
+import { piClient } from "@fieldpane/provider-pi/client";
 
 // OpenRouter's Ink and Cloud glyphs from https://openrouter.ai/brand.
 export const openRouterIcon: ProviderIcon = {
@@ -61,6 +66,23 @@ export const providerClients = makeProviderClientRegistry([
 
 export function getProviderClient(driver: string | null | undefined) {
   return isProviderDriverKind(driver) ? providerClients.get(driver) : undefined;
+}
+
+export function skillCatalogProviders(
+  providers: ReadonlyArray<ServerProvider>,
+  settings: Pick<ServerSettings, "providerInstances" | "projectSettingsOverrides">,
+  projectId: ProjectId | null,
+) {
+  return providers
+    .filter((provider) =>
+      resolveProjectProviderInstanceEnabled(settings, projectId, provider.instanceId),
+    )
+    .map((provider) => ({
+      value: provider.instanceId,
+      label:
+        provider.displayName ?? getProviderClient(provider.driver)?.label ?? provider.instanceId,
+      directory: projectSkillDirectory(provider.driver),
+    }));
 }
 
 export function resolveModelShortName(

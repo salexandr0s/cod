@@ -1,4 +1,4 @@
-import { ServerSettings } from "@cod3/contracts";
+import { ServerSettings } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { expect, it } from "vite-plus/test";
 

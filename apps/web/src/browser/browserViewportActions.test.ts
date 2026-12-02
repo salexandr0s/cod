@@ -5,7 +5,7 @@ import {
   type PreviewViewportSetting,
   ThreadId,
   type PreviewSessionSnapshot,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 const mocks = vi.hoisted(() => ({
   resize: Symbol("preview-resize"),
@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   updatePreviewServerSnapshot: vi.fn(),
 }));
 
-vi.mock("@cod3/client-runtime/state/runtime", () => ({
+vi.mock("@fieldpane/client-runtime/state/runtime", () => ({
   runAtomCommand: mocks.runAtomCommand,
   squashAtomCommandFailure: (result: { readonly error: unknown }) => result.error,
 }));

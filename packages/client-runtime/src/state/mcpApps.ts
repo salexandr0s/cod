@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@cod3/contracts";
+import { WS_METHODS } from "@fieldpane/contracts";
 import type { Atom } from "effect/reactivity";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";

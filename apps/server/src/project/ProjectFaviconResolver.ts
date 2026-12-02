@@ -13,7 +13,7 @@ import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
-import * as Cod3ProjectFileLoader from "./Cod3ProjectFileLoader.ts";
+import * as FieldpaneProjectFileLoader from "./FieldpaneProjectFileLoader.ts";
 
 const FAVICON_CACHE_CAPACITY = 512;
 const ICON_SOURCE_SCAN_BYTES = 128 * 1024;
@@ -120,7 +120,7 @@ export class ProjectFaviconResolver extends Context.Service<
     /** Forgets cached lookups for a workspace whose files changed, such as a finished clone. */
     readonly invalidate: (cwd: string) => Effect.Effect<void>;
   }
->()("cod3/project/ProjectFaviconResolver") {}
+>()("fieldpane/project/ProjectFaviconResolver") {}
 
 function extractIconHref(source: string): string | null {
   for (const [tag] of source.matchAll(HTML_LINK_RE)) {
@@ -170,7 +170,7 @@ export const make = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const workspacePaths = yield* WorkspacePaths.WorkspacePaths;
-  const projectFileLoader = yield* Cod3ProjectFileLoader.Cod3ProjectFileLoader;
+  const projectFileLoader = yield* FieldpaneProjectFileLoader.FieldpaneProjectFileLoader;
 
   const resolveIconHref = (href: string): ReadonlyArray<string> => {
     // Browsers strip surrounding whitespace from URL attributes; file paths keep theirs.

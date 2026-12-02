@@ -1,28 +1,28 @@
 !include "StrFunc.nsh"
 !ifdef BUILD_UNINSTALLER
   ${UnStrRep}
-  !define Cod3StrRep '${UnStrRep}'
+  !define FieldpaneStrRep '${UnStrRep}'
 !else
   ${StrRep}
-  !define Cod3StrRep '${StrRep}'
+  !define FieldpaneStrRep '${StrRep}'
 !endif
 
 !macro customAppRunningMessages
   Push $0
   Push $1
   ${If} $IsPowerShellAvailable == 0
-    System::Call 'kernel32::SetEnvironmentVariable(t "COD3_INSTALL_DIR", t "$INSTDIR")'
-    nsExec::ExecToStack `"$PowerShellPath" -NoProfile -NonInteractive -C "Get-CimInstance -ClassName Win32_Process | Where-Object { $$_.ExecutablePath -and [IO.Path]::GetDirectoryName($$_.ExecutablePath) -eq $$env:COD3_INSTALL_DIR } | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($$_.ExecutablePath) } | Where-Object { $$_ -in 'cod3 (Alpha)', 'cod3', 'cod3 (Nightly)' } | Select-Object -First 1 | ForEach-Object { [Console]::Write($$_) }"`
+    System::Call 'kernel32::SetEnvironmentVariable(t "FIELDPANE_INSTALL_DIR", t "$INSTDIR")'
+    nsExec::ExecToStack `"$PowerShellPath" -NoProfile -NonInteractive -C "Get-CimInstance -ClassName Win32_Process | Where-Object { $$_.ExecutablePath -and [IO.Path]::GetDirectoryName($$_.ExecutablePath) -eq $$env:FIELDPANE_INSTALL_DIR } | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($$_.ExecutablePath) } | Where-Object { $$_ -in 'Fieldpane (Alpha)', 'fieldpane', 'Fieldpane (Nightly)' } | Select-Object -First 1 | ForEach-Object { [Console]::Write($$_) }"`
     Pop $0
     Pop $1
-    System::Call 'kernel32::SetEnvironmentVariable(t "COD3_INSTALL_DIR", p 0)'
+    System::Call 'kernel32::SetEnvironmentVariable(t "FIELDPANE_INSTALL_DIR", p 0)'
     ${If} $0 == 0
-      ${If} $1 == "cod3 (Alpha)"
-      ${OrIf} $1 == "cod3"
-      ${OrIf} $1 == "cod3 (Nightly)"
-        ${Cod3StrRep} $appRunningMessage $appRunningMessage "${PRODUCT_NAME}" $1
-        ${Cod3StrRep} $appClosingMessage $appClosingMessage "${PRODUCT_NAME}" $1
-        ${Cod3StrRep} $appCannotBeClosedMessage $appCannotBeClosedMessage "${PRODUCT_NAME}" $1
+      ${If} $1 == "Fieldpane (Alpha)"
+      ${OrIf} $1 == "fieldpane"
+      ${OrIf} $1 == "Fieldpane (Nightly)"
+        ${FieldpaneStrRep} $appRunningMessage $appRunningMessage "${PRODUCT_NAME}" $1
+        ${FieldpaneStrRep} $appClosingMessage $appClosingMessage "${PRODUCT_NAME}" $1
+        ${FieldpaneStrRep} $appCannotBeClosedMessage $appCannotBeClosedMessage "${PRODUCT_NAME}" $1
       ${EndIf}
     ${EndIf}
   ${EndIf}

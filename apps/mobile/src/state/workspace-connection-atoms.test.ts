@@ -3,16 +3,16 @@ import {
   PrimaryConnectionTarget,
   type EnvironmentPresentation,
   type NetworkStatus,
-} from "@cod3/client-runtime/connection";
-import type { EnvironmentCatalogState } from "@cod3/client-runtime/state/connections";
-import type { EnvironmentShellSummary } from "@cod3/client-runtime/state/shell";
-import { EnvironmentId, type ServerConfig } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/connection";
+import type { EnvironmentCatalogState } from "@fieldpane/client-runtime/state/connections";
+import type { EnvironmentShellSummary } from "@fieldpane/client-runtime/state/shell";
+import { EnvironmentId, type ServerConfig } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { Atom, AtomRegistry } from "effect/reactivity";
 
 import { createWorkspaceConnectionAtoms } from "./workspace-connection-atoms";
 import { projectWorkspaceState } from "./workspaceModel";
-import { projectEnvironmentConnectionSummary as projectWorkspaceEnvironment } from "@cod3/client-runtime/state/presentation";
+import { projectEnvironmentConnectionSummary as projectWorkspaceEnvironment } from "@fieldpane/client-runtime/state/presentation";
 
 const ID = EnvironmentId.make("environment-1");
 function presentation(): EnvironmentPresentation {

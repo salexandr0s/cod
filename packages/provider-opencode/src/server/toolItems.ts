@@ -1,14 +1,14 @@
-import type { OrchestrationV2TurnItem } from "@cod3/contracts";
-import { HTML_RENDER_TOOL_NAME } from "@cod3/shared/htmlRender";
-import { resolveCod3McpToolId } from "@cod3/shared/cod3McpToolPresentation";
-import { formatReadToolLabel, formatSearchToolLabel } from "@cod3/shared/toolActivity";
+import type { OrchestrationV2TurnItem } from "@fieldpane/contracts";
+import { HTML_RENDER_TOOL_NAME } from "@fieldpane/shared/htmlRender";
+import { resolveFieldpaneMcpToolId } from "@fieldpane/shared/fieldpaneMcpToolPresentation";
+import { formatReadToolLabel, formatSearchToolLabel } from "@fieldpane/shared/toolActivity";
 import {
   MAX_TOOL_OUTPUT_IMAGES,
   readToolOutputImage,
   SEND_TO_USER_TOOL_NAME,
   sentMessageFromToolItem,
   type ToolOutputImage,
-} from "@cod3/shared/toolOutput";
+} from "@fieldpane/shared/toolOutput";
 
 export function openCodeToolOutput(
   output: string | undefined,
@@ -39,7 +39,7 @@ type ToolItemBase = Omit<
 function openCodeToolProjectionKind(
   toolName: string,
 ): "command_execution" | "file_change" | "file_search" | "web_search" | "dynamic_tool" {
-  if (toolName.startsWith("mcp__") || resolveCod3McpToolId(toolName) !== null)
+  if (toolName.startsWith("mcp__") || resolveFieldpaneMcpToolId(toolName) !== null)
     return "dynamic_tool";
   const normalized = toolName.toLowerCase();
   if (normalized === "todowrite") {

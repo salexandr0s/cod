@@ -1,4 +1,4 @@
-import type { EnvironmentId, ManagedPolicySummary, ProviderDriverKind } from "@cod3/contracts";
+import type { EnvironmentId, ManagedPolicySummary, ProviderDriverKind } from "@fieldpane/contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";

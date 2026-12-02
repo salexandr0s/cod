@@ -2,8 +2,11 @@ import {
   downscalableImageMimeType,
   fitImageAttachmentSize,
   IMAGE_ATTACHMENT_MAX_EDGE,
-} from "@cod3/client-runtime/image-attachment-size";
-import { IMAGE_DIMENSIONS_HEADER_BYTES, readImageDimensions } from "@cod3/shared/imageDimensions";
+} from "@fieldpane/client-runtime/image-attachment-size";
+import {
+  IMAGE_DIMENSIONS_HEADER_BYTES,
+  readImageDimensions,
+} from "@fieldpane/shared/imageDimensions";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";

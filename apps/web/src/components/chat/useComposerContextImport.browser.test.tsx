@@ -1,11 +1,11 @@
-import { threadContextRecord } from "@cod3/shared/composerContextReferences";
+import { threadContextRecord } from "@fieldpane/shared/composerContextReferences";
 import { useEffect } from "react";
 import {
   type ComposerContextRecord,
   ComposerContextId,
   EnvironmentId,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render, stubGlobal } from "../../../test/render";

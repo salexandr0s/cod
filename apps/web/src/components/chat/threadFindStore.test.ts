@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import { EnvironmentId, MessageId, ThreadId } from "@cod3/contracts";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import { EnvironmentId, MessageId, ThreadId } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

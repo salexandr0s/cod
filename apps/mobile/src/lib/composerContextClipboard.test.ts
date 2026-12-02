@@ -4,12 +4,12 @@ import {
   ComposerContextId,
   EnvironmentId,
   ThreadId,
-} from "@cod3/contracts";
-import { encodeComposerContextFragment } from "@cod3/shared/composerContextClipboard";
+} from "@fieldpane/contracts";
+import { encodeComposerContextFragment } from "@fieldpane/shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 
 const mocks = vi.hoisted(() => ({
   execute: vi.fn(),
@@ -49,7 +49,7 @@ vi.mock("../state/use-composer-drafts", () => ({
   waitForComposerDraftsLoaded: async () => {},
   findLocalComposerClipboardAttachment: mocks.local,
 }));
-vi.mock("@cod3/client-runtime/state/runtime", () => ({
+vi.mock("@fieldpane/client-runtime/state/runtime", () => ({
   executeAtomQuery: mocks.execute,
   squashAtomCommandFailure: () => new Error("offline"),
 }));
@@ -93,7 +93,7 @@ const terminal = {
   text: "Build failed",
 };
 const clipboard = {
-  text: "![Checkout](cod3-context://v1/image/image-source) [Build](cod3-context://v1/terminal/terminal-source)",
+  text: "![Checkout](fieldpane-context://v1/image/image-source) [Build](fieldpane-context://v1/terminal/terminal-source)",
   fragment: encodeComposerContextFragment({
     version: 1,
     source: { environmentId: EnvironmentId.make("source") },
@@ -193,7 +193,7 @@ describe("mobile context clipboard imports", () => {
     const controller = new AbortController();
     mocks.dispose.mockImplementationOnce(() => controller.abort());
     const imageOnly = {
-      text: "![Checkout](cod3-context://v1/image/image-source)",
+      text: "![Checkout](fieldpane-context://v1/image/image-source)",
       fragment: encodeComposerContextFragment({
         version: 1,
         source: { environmentId: EnvironmentId.make("source") },
@@ -354,7 +354,7 @@ describe("mobile context clipboard imports", () => {
   it("pastes a thread link as a chip only where the destination's agent reads its machine", async () => {
     const text = [
       "https://app.t3.codes/threads/destination/local-thread",
-      "<cod3-thread://v2/source/foreign-thread>",
+      "<fieldpane-thread://v2/source/foreign-thread>",
     ].join(" ");
     const result = await importComposerContextClipboard(
       { text, fragment: "", html: "" },
@@ -370,7 +370,7 @@ describe("mobile context clipboard imports", () => {
       threadId: "local-thread",
     });
     expect(result!.text).toBe(
-      `[Thread](cod3-context://v1/thread/${record!.contextId}) <cod3-thread://v2/source/foreign-thread>`,
+      `[Thread](fieldpane-context://v1/thread/${record!.contextId}) <fieldpane-thread://v2/source/foreign-thread>`,
     );
     expect(
       await importComposerContextClipboard(

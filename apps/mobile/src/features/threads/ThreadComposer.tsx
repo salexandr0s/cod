@@ -1,13 +1,13 @@
 import { Button } from "../../components/ui/Button";
 import * as Dialog from "../../components/ui/Dialog";
-import type { ComposerTextPaste } from "../../native/Cod3ComposerEditor.types";
+import type { ComposerTextPaste } from "../../native/FieldpaneComposerEditor.types";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import { settlePromise, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import { settlePromise, squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import { useAtomValue } from "@effect/atom-react";
-import { clampFileAttachmentUploadBytes } from "@cod3/client-runtime/state/attachments";
-import { pastedTextDisposition, replaceTextSelection } from "@cod3/client-runtime/text-paste";
+import { clampFileAttachmentUploadBytes } from "@fieldpane/client-runtime/state/attachments";
+import { pastedTextDisposition, replaceTextSelection } from "@fieldpane/client-runtime/text-paste";
 import {
   AuthOrchestrationOperateScope,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -16,14 +16,14 @@ import {
   type EnvironmentId,
   type MessageId,
   type ModelSelection,
-  type ServerConfig as Cod3ServerConfig,
+  type ServerConfig as FieldpaneServerConfig,
   type UsageLimitsReport,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   collectProviderUsageLimits,
   hasProviderUsageLimits,
   isUsageLimitsCommand,
-} from "@cod3/shared/usageLimits";
+} from "@fieldpane/shared/usageLimits";
 import { StackActions, useFocusEffect, useNavigation } from "@react-navigation/native";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";
@@ -55,7 +55,7 @@ import { useProject, useVisibleThreadShells } from "../../state/entities";
 import { useMentionableEnvironments } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";
 import { useEnvironmentScopeDenied } from "../../state/session";
-import { scopeProjectRef } from "@cod3/client-runtime/environment";
+import { scopeProjectRef } from "@fieldpane/client-runtime/environment";
 
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -80,7 +80,7 @@ import {
   ComposerInlineControl,
   ComposerToolbarRow,
 } from "../../components/ComposerToolbar";
-import { formatTokens } from "@cod3/shared/usageFormat";
+import { formatTokens } from "@fieldpane/shared/usageFormat";
 import { ComposerModelControl } from "../../components/ComposerModelControl";
 import {
   composerStripAttachments,
@@ -98,7 +98,7 @@ import { Menu } from "../../components/ui/Menu";
 import {
   composerRunsDraftLocally,
   type ActiveTurnComposerAction,
-} from "@cod3/client-runtime/state/composer-dispatch";
+} from "@fieldpane/client-runtime/state/composer-dispatch";
 import type { FollowUpBehavior } from "../../lib/followUpBehavior";
 import {
   resolveComposerSendPresentation,
@@ -109,8 +109,8 @@ import { ComposerCommandPopover } from "./ComposerCommandPopover";
 import { ComposerPopoverAnchor } from "./ComposerPopoverAnchor";
 import { ComposerQueuedEditAttachments } from "./ComposerQueuedEdit";
 import { useComposerCommandMenu } from "./use-composer-command-menu";
-import type { ComposerEnvironmentCandidate } from "@cod3/client-runtime/composerThreadItems";
-import { offersLinkedEnvironments } from "@cod3/client-runtime/link-request";
+import type { ComposerEnvironmentCandidate } from "@fieldpane/client-runtime/composerThreadItems";
+import { offersLinkedEnvironments } from "@fieldpane/client-runtime/link-request";
 import {
   ComposerDictationCancelAction,
   ComposerDictationDraftContent,
@@ -154,7 +154,7 @@ export interface ThreadComposerProps {
   /** Arms a fresh session for the next message; absent where `/clear` is unavailable. */
   readonly onFreshSession?: () => void;
   readonly offersSideChat?: boolean;
-  readonly serverConfig: Cod3ServerConfig | null;
+  readonly serverConfig: FieldpaneServerConfig | null;
   readonly queueCount: number;
   readonly activeThreadBusy: boolean;
   /** Sending declines a pending approval and redirects the agent, so `/side` is plain text. */
@@ -506,7 +506,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     !modelUnavailable;
 
   // A pending sheet presentation or focus restore has no composer left to act on.
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- disposes the pending settings sheet presentation and focus restore on unmount
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- disposes the pending settings sheet presentation and focus restore on unmount
   useEffect(() => () => disposeSettingsSheetPresentation(), []);
 
   const onPressPreview = (source: FilePreviewSource) => {
@@ -586,7 +586,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     armAgentAwarenessLiveActivityForLocalWork({
       environmentId: props.environmentId,
       threadTitle: props.selectedThread.title,
-      projectTitle: props.environmentLabel ?? "cod3",
+      projectTitle: props.environmentLabel ?? "fieldpane",
     });
   };
 
@@ -626,7 +626,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     settingsSheetPresentation.onDismissed();
   });
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- subscribes to the native stack's finishTransitioning event to restore the keyboard after a sheet dismisses
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- subscribes to the native stack's finishTransitioning event to restore the keyboard after a sheet dismisses
   useEffect(
     () =>
       // The native-stack patch exposes UIKit dismissal completion; restore the keyboard then.
@@ -1020,7 +1020,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
                   ))}
                   {stripAttachments.length > compactAttachmentLimit ? (
                     <View className="size-[30px] items-center justify-center rounded-lg bg-subtle-strong">
-                      <Text className="text-foreground-muted text-2xs font-cod3-bold">
+                      <Text className="text-foreground-muted text-2xs font-fieldpane-bold">
                         +{stripAttachments.length - compactAttachmentLimit}
                       </Text>
                     </View>

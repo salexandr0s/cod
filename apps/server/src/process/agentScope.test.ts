@@ -5,9 +5,9 @@ import * as NodePath from "node:path";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, expect, it } from "@effect/vitest";
-import { AgentScope } from "@cod3/shared/AgentScope";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { symlinksSupported } from "@cod3/shared/testing/symlinks";
+import { AgentScope } from "@fieldpane/shared/AgentScope";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { symlinksSupported } from "@fieldpane/shared/testing/symlinks";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -76,7 +76,7 @@ const withFakeSystemd = <A, E>(
   } = {},
 ) =>
   Effect.gen(function* () {
-    const bin = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cod3-agent-scope-"));
+    const bin = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "fieldpane-agent-scope-"));
     for (const name of ["systemd-run", "systemctl", "agent"]) {
       NodeFS.writeFileSync(NodePath.join(bin, name), "", { mode: 0o755 });
     }
@@ -147,7 +147,7 @@ const withFakeSystemd = <A, E>(
   }).pipe(
     Effect.scoped,
     Effect.provide(
-      ServerConfig.layerTest(process.cwd(), { prefix: "cod3-agent-scope-" }).pipe(
+      ServerConfig.layerTest(process.cwd(), { prefix: "fieldpane-agent-scope-" }).pipe(
         Layer.provideMerge(NodeServices.layer),
       ),
     ),

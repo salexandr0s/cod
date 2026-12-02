@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/provider-cursor",
+  "name": "@fieldpane/provider-cursor",
   "private": true,
   "type": "module",
   "exports": {
@@ -53,18 +53,18 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
-    "@cod3/provider-core": "workspace:*",
-    "@cod3/shared": "workspace:*",
     "@cursor/sdk": "1.4.2",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/provider-core": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
     "effect": "catalog:",
     "jsonc-parser": "3.3.1",
     "yaml": "catalog:"
   },
   "devDependencies": {
-    "@cod3/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
+    "@fieldpane/provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

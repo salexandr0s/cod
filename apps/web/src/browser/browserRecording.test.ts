@@ -3,7 +3,7 @@ import {
   EnvironmentId,
   ThreadId,
   type DesktopPreviewBridge,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const {

@@ -1,4 +1,4 @@
-import { EDITORS, type EditorId } from "@cod3/contracts";
+import { EDITORS, type EditorId } from "@fieldpane/contracts";
 
 import { getLocalFileManagerName } from "~/lib/utils";
 import { msg } from "gt-react";

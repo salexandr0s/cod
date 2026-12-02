@@ -19,7 +19,7 @@ const NativeSegmentedControl = requireNativeView<
     appearance: string;
     onSelectionChange: (event: NativeSyntheticEvent<{ index: number }>) => void;
   }
->("Cod3NativeControls", "SegmentedControl");
+>("FieldpaneNativeControls", "SegmentedControl");
 
 export function SegmentedControl<Value extends string | number>(
   props: SegmentedControlProps<Value>,

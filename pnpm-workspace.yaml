@@ -2,7 +2,7 @@ packages:
   - apps/*
   - evals
   - infra/*
-  - oxlint-plugin-cod3
+  - oxlint-plugin-fieldpane
   - packages/*
   - scripts
 

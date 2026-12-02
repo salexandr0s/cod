@@ -8,17 +8,17 @@ import {
   type OrchestrationV2IdleCompaction,
   type OrchestrationV2UserMessageInputIntent,
   ScheduledTaskId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@cod3/shared/composerContextReferences";
-import { filePreviewKind } from "@cod3/shared/filePreview";
-import { imageMimeType } from "@cod3/shared/image";
-import { videoMimeType } from "@cod3/shared/video";
+} from "@fieldpane/shared/composerContextReferences";
+import { filePreviewKind } from "@fieldpane/shared/filePreview";
+import { imageMimeType } from "@fieldpane/shared/image";
+import { videoMimeType } from "@fieldpane/shared/video";
 import { msg } from "gt-i18n";
 
-/** The working row while cod3's own compaction runs. */
+/** The working row while Fieldpane's own compaction runs. */
 export const IDLE_COMPACTING_LABELS = {
   beforeCacheExpires: msg("Compacting before the cache expires…"),
   onReturn: msg("Compacting…"),
@@ -69,7 +69,7 @@ export function resolveUserMessagePresentation(message: {
   readonly context?: { readonly guest?: GuestMessageAttribution | undefined } | undefined;
 }): {
   readonly text: string;
-  readonly attribution: "automation" | "agent" | "cod3" | "guest" | null;
+  readonly attribution: "automation" | "agent" | "fieldpane" | "guest" | null;
   readonly scheduledTaskId: ScheduledTaskId | undefined;
   /** Set when `attribution` is "guest". */
   readonly guestName?: string;
@@ -109,7 +109,11 @@ export function resolveUserMessagePresentation(message: {
     // The agent needs words to start a turn; people sent only the attachments.
     text: isAttachmentOnlyBootstrapPrompt(message.text) ? "" : message.text,
     attribution:
-      message.createdBy !== "agent" ? null : message.creationSource === "server" ? "cod3" : "agent",
+      message.createdBy !== "agent"
+        ? null
+        : message.creationSource === "server"
+          ? "fieldpane"
+          : "agent",
     scheduledTaskId: undefined,
   };
 }

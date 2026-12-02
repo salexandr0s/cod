@@ -1,5 +1,9 @@
-import { type LinkedPrompt, promptLinkAppPath, promptLinkDeepLink } from "@cod3/shared/promptLinks";
-import { parseNewThreadLink, parseThreadLinkPrompt } from "@cod3/shared/promptLinksCopy";
+import {
+  type LinkedPrompt,
+  promptLinkAppPath,
+  promptLinkDeepLink,
+} from "@fieldpane/shared/promptLinks";
+import { parseNewThreadLink, parseThreadLinkPrompt } from "@fieldpane/shared/promptLinksCopy";
 import { useLocation } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 import { msg, T, useGT, useMessages } from "gt-react";
@@ -46,7 +50,7 @@ function summarize(
           ? {
               title: resolve(msg("Open this thread")),
               description: resolve(
-                msg("It opens in cod3 if you're connected to the machine it runs on."),
+                msg("It opens in Fieldpane if you're connected to the machine it runs on."),
               ),
               prompt: null,
               details: [],
@@ -142,7 +146,7 @@ function HostedPromptLinkLanding({
   const onPhone = /android|iphone|ipad/i.test(navigator.userAgent);
   const autoOpenedRef = useRef(false);
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- redirects window.location to the app deep link once when the user chose to always open in the app
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- redirects window.location to the app deep link once when the user chose to always open in the app
   useEffect(() => {
     if (!openInAppRemembered || !summary.ok || autoOpenedRef.current) return;
     autoOpenedRef.current = true;
@@ -168,7 +172,7 @@ function HostedPromptLinkLanding({
           </AlertTitle>
           <AlertDescription>
             {gt(
-              "{count, plural, one {cod3 removed {count} hidden character. Read the prompt before you send it.} other {cod3 removed {count} hidden characters. Read the prompt before you send it.}}",
+              "{count, plural, one {Fieldpane removed {count} hidden character. Read the prompt before you send it.} other {Fieldpane removed {count} hidden characters. Read the prompt before you send it.}}",
               { count: prompt.hiddenCharacters },
             )}
           </AlertDescription>
@@ -192,7 +196,7 @@ function HostedPromptLinkLanding({
           </Button>
         ) : null}
         <Button variant="ghost" render={<a href={DESKTOP_DOWNLOAD_URL} />}>
-          <T>Get cod3</T>
+          <T>Get Fieldpane</T>
         </Button>
       </div>
       <label className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">

@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@cod3/contracts";
+import type { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 
 export interface TerminalGridSize {
   readonly cols: number;

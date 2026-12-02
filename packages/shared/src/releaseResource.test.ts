@@ -10,7 +10,7 @@ describe("releaseResourceAttributes", () => {
     ["preview", {}, "preview", "staging"],
     [
       "stable",
-      { "deployment.environment.name": "staging", "cod3.release.channel": "" },
+      { "deployment.environment.name": "staging", "fieldpane.release.channel": "" },
       "stable",
       "staging",
     ],
@@ -18,7 +18,7 @@ describe("releaseResourceAttributes", () => {
     "%s (operator: %o) reports %s in %s",
     (channel, operatorAttributes, expectedChannel, environment) => {
       expect(releaseResourceAttributes(channel, operatorAttributes)).toEqual({
-        "cod3.release.channel": expectedChannel,
+        "fieldpane.release.channel": expectedChannel,
         "deployment.environment.name": environment,
       });
     },

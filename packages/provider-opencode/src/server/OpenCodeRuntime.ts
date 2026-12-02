@@ -1,7 +1,11 @@
-import { resolveProviderProbeTimeoutMs } from "@cod3/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@fieldpane/provider-core/server/snapshotProbe";
 import * as NodeURL from "node:url";
 
-import type { ChatAttachment, ModelSelection, ProviderApprovalDecision } from "@cod3/contracts";
+import type {
+  ChatAttachment,
+  ModelSelection,
+  ProviderApprovalDecision,
+} from "@fieldpane/contracts";
 import {
   createOpencodeClient,
   type Agent,
@@ -30,16 +34,19 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { signalProcessGroup } from "@cod3/provider-core/server/processGroup";
-import { isWindowsCommandNotFound } from "@cod3/provider-core/server/snapshotProbe";
+import { signalProcessGroup } from "@fieldpane/provider-core/server/processGroup";
+import { isWindowsCommandNotFound } from "@fieldpane/provider-core/server/snapshotProbe";
 import * as OpenCodeServerLedger from "./OpenCodeServerLedger.ts";
-import { collectStreamAsString } from "@cod3/provider-core/server/snapshotProbe";
-import * as NetService from "@cod3/shared/Net";
-import { AgentScope } from "@cod3/shared/AgentScope";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { DEFAULT_VARIANT_CHOICE_ID, getModelSelectionStringOptionValue } from "@cod3/shared/model";
-import { parseSemver } from "@cod3/shared/semver";
-import { resolveSpawnCommand } from "@cod3/shared/shell";
+import { collectStreamAsString } from "@fieldpane/provider-core/server/snapshotProbe";
+import * as NetService from "@fieldpane/shared/Net";
+import { AgentScope } from "@fieldpane/shared/AgentScope";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import {
+  DEFAULT_VARIANT_CHOICE_ID,
+  getModelSelectionStringOptionValue,
+} from "@fieldpane/shared/model";
+import { parseSemver } from "@fieldpane/shared/semver";
+import { resolveSpawnCommand } from "@fieldpane/shared/shell";
 const encodeUnknownJsonStringExit = Schema.encodeUnknownExit(Schema.fromJsonString(Schema.Unknown));
 const OPENCODE_EMPTY_CONFIG_CONTENT = "{}";
 
@@ -360,7 +367,7 @@ export class OpenCodeRuntime extends Context.Service<
       client: OpencodeClient,
     ) => Effect.Effect<ReadonlyArray<OpenCodeSkill>, OpenCodeRuntimeError>;
   }
->()("@cod3/provider-opencode/server/OpenCodeRuntime") {}
+>()("@fieldpane/provider-opencode/server/OpenCodeRuntime") {}
 
 export function parseServerUrlFromOutput(output: string): string | null {
   // The last element is an unfinished line; a chunk can end mid-URL.

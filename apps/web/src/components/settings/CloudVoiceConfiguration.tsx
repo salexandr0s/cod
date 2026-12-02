@@ -1,16 +1,16 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { cloudSpeechDisclosure } from "@cod3/shared/speechCopy";
-import type { PreparedConnection } from "@cod3/client-runtime/connection";
-import { hasFeatureFlag } from "@cod3/client-runtime/state/server";
+import { cloudSpeechDisclosure } from "@fieldpane/shared/speechCopy";
+import type { PreparedConnection } from "@fieldpane/client-runtime/connection";
+import { hasFeatureFlag } from "@fieldpane/client-runtime/state/server";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@cod3/client-runtime/secret-request";
+} from "@fieldpane/client-runtime/secret-request";
 import {
   getCloudSpeechKeys,
   getCloudSpeechModels,
   setCloudSpeechKey,
-} from "@cod3/client-runtime/voice-input";
+} from "@fieldpane/client-runtime/voice-input";
 import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
@@ -24,7 +24,7 @@ import {
   type SecretProviderId,
   type SettingsSecretValue,
   type VoiceTranscriptionDestination,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

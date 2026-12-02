@@ -8,8 +8,8 @@ import {
   EnvironmentId,
   ThreadId,
   sessionGrantsScope,
-} from "@cod3/contracts";
-import { type KnownTerminalSession } from "@cod3/client-runtime/state/terminal";
+} from "@fieldpane/contracts";
+import { type KnownTerminalSession } from "@fieldpane/client-runtime/state/terminal";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppBar } from "../../components/ui/AppBar";
 import { useNativeColumnLayoutMetrics } from "../../native/native-layout-metrics";

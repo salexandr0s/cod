@@ -1,5 +1,5 @@
-import type { PreparedConnection } from "@cod3/client-runtime/connection";
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
+import type { PreparedConnection } from "@fieldpane/client-runtime/connection";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { markdownTree } from "~/markdown/wordsHast";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -31,8 +31,8 @@ vi.mock(import("~/state/assets"), async (original) => {
 });
 vi.mock(import("~/state/session"), async (original) => {
   const { Option } = await import("effect");
-  const { PrimaryConnectionTarget } = await import("@cod3/client-runtime/connection");
-  const { EnvironmentId } = await import("@cod3/contracts");
+  const { PrimaryConnectionTarget } = await import("@fieldpane/client-runtime/connection");
+  const { EnvironmentId } = await import("@fieldpane/contracts");
   const target = new PrimaryConnectionTarget({
     environmentId: EnvironmentId.make("environment-1"),
     label: "Local",

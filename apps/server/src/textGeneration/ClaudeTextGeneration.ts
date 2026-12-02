@@ -7,19 +7,19 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import { type ClaudeSettings, TextGenerationError } from "@cod3/contracts";
-import { resolveSpawnCommand } from "@cod3/shared/shell";
+import { type ClaudeSettings, TextGenerationError } from "@fieldpane/contracts";
+import { resolveSpawnCommand } from "@fieldpane/shared/shell";
 
-import * as TextGenerationOperations from "@cod3/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@fieldpane/provider-core/server/textGenerationOperations";
 import {
   normalizeCliError,
   toJsonSchemaObject,
-} from "@cod3/provider-core/server/textGenerationUtils";
+} from "@fieldpane/provider-core/server/textGenerationUtils";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
   getProviderOptionDescriptors,
-} from "@cod3/shared/model";
+} from "@fieldpane/shared/model";
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,
   type ClaudeModelCatalog,
@@ -198,7 +198,7 @@ export const makeClaudeTextGeneration = Effect.fn("makeClaudeTextGeneration")(fu
     const workingDirectory =
       operation === "generateThreadTitle"
         ? yield* fileSystem
-            .makeTempDirectoryScoped({ prefix: "cod3-claude-title-" })
+            .makeTempDirectoryScoped({ prefix: "fieldpane-claude-title-" })
             .pipe(
               Effect.mapError((cause) =>
                 normalizeCliError("claude", operation, cause, "Failed to create title directory"),

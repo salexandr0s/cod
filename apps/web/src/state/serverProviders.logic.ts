@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@cod3/contracts";
+import type { ServerProvider } from "@fieldpane/contracts";
 
 const CHECKED_AT_ONLY_KEYS = new Set(["usageLimits", "versionAdvisory"]);
 

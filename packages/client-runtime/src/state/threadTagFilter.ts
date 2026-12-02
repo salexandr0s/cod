@@ -4,7 +4,7 @@ import {
   type OrchestrationV2ThreadShell,
   type ScopedThreadRef,
   type ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import { threadKey } from "./entities.ts";
 

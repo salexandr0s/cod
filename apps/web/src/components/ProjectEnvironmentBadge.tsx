@@ -1,4 +1,4 @@
-import type { EnvironmentId, EnvironmentMachineKind } from "@cod3/contracts";
+import type { EnvironmentId, EnvironmentMachineKind } from "@fieldpane/contracts";
 import { useGT } from "gt-react";
 
 import type { SidebarProjectSnapshot } from "~/sidebarProjectGrouping";

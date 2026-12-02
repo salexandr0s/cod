@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@cod3/contracts";
+import type { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { type PullRequestListSort } from "../components/pullRequest/pullRequestListPreferences";

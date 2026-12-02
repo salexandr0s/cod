@@ -1,4 +1,4 @@
-import type { ContextMenuItem, ContextMenuSource } from "@cod3/contracts";
+import type { ContextMenuItem, ContextMenuSource } from "@fieldpane/contracts";
 import { msg } from "gt-react";
 
 import { m } from "./i18n/messages";

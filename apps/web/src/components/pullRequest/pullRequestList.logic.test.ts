@@ -1,11 +1,11 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import type {
   EnvironmentId,
   ProjectId,
   PullRequestAction,
   PullRequestListEntry,
   PullRequestSummary,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -55,10 +55,10 @@ function entry(
     provider: SourceControlProviderKind.make("github"),
     host: "github.com",
     projectId: "project-1",
-    projectTitle: "cod3",
-    repository: "pingdotgg/cod3",
+    projectTitle: "fieldpane",
+    repository: "pingdotgg/fieldpane",
     title: "Add the pull requests page",
-    url: `https://github.com/pingdotgg/cod3/pull/${overrides.number}`,
+    url: `https://github.com/pingdotgg/fieldpane/pull/${overrides.number}`,
     author: { login: "octocat", name: null, avatarUrl: null },
     headBranch: `feat/branch-${overrides.number}`,
     baseBranch: "main",
@@ -102,7 +102,7 @@ describe("visible pull request line-count targets", () => {
     );
     expect([...keys]).toEqual([secondKey]);
     expect(pullRequestStatsBatches(entriesByKey, keys)[0]?.input.refs).toEqual([
-      { projectId: "project-1", repository: "pingdotgg/cod3", number: 2 },
+      { projectId: "project-1", repository: "pingdotgg/fieldpane", number: 2 },
     ]);
   });
 
@@ -415,7 +415,7 @@ describe("remembered pull request list controls", () => {
   // regression: #9188 corrupt stored list controls broke the page
   it("falls back to the default controls when storage is corrupt", () => {
     const storage = makeStorage();
-    storage.setItem("cod3.pullRequests.preferences", "{not json");
+    storage.setItem("fieldpane.pullRequests.preferences", "{not json");
     expect(readPullRequestListPreferences(storage)).toEqual({ involvement: "all", state: "open" });
   });
 
@@ -701,7 +701,7 @@ describe("pull request list overrides", () => {
   const entry = (number: number, state: "open" | "closed" | "merged") =>
     ({
       host: "github.com",
-      repository: "pingdotgg/cod3",
+      repository: "pingdotgg/fieldpane",
       number,
       state,
       isDraft: false,

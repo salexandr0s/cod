@@ -10,17 +10,20 @@ import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { ne } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
-import { DEFAULT_MANAGED_TUNNEL_LIMIT, type RelayCod3ChatPlan } from "@cod3/contracts/relay";
+import {
+  DEFAULT_MANAGED_TUNNEL_LIMIT,
+  type RelayFieldpaneChatPlan,
+} from "@fieldpane/contracts/relay";
 
 import * as RelayDb from "../db.ts";
 import { relayManagedEndpointAllocations } from "../persistence/schema.ts";
-import * as Cod3ChatAccounts from "../cod3chat/Cod3ChatAccounts.ts";
+import * as FieldpaneChatAccounts from "../fieldpanechat/FieldpaneChatAccounts.ts";
 import * as ManagedTunnelLimits from "./ManagedTunnelLimits.ts";
 
 const BACKFILL_MIGRATION = "20261028062605_backfill_withdrawn_tunnel_allocations";
 
 class FakeTransaction extends Context.Service<FakeTransaction, { holdsLock: boolean }>()(
-  "cod3-relay/environments/ManagedTunnelLimits.test/FakeTransaction",
+  "fieldpane-relay/environments/ManagedTunnelLimits.test/FakeTransaction",
 ) {}
 
 interface FakeDbInput {
@@ -82,14 +85,17 @@ function makeFakeDb(input: FakeDbInput) {
   } as unknown as RelayDb.RelayDb["Service"];
 }
 
-const cod3ChatLayer = (plan: RelayCod3ChatPlan | "lookup-fails", lookups?: Array<string>) =>
-  Layer.mock(Cod3ChatAccounts.Cod3ChatAccounts, {
+const fieldpaneChatLayer = (
+  plan: RelayFieldpaneChatPlan | "lookup-fails",
+  lookups?: Array<string>,
+) =>
+  Layer.mock(FieldpaneChatAccounts.FieldpaneChatAccounts, {
     available: true,
     getLink: ({ userId }) => {
       lookups?.push(userId);
       return plan === "lookup-fails"
         ? Effect.fail(
-            new Cod3ChatAccounts.Cod3ChatRequestFailed({
+            new FieldpaneChatAccounts.FieldpaneChatRequestFailed({
               operation: "get-link",
               cause: new Error("down"),
             }),
@@ -101,7 +107,7 @@ const cod3ChatLayer = (plan: RelayCod3ChatPlan | "lookup-fails", lookups?: Array
 const reserve = (
   input: Omit<FakeDbInput, "otherSlots"> & {
     readonly activeTunnels: number;
-    readonly plan: RelayCod3ChatPlan | "lookup-fails";
+    readonly plan: RelayFieldpaneChatPlan | "lookup-fails";
     readonly lookups?: Array<string>;
   },
 ) =>
@@ -117,7 +123,7 @@ const reserve = (
             makeFakeDb({ ...input, otherSlots: () => input.activeTunnels }),
           ),
         ),
-        Layer.provide(cod3ChatLayer(input.plan, input.lookups)),
+        Layer.provide(fieldpaneChatLayer(input.plan, input.lookups)),
       ),
     ),
   );
@@ -138,7 +144,7 @@ const getOverride = (override?: number) =>
             }),
           ),
         ),
-        Layer.provide(cod3ChatLayer("free")),
+        Layer.provide(fieldpaneChatLayer("free")),
       ),
     ),
   );
@@ -175,7 +181,7 @@ describe("ManagedTunnelLimits", () => {
           Layer.provide(
             Layer.succeed(RelayDb.RelayDb, makeFakeDb({ otherSlots: () => reserved.length })),
           ),
-          Layer.provide(cod3ChatLayer("free")),
+          Layer.provide(fieldpaneChatLayer("free")),
         ),
       ),
     );

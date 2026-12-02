@@ -1,16 +1,16 @@
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import { expect } from "e2e";
-import { COD3_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./cod3.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./fieldpane.ts";
 import { startSecondServer } from "./second-server.ts";
 import { run } from "./shell.ts";
 
 test(
   "Discover projects on either machine and keep existing pins",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    const pinned = await cod3.project("second-pin");
+  async ({ fieldpane, app, screen, browser }) => {
+    const pinned = await fieldpane.project("second-pin");
     const path = await runPromise(Path.Path);
     const fs = await runPromise(FileSystem.FileSystem);
     const parent = path.join(path.dirname(pinned), "GitHub");
@@ -44,11 +44,11 @@ test(
     ]);
 
     const server = startSecondServer(app.baseUrl ?? "");
-    const primary = makeState(COD3_HOME);
+    const primary = makeState(FIELDPANE_HOME);
     try {
       const { host, token } = await server.ready;
       await runPromise(primary.cli(["project", "add", existing]));
-      await cod3.open("/settings/connections");
+      await fieldpane.open("/settings/connections");
       await screen.getByRole("button", "Add environment").tap();
       const pairing = screen.getByRole("dialog");
       await pairing.getByPlaceholder("backend.example.com").fill(host);

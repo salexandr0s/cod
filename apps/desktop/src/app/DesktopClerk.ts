@@ -8,14 +8,15 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 
-import { codexAuthDeliveryUrl, readCodexAuthHandoff } from "@cod3/shared/codexAuthHandoff";
+import { codexAuthDeliveryUrl, readCodexAuthHandoff } from "@fieldpane/shared/codexAuthHandoff";
+import { readPetPrompt } from "../pets/PetPrompt.ts";
 import { receiveCodexAuthCallback, CodexAuthCallbackError } from "./CodexAuthCallback.ts";
 import * as ElectronShell from "../electron/ElectronShell.ts";
-import { providerAuthReturnUrl } from "@cod3/shared/providerAuthReturnUrl";
-import { promptLinkAppPath } from "@cod3/shared/promptLinks";
-import { readPairingAppLink } from "@cod3/shared/remote";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { clerkFrontendApiHostnameFromPublishableKey } from "@cod3/shared/relayAuth";
+import { providerAuthReturnUrl } from "@fieldpane/shared/providerAuthReturnUrl";
+import { promptLinkAppPath } from "@fieldpane/shared/promptLinks";
+import { readPairingAppLink } from "@fieldpane/shared/remote";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { clerkFrontendApiHostnameFromPublishableKey } from "@fieldpane/shared/relayAuth";
 import * as ElectronApp from "../electron/ElectronApp.ts";
 import * as ElectronProtocol from "../electron/ElectronProtocol.ts";
 import * as ElectronWindow from "../electron/ElectronWindow.ts";
@@ -24,7 +25,7 @@ import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 import { openClerkTokenStorage } from "./ClerkTokenStore.ts";
 import * as DesktopWebLinks from "./DesktopWebLinks.ts";
 
-declare const __COD3_BUILD_CLERK_PUBLISHABLE_KEY__: string | undefined;
+declare const __FIELDPANE_BUILD_CLERK_PUBLISHABLE_KEY__: string | undefined;
 
 export class DesktopClerkBridgeInitializationError extends Schema.TaggedError<DesktopClerkBridgeInitializationError>()(
   "DesktopClerkBridgeInitializationError",
@@ -64,7 +65,7 @@ export class DesktopClerk extends Context.Service<
       | Scope.Scope
     >;
   }
->()("@cod3/desktop/app/DesktopClerk") {}
+>()("@fieldpane/desktop/app/DesktopClerk") {}
 
 function resolveDesktopClerkFrontendApiHostname(
   publishableKey: string | undefined,
@@ -80,9 +81,9 @@ function resolveDesktopClerkFrontendApiHostname(
 }
 
 export const desktopClerkFrontendApiHostname = resolveDesktopClerkFrontendApiHostname(
-  typeof __COD3_BUILD_CLERK_PUBLISHABLE_KEY__ === "undefined"
+  typeof __FIELDPANE_BUILD_CLERK_PUBLISHABLE_KEY__ === "undefined"
     ? undefined
-    : __COD3_BUILD_CLERK_PUBLISHABLE_KEY__,
+    : __FIELDPANE_BUILD_CLERK_PUBLISHABLE_KEY__,
 );
 
 function createDesktopClerkBridge(stateDir: string, isDevelopment: boolean, userDataPath: string) {
@@ -221,8 +222,16 @@ export const make = Effect.gen(function* () {
         void runPromise(webLinks.receive(value));
         return true;
       };
+      const receivePetPrompt = (value: string) => {
+        const request = readPetPrompt(userDataPath, value);
+        if (!request) return false;
+        void runPromise(webLinks.receive(request));
+        return true;
+      };
       const args = yield* HostProcess.Arguments;
-      args.some((value) => startProviderAuthHandoff(value) || openAppLink(value));
+      args.some(
+        (value) => receivePetPrompt(value) || startProviderAuthHandoff(value) || openAppLink(value),
+      );
       const openWebLink = (url: string) => {
         if (!DesktopWebLinks.isWebLink(url)) return false;
         void runPromise(webLinks.receive(url));
@@ -243,7 +252,10 @@ export const make = Effect.gen(function* () {
         if (
           argv?.some(
             (value) =>
-              startProviderAuthHandoff(value) || resumeProviderAuth(value) || openAppLink(value),
+              receivePetPrompt(value) ||
+              startProviderAuthHandoff(value) ||
+              resumeProviderAuth(value) ||
+              openAppLink(value),
           )
         )
           return;

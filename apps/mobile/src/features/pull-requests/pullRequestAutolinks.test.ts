@@ -1,4 +1,4 @@
-import { changeRequestReferenceAutolinker } from "@cod3/client-runtime/pull-request-references";
+import { changeRequestReferenceAutolinker } from "@fieldpane/client-runtime/pull-request-references";
 import { describe, expect, it } from "vite-plus/test";
 
 import { nativePullRequestMarkdown } from "./pullRequestAutolinks";

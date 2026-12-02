@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@cod3/contracts";
+import type { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 

@@ -1,4 +1,4 @@
-import { ClientSettingsSchema, type ClientSettings } from "@cod3/contracts";
+import { ClientSettingsSchema, type ClientSettings } from "@fieldpane/contracts";
 
 import { getLocalStorageItem, setLocalStorageItem } from "./hooks/useLocalStorage";
 

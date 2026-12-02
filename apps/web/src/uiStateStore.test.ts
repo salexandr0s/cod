@@ -1,4 +1,4 @@
-import { ThreadId } from "@cod3/contracts";
+import { ThreadId } from "@fieldpane/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {
@@ -213,7 +213,7 @@ describe("uiStateStore persistence", () => {
   });
 
   it("restores the sidebar project scope across reloads", () => {
-    const keys = ["github.com/pingdotgg/cod3", "github.com/pingdotgg/uploadthing"];
+    const keys = ["github.com/pingdotgg/fieldpane", "github.com/pingdotgg/uploadthing"];
     persistState(makeUiState({ sidebarProjectScopeKeys: keys }));
 
     const persisted = JSON.parse(
@@ -224,13 +224,13 @@ describe("uiStateStore persistence", () => {
   });
 
   it("keeps a single-project scope readable by older clients", () => {
-    persistState(makeUiState({ sidebarProjectScopeKeys: ["github.com/pingdotgg/cod3"] }));
+    persistState(makeUiState({ sidebarProjectScopeKeys: ["github.com/pingdotgg/fieldpane"] }));
 
     const persisted = JSON.parse(
       localStorageStub.getItem(PERSISTED_STATE_KEY) ?? "{}",
     ) as PersistedUiState;
 
-    expect(persisted.sidebarProjectScopeKey).toBe("github.com/pingdotgg/cod3");
+    expect(persisted.sidebarProjectScopeKey).toBe("github.com/pingdotgg/fieldpane");
   });
 
   it("keeps legacy projects omitted from the expanded list collapsed across a save and reload", () => {
@@ -250,8 +250,8 @@ describe("uiStateStore persistence", () => {
 
   it("restores a single-project scope saved before multi-project filtering", () => {
     expect(
-      parsePersistedState({ sidebarProjectScopeKey: "github.com/pingdotgg/cod3" })
+      parsePersistedState({ sidebarProjectScopeKey: "github.com/pingdotgg/fieldpane" })
         .sidebarProjectScopeKeys,
-    ).toEqual(["github.com/pingdotgg/cod3"]);
+    ).toEqual(["github.com/pingdotgg/fieldpane"]);
   });
 });

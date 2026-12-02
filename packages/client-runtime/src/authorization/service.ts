@@ -6,10 +6,10 @@ import {
   type ClientConnectionMethod,
   EnvironmentId,
   type ExecutionEnvironmentDescriptor,
-} from "@cod3/contracts";
-import { RelayEnvironmentConnectScope } from "@cod3/contracts/relay";
-import * as KeyedLock from "@cod3/shared/KeyedLock";
-import { withRelayClientTracing } from "@cod3/shared/relayTracing";
+} from "@fieldpane/contracts";
+import { RelayEnvironmentConnectScope } from "@fieldpane/contracts/relay";
+import * as KeyedLock from "@fieldpane/shared/KeyedLock";
+import { withRelayClientTracing } from "@fieldpane/shared/relayTracing";
 import {
   exchangeRemoteDpopAccessToken,
   type RemoteEnvironmentAuthError,
@@ -125,7 +125,7 @@ export class RemoteEnvironmentAuthorization extends Context.Service<
       readonly directConnection?: DirectDpopConnection;
     }) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@cod3/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
+>()("@fieldpane/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
 
 const CACHED_ENDPOINT_SOCKET_TIMEOUT_MS = 3_000;
 const DPOP_AUTHORIZATION_TIMEOUT_MS = 30_000;
@@ -321,7 +321,7 @@ export const make = Effect.gen(function* () {
   const sessionPending = () =>
     new ConnectionTransientError({
       reason: "session-pending",
-      ...translatableDetail(msg("Waiting for the cod3 Connect sign-in to load.")),
+      ...translatableDetail(msg("Waiting for the Fieldpane Connect sign-in to load.")),
     });
 
   const assertSession = Effect.fnUntraced(function* (
@@ -727,7 +727,7 @@ export const make = Effect.gen(function* () {
         return yield* mapDpopSocketError(cachedSocket.failure);
       }
       // An unreachable direct address says nothing about the token, so keep
-      // it for the cod3 Connect route rather than forcing a relay round trip.
+      // it for the Fieldpane Connect route rather than forcing a relay round trip.
       if (endpoint !== undefined && cachedSocket.failure._tag !== "EnvironmentAuthInvalidError") {
         return yield* mapDpopSocketError(cachedSocket.failure);
       }
@@ -786,7 +786,7 @@ export const make = Effect.gen(function* () {
       const direct = input.directConnection;
       let expiresAtEpochMs = input.expiresAtEpochMs;
       let now = yield* Clock.currentTimeMillis;
-      // Past expiry the server has closed a cod3 Connect socket. A direct socket stays open for
+      // Past expiry the server has closed a Fieldpane Connect socket. A direct socket stays open for
       // its session's whole renewal window, so it keeps retrying until a blocked credential.
       while (direct !== undefined || now < expiresAtEpochMs) {
         // getDpopToken reuses a cached token until it is within the skew of expiry.

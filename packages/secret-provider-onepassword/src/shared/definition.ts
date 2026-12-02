@@ -1,5 +1,5 @@
-import { SecretProviderKind } from "@cod3/contracts";
-import { defineSecretProvider } from "@cod3/secret-provider-core/shared/definition";
+import { SecretProviderKind } from "@fieldpane/contracts";
+import { defineSecretProvider } from "@fieldpane/secret-provider-core/shared/definition";
 import * as Schema from "effect/Schema";
 
 const ACCOUNT_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;

@@ -2,18 +2,21 @@ import {
   buildProjectGroups,
   pickableProjectGroups,
   resolveScratchProjectScopeKey,
-} from "@cod3/client-runtime/state/project-grouping";
-import type { EnvironmentProject, EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/client-runtime/state/project-grouping";
+import type {
+  EnvironmentProject,
+  EnvironmentThreadShell,
+} from "@fieldpane/client-runtime/state/shell";
 import {
   getThreadSortTimestamp,
   toSortableTimestamp,
-} from "@cod3/client-runtime/state/thread-sort";
+} from "@fieldpane/client-runtime/state/thread-sort";
 import type {
   EnvironmentId,
   ScopedProjectRef,
   SidebarProjectGroupingMode,
   SidebarProjectSortOrder,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

@@ -5,7 +5,7 @@ import {
   resolveEnvironmentMachineKind,
   type ServerSettings,
   type WorktreeSubmodules,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { CheckIcon, ChevronRightIcon, LayersIcon } from "lucide-react";
 import * as Equal from "effect/Equal";
 import { msg, T, useGT, useMessages } from "gt-react";
@@ -26,7 +26,7 @@ import { isProjectScopedSettingKey } from "./scopedSettings";
 import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";
 
 interface InheritanceLayer {
-  readonly key: "project" | "environment" | "cod3.json" | "built-in";
+  readonly key: "project" | "environment" | "fieldpane.json" | "built-in";
   readonly label: string;
   readonly value: string;
   readonly effective: boolean;
@@ -151,14 +151,14 @@ export function settingInheritanceLayers(
   });
   if (fileBacked && target.projectId !== null) {
     layers.push({
-      key: "cod3.json",
-      label: "cod3.json",
+      key: "fieldpane.json",
+      label: "fieldpane.json",
       value:
-        source === "cod3.json"
+        source === "fieldpane.json"
           ? formatValue(key, target.settings[key], resolve)
           : resolve(msg("Inherits")),
-      effective: source === "cod3.json",
-      set: source === "cod3.json",
+      effective: source === "fieldpane.json",
+      set: source === "fieldpane.json",
     });
   }
   // File-backed defaults come from the resolver, not the schema's decoded null.

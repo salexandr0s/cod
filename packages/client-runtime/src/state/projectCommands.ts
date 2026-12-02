@@ -1,3 +1,4 @@
+import { FIELDPANE_PROJECT_FILE_NAME, LEGACY_PROJECT_FILE_NAME } from "@fieldpane/contracts";
 import { msg } from "gt-i18n";
 import { type MarkedText, markedTextEnglish } from "../errors/translatable.ts";
 import {
@@ -6,7 +7,7 @@ import {
   type ProjectReadFileResult,
   type ScopedProjectRef,
   WS_METHODS,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -31,7 +32,7 @@ import {
 import { createProject, deleteProject, updateProject } from "../operations/commands.ts";
 import type { EnvironmentRegistry } from "../connection/registry.ts";
 import { createFileMetadataAtoms } from "./fileMetadata.ts";
-import { resolveWorkspaceFilePath } from "@cod3/shared/path";
+import { resolveWorkspaceFilePath } from "@fieldpane/shared/path";
 
 export type {
   CreateProjectInput,
@@ -116,7 +117,19 @@ export function createProjectEnvironmentAtoms<R, E>(
       }),
     execute: (input) =>
       fileMetadata.seedAfterRead(
-        request(WS_METHODS.projectsReadFile, input),
+        request(WS_METHODS.projectsReadFile, input).pipe(
+          Effect.filterOrElse(
+            (result) =>
+              result.exists !== false ||
+              !input.allowMissing ||
+              input.relativePath !== FIELDPANE_PROJECT_FILE_NAME,
+            (result) =>
+              request(WS_METHODS.projectsReadFile, {
+                ...input,
+                relativePath: LEGACY_PROJECT_FILE_NAME,
+              }).pipe(Effect.map((previous) => (previous.exists === false ? result : previous))),
+          ),
+        ),
         (result, isCurrent) =>
           result.exists === false
             ? Effect.void

@@ -44,16 +44,16 @@
 }
 
 /* ─── Custom utilities ──────────────────────────────────────────────── */
-@utility font-cod3-medium {
+@utility font-fieldpane-medium {
   font-family: var(--font-medium);
 }
 
-@utility font-cod3-bold {
+@utility font-fieldpane-bold {
   font-family: var(--font-bold);
   font-weight: 700;
 }
 
-@utility font-cod3-extrabold {
+@utility font-fieldpane-extrabold {
   font-family: var(--font-bold);
   font-weight: 800;
 }

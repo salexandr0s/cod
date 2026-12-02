@@ -35,7 +35,7 @@ const window = {
   clientBounds: { x: -1920, y: 20, width: 800, height: 600 },
 };
 beforeEach(async () => {
-  directory = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "cod3-hypr-test-"));
+  directory = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "fieldpane-hypr-test-"));
   paths = {
     bundle: NodePath.join(directory, "bundle"),
     dataHome: NodePath.join(directory, "user data"),
@@ -120,7 +120,7 @@ it.each([true, false])("uses the active config syntax and user bindings (Lua: %s
     "custom bindings",
   );
   const result = await hyprlandCaptureShortcut(
-    "io.github.salexandr0s.Cod3",
+    "io.github.salexandr0s.Fieldpane",
     "/home/test",
     directory,
   );
@@ -129,8 +129,8 @@ it.each([true, false])("uses the active config syntax and user bindings (Lua: %s
   );
   expect(result.shortcutBinding).toBe(
     lua
-      ? 'hl.bind("CTRL + SHIFT + 2", hl.dsp.global("io.github.salexandr0s.Cod3:capture-window"))'
-      : "bind = CTRL SHIFT, 2, global, io.github.salexandr0s.Cod3:capture-window",
+      ? 'hl.bind("CTRL + SHIFT + 2", hl.dsp.global("io.github.salexandr0s.Fieldpane:capture-window"))'
+      : "bind = CTRL SHIFT, 2, global, io.github.salexandr0s.Fieldpane:capture-window",
   );
   expect(await NodeFSP.readFile(result.shortcutConfigPath, "utf8")).toBe("custom bindings");
 });
@@ -139,10 +139,10 @@ it("captures exact-window metadata for accessibility and focuses only through th
   const result = await captureHyprlandWindow(paths);
   expect(result.png).toEqual(png);
   expect(result.window).toEqual(window);
-  await result.feedback?.activate("cod3 destination");
+  await result.feedback?.activate("fieldpane destination");
   expect(execute.mock.calls.find(([, args]) => args[0] === "activate")?.slice(0, 2)).toEqual([
     hyprlandCaptureExecutable(paths),
-    ["activate", String(process.pid), "cod3 destination"],
+    ["activate", String(process.pid), "fieldpane destination"],
   ]);
   const captureDirectory = execute.mock.calls.find(([, args]) => args[0] === "capture")![1][1];
   await expect(NodeFSP.stat(captureDirectory)).rejects.toMatchObject({ code: "ENOENT" });

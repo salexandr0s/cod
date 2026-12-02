@@ -1,4 +1,4 @@
-import type { DeviceServiceState, ThreadId } from "@cod3/contracts";
+import type { DeviceServiceState, ThreadId } from "@fieldpane/contracts";
 
 /** Host identity is part of the selection because Android serials repeat across hosts. */
 export function threadDevicePreviews(state: DeviceServiceState | null, threadId: ThreadId) {

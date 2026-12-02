@@ -1,4 +1,4 @@
-import { makeProviderSettingsSchema, SourceControlProviderKind } from "@cod3/contracts";
+import { makeProviderSettingsSchema, SourceControlProviderKind } from "@fieldpane/contracts";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -13,7 +13,7 @@ import {
   projectChangeRequestHost,
   remoteWebOrigin,
   type SourceControlAppSignIn,
-} from "@cod3/source-control-core/shared/definition";
+} from "@fieldpane/source-control-core/shared/definition";
 
 import { gitHubMediaUrl, gitHubRawFileUrl } from "./gitHubMedia.ts";
 import { icon } from "./icon.ts";
@@ -47,11 +47,11 @@ function isRepositoryPath(repository: string): boolean {
   );
 }
 
-/** Signing in through the cod3 for GitHub app lifts the per-user API rate limit to the app's. */
+/** Signing in through the Fieldpane for GitHub app lifts the per-user API rate limit to the app's. */
 export const APP_SIGN_IN: SourceControlAppSignIn = {
-  appName: "cod3 for GitHub",
+  appName: "Fieldpane for GitHub",
   hosts: ["github.com"],
-  installUrl: "https://github.com/apps/cod3-for-github/installations/new",
+  installUrl: "https://github.com/apps/fieldpane-for-github/installations/new",
   revokeUrl: "https://github.com/settings/apps/authorizations",
 };
 

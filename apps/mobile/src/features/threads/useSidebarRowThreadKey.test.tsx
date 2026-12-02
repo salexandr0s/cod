@@ -1,8 +1,8 @@
 import { act, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { RegistryContext } from "@effect/atom-react";
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { type Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 

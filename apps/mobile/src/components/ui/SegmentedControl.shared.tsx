@@ -77,7 +77,7 @@ export function SegmentedControl<Value extends string | number>(
             >
               <AppText
                 textRole="footnote"
-                className={selected ? "font-cod3-bold" : "font-cod3-medium"}
+                className={selected ? "font-fieldpane-bold" : "font-fieldpane-medium"}
                 style={{
                   color: selected ? selectedTextColor : mutedColor,
                 }}

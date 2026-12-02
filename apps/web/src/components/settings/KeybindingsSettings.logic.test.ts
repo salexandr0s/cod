@@ -1,10 +1,10 @@
 import { assert, describe, expect, it } from "vite-plus/test";
-import type { ResolvedKeybindingsConfig } from "@cod3/contracts";
+import type { ResolvedKeybindingsConfig } from "@fieldpane/contracts";
 import {
   compileResolvedKeybindingsConfig,
   mergeWithDefaultKeybindings,
   parseKeybindingShortcut,
-} from "@cod3/shared/keybindings";
+} from "@fieldpane/shared/keybindings";
 
 import { resolveShortcutCommand } from "../../keybindings";
 

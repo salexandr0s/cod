@@ -3,7 +3,7 @@ import {
   ProjectId,
   type RepositoryIdentity,
   SourceControlProviderKind,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -21,17 +21,17 @@ describe("findProjectForChangeRequest", () => {
   it("matches a nested GitLab group by the whole path below the host", () => {
     const projects = [
       project({
-        canonicalKey: "gitlab.io/github/salexandr0s/platform/cod3",
+        canonicalKey: "gitlab.io/github/salexandr0s/platform/fieldpane",
         provider: SourceControlProviderKind.make("gitlab"),
-        displayName: "cod3tools/platform/cod3",
-        owner: "cod3tools",
-        name: "cod3",
+        displayName: "fieldpanetools/platform/fieldpane",
+        owner: "fieldpanetools",
+        name: "fieldpane",
       }),
     ];
     expect(
       findProjectForChangeRequest(projects, {
         host: "gitlab.com",
-        repository: "cod3tools/platform/cod3",
+        repository: "fieldpanetools/platform/fieldpane",
         number: 42,
       }),
     ).toBe(projects[0]);
@@ -40,16 +40,16 @@ describe("findProjectForChangeRequest", () => {
   it("claims nothing for a lookalike host, which is what keeps a link a link", () => {
     const projects = [
       project({
-        canonicalKey: "github.com/pingdotgg/cod3",
+        canonicalKey: "github.com/pingdotgg/fieldpane",
         provider: SourceControlProviderKind.make("github"),
         owner: "pingdotgg",
-        name: "cod3",
+        name: "fieldpane",
       }),
     ];
     expect(
       findProjectForChangeRequest(projects, {
         host: "github.com-evil.test",
-        repository: "pingdotgg/cod3",
+        repository: "pingdotgg/fieldpane",
         number: 1,
       }),
     ).toBeUndefined();

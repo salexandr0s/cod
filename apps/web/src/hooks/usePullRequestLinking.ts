@@ -1,17 +1,17 @@
-import type { EnvironmentId, ScopedThreadRef, ThreadPullRequestLink } from "@cod3/contracts";
+import type { EnvironmentId, ScopedThreadRef, ThreadPullRequestLink } from "@fieldpane/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import {
   planThreadPullRequestMutation,
   threadPullRequestLinkMode,
-} from "@cod3/client-runtime/thread-pull-request-compatibility";
+} from "@fieldpane/client-runtime/thread-pull-request-compatibility";
 import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@cod3/client-runtime/thread-pull-requests";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-react";

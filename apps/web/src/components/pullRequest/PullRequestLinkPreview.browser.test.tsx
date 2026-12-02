@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, type PullRequestSummary } from "@cod3/contracts";
+import { EnvironmentId, ProjectId, type PullRequestSummary } from "@fieldpane/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

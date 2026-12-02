@@ -1,4 +1,4 @@
-import type { DeviceSummary } from "@cod3/contracts";
+import type { DeviceSummary } from "@fieldpane/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

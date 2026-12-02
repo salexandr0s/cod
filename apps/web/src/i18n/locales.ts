@@ -1,4 +1,4 @@
-import { resolveLocale } from "@cod3/client-runtime/locales";
+import { resolveLocale } from "@fieldpane/client-runtime/locales";
 
 import gtConfig from "../../gt.config.json";
 

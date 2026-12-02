@@ -7,7 +7,7 @@ import type {
   SendOptions,
   SteerAckOutcome,
 } from "@cursor/sdk";
-import type { OrchestrationV2ProviderSession, ThreadId } from "@cod3/contracts";
+import type { OrchestrationV2ProviderSession, ThreadId } from "@fieldpane/contracts";
 
 import type {
   CursorAgentSdkOpenInput,

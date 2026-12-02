@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { ServerNpmReleaseError } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import { ServerNpmReleaseError } from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -39,7 +39,7 @@ const makeService = Effect.fnUntraced(function* (
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const npmBin = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-npm-release-" });
+  const npmBin = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-npm-release-" });
   for (const name of ["npm", "npm.cmd"]) {
     yield* fs.writeFileString(path.join(npmBin, name), "", { mode: 0o755 });
   }
@@ -56,12 +56,12 @@ const makeService = Effect.fnUntraced(function* (
 it.effect.each([
   {
     spec: version,
-    stdout: JSON.stringify({ version, cod3: { databaseMigration: 42 } }),
+    stdout: JSON.stringify({ version, fieldpane: { databaseMigration: 42 } }),
     migration: 42,
   },
   {
     spec: "nightly",
-    stdout: JSON.stringify([{ version, cod3: { databaseMigration: 42 } }]),
+    stdout: JSON.stringify([{ version, fieldpane: { databaseMigration: 42 } }]),
     migration: 42,
   },
   { spec: "latest", stdout: JSON.stringify(version), migration: undefined },
@@ -81,7 +81,7 @@ it.effect.each([
     expect(calls).toHaveLength(1);
     expect(calls[0]).toMatchObject({
       command: expect.stringMatching(/[/\\]npm(?:\.cmd)?$/i),
-      args: ["view", "--global", "--json", `cod3@${fixture.spec}`, "version", "cod3"],
+      args: ["view", "--global", "--json", `fieldpane@${fixture.spec}`, "version", "fieldpane"],
       maxOutputBytes: 256 * 1024,
     });
     yield* TestClock.adjust("1 minute");
@@ -139,7 +139,7 @@ it.effect("falls back to public npm only when npm is not installed", () =>
       HttpClient.make((request) => {
         urls.push(request.url);
         const response = request.url.endsWith("/nightly")
-          ? new Response(JSON.stringify({ version, cod3: { databaseMigration: 42 } }))
+          ? new Response(JSON.stringify({ version, fieldpane: { databaseMigration: 42 } }))
           : request.url.endsWith("/latest")
             ? new Response(new ReadableStream())
             : new Response("{}", { status: 404 });
@@ -153,9 +153,9 @@ it.effect("falls back to public npm only when npm is not installed", () =>
     yield* TestClock.adjust("15 seconds");
     expect(Result.isFailure(yield* Fiber.join(stalled))).toBe(true);
     expect(urls).toEqual([
-      "https://registry.npmjs.org/cod3/nightly",
-      "https://registry.npmjs.org/cod3/9.9.9",
-      "https://registry.npmjs.org/cod3/latest",
+      "https://registry.npmjs.org/fieldpane/nightly",
+      "https://registry.npmjs.org/fieldpane/9.9.9",
+      "https://registry.npmjs.org/fieldpane/latest",
     ]);
   }),
 );

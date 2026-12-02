@@ -101,7 +101,7 @@ const main = Effect.gen(function* () {
         packageName: device.packageName,
         alert: title !== null,
         data: {
-          cod3_kind: "agent_activity",
+          fieldpane_kind: "agent_activity",
           device_id: device.deviceId,
           user_id: device.userId,
           updated_at: String(now),
@@ -120,7 +120,7 @@ const main = Effect.gen(function* () {
             ? {
                 alert_id: `smoke-${now}`,
                 alert_title: title,
-                alert_body: "cod3 Android push test",
+                alert_body: "fieldpane Android push test",
                 alert_path: device.deepLink ?? "/",
               }
             : {}),

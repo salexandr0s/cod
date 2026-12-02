@@ -190,7 +190,7 @@ export const Organization = Schema.Struct({
 export interface Organization extends Schema.Struct.Type<typeof Organization.fields> {}
 
 /** A team is the primary organizational unit in Linear. Issues belong to teams, and each team has its own workflow states, cycles, labels, and settings. Teams can be public (visible to all workspace members), private (visible only to team members), or restricted (visible only within an enclosing private-team boundary). Teams can also have sub-teams that inherit settings from their parent. */
-export const Cod3ViewerTeamsNodesTeam = Schema.Struct({
+export const FieldpaneViewerTeamsNodesTeam = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** The team's unique key, used as a prefix in issue identifiers (e.g., 'ENG' in 'ENG-123') and in URLs. */
@@ -198,15 +198,15 @@ export const Cod3ViewerTeamsNodesTeam = Schema.Struct({
   /** The team's name. */
   name: Schema.String
 })
-export interface Cod3ViewerTeamsNodesTeam extends Schema.Struct.Type<typeof Cod3ViewerTeamsNodesTeam.fields> {}
+export interface FieldpaneViewerTeamsNodesTeam extends Schema.Struct.Type<typeof FieldpaneViewerTeamsNodesTeam.fields> {}
 
-export const Cod3ViewerTeamsTeamConnection = Schema.Struct({
-  nodes: Schema.Array(Cod3ViewerTeamsNodesTeam)
+export const FieldpaneViewerTeamsTeamConnection = Schema.Struct({
+  nodes: Schema.Array(FieldpaneViewerTeamsNodesTeam)
 })
-export interface Cod3ViewerTeamsTeamConnection extends Schema.Struct.Type<typeof Cod3ViewerTeamsTeamConnection.fields> {}
+export interface FieldpaneViewerTeamsTeamConnection extends Schema.Struct.Type<typeof FieldpaneViewerTeamsTeamConnection.fields> {}
 
-/** `query Cod3Viewer` */
-export const Cod3Viewer = GraphQL.query("Cod3Viewer", {
+/** `query FieldpaneViewer` */
+export const FieldpaneViewer = GraphQL.query("FieldpaneViewer", {
   document: {
     variables: [],
     selections: [
@@ -224,12 +224,12 @@ export const Cod3Viewer = GraphQL.query("Cod3Viewer", {
     /** The authenticated user's workspace. */
     organization: Organization,
     /** All teams whose issues the user can access. This includes public teams and private teams the user is a member of. This may differ from `administrableTeams`, which returns teams whose settings the user can change but whose issues they don't necessarily have access to. */
-    teams: Cod3ViewerTeamsTeamConnection
+    teams: FieldpaneViewerTeamsTeamConnection
   })
 })
-export declare namespace Cod3Viewer {
-  export type Variables = typeof Cod3Viewer.variables.Type
-  export type Result = typeof Cod3Viewer.result.Type
+export declare namespace FieldpaneViewer {
+  export type Variables = typeof FieldpaneViewer.variables.Type
+  export type Result = typeof FieldpaneViewer.result.Type
 }
 
 export const IssueConnection = Schema.Struct({
@@ -238,8 +238,8 @@ export const IssueConnection = Schema.Struct({
 })
 export interface IssueConnection extends Schema.Struct.Type<typeof IssueConnection.fields> {}
 
-/** `query Cod3Issues` */
-export const Cod3Issues = GraphQL.query("Cod3Issues", {
+/** `query FieldpaneIssues` */
+export const FieldpaneIssues = GraphQL.query("FieldpaneIssues", {
   document: {
     variables: [
       { name: "first", body: "Int!" },
@@ -270,9 +270,9 @@ export const Cod3Issues = GraphQL.query("Cod3Issues", {
     issues: IssueConnection
   })
 })
-export declare namespace Cod3Issues {
-  export type Variables = typeof Cod3Issues.variables.Type
-  export type Result = typeof Cod3Issues.result.Type
+export declare namespace FieldpaneIssues {
+  export type Variables = typeof FieldpaneIssues.variables.Type
+  export type Result = typeof FieldpaneIssues.result.Type
 }
 
 export const TeamStatesWorkflowStateConnection = Schema.Struct({
@@ -348,7 +348,7 @@ export const IssueHistoryConnection = Schema.Struct({
 export interface IssueHistoryConnection extends Schema.Struct.Type<typeof IssueHistoryConnection.fields> {}
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const Cod3IssueIssueIssue = Schema.Struct({
+export const FieldpaneIssueIssueIssue = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** Issue's human readable identifier (e.g. ENG-123). */
@@ -393,10 +393,10 @@ export const Cod3IssueIssueIssue = Schema.Struct({
   /** History entries associated with the issue. */
   history: IssueHistoryConnection
 })
-export interface Cod3IssueIssueIssue extends Schema.Struct.Type<typeof Cod3IssueIssueIssue.fields> {}
+export interface FieldpaneIssueIssueIssue extends Schema.Struct.Type<typeof FieldpaneIssueIssueIssue.fields> {}
 
-/** `query Cod3Issue` */
-export const Cod3Issue = GraphQL.query("Cod3Issue", {
+/** `query FieldpaneIssue` */
+export const FieldpaneIssue = GraphQL.query("FieldpaneIssue", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -422,23 +422,23 @@ export const Cod3Issue = GraphQL.query("Cod3Issue", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: Cod3IssueIssueIssue
+    issue: FieldpaneIssueIssueIssue
   })
 })
-export declare namespace Cod3Issue {
-  export type Variables = typeof Cod3Issue.variables.Type
-  export type Result = typeof Cod3Issue.result.Type
+export declare namespace FieldpaneIssue {
+  export type Variables = typeof FieldpaneIssue.variables.Type
+  export type Result = typeof FieldpaneIssue.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const Cod3CommentsIssueIssue = Schema.Struct({
+export const FieldpaneCommentsIssueIssue = Schema.Struct({
   /** Comments associated with the issue, including inline comments on the issue's description. */
   comments: CommentConnection
 })
-export interface Cod3CommentsIssueIssue extends Schema.Struct.Type<typeof Cod3CommentsIssueIssue.fields> {}
+export interface FieldpaneCommentsIssueIssue extends Schema.Struct.Type<typeof FieldpaneCommentsIssueIssue.fields> {}
 
-/** `query Cod3Comments` */
-export const Cod3Comments = GraphQL.query("Cod3Comments", {
+/** `query FieldpaneComments` */
+export const FieldpaneComments = GraphQL.query("FieldpaneComments", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -463,12 +463,12 @@ export const Cod3Comments = GraphQL.query("Cod3Comments", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: Cod3CommentsIssueIssue
+    issue: FieldpaneCommentsIssueIssue
   })
 })
-export declare namespace Cod3Comments {
-  export type Variables = typeof Cod3Comments.variables.Type
-  export type Result = typeof Cod3Comments.result.Type
+export declare namespace FieldpaneComments {
+  export type Variables = typeof FieldpaneComments.variables.Type
+  export type Result = typeof FieldpaneComments.result.Type
 }
 
 export const NodesStatesWorkflowStateConnection = Schema.Struct({
@@ -514,7 +514,7 @@ export const TemplateConnection = Schema.Struct({
 export interface TemplateConnection extends Schema.Struct.Type<typeof TemplateConnection.fields> {}
 
 /** A team is the primary organizational unit in Linear. Issues belong to teams, and each team has its own workflow states, cycles, labels, and settings. Teams can be public (visible to all workspace members), private (visible only to team members), or restricted (visible only within an enclosing private-team boundary). Teams can also have sub-teams that inherit settings from their parent. */
-export const Cod3TeamTeamsNodesTeam = Schema.Struct({
+export const FieldpaneTeamTeamsNodesTeam = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** The team's unique key, used as a prefix in issue identifiers (e.g., 'ENG' in 'ENG-123') and in URLs. */
@@ -530,15 +530,15 @@ export const Cod3TeamTeamsNodesTeam = Schema.Struct({
   /** Templates associated with the team. */
   templates: TemplateConnection
 })
-export interface Cod3TeamTeamsNodesTeam extends Schema.Struct.Type<typeof Cod3TeamTeamsNodesTeam.fields> {}
+export interface FieldpaneTeamTeamsNodesTeam extends Schema.Struct.Type<typeof FieldpaneTeamTeamsNodesTeam.fields> {}
 
-export const Cod3TeamTeamsTeamConnection = Schema.Struct({
-  nodes: Schema.Array(Cod3TeamTeamsNodesTeam)
+export const FieldpaneTeamTeamsTeamConnection = Schema.Struct({
+  nodes: Schema.Array(FieldpaneTeamTeamsNodesTeam)
 })
-export interface Cod3TeamTeamsTeamConnection extends Schema.Struct.Type<typeof Cod3TeamTeamsTeamConnection.fields> {}
+export interface FieldpaneTeamTeamsTeamConnection extends Schema.Struct.Type<typeof FieldpaneTeamTeamsTeamConnection.fields> {}
 
-/** `query Cod3Team` */
-export const Cod3Team = GraphQL.query("Cod3Team", {
+/** `query FieldpaneTeam` */
+export const FieldpaneTeam = GraphQL.query("FieldpaneTeam", {
   document: {
     variables: [
       { name: "key", body: "String!" }
@@ -560,14 +560,14 @@ export const Cod3Team = GraphQL.query("Cod3Team", {
   },
   result: Schema.Struct({
     /** All teams whose issues the user can access. This includes public teams and private teams the user is a member of. This may differ from `administrableTeams`, which returns teams whose settings the user can change but whose issues they don't necessarily have access to. */
-    teams: Cod3TeamTeamsTeamConnection,
+    teams: FieldpaneTeamTeamsTeamConnection,
     /** All issue labels. Returns a paginated list of labels visible to the authenticated user, including both workspace-level and team-scoped labels. */
     issueLabels: NodesLabelsIssueLabelConnection
   })
 })
-export declare namespace Cod3Team {
-  export type Variables = typeof Cod3Team.variables.Type
-  export type Result = typeof Cod3Team.result.Type
+export declare namespace FieldpaneTeam {
+  export type Variables = typeof FieldpaneTeam.variables.Type
+  export type Result = typeof FieldpaneTeam.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
@@ -588,8 +588,8 @@ export const IssueCreateIssuePayload = Schema.Struct({
 })
 export interface IssueCreateIssuePayload extends Schema.Struct.Type<typeof IssueCreateIssuePayload.fields> {}
 
-/** `mutation Cod3IssueCreate` */
-export const Cod3IssueCreate = GraphQL.mutation("Cod3IssueCreate", {
+/** `mutation FieldpaneIssueCreate` */
+export const FieldpaneIssueCreate = GraphQL.mutation("FieldpaneIssueCreate", {
   document: {
     variables: [
       { name: "input", body: "IssueCreateInput!" }
@@ -607,9 +607,9 @@ export const Cod3IssueCreate = GraphQL.mutation("Cod3IssueCreate", {
     issueCreate: IssueCreateIssuePayload
   })
 })
-export declare namespace Cod3IssueCreate {
-  export type Variables = typeof Cod3IssueCreate.variables.Type
-  export type Result = typeof Cod3IssueCreate.result.Type
+export declare namespace FieldpaneIssueCreate {
+  export type Variables = typeof FieldpaneIssueCreate.variables.Type
+  export type Result = typeof FieldpaneIssueCreate.result.Type
 }
 
 /** The result of an issue mutation, containing the created or updated issue and a success indicator. */
@@ -619,8 +619,8 @@ export const IssueUpdateIssuePayload = Schema.Struct({
 })
 export interface IssueUpdateIssuePayload extends Schema.Struct.Type<typeof IssueUpdateIssuePayload.fields> {}
 
-/** `mutation Cod3IssueUpdate` */
-export const Cod3IssueUpdate = GraphQL.mutation("Cod3IssueUpdate", {
+/** `mutation FieldpaneIssueUpdate` */
+export const FieldpaneIssueUpdate = GraphQL.mutation("FieldpaneIssueUpdate", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -640,9 +640,9 @@ export const Cod3IssueUpdate = GraphQL.mutation("Cod3IssueUpdate", {
     issueUpdate: IssueUpdateIssuePayload
   })
 })
-export declare namespace Cod3IssueUpdate {
-  export type Variables = typeof Cod3IssueUpdate.variables.Type
-  export type Result = typeof Cod3IssueUpdate.result.Type
+export declare namespace FieldpaneIssueUpdate {
+  export type Variables = typeof FieldpaneIssueUpdate.variables.Type
+  export type Result = typeof FieldpaneIssueUpdate.result.Type
 }
 
 /** The result of a comment mutation. */
@@ -652,8 +652,8 @@ export const CommentPayload = Schema.Struct({
 })
 export interface CommentPayload extends Schema.Struct.Type<typeof CommentPayload.fields> {}
 
-/** `mutation Cod3CommentCreate` */
-export const Cod3CommentCreate = GraphQL.mutation("Cod3CommentCreate", {
+/** `mutation FieldpaneCommentCreate` */
+export const FieldpaneCommentCreate = GraphQL.mutation("FieldpaneCommentCreate", {
   document: {
     variables: [
       { name: "input", body: "CommentCreateInput!" }
@@ -671,9 +671,9 @@ export const Cod3CommentCreate = GraphQL.mutation("Cod3CommentCreate", {
     commentCreate: CommentPayload
   })
 })
-export declare namespace Cod3CommentCreate {
-  export type Variables = typeof Cod3CommentCreate.variables.Type
-  export type Result = typeof Cod3CommentCreate.result.Type
+export declare namespace FieldpaneCommentCreate {
+  export type Variables = typeof FieldpaneCommentCreate.variables.Type
+  export type Result = typeof FieldpaneCommentCreate.result.Type
 }
 
 /** The result of a reaction mutation. */
@@ -683,8 +683,8 @@ export const ReactionPayload = Schema.Struct({
 })
 export interface ReactionPayload extends Schema.Struct.Type<typeof ReactionPayload.fields> {}
 
-/** `mutation Cod3ReactionCreate` */
-export const Cod3ReactionCreate = GraphQL.mutation("Cod3ReactionCreate", {
+/** `mutation FieldpaneReactionCreate` */
+export const FieldpaneReactionCreate = GraphQL.mutation("FieldpaneReactionCreate", {
   document: {
     variables: [
       { name: "input", body: "ReactionCreateInput!" }
@@ -702,9 +702,9 @@ export const Cod3ReactionCreate = GraphQL.mutation("Cod3ReactionCreate", {
     reactionCreate: ReactionPayload
   })
 })
-export declare namespace Cod3ReactionCreate {
-  export type Variables = typeof Cod3ReactionCreate.variables.Type
-  export type Result = typeof Cod3ReactionCreate.result.Type
+export declare namespace FieldpaneReactionCreate {
+  export type Variables = typeof FieldpaneReactionCreate.variables.Type
+  export type Result = typeof FieldpaneReactionCreate.result.Type
 }
 
 /** A generic payload return from entity deletion mutations. */
@@ -714,8 +714,8 @@ export const DeletePayload = Schema.Struct({
 })
 export interface DeletePayload extends Schema.Struct.Type<typeof DeletePayload.fields> {}
 
-/** `mutation Cod3ReactionDelete` */
-export const Cod3ReactionDelete = GraphQL.mutation("Cod3ReactionDelete", {
+/** `mutation FieldpaneReactionDelete` */
+export const FieldpaneReactionDelete = GraphQL.mutation("FieldpaneReactionDelete", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -733,20 +733,20 @@ export const Cod3ReactionDelete = GraphQL.mutation("Cod3ReactionDelete", {
     reactionDelete: DeletePayload
   })
 })
-export declare namespace Cod3ReactionDelete {
-  export type Variables = typeof Cod3ReactionDelete.variables.Type
-  export type Result = typeof Cod3ReactionDelete.result.Type
+export declare namespace FieldpaneReactionDelete {
+  export type Variables = typeof FieldpaneReactionDelete.variables.Type
+  export type Result = typeof FieldpaneReactionDelete.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const Cod3IssueReactionsIssueIssue = Schema.Struct({
+export const FieldpaneIssueReactionsIssueIssue = Schema.Struct({
   /** Reactions associated with the issue. */
   reactions: Schema.Array(LinearReaction)
 })
-export interface Cod3IssueReactionsIssueIssue extends Schema.Struct.Type<typeof Cod3IssueReactionsIssueIssue.fields> {}
+export interface FieldpaneIssueReactionsIssueIssue extends Schema.Struct.Type<typeof FieldpaneIssueReactionsIssueIssue.fields> {}
 
-/** `query Cod3IssueReactions` */
-export const Cod3IssueReactions = GraphQL.query("Cod3IssueReactions", {
+/** `query FieldpaneIssueReactions` */
+export const FieldpaneIssueReactions = GraphQL.query("FieldpaneIssueReactions", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -764,12 +764,12 @@ export const Cod3IssueReactions = GraphQL.query("Cod3IssueReactions", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: Cod3IssueReactionsIssueIssue
+    issue: FieldpaneIssueReactionsIssueIssue
   })
 })
-export declare namespace Cod3IssueReactions {
-  export type Variables = typeof Cod3IssueReactions.variables.Type
-  export type Result = typeof Cod3IssueReactions.result.Type
+export declare namespace FieldpaneIssueReactions {
+  export type Variables = typeof FieldpaneIssueReactions.variables.Type
+  export type Result = typeof FieldpaneIssueReactions.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
@@ -788,8 +788,8 @@ export const Comment = Schema.Struct({
 })
 export interface Comment extends Schema.Struct.Type<typeof Comment.fields> {}
 
-/** `query Cod3CommentReactions` */
-export const Cod3CommentReactions = GraphQL.query("Cod3CommentReactions", {
+/** `query FieldpaneCommentReactions` */
+export const FieldpaneCommentReactions = GraphQL.query("FieldpaneCommentReactions", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -810,10 +810,10 @@ export const Cod3CommentReactions = GraphQL.query("Cod3CommentReactions", {
     comment: Comment
   })
 })
-export declare namespace Cod3CommentReactions {
-  export type Variables = typeof Cod3CommentReactions.variables.Type
-  export type Result = typeof Cod3CommentReactions.result.Type
+export declare namespace FieldpaneCommentReactions {
+  export type Variables = typeof FieldpaneCommentReactions.variables.Type
+  export type Result = typeof FieldpaneCommentReactions.result.Type
 }
 
 /** Every operation in LinearApi.graphql. */
-export const LinearApiGraphQLGroup = GraphQLGroup.make(Cod3Viewer, Cod3Issues, Cod3Issue, Cod3Comments, Cod3Team, Cod3IssueCreate, Cod3IssueUpdate, Cod3CommentCreate, Cod3ReactionCreate, Cod3ReactionDelete, Cod3IssueReactions, Cod3CommentReactions)
+export const LinearApiGraphQLGroup = GraphQLGroup.make(FieldpaneViewer, FieldpaneIssues, FieldpaneIssue, FieldpaneComments, FieldpaneTeam, FieldpaneIssueCreate, FieldpaneIssueUpdate, FieldpaneCommentCreate, FieldpaneReactionCreate, FieldpaneReactionDelete, FieldpaneIssueReactions, FieldpaneCommentReactions)

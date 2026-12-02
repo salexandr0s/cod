@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/provider-pi",
+  "name": "@fieldpane/provider-pi",
   "private": true,
   "type": "module",
   "exports": {
@@ -25,15 +25,15 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
-    "@cod3/provider-core": "workspace:*",
-    "@cod3/shared": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/provider-core": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@cod3/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
+    "@fieldpane/provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

@@ -1,11 +1,11 @@
-import { changeRequestReferenceAutolinker } from "@cod3/client-runtime/pull-request-references";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { changeRequestReferenceAutolinker } from "@fieldpane/client-runtime/pull-request-references";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import type { Nodes } from "hast";
 
 import {
   splitPullRequestBody as splitBody,
   type PullRequestBodySegment,
-} from "@cod3/client-runtime/pull-request-markdown";
+} from "@fieldpane/client-runtime/pull-request-markdown";
 import {
   markdownReferenceDefinitions,
   wordsHast,

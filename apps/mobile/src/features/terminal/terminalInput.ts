@@ -1,4 +1,4 @@
-import type { ExecutionEnvironmentPlatformOs } from "@cod3/contracts";
+import type { ExecutionEnvironmentPlatformOs } from "@fieldpane/contracts";
 
 export type PendingModifier = "ctrl" | "meta";
 export type HostPlatform = "mac" | "linux" | "windows" | "unknown";

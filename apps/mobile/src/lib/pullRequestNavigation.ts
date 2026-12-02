@@ -1,8 +1,8 @@
-import { parsePullRequestAnchor } from "@cod3/shared/pullRequestAnchor";
-import { resolveChangeRequestLinkTarget } from "@cod3/client-runtime/change-request-links";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, type IssueRef } from "@cod3/contracts";
+import { parsePullRequestAnchor } from "@fieldpane/shared/pullRequestAnchor";
+import { resolveChangeRequestLinkTarget } from "@fieldpane/client-runtime/change-request-links";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import { EnvironmentId, ProjectId, type IssueRef } from "@fieldpane/contracts";
 
 /** The PullRequest route for a change request link from a project, or null for the browser. */
 export function nativePullRequestDestination(

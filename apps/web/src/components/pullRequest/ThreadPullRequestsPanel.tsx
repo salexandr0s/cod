@@ -1,15 +1,15 @@
-import type { ProjectId, ScopedThreadRef, ThreadPullRequestLink } from "@cod3/contracts";
+import type { ProjectId, ScopedThreadRef, ThreadPullRequestLink } from "@fieldpane/contracts";
 import {
   sourceControlClients,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/client-runtime/source-control-clients";
 import {
   type PullRequestListLine,
   pullRequestListLines,
   resolveThreadPullRequestChains,
   visibleThreadPullRequests,
-} from "@cod3/client-runtime/thread-pull-requests";
-import { canStartThreadPullRequestWatch } from "@cod3/client-runtime/thread-pull-request-compatibility";
+} from "@fieldpane/client-runtime/thread-pull-requests";
+import { canStartThreadPullRequestWatch } from "@fieldpane/client-runtime/thread-pull-request-compatibility";
 import {
   ArrowUpRightIcon,
   EyeIcon,
@@ -27,7 +27,7 @@ import {
   encodePullRequestDragPayload,
 } from "~/components/chat/composerMentionDrag";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
-import { findProjectForChangeRequest } from "@cod3/client-runtime/change-request-links";
+import { findProjectForChangeRequest } from "@fieldpane/client-runtime/change-request-links";
 import { pullRequestLinkPanelTarget, useOpenPrLink } from "~/lib/openPullRequestLink";
 import { useClientSettings } from "~/hooks/useSettings";
 import { usePrimaryEnvironmentId } from "~/state/environments";

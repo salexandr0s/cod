@@ -360,7 +360,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "cod3-hyprland-snap-shot"
+name = "fieldpane-hyprland-snap-shot"
 version = "0.1.0"
 dependencies = [
  "bitflags",

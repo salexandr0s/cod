@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@cod3/contracts";
+import type { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -46,7 +46,7 @@ export class ThreadHistoryController extends Context.Service<
       threadId: ThreadId,
     ) => Effect.Effect<void>;
   }
->()("@cod3/client-runtime/state/threadHistoryController") {}
+>()("@fieldpane/client-runtime/state/threadHistoryController") {}
 
 export const layer: Layer.Layer<ThreadHistoryController> = Layer.effect(
   ThreadHistoryController,

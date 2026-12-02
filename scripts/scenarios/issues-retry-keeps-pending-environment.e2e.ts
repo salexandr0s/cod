@@ -1,15 +1,15 @@
 /// <reference lib="dom" />
-import type { IssueListResult } from "@cod3/contracts";
+import type { IssueListResult } from "@fieldpane/contracts";
 import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, test, WEB } from "./cod3.ts";
+import { makeState, test, WEB } from "./fieldpane.ts";
 
 test(
   "Retrying a failed environment keeps the Issues refresh already in progress",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    await cod3.project("demo");
+  async ({ fieldpane, app, screen, browser }) => {
+    await fieldpane.project("demo");
     const server = startSecondServer(app.baseUrl ?? "");
     try {
       const { host, token } = await server.ready;
@@ -114,7 +114,7 @@ test(
         };
       }, new URL(host).host);
 
-      await cod3.open("/settings/connections");
+      await fieldpane.open("/settings/connections");
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog");
       await dialog.getByPlaceholder("backend.example.com").fill(host);

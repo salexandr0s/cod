@@ -1,8 +1,8 @@
 import { Debouncer } from "@tanstack/react-pacer";
-import { PullRequestMergeMethod } from "@cod3/contracts";
+import { PullRequestMergeMethod } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
-import { normalizeProjectPathForComparison } from "@cod3/client-runtime/state/projects";
+import { normalizeProjectPathForComparison } from "@fieldpane/client-runtime/state/projects";
 
 export const PERSISTED_STATE_KEY = "cod3:ui-state:v1";
 const LEGACY_PERSISTED_STATE_KEYS = [

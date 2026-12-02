@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@cod3/contracts";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
 
 type SettleAndAdvance = (threadRef: ScopedThreadRef) => void;
 

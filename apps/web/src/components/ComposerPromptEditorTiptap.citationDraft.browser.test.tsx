@@ -1,8 +1,8 @@
-import { EnvironmentId, MessageId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@fieldpane/contracts";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@cod3/shared/assistantCitations";
+} from "@fieldpane/shared/assistantCitations";
 import { createRef, useState } from "react";
 import { expect, it } from "vite-plus/test";
 

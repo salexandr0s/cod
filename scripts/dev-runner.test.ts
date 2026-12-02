@@ -4,8 +4,8 @@ import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
-import * as NetService from "@cod3/shared/Net";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as NetService from "@fieldpane/shared/Net";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
 import * as ByteSize from "effect/ByteSize";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -57,7 +57,7 @@ function mockProcess(exit: number | PlatformError.PlatformError) {
 
 const devServerInput = {
   mode: "dev:server",
-  cod3Home: "/tmp/cod3-dev-runner",
+  fieldpaneHome: "/tmp/fieldpane-dev-runner",
   browser: undefined,
   autoBootstrapProjectFromCwd: undefined,
   logWebSocketEvents: undefined,
@@ -75,10 +75,10 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
     it.effect("forwards the reusable auth token to web dev and removes it for desktop", () =>
       Effect.gen(function* () {
         const input = {
-          baseEnv: { COD3_DEV_AUTH_TOKEN: "reusable-dev-auth-token-that-is-long-enough" },
+          baseEnv: { FIELDPANE_DEV_AUTH_TOKEN: "reusable-dev-auth-token-that-is-long-enough" },
           serverOffset: 0,
           webOffset: 0,
-          cod3Home: undefined,
+          fieldpaneHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -89,8 +89,8 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         const web = yield* createDevRunnerEnv({ ...input, mode: "dev" });
         const desktop = yield* createDevRunnerEnv({ ...input, mode: "dev:desktop" });
 
-        assert.equal(web.COD3_DEV_AUTH_TOKEN, input.baseEnv.COD3_DEV_AUTH_TOKEN);
-        assert.equal(desktop.COD3_DEV_AUTH_TOKEN, undefined);
+        assert.equal(web.FIELDPANE_DEV_AUTH_TOKEN, input.baseEnv.FIELDPANE_DEV_AUTH_TOKEN);
+        assert.equal(desktop.FIELDPANE_DEV_AUTH_TOKEN, undefined);
       }),
     );
 
@@ -100,7 +100,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           mode: "dev",
           serverOffset: 0,
           webOffset: 0,
-          cod3Home: undefined,
+          fieldpaneHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -111,11 +111,11 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         const byDefault = yield* createDevRunnerEnv({ ...input, baseEnv: {} });
         const optedIn = yield* createDevRunnerEnv({
           ...input,
-          baseEnv: { COD3_TELEMETRY_ENABLED: "true" },
+          baseEnv: { FIELDPANE_TELEMETRY_ENABLED: "true" },
         });
 
-        assert.equal(byDefault.COD3_TELEMETRY_ENABLED, "false");
-        assert.equal(optedIn.COD3_TELEMETRY_ENABLED, "true");
+        assert.equal(byDefault.FIELDPANE_TELEMETRY_ENABLED, "false");
+        assert.equal(optedIn.FIELDPANE_TELEMETRY_ENABLED, "true");
       }),
     );
 
@@ -124,12 +124,12 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         const env = yield* createDevRunnerEnv({
           mode: "dev",
           baseEnv: {
-            COD3_SERVICE_LAUNCHER_CONTEXT: '{"childVersion":"9.9.9"}',
-            COD3_BOOT_SERVICE_UNIT: "cod3.service",
+            FIELDPANE_SERVICE_LAUNCHER_CONTEXT: '{"childVersion":"9.9.9"}',
+            FIELDPANE_BOOT_SERVICE_UNIT: "cod3.service",
           },
           serverOffset: 0,
           webOffset: 0,
-          cod3Home: undefined,
+          fieldpaneHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -138,8 +138,8 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           devUrl: undefined,
         });
 
-        assert.equal(env.COD3_SERVICE_LAUNCHER_CONTEXT, undefined);
-        assert.equal(env.COD3_BOOT_SERVICE_UNIT, undefined);
+        assert.equal(env.FIELDPANE_SERVICE_LAUNCHER_CONTEXT, undefined);
+        assert.equal(env.FIELDPANE_BOOT_SERVICE_UNIT, undefined);
       }),
     );
 
@@ -155,7 +155,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             },
             serverOffset: 0,
             webOffset: 0,
-            cod3Home: undefined,
+            fieldpaneHome: undefined,
             browser: undefined,
             autoBootstrapProjectFromCwd: undefined,
             logWebSocketEvents: undefined,
@@ -166,8 +166,8 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
 
           assert.equal(env.VITE_HTTP_URL, undefined);
           assert.equal(env.VITE_WS_URL, undefined);
-          assert.equal(env.COD3_PORT, "13773");
-          assert.equal(env.COD3_SINGLE_ORIGIN_DEV, "1");
+          assert.equal(env.FIELDPANE_PORT, "13773");
+          assert.equal(env.FIELDPANE_SINGLE_ORIGIN_DEV, "1");
         }),
     );
 
@@ -178,7 +178,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           baseEnv: { HOST: "0.0.0.0" },
           serverOffset: 0,
           webOffset: 0,
-          cod3Home: undefined,
+          fieldpaneHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -191,31 +191,33 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
       }),
     );
 
-    it.effect("drops an inherited COD3_HOST and COD3_LAN from a parent cod3 server", () =>
-      Effect.gen(function* () {
-        const env = yield* createDevRunnerEnv({
-          mode: "dev",
-          baseEnv: { COD3_PORT: "3773", COD3_HOST: "0.0.0.0", COD3_LAN: "true" },
-          serverOffset: 0,
-          webOffset: 0,
-          cod3Home: undefined,
-          browser: undefined,
-          autoBootstrapProjectFromCwd: undefined,
-          logWebSocketEvents: undefined,
-          host: undefined,
-          port: undefined,
-          devUrl: undefined,
-        });
+    it.effect(
+      "drops an inherited FIELDPANE_HOST and FIELDPANE_LAN from a parent Fieldpane server",
+      () =>
+        Effect.gen(function* () {
+          const env = yield* createDevRunnerEnv({
+            mode: "dev",
+            baseEnv: { FIELDPANE_PORT: "3773", FIELDPANE_HOST: "0.0.0.0", FIELDPANE_LAN: "true" },
+            serverOffset: 0,
+            webOffset: 0,
+            fieldpaneHome: undefined,
+            browser: undefined,
+            autoBootstrapProjectFromCwd: undefined,
+            logWebSocketEvents: undefined,
+            host: undefined,
+            port: undefined,
+            devUrl: undefined,
+          });
 
-        assert.equal(env.COD3_PORT, "13773");
-        assert.equal(env.COD3_HOST, undefined);
-        assert.equal(env.COD3_LAN, undefined);
-      }),
+          assert.equal(env.FIELDPANE_PORT, "13773");
+          assert.equal(env.FIELDPANE_HOST, undefined);
+          assert.equal(env.FIELDPANE_LAN, undefined);
+        }),
     );
   });
 
   describe("cli", () => {
-    it("ignores the parent cod3 server's COD3_PORT and COD3_HOST", () => {
+    it("ignores the parent Fieldpane server's FIELDPANE_PORT and FIELDPANE_HOST", () => {
       const result = NodeChildProcess.spawnSync(
         process.execPath,
         ["scripts/dev-runner.ts", "dev:server", "--dry-run"],
@@ -224,8 +226,8 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           encoding: "utf8",
           env: {
             ...process.env,
-            COD3_PORT: "3773",
-            COD3_HOST: "0.0.0.0",
+            FIELDPANE_PORT: "3773",
+            FIELDPANE_HOST: "0.0.0.0",
           },
         },
       );
@@ -479,7 +481,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             Effect.provideService(FileSystem.FileSystem, {
               ...fs,
               exists: (file) =>
-                NodePath.basename(file) === "cod3-resource-monitor"
+                NodePath.basename(file) === "fieldpane-resource-monitor"
                   ? Effect.succeed(
                       built !== undefined && NodePath.basename(NodePath.dirname(file)) === built,
                     )
@@ -501,14 +503,14 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         }),
     );
 
-    it.effect("ignores an ambient COD3_HOME when no home is resolved", () =>
+    it.effect("ignores an ambient FIELDPANE_HOME when no home is resolved", () =>
       Effect.gen(function* () {
         const env = yield* createDevRunnerEnv({
           mode: "dev",
-          baseEnv: { COD3_HOME: "/home/user/.cod3" },
+          baseEnv: { FIELDPANE_HOME: "/home/user/.fieldpane" },
           serverOffset: 0,
           webOffset: 0,
-          cod3Home: undefined,
+          fieldpaneHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -517,20 +519,20 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           devUrl: undefined,
         });
 
-        assert.equal(env.COD3_HOME, undefined);
+        assert.equal(env.FIELDPANE_HOME, undefined);
       }),
     );
 
-    it.effect("expands a home-relative cod3 home the way the server does", () =>
+    it.effect("expands a home-relative Fieldpane home the way the server does", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const homeFor = (cod3Home: string) =>
+        const homeFor = (fieldpaneHome: string) =>
           createDevRunnerEnv({
             mode: "dev",
             baseEnv: {},
             serverOffset: 0,
             webOffset: 0,
-            cod3Home,
+            fieldpaneHome,
             browser: undefined,
             autoBootstrapProjectFromCwd: undefined,
             logWebSocketEvents: undefined,
@@ -539,19 +541,28 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             devUrl: undefined,
           }).pipe(
             Effect.provideService(HostProcess.HomeDirectory, "/home/dev"),
-            Effect.map((env) => env.COD3_HOME),
+            Effect.map((env) => env.FIELDPANE_HOME),
           );
 
-        assert.equal(yield* homeFor("~/cod3-dev"), path.join("/home/dev", "cod3-dev"));
+        assert.equal(yield* homeFor("~/fieldpane-dev"), path.join("/home/dev", "fieldpane-dev"));
         assert.equal(yield* homeFor("~"), "/home/dev");
-        assert.equal(yield* homeFor("~\\cod3-dev"), path.join("/home/dev", "cod3-dev"));
-        assert.equal(yield* homeFor("  ~/cod3-dev  "), path.join("/home/dev", "cod3-dev"));
-        assert.equal(yield* homeFor("~someone/cod3-dev"), path.resolve("~someone/cod3-dev"));
-        assert.equal(yield* homeFor("relative/cod3-dev"), path.resolve("relative/cod3-dev"));
-        assert.equal(yield* homeFor("/tmp/cod3-dev"), path.resolve("/tmp/cod3-dev"));
-        // An explicit ~/.cod3 would put state in the live userdata; leaving it implicit selects ~/.cod3/dev.
-        assert.equal(yield* homeFor("~/.cod3"), undefined);
-        assert.equal(yield* homeFor("/home/dev/.cod3/"), undefined);
+        assert.equal(yield* homeFor("~\\fieldpane-dev"), path.join("/home/dev", "fieldpane-dev"));
+        assert.equal(
+          yield* homeFor("  ~/fieldpane-dev  "),
+          path.join("/home/dev", "fieldpane-dev"),
+        );
+        assert.equal(
+          yield* homeFor("~someone/fieldpane-dev"),
+          path.resolve("~someone/fieldpane-dev"),
+        );
+        assert.equal(
+          yield* homeFor("relative/fieldpane-dev"),
+          path.resolve("relative/fieldpane-dev"),
+        );
+        assert.equal(yield* homeFor("/tmp/fieldpane-dev"), path.resolve("/tmp/fieldpane-dev"));
+        // An explicit ~/.fieldpane would put state in the live userdata; leaving it implicit selects ~/.fieldpane/dev.
+        assert.equal(yield* homeFor("~/.fieldpane"), undefined);
+        assert.equal(yield* homeFor("/home/dev/.fieldpane/"), undefined);
       }),
     );
 
@@ -586,7 +597,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
     // A shared origin means a remote browser, where unbundled dev's
     // per-module waterfall pays a tailnet round trip per import level. The
     // runner defaults bundled dev on for the spawned stack, but only
-    // defaults: an explicit COD3_BUNDLED_DEV (even "0") must pass through.
+    // defaults: an explicit FIELDPANE_BUNDLED_DEV (even "0") must pass through.
     describe("--share spawn wiring", () => {
       const shareSpawned = (input: {
         readonly ambientBundledDev?: string | undefined;
@@ -649,17 +660,17 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
               HostProcess.Environment,
               input.ambientBundledDev === undefined
                 ? {}
-                : { COD3_BUNDLED_DEV: input.ambientBundledDev },
+                : { FIELDPANE_BUNDLED_DEV: input.ambientBundledDev },
             ),
           );
 
           return { env: captured, vpArgs, tailscaleCalls };
         });
 
-      it.effect("keeps an explicit COD3_BUNDLED_DEV=0 opt-out", () =>
+      it.effect("keeps an explicit FIELDPANE_BUNDLED_DEV=0 opt-out", () =>
         Effect.gen(function* () {
           const { env } = yield* shareSpawned({ ambientBundledDev: "0" });
-          assert.equal(env?.COD3_BUNDLED_DEV, "0");
+          assert.equal(env?.FIELDPANE_BUNDLED_DEV, "0");
         }),
       );
 
@@ -667,13 +678,13 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, vpArgs, tailscaleCalls } = yield* shareSpawned({ built: true });
           assert.include(vpArgs, "dev:built");
-          assert.equal(env?.COD3_BUILT_DEV, "1");
-          assert.equal(env?.COD3_BUNDLED_DEV, undefined);
+          assert.equal(env?.FIELDPANE_BUILT_DEV, "1");
+          assert.equal(env?.FIELDPANE_BUNDLED_DEV, undefined);
           assert.equal(env?.VITE_DEV_SERVER_URL, `https://host.example.ts.net:${env?.PORT}/`);
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
           assert.deepEqual(serve?.slice(-2), [
             `--https=${env?.PORT}`,
-            `http://127.0.0.1:${env?.COD3_PORT}`,
+            `http://127.0.0.1:${env?.FIELDPANE_PORT}`,
           ]);
         }),
       );
@@ -682,7 +693,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, tailscaleCalls } = yield* shareSpawned({ built: true, host: "::1" });
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
-          assert.equal(serve?.at(-1), `http://[::1]:${env?.COD3_PORT}`);
+          assert.equal(serve?.at(-1), `http://[::1]:${env?.FIELDPANE_PORT}`);
         }),
       );
 
@@ -691,7 +702,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, tailscaleCalls } = yield* shareSpawned({ built: true, host: "localhost" });
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
-          assert.equal(serve?.at(-1), `http://localhost:${env?.COD3_PORT}`);
+          assert.equal(serve?.at(-1), `http://localhost:${env?.FIELDPANE_PORT}`);
         }),
       );
 
@@ -700,7 +711,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           const { env, vpArgs, tailscaleCalls } = yield* shareSpawned({});
           assert.include(vpArgs, "dev");
           assert.notInclude(vpArgs, "dev:built");
-          assert.equal(env?.COD3_BUNDLED_DEV, "1");
+          assert.equal(env?.FIELDPANE_BUNDLED_DEV, "1");
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
           assert.equal(serve?.at(-1), `http://localhost:${env?.PORT}`);
         }),
@@ -761,10 +772,10 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
       });
     });
 
-    describe("cod3 home precedence", () => {
+    describe("Fieldpane home precedence", () => {
       const makeWorktree = Effect.acquireRelease(
         Effect.sync(() => {
-          const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cod3-devrunner-"));
+          const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "fieldpane-devrunner-"));
           NodeFS.writeFileSync(
             NodePath.join(root, ".git"),
             "gitdir: /elsewhere/.git/worktrees/x\n",
@@ -775,7 +786,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
       );
 
       const spawnedHome = (input: {
-        readonly cod3Home: string | undefined;
+        readonly fieldpaneHome: string | undefined;
         readonly cwd: string;
         readonly ambientHome: string | undefined;
       }) =>
@@ -793,19 +804,22 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             }),
           );
 
-          yield* runDevRunnerWithInput({ ...devServerInput, cod3Home: input.cod3Home }).pipe(
+          yield* runDevRunnerWithInput({
+            ...devServerInput,
+            fieldpaneHome: input.fieldpaneHome,
+          }).pipe(
             Effect.provide(Layer.mergeAll(emptyConfigLayer, netServiceLayer, spawnerLayer)),
             Effect.provideService(HostProcess.Platform, "linux"),
             Effect.provideService(HostProcess.WorkingDirectory, input.cwd),
-            // No ~/.cod3 here, so these runs never seed from this machine's install.
+            // No ~/.fieldpane here, so these runs never seed from this machine's install.
             Effect.provideService(HostProcess.HomeDirectory, NodePath.join(input.cwd, "home")),
             Effect.provideService(
               HostProcess.Environment,
-              input.ambientHome === undefined ? {} : { COD3_HOME: input.ambientHome },
+              input.ambientHome === undefined ? {} : { FIELDPANE_HOME: input.ambientHome },
             ),
           );
 
-          return captured?.COD3_HOME;
+          return captured?.FIELDPANE_HOME;
         });
 
       it.effect("prefers an explicit --home-dir over the worktree default", () =>
@@ -813,9 +827,9 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = yield* spawnedHome({
-            cod3Home: "/tmp/explicit-home",
+            fieldpaneHome: "/tmp/explicit-home",
             cwd: root,
-            ambientHome: "/home/user/.cod3",
+            ambientHome: "/home/user/.fieldpane",
           });
           assert.equal(home, path.resolve("/tmp/explicit-home"));
         }).pipe(Effect.scoped),
@@ -826,34 +840,34 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = yield* spawnedHome({
-            cod3Home: "   ",
+            fieldpaneHome: "   ",
             cwd: root,
-            ambientHome: "/home/user/.cod3",
+            ambientHome: "/home/user/.fieldpane",
           });
-          assert.equal(home, path.join(path.resolve(root), ".cod3"));
+          assert.equal(home, path.join(path.resolve(root), ".fieldpane"));
         }).pipe(Effect.scoped),
       );
 
-      it.effect("prefers the worktree .cod3 over an ambient COD3_HOME", () =>
+      it.effect("prefers the worktree .fieldpane over an ambient FIELDPANE_HOME", () =>
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = yield* spawnedHome({
-            cod3Home: undefined,
+            fieldpaneHome: undefined,
             cwd: root,
-            ambientHome: "/home/user/.cod3",
+            ambientHome: "/home/user/.fieldpane",
           });
-          assert.equal(home, path.join(path.resolve(root), ".cod3"));
+          assert.equal(home, path.join(path.resolve(root), ".fieldpane"));
         }).pipe(Effect.scoped),
       );
 
-      it.effect("seeds a worktree database from ~/.cod3 only when it has none", () =>
+      it.effect("seeds a worktree database from ~/.fieldpane only when it has none", () =>
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = path.join(root, "home");
-          NodeFS.mkdirSync(path.join(home, ".cod3", "userdata"), { recursive: true });
-          NodeFS.writeFileSync(path.join(home, ".cod3", "userdata", "statev2.sqlite"), "");
+          NodeFS.mkdirSync(path.join(home, ".fieldpane", "userdata"), { recursive: true });
+          NodeFS.writeFileSync(path.join(home, ".fieldpane", "userdata", "statev2.sqlite"), "");
 
           const spawnedArgs = (seed: boolean | undefined) =>
             Effect.gen(function* () {
@@ -867,7 +881,11 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
                   return Effect.succeed(mockProcess(0));
                 }),
               );
-              yield* runDevRunnerWithInput({ ...devServerInput, cod3Home: undefined, seed }).pipe(
+              yield* runDevRunnerWithInput({
+                ...devServerInput,
+                fieldpaneHome: undefined,
+                seed,
+              }).pipe(
                 Effect.provide(Layer.mergeAll(emptyConfigLayer, netServiceLayer, spawnerLayer)),
                 Effect.provideService(HostProcess.Platform, "linux"),
                 Effect.provideService(HostProcess.WorkingDirectory, root),
@@ -881,11 +899,14 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
 
           assert.deepStrictEqual(yield* spawnedArgs(false), []);
           const [seedArgs] = yield* spawnedArgs(undefined);
-          assert.includeMembers([...(seedArgs ?? [])], ["--base-dir", path.join(root, ".cod3")]);
+          assert.includeMembers(
+            [...(seedArgs ?? [])],
+            ["--base-dir", path.join(root, ".fieldpane")],
+          );
 
           // Either database means the worktree already has data.
           for (const name of ["state.sqlite", "statev2.sqlite"]) {
-            const file = path.join(root, ".cod3", "userdata", name);
+            const file = path.join(root, ".fieldpane", "userdata", name);
             NodeFS.mkdirSync(path.dirname(file), { recursive: true });
             NodeFS.writeFileSync(file, "");
             assert.deepStrictEqual(yield* spawnedArgs(undefined), []);
@@ -906,7 +927,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             const path = yield* Path.Path;
             const root = yield* makeWorktree;
             const home = path.join(root, "home");
-            const source = path.join(home, ".cod3", "userdata", "statev2.sqlite");
+            const source = path.join(home, ".fieldpane", "userdata", "statev2.sqlite");
             NodeFS.mkdirSync(path.dirname(source), { recursive: true });
             NodeFS.writeFileSync(source, "");
             const spawned: Array<ReadonlyArray<string>> = [];
@@ -919,7 +940,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
               }),
             );
 
-            yield* runDevRunnerWithInput({ ...devServerInput, cod3Home: undefined }).pipe(
+            yield* runDevRunnerWithInput({ ...devServerInput, fieldpaneHome: undefined }).pipe(
               Effect.provide([
                 emptyConfigLayer,
                 netServiceLayer,
@@ -953,7 +974,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             );
             assert.deepStrictEqual(spawned.at(-1), [
               "run",
-              "--filter=cod3",
+              "--filter=fieldpane",
               "dev",
               ...devServerInput.runArgs,
             ]);
@@ -968,15 +989,15 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           }).pipe(Effect.scoped),
       );
 
-      it.effect("falls back to an ambient COD3_HOME outside a worktree", () =>
+      it.effect("falls back to an ambient FIELDPANE_HOME outside a worktree", () =>
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const home = yield* spawnedHome({
-            cod3Home: undefined,
+            fieldpaneHome: undefined,
             cwd: NodeOS.tmpdir(),
-            ambientHome: "/home/user/.cod3",
+            ambientHome: "/home/user/.fieldpane",
           });
-          assert.equal(home, path.resolve("/home/user/.cod3"));
+          assert.equal(home, path.resolve("/home/user/.fieldpane"));
         }),
       );
     });

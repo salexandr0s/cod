@@ -1,4 +1,4 @@
-import type { ThreadLinkedPullRequest, ThreadPullRequestKey } from "@cod3/contracts";
+import type { ThreadLinkedPullRequest, ThreadPullRequestKey } from "@fieldpane/contracts";
 
 /**
  * Frozen for migrations 050 and 064: the change request URL parsing and key normalization they

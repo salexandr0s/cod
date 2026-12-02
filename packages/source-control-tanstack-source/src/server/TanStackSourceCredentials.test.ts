@@ -1,8 +1,8 @@
 import { assert, describe, it } from "@effect/vitest";
-import { VcsProcessExitError } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import type * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@cod3/source-control-testing/TestSourceControlHost";
+import { VcsProcessExitError } from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import type * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@fieldpane/source-control-testing/TestSourceControlHost";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";

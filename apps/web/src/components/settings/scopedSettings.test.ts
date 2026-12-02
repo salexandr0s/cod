@@ -6,11 +6,11 @@ import {
   ProviderInstanceId,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { applyServerSettingsPatch } from "@cod3/shared/serverSettings";
+import { applyServerSettingsPatch } from "@fieldpane/shared/serverSettings";
 import * as Cause from "effect/Cause";
-import { resolveWorktreeCleanup } from "@cod3/shared/projectSettings";
+import { resolveWorktreeCleanup } from "@fieldpane/shared/projectSettings";
 
 import type { SidebarProjectSnapshot } from "../../sidebarProjectGrouping";
 import {
@@ -283,7 +283,7 @@ describe("scoped settings writes", () => {
     const unsupported = [
       {
         label: server.label,
-        message: "This environment does not support this setting. Update cod3 on it.",
+        message: "This environment does not support this setting. Update Fieldpane on it.",
       },
     ];
 
@@ -765,7 +765,7 @@ describe("scoped settings mixed values", () => {
 describe("project overrides at environment scope", () => {
   const laptop = EnvironmentId.make("laptop");
   const fleet = ProjectId.make("fleet");
-  const cod3 = ProjectId.make("cod3");
+  const fieldpane = ProjectId.make("fieldpane");
   const environment = (
     environmentId: EnvironmentId,
     overrides: ServerSettings["projectSettingsOverrides"],
@@ -784,12 +784,12 @@ describe("project overrides at environment scope", () => {
       [
         environment(laptop, {
           [fleet]: { defaultAutoPull: true, defaultThreadEnvMode: "local" },
-          [cod3]: { defaultAutoPull: true },
+          [fieldpane]: { defaultAutoPull: true },
         }),
       ],
       [
         { environmentId: laptop, projectId: fleet },
-        { environmentId: laptop, projectId: cod3 },
+        { environmentId: laptop, projectId: fieldpane },
       ],
       ["defaultAutoPull"],
     );
@@ -799,7 +799,10 @@ describe("project overrides at environment scope", () => {
         label: laptop,
         previous: expect.anything(),
         patch: {
-          projectSettingsOverrides: { [fleet]: { defaultThreadEnvMode: "local" }, [cod3]: null },
+          projectSettingsOverrides: {
+            [fleet]: { defaultThreadEnvMode: "local" },
+            [fieldpane]: null,
+          },
         },
       },
     ]);

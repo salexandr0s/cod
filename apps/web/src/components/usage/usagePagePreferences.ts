@@ -1,4 +1,4 @@
-import { UsageProviderKind } from "@cod3/contracts";
+import { UsageProviderKind } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 
 import { getLocalStorageItem, setLocalStorageItem } from "../../hooks/useLocalStorage";

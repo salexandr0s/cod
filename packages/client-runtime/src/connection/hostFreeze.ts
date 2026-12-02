@@ -1,4 +1,4 @@
-import type { ServerEventLoopStall } from "@cod3/contracts";
+import type { ServerEventLoopStall } from "@fieldpane/contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 
@@ -33,6 +33,6 @@ export function hostFreezeNotice(
               cpuCount,
             }),
           )
-        : resolve(msg("cod3 on {host} was too busy to answer.", { host: hostLabel })),
+        : resolve(msg("Fieldpane on {host} was too busy to answer.", { host: hostLabel })),
   };
 }

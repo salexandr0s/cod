@@ -1,7 +1,7 @@
 import { useAtomMount } from "@effect/atom-react";
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
-import { createThreadVisitTracker } from "@cod3/client-runtime/state/thread-visits";
-import { type ScopedThreadRef } from "@cod3/contracts";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import { createThreadVisitTracker } from "@fieldpane/client-runtime/state/thread-visits";
+import { type ScopedThreadRef } from "@fieldpane/contracts";
 
 import { environmentCatalog } from "../../connection/catalog";
 import { useUiStateStore } from "../../uiStateStore";

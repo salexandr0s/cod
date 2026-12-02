@@ -10,12 +10,12 @@ import {
   DesktopAppActivationResponse,
   type DesktopAppActivationPlatform,
   type DesktopAppActivationRequest,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   resolveDesktopAppControlAddress,
   type DesktopAppControlAddress,
-} from "@cod3/shared/desktopAppControl";
-import * as HostProcess from "@cod3/shared/HostProcess";
+} from "@fieldpane/shared/desktopAppControl";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -37,7 +37,7 @@ export class DesktopAppSshUnsupportedError extends Schema.TaggedError<DesktopApp
   {},
 ) {
   override get message(): string {
-    return "`cod3 app` only controls a desktop app on the same machine. It cannot run over SSH.";
+    return "`fieldpane app` only controls a desktop app on the same machine. It cannot run over SSH.";
   }
 }
 
@@ -46,7 +46,7 @@ export class DesktopAppPlatformUnsupportedError extends Schema.TaggedError<Deskt
   { platform: Schema.String },
 ) {
   override get message(): string {
-    return `\`cod3 app\` is not supported on ${this.platform}.`;
+    return `\`fieldpane app\` is not supported on ${this.platform}.`;
   }
 }
 
@@ -60,7 +60,7 @@ export class DesktopAppUnreachableError extends Schema.TaggedError<DesktopAppUnr
   },
 ) {
   override get message(): string {
-    return "Could not reach the cod3 desktop app. Start or update the desktop app on this machine, then run `cod3 app` again. A running cod3 server is not enough.";
+    return "Could not reach the Fieldpane desktop app. Start or update the desktop app on this machine, then run `fieldpane app` again. A running Fieldpane server is not enough.";
   }
 }
 
@@ -74,7 +74,7 @@ export class DesktopAppRequestFailedError extends Schema.TaggedError<DesktopAppR
   },
 ) {
   override get message(): string {
-    return `cod3 could not open ${this.workspaceRoot} (${this.code}).`;
+    return `fieldpane could not open ${this.workspaceRoot} (${this.code}).`;
   }
 }
 
@@ -192,7 +192,10 @@ async function sendDesktopAppActivationRequest(input: {
 }
 
 const appEnvironment = Config.all({
-  cod3Home: Config.String("COD3_HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  fieldpaneHome: Config.String("FIELDPANE_HOME").pipe(
+    Config.option,
+    Config.map(Option.getOrUndefined),
+  ),
   sshConnection: Config.String("SSH_CONNECTION").pipe(Config.option),
   sshTty: Config.String("SSH_TTY").pipe(Config.option),
 });
@@ -211,9 +214,9 @@ const runAppCommand = Effect.fn("cli.app")(function* (flags: {
   }
 
   const path = yield* Path.Path;
-  const configuredBaseDir = Option.getOrUndefined(flags.baseDir) ?? environment.cod3Home;
+  const configuredBaseDir = Option.getOrUndefined(flags.baseDir) ?? environment.fieldpaneHome;
   const baseDir = yield* resolveBaseDir(configuredBaseDir);
-  const allowDevFallback = Option.isNone(flags.baseDir) && !environment.cod3Home?.trim();
+  const allowDevFallback = Option.isNone(flags.baseDir) && !environment.fieldpaneHome?.trim();
   const rawWorkspaceRoot =
     Option.getOrUndefined(flags.workspaceRoot) ?? (yield* HostProcess.WorkingDirectory);
   const workspaceRoot = path.resolve(yield* expandHomePath(rawWorkspaceRoot));
@@ -266,7 +269,7 @@ const runAppCommand = Effect.fn("cli.app")(function* (flags: {
     });
   }
 
-  yield* Console.log(`Opened ${workspaceRoot} in cod3.`);
+  yield* Console.log(`Opened ${workspaceRoot} in Fieldpane.`);
 });
 
 export const appCommand = Command.make("app", {
@@ -276,6 +279,6 @@ export const appCommand = Command.make("app", {
     Argument.optional,
   ),
 }).pipe(
-  Command.withDescription("Open a project in the running cod3 desktop app."),
+  Command.withDescription("Open a project in the running Fieldpane desktop app."),
   Command.withHandler(runAppCommand),
 );

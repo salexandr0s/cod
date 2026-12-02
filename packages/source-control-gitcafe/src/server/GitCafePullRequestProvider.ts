@@ -1,8 +1,8 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { randomUuidV4 } from "@cod3/provider-core/server/randomUuid";
+import { randomUuidV4 } from "@fieldpane/provider-core/server/randomUuid";
 import {
   IsoDateTime,
   NonNegativeInt,
@@ -11,7 +11,7 @@ import {
   type PullRequestCapabilities,
   type PullRequestListFilters,
   type PullRequestStackHead,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   gitHubActionsJobId,
   PullRequestProviderError,
@@ -20,7 +20,7 @@ import {
   type ProviderCheckRerun,
   type ProviderRepositoryRef,
   type PullRequestProviderApi,
-} from "@cod3/source-control-core/server/PullRequestProvider";
+} from "@fieldpane/source-control-core/server/PullRequestProvider";
 
 import * as GitCafeApi from "./GitCafeApi.ts";
 import * as GitCafeHosts from "./gitCafeHosts.ts";
@@ -1286,7 +1286,7 @@ export const make = Effect.gen(function* () {
           };
         }
         default:
-          return yield* failure(input.action, `GitCafe cannot ${input.action} from cod3.`);
+          return yield* failure(input.action, `GitCafe cannot ${input.action} from Fieldpane.`);
       }
     }),
     updateChangeRequest: Effect.fn("GitCafePullRequestProvider.updateChangeRequest")(

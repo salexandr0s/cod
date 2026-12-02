@@ -1,5 +1,8 @@
-import type { DiscoveredLocalServer, ScopedThreadRef } from "@cod3/contracts";
-import { mapAtomCommandResult, type AtomCommandResult } from "@cod3/client-runtime/state/runtime";
+import type { DiscoveredLocalServer, ScopedThreadRef } from "@fieldpane/contracts";
+import {
+  mapAtomCommandResult,
+  type AtomCommandResult,
+} from "@fieldpane/client-runtime/state/runtime";
 
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";

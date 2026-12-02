@@ -1,4 +1,4 @@
-import type { EnvironmentId, UnifiedSettings } from "@cod3/contracts";
+import type { EnvironmentId, UnifiedSettings } from "@fieldpane/contracts";
 import { T, useGT, Var } from "gt-react";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";

@@ -1,4 +1,4 @@
-import type { AssetResource, EnvironmentId, ThreadId } from "@cod3/contracts";
+import type { AssetResource, EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";

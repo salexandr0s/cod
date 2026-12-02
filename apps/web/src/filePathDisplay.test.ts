@@ -4,21 +4,21 @@ import { formatWorkspaceRelativePath } from "./filePathDisplay";
 
 describe("formatWorkspaceRelativePath", () => {
   it("labels only relative paths, not Windows paths outside the workspace", () => {
-    const workspaceRoot = "C:\\Users\\mike\\dev-stuff\\cod3";
+    const workspaceRoot = "C:\\Users\\mike\\dev-stuff\\fieldpane";
     expect(
       formatWorkspaceRelativePath("C:\\Users\\mike\\.claude\\settings.json:3", workspaceRoot),
     ).toBe("C:/Users/mike/.claude/settings.json:3");
     expect(formatWorkspaceRelativePath("D:/data/report.csv", workspaceRoot)).toBe(
       "D:/data/report.csv",
     );
-    expect(formatWorkspaceRelativePath("src/app.ts", workspaceRoot)).toBe("cod3/src/app.ts");
+    expect(formatWorkspaceRelativePath("src/app.ts", workspaceRoot)).toBe("fieldpane/src/app.ts");
   });
 
   it("keeps home paths as written instead of labelling them as workspace paths", () => {
-    expect(formatWorkspaceRelativePath("~/.claude/CLAUDE.md", "/workspace/cod3")).toBe(
+    expect(formatWorkspaceRelativePath("~/.claude/CLAUDE.md", "/workspace/fieldpane")).toBe(
       "~/.claude/CLAUDE.md",
     );
-    expect(formatWorkspaceRelativePath("~\\.claude\\CLAUDE.md:3", "C:\\dev\\cod3")).toBe(
+    expect(formatWorkspaceRelativePath("~\\.claude\\CLAUDE.md:3", "C:\\dev\\fieldpane")).toBe(
       "~/.claude/CLAUDE.md:3",
     );
   });

@@ -21,6 +21,25 @@ Android uses **Material You Layout** by default unless you have turned it off in
 It changes shapes, spacing, and controls independently
 of the selected theme.
 
+## Pets
+
+In **Settings → Appearance → Pets**, choose Luna & Spike or ΑΣ, or search the
+[Codex Pets Gallery](https://codex-pets.org/pets/) by name, creator, or gallery slug.
+Gallery pets load their original sprite sheets from the creator’s listed source. The desktop
+companion caches each selected sheet so it can use it again offline. Choose **Draw a pet** to
+paint your own companion. Drawings stay on the device or browser where you create them.
+
+Pets react to working chats, requests for input, failures, and completed work. Hover to make
+a pet jump. Drag the desktop pet sideways to see it run. Extended packs can look toward the
+pointer. Reduce Motion on your device holds a still frame. Select the pet in chat to see activity
+or jump to another active thread. Turning pets off preserves your selection and drawings.
+
+On desktop, enabling a pet also opens a floating companion. It stays above other windows when you
+close or quit Fieldpane. Drag the character to move it. Use the pencil to send a message in a new chat without a project.
+On macOS, the waveform opens system dictation. The bell shows up to five chats across connected
+environments, with requests for input first. After you quit, the tray keeps the last seen activity. Select a card to open that chat. Right-click the
+pet to reopen Fieldpane or close the companion for the session. Turn the pet off in Appearance to keep it hidden across launches.
+
 ## Composer context
 
 Git-backed projects show branch and worktree controls below the composer while you create a thread.
@@ -50,14 +69,14 @@ without replaying its transitions.
 
 ## Custom themes
 
-On web and desktop, choose **Create theme** to adjust a palette, or import a cod3 or VS Code
+On web and desktop, choose **Create theme** to adjust a palette, or import a Fieldpane or VS Code
 theme. The theme editor's color picker lets you select an area of the app to find the color to
 change. Export your theme as JSON to share it.
 
 ### Custom CSS
 
 For a change that colors cannot make, open **Custom CSS** in the theme editor. The CSS is saved with
-the theme, applies after cod3's own styles on web and desktop, and is included in exports. Use
+the theme, applies after Fieldpane's own styles on web and desktop, and is included in exports. Use
 `.dark` or `:root:not(.dark)` to target one appearance.
 
 Custom CSS cannot load files. `@import`, `image-set()`, and `url()` are ignored, except `url()`
@@ -67,14 +86,14 @@ to another site. For a full-size image, use a [background image](#background-ima
 Class names in the app change between releases. For rules that keep working, target `data-slot`
 and other `data-` attributes, such as `[data-chat-header]` or `[data-slot="button"]`.
 
-If a rule hides something you need, run `cod3 theme set cod3-chat` on the server to switch to a
+If a rule hides something you need, run `fieldpane theme set cod3-chat` on the server to switch to a
 built-in theme, or press **Cmd+Option+A** on macOS or **Ctrl+Alt+A** on Windows/Linux to pick
 another theme.
 
 ### Ask an agent
 
-An agent on the same machine as the server can restyle cod3 for you. Ask it to change the look,
-for example "make cod3's chat header taller" or "give cod3 a solarized theme". It publishes
+An agent on the same machine as the server can restyle Fieldpane for you. Ask it to change the look,
+for example "make Fieldpane's chat header taller" or "give Fieldpane a solarized theme". It publishes
 an [environment theme](#environment-themes) with colors and CSS, and web and desktop clients of that
 server switch to it. It can also switch them to light, dark, or system mode. The thread must run
 in Full access. Ask the agent to set a built-in theme to undo it.
@@ -88,27 +107,27 @@ it. app.t3.codes and other connections do not use them.
 
 Select a published theme in **Settings → Appearance** to follow its palette as the server updates
 it. **Duplicate** makes an independent copy you can edit. A saved custom theme with the same ID
-takes precedence. If the server stops publishing the selected theme, cod3 falls back to its
+takes precedence. If the server stops publishing the selected theme, Fieldpane falls back to its
 standard theme.
 
 Run this on the server to set a default and switch connected clients to it:
 
 ```bash
-cod3 theme set nightfall
+fieldpane theme set nightfall
 ```
 
 Clients that are offline apply it when they reconnect. Each client applies the setting once;
-choosing another theme afterward sticks until the next `cod3 theme set`. Run the command again to
+choosing another theme afterward sticks until the next `fieldpane theme set`. Run the command again to
 reapply it, even if the name is unchanged.
 
-`cod3 theme clear` removes the default without changing anyone's current theme. `cod3 theme show` lists
+`fieldpane theme clear` removes the default without changing anyone's current theme. `fieldpane theme show` lists
 the default and published themes.
 
 ### Publish a theme
 
-Save a theme exported from cod3 into `~/.cod3/userdata/themes/` on the server, or the `themes`
+Save a theme exported from Fieldpane into `~/.fieldpane/userdata/themes/` on the server, or the `themes`
 directory under your custom state directory. The filename supplies the theme ID: `nightfall.json`
-can be selected with `cod3 theme set nightfall`. Keep the filename stable when updating its colors.
+can be selected with `fieldpane theme set nightfall`. Keep the filename stable when updating its colors.
 Do not use `system`, `light`, `dark`, or a built-in theme's ID.
 
 For an integration that generates a palette, this shorter format also works:
@@ -126,7 +145,7 @@ For an integration that generates a palette, this shorter format also works:
 }
 ```
 
-Set `appearance` to `light` or `dark` and supply hex colors for `canvas` and `accent`. cod3
+Set `appearance` to `light` or `dark` and supply hex colors for `canvas` and `accent`. Fieldpane
 generates the rest. The optional `colors` overrides use the names in the theme editor's advanced
 view. An optional `css` string adds [custom CSS](#custom-css).
 
@@ -136,7 +155,7 @@ Invalid files are not published.
 ### Background image
 
 A published theme can have a full-size background image. Ask an agent, for example "use
-~/Pictures/wallpaper.jpg as cod3's background", or save a JPEG, PNG, or WebP file of up to
+~/Pictures/wallpaper.jpg as Fieldpane's background", or save a JPEG, PNG, or WebP file of up to
 16 MB beside the theme file: `nightfall.jpg` beside `nightfall.json`. The theme's CSS decides
 where the image shows:
 

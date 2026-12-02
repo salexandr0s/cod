@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["FieldpaneVoiceTranscriptionModule"],
+    "podspecPath": "ios/FieldpaneVoiceTranscription.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.fieldpanevoicetranscription.FieldpaneVoiceTranscriptionModule"]
+  }
+}

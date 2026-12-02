@@ -7,7 +7,7 @@ import * as Path from "effect/Path";
 import { HttpClient, HttpRouter } from "effect/http";
 
 import { makeMockUpdateRouteLayer } from "./mock-update-server.ts";
-import { symlinksSupported } from "@cod3/shared/testing/symlinks";
+import { symlinksSupported } from "@fieldpane/shared/testing/symlinks";
 
 const withMockUpdateServer = <A, E, R>(rootRealPath: string, effect: Effect.Effect<A, E, R>) =>
   effect.pipe(

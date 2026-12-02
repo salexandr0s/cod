@@ -1,5 +1,5 @@
-import { DpopProof, ManagedRelay } from "@cod3/client-runtime/relay";
-import { RelayWebClientId } from "@cod3/contracts/relay";
+import { DpopProof, ManagedRelay } from "@fieldpane/client-runtime/relay";
+import { RelayWebClientId } from "@fieldpane/contracts/relay";
 import * as Layer from "effect/Layer";
 
 import { loadOrCreateProofKey } from "./dpop";

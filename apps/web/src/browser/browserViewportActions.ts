@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import { runAtomCommand, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import type { PreviewViewportSetting, ScopedThreadRef } from "@cod3/contracts";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import { runAtomCommand, squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import type { PreviewViewportSetting, ScopedThreadRef } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

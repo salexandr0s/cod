@@ -1,24 +1,27 @@
-import { toServerClock } from "@cod3/client-runtime/clock";
+import { toServerClock } from "@fieldpane/client-runtime/clock";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
-import { type OrchestrationV2ProviderTurn, type RunAttemptId } from "@cod3/contracts";
+import { type OrchestrationV2ProviderTurn, type RunAttemptId } from "@fieldpane/contracts";
 import {
   deriveLatestThreadRun,
   deriveThreadRuntime,
-} from "@cod3/client-runtime/state/thread-execution";
-import { turnChanges } from "@cod3/client-runtime/state/thread-repositories";
-import { COMPACT_COMMAND_PATTERN } from "@cod3/client-runtime/state/context-window";
-import { derivePendingBackgroundWork } from "@cod3/shared/orchestrationV2PendingBackgroundWork";
+} from "@fieldpane/client-runtime/state/thread-execution";
+import { turnChanges } from "@fieldpane/client-runtime/state/thread-repositories";
+import { COMPACT_COMMAND_PATTERN } from "@fieldpane/client-runtime/state/context-window";
+import { derivePendingBackgroundWork } from "@fieldpane/shared/orchestrationV2PendingBackgroundWork";
 import {
   latestUnheldRun,
   usageLimitRunPresentedAsLatest,
-} from "@cod3/shared/orchestrationV2ThreadError";
+} from "@fieldpane/shared/orchestrationV2ThreadError";
 import * as Option from "effect/Option";
 import type { SetStateAction } from "react";
-import { applyClaudePromptEffortPrefix, resolvePromptInjectedEffort } from "@cod3/shared/model";
+import {
+  applyClaudePromptEffortPrefix,
+  resolvePromptInjectedEffort,
+} from "@fieldpane/shared/model";
 import { getProviderModelCapabilities } from "../providerModels";
-import { sanitizeThreadErrorMessage, thrownErrorMessage } from "@cod3/client-runtime/errors";
-import type { EnvironmentThread, ThreadStructure } from "@cod3/client-runtime/state/shell";
+import { sanitizeThreadErrorMessage, thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import type { EnvironmentThread, ThreadStructure } from "@fieldpane/client-runtime/state/shell";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -46,22 +49,22 @@ import {
   type ThreadLinkedPullRequest,
   type RunId,
   type WorktreeSetupSnapshot,
-} from "@cod3/contracts";
-import { worktreeSetupAgentStarted } from "@cod3/client-runtime/worktree-setup";
+} from "@fieldpane/contracts";
+import { worktreeSetupAgentStarted } from "@fieldpane/client-runtime/worktree-setup";
 import * as DateTime from "effect/DateTime";
-import { resolveAssetUrl } from "@cod3/client-runtime/state/assets";
+import { resolveAssetUrl } from "@fieldpane/client-runtime/state/assets";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { readComposerImageBytes } from "./chat/composerAttachmentFiles";
-import { videoMimeType } from "@cod3/shared/video";
+import { videoMimeType } from "@fieldpane/shared/video";
 import {
   appendCodexArtifactTemplateUsePrompt,
   codexArtifactTemplateUsePrompt,
   type CodexArtifactTemplate,
-} from "@cod3/shared/codexArtifactTemplates";
-import { presentThreadShell } from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/shared/codexArtifactTemplates";
+import { presentThreadShell } from "@fieldpane/client-runtime/state/shell";
 import {
   type ChatMessage,
   isImageAttachment,
@@ -93,7 +96,7 @@ import {
   reviewCommentContextLabel,
   terminalContextReference,
 } from "../lib/composerContextRecords";
-import type { ComposerDispatchMode } from "@cod3/client-runtime/state/composer-dispatch";
+import type { ComposerDispatchMode } from "@fieldpane/client-runtime/state/composer-dispatch";
 import type { DraftThreadEnvMode } from "../composerDraftStore";
 import { type ComposerSubmissionIntent } from "../composer-logic";
 import type { ReviewCommentContext } from "../reviewCommentContext";
@@ -302,7 +305,7 @@ export function shouldReleaseTimelineAnchorForToolActivity(input: {
   });
 }
 
-export { resolveVisibleWorktreeSetup } from "@cod3/client-runtime/worktree-setup";
+export { resolveVisibleWorktreeSetup } from "@fieldpane/client-runtime/worktree-setup";
 
 export function resolveWorktreeSetupProgress(input: {
   threadId: ThreadId;
@@ -712,7 +715,7 @@ export function collectUserMessageBlobPreviewUrls(message: ChatMessage): string[
 
 export { readFileAsDataUrl } from "../lib/imageCompression";
 
-export { resolveSendEnvMode } from "@cod3/shared/projectSettings";
+export { resolveSendEnvMode } from "@fieldpane/shared/projectSettings";
 
 export function resolveBackgroundDraftWorkspaceOptions(input: {
   envMode: DraftThreadEnvMode;
@@ -1215,7 +1218,7 @@ export function mergeDirectPreviewAnnotation(input: {
   return { images, previewAnnotations };
 }
 
-export { isThreadWokeUnseen } from "@cod3/client-runtime/state/thread-settled";
+export { isThreadWokeUnseen } from "@fieldpane/client-runtime/state/thread-settled";
 
 export function formatOutgoingPrompt(params: {
   provider: ProviderDriverKind;

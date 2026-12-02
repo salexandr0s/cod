@@ -4,7 +4,7 @@ import {
   type EnvironmentId,
   type ProjectId,
   type PullRequestProviderSummary,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 

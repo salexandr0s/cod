@@ -7,7 +7,7 @@ const SECTIONS = [
   {
     title: "Connections",
     rows: [
-      { id: "account", label: "cod3 Account" },
+      { id: "account", label: "Fieldpane Account" },
       { id: "SettingsEnvironments", label: "Environments" },
     ],
   },

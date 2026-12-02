@@ -1,4 +1,4 @@
-import { NodeId, RunId } from "@cod3/contracts";
+import { NodeId, RunId } from "@fieldpane/contracts";
 import { DateTime } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 

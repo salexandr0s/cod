@@ -28,11 +28,11 @@ it.each([1])("blocks legacy launcher protocol %i with exact recovery steps", (la
   expect(reason).toMatch(new RegExp(`\\b${launcherProtocol}\\b`));
   expect(reason).toMatch(new RegExp(`\\b${SERVICE_LAUNCHER_PROTOCOL}\\b`));
   expect(reason).toContain(
-    "curl -fsSL https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.sh | COD3_VERSION=9.8.7 sh",
+    "curl -fsSL https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.sh | FIELDPANE_VERSION=9.8.7 sh",
   );
-  expect(reason).toContain("~/.local/bin/cod3 service install");
-  expect(reason).toContain("cod3 --version");
-  expect(reason).toContain("which -a cod3");
+  expect(reason).toContain("~/.local/bin/fieldpane service install");
+  expect(reason).toContain("fieldpane --version");
+  expect(reason).toContain("which -a Fieldpane");
 });
 
 // regression: #34502 every installed launcher was protocol 3, so protocol 4 blocked every remote update
@@ -56,7 +56,7 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const databasePath = path.join(
-        yield* fs.makeTempDirectoryScoped({ prefix: "cod3-preflight-" }),
+        yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-preflight-" }),
         "state.sqlite",
       );
       const db = new NodeSqlite.DatabaseSync(databasePath);

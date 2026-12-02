@@ -12,12 +12,12 @@ import {
   ProviderSessionId,
   type RuntimeMode,
   ThreadId,
-} from "@cod3/contracts";
-import { GrokSettings } from "@cod3/provider-grok/settings";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { resolveSelfInvocation } from "@cod3/shared/nodeRuntime";
+} from "@fieldpane/contracts";
+import { GrokSettings } from "@fieldpane/provider-grok/settings";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { resolveSelfInvocation } from "@fieldpane/shared/nodeRuntime";
 import * as EffectAcpErrors from "effect-acp/errors";
-import { xAiRateLimitedErrorCode } from "@cod3/provider-grok/testing";
+import { xAiRateLimitedErrorCode } from "@fieldpane/provider-grok/testing";
 import { assert, describe, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -31,25 +31,25 @@ import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import * as TestProviderHost from "@cod3/provider-testing/TestProviderHost";
+import * as TestProviderHost from "@fieldpane/provider-testing/TestProviderHost";
 import * as ProjectStore from "../ProjectStore.ts";
-import { buildInitialGrokProviderSnapshot } from "@cod3/provider-grok/testing";
-import type { ProviderInstance } from "@cod3/provider-core/server/driver";
+import { buildInitialGrokProviderSnapshot } from "@fieldpane/provider-grok/testing";
+import type { ProviderInstance } from "@fieldpane/provider-core/server/driver";
 import * as ProviderInstanceRegistry from "../../provider/ProviderInstanceRegistry.ts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
 import * as RuntimePolicy from "../RuntimePolicy.ts";
 import * as WorkspaceFolders from "../../workspace/WorkspaceFolders.ts";
 import * as ServerSettings from "../../serverSettings.ts";
-import { acpPermissionDisposition } from "@cod3/provider-acp/server/clientPolicy";
-import { acpCompletedTurnShouldTerminalizeTool } from "@cod3/provider-acp/server/adapter";
+import { acpPermissionDisposition } from "@fieldpane/provider-acp/server/clientPolicy";
+import { acpCompletedTurnShouldTerminalizeTool } from "@fieldpane/provider-acp/server/adapter";
 import {
   makeGrokAcpAdapterFlavor,
   makeGrokAdapterV2,
   GROK_PROVIDER,
   GROK_ACP_INITIALIZE_META,
-} from "@cod3/provider-grok/testing";
+} from "@fieldpane/provider-grok/testing";
 
 import { makeAcpReplayRuntime, type AcpReplayTranscript } from "./AcpAdapterV2.testkit.ts";
 

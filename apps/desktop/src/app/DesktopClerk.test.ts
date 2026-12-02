@@ -4,15 +4,17 @@ import * as NodeHttp from "node:http";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodePathLayer from "@effect/platform-node/NodePath";
-import { codexAuthHandoffUrl, readCodexAuthDelivery } from "@cod3/shared/codexAuthHandoff";
-import { EnvironmentId, ProviderInstanceId } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import { codexAuthHandoffUrl, readCodexAuthDelivery } from "@fieldpane/shared/codexAuthHandoff";
+import { type DesktopPetPrompt, EnvironmentId, ProviderInstanceId } from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { afterAll, beforeEach, vi } from "vite-plus/test";
 
-const clerkStateDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cod3-desktop-clerk-"));
+const clerkStateDir = NodeFS.mkdtempSync(
+  NodePath.join(NodeOS.tmpdir(), "fieldpane-desktop-clerk-"),
+);
 afterAll(() => {
   NodeFS.rmSync(clerkStateDir, { recursive: true, force: true });
 });
@@ -122,25 +124,25 @@ describe("DesktopClerk", () => {
       name: "packaged macOS",
       isDevelopment: false,
       platform: "darwin" as const,
-      userData: "/tmp/app-data/cod3-v2",
+      userData: "/tmp/app-data/fieldpane-v2",
     },
     {
       name: "packaged Linux",
       isDevelopment: false,
       platform: "linux" as const,
-      userData: "/tmp/app-data/cod3-v2",
+      userData: "/tmp/app-data/fieldpane-v2",
     },
     {
       name: "packaged Windows",
       isDevelopment: false,
       platform: "win32" as const,
-      userData: "/tmp/app-data/cod3-v2",
+      userData: "/tmp/app-data/fieldpane-v2",
     },
     {
       name: "development",
       isDevelopment: true,
       platform: "win32" as const,
-      userData: "/tmp/app-data/cod3-dev",
+      userData: "/tmp/app-data/fieldpane-dev",
     },
   ])(
     "creates the bridge before startup can yield to the event loop ($name)",
@@ -151,7 +153,7 @@ describe("DesktopClerk", () => {
         events.push("createClerkBridge");
         return { cleanup: vi.fn(), isPrimaryInstance: true };
       });
-      // oxlint-disable-next-line cod3/no-manual-effect-runtime-in-tests -- The assertion IS that the layer builds synchronously; it.effect would mask a regression to async.
+      // oxlint-disable-next-line fieldpane/no-manual-effect-runtime-in-tests -- The assertion IS that the layer builds synchronously; it.effect would mask a regression to async.
       Effect.runSync(
         Effect.scoped(
           Layer.build(
@@ -197,11 +199,11 @@ describe("DesktopClerk", () => {
 
       return Effect.gen(function* () {
         const clerk = yield* DesktopClerk.DesktopClerk;
-        if (entry === "before configure") listeners.get("second-instance")?.({}, ["cod3"]);
+        if (entry === "before configure") listeners.get("second-instance")?.({}, ["fieldpane"]);
         yield* clerk.configure;
 
         assert.equal(quit.mock.calls.length, 0);
-        if (entry === "after configure") listeners.get("second-instance")!({}, ["cod3"]);
+        if (entry === "after configure") listeners.get("second-instance")!({}, ["fieldpane"]);
         assert.strictEqual(yield* Effect.promise(() => revealed.promise), window);
       }).pipe(
         Effect.scoped,
@@ -217,11 +219,11 @@ describe("DesktopClerk", () => {
     storageMock.mockReturnValue(storageAdapter);
     createClerkBridgeMock.mockReturnValue({ cleanup: vi.fn(), isPrimaryInstance: true });
     const listeners = new Map<string, (...args: unknown[]) => void>();
-    const received: string[] = [];
-    const first = "cod3://new?prompt=first";
-    const second = "cod3://threads/env-1/thread-1";
-    const later = "cod3://new?prompt=later";
-    const launchPair = "cod3://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
+    const received: Array<string | DesktopPetPrompt> = [];
+    const first = "fieldpane://new?prompt=first";
+    const second = "fieldpane://threads/env-1/thread-1";
+    const later = "fieldpane://new?prompt=later";
+    const launchPair = "fieldpane://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
     const delivered = Promise.withResolvers<void>();
     const electronApp = {
       on: (name: string, listener: (...args: unknown[]) => void) =>
@@ -232,13 +234,13 @@ describe("DesktopClerk", () => {
 
     return Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
-      listeners.get("second-instance")?.({}, ["cod3", first]);
-      listeners.get("second-instance")?.({}, ["cod3", second]);
+      listeners.get("second-instance")?.({}, ["fieldpane", first]);
+      listeners.get("second-instance")?.({}, ["fieldpane", second]);
       listeners.get("open-url")?.({ preventDefault: () => undefined }, launchPair);
       assert.deepEqual(received, []);
 
       yield* clerk.configure;
-      listeners.get("second-instance")!({}, ["cod3", later]);
+      listeners.get("second-instance")!({}, ["fieldpane", later]);
       yield* Effect.promise(() => delivered.promise);
 
       assert.deepEqual(received, [launchPair, first, second, later]);
@@ -284,7 +286,7 @@ describe("DesktopClerk", () => {
 
         assert.isTrue(Exit.hasInterrupts(exit));
         assert.deepEqual(events, [
-          "setPath:userData:/tmp/app-data/cod3-v2",
+          "setPath:userData:/tmp/app-data/fieldpane-v2",
           "requestSingleInstanceLock",
           "quit",
         ]);
@@ -322,7 +324,7 @@ it.effect(
       assert.equal(loadURL.mock.calls.length, 0);
       assert.equal(event.preventDefault.mock.calls.length, 0);
       listeners.get("second-instance")!({}, [
-        "cod3",
+        "fieldpane",
         "cod3-dev://app/settings/providers?instanceId=work&code=never-forward",
       ]);
       yield* Effect.promise(() => revealed.promise);
@@ -399,7 +401,7 @@ it.effect.each(["startup", "open-url", "early-second-instance"] as const)(
       yield* Effect.gen(function* () {
         const clerk = yield* DesktopClerk.DesktopClerk;
         if (entry === "early-second-instance") {
-          listeners.get("second-instance")?.({}, ["cod3", link]);
+          listeners.get("second-instance")?.({}, ["fieldpane", link]);
         }
         yield* clerk.configure;
         if (entry === "open-url") {
@@ -416,7 +418,7 @@ it.effect.each(["startup", "open-url", "early-second-instance"] as const)(
         Effect.provide(layerDesktopClerk(true, [], "darwin", undefined, shell, listeners)),
         Effect.provideService(
           HostProcess.Arguments,
-          entry === "startup" ? ["cod3", link] : ["cod3"],
+          entry === "startup" ? ["fieldpane", link] : ["fieldpane"],
         ),
         Effect.provideService(ElectronApp.ElectronApp, electronApp),
         Effect.provideService(
@@ -440,8 +442,8 @@ it.effect("hands web and app links to the renderer and leaves other links alone"
           listeners.set(name, listener);
         }),
     } as unknown as ElectronApp.ElectronApp["Service"];
-    const received: Array<string> = [];
-    const pairLink = "cod3://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
+    const received: Array<string | DesktopPetPrompt> = [];
+    const pairLink = "fieldpane://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
     yield* Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
       yield* clerk.configure;
@@ -452,23 +454,23 @@ it.effect("hands web and app links to the renderer and leaves other links alone"
       };
       assert.strictEqual(open("https://example.com/page"), 1);
       assert.strictEqual(open("http://localhost:3000/"), 1);
-      assert.strictEqual(open("cod3://new?prompt=hi"), 1);
-      assert.strictEqual(open("cod3://threads/env-1/thread-1"), 1);
+      assert.strictEqual(open("fieldpane://new?prompt=hi"), 1);
+      assert.strictEqual(open("fieldpane://threads/env-1/thread-1"), 1);
       assert.strictEqual(open(pairLink), 1);
-      assert.strictEqual(open("cod3://pair"), 0);
+      assert.strictEqual(open("fieldpane://pair"), 0);
       assert.strictEqual(open("mailto:hello@example.com"), 0);
-      assert.strictEqual(open("cod3://somewhere-else"), 0);
+      assert.strictEqual(open("fieldpane://somewhere-else"), 0);
       yield* Effect.yieldNow;
       assert.deepStrictEqual(received, [
         "https://example.com/page",
         "http://localhost:3000/",
-        "cod3://new?prompt=hi",
-        "cod3://threads/env-1/thread-1",
+        "fieldpane://new?prompt=hi",
+        "fieldpane://threads/env-1/thread-1",
         pairLink,
       ]);
     }).pipe(
       Effect.provide(layerDesktopClerk(true, [], "darwin", undefined, undefined, listeners)),
-      Effect.provideService(HostProcess.Arguments, ["cod3"]),
+      Effect.provideService(HostProcess.Arguments, ["fieldpane"]),
       Effect.provideService(ElectronApp.ElectronApp, electronApp),
       Effect.provideService(
         ElectronWindow.ElectronWindow,

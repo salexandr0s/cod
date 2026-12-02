@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { EnvironmentProject } from "@cod3/client-runtime/state/models";
-import { EnvironmentId, ProjectId } from "@cod3/contracts";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/models";
+import { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 
 import { issueFilterProjects, issueListTargets, issuesSearchFromUrl } from "./issuesSearch.logic";
 
@@ -66,9 +66,9 @@ describe("issueFilterProjects", () => {
       ({
         id: ProjectId.make(id),
         environmentId,
-        title: "cod3",
+        title: "Fieldpane",
         workspaceRoot: `/work/${id}`,
-        repositoryIdentity: { canonicalKey: "github.com/pingdotgg/cod3" },
+        repositoryIdentity: { canonicalKey: "github.com/pingdotgg/fieldpane" },
         isScratch,
       }) as unknown as EnvironmentProject;
     const choices = issueFilterProjects(
@@ -76,9 +76,9 @@ describe("issueFilterProjects", () => {
       new Map([[environmentId, "laptop"]]),
     );
     expect(choices.map((choice) => [choice.id, choice.title])).toEqual([
-      ["main", "cod3 · laptop · /work/main"],
-      ["scratch", "cod3 · laptop · /work/scratch"],
-      ["worktree", "cod3 · laptop · /work/worktree"],
+      ["main", "fieldpane · laptop · /work/main"],
+      ["scratch", "fieldpane · laptop · /work/scratch"],
+      ["worktree", "fieldpane · laptop · /work/worktree"],
     ]);
   });
 });

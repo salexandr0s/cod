@@ -1,6 +1,6 @@
-import { toServerClock } from "@cod3/client-runtime/clock";
-import type { EnvironmentId } from "@cod3/contracts";
-import { formatDuration } from "@cod3/shared/orchestrationTimingCopy";
+import { toServerClock } from "@fieldpane/client-runtime/clock";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import { formatDuration } from "@fieldpane/shared/orchestrationTimingCopy";
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
 

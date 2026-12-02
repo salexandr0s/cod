@@ -1,4 +1,4 @@
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
 import * as NodePath from "@effect/platform-node/NodePath";
 import {
   EDITORS,
@@ -13,10 +13,10 @@ import {
   type EditorId,
   type FileManagerRevealKind,
   type LaunchEditorInput,
-} from "@cod3/contracts";
-import { resolveEditorCommand } from "@cod3/shared/editor";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { isCommandAvailable, resolveSpawnCommand } from "@cod3/shared/shell";
+} from "@fieldpane/contracts";
+import { resolveEditorCommand } from "@fieldpane/shared/editor";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { isCommandAvailable, resolveSpawnCommand } from "@fieldpane/shared/shell";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -41,7 +41,7 @@ export {
   ExternalLauncherUnknownEditorError,
   ExternalLauncherUnsupportedEditorError,
   ExternalLauncherUnsupportedTargetError,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 export type { LaunchEditorInput };
 interface EditorLaunch {
   readonly editor: EditorId;
@@ -525,7 +525,7 @@ export class ExternalLauncher extends Context.Service<
     readonly launchBrowser: (target: string) => Effect.Effect<void, ExternalLauncherError>;
     readonly launchEditor: (input: LaunchEditorInput) => Effect.Effect<void, ExternalLauncherError>;
   }
->()("cod3/process/externalLauncher") {}
+>()("fieldpane/process/externalLauncher") {}
 
 const resolveEditorLaunch = Effect.fn("resolveEditorLaunch")(function* (
   input: LaunchEditorInput,

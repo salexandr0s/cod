@@ -1,11 +1,11 @@
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
 import {
   totalTokens,
   type ProviderUsageReader,
   type UsageRecord,
-} from "@cod3/provider-core/server/usage";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as NodeSqliteClient from "@cod3/shared/nodeSqliteClient";
+} from "@fieldpane/provider-core/server/usage";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as NodeSqliteClient from "@fieldpane/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

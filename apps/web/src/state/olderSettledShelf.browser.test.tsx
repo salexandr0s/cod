@@ -1,5 +1,5 @@
-import type { OlderSettledScope } from "@cod3/client-runtime/state/threads";
-import { EnvironmentId, ProjectId } from "@cod3/contracts";
+import type { OlderSettledScope } from "@fieldpane/client-runtime/state/threads";
+import { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

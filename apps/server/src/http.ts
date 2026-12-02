@@ -3,11 +3,11 @@ import {
   AuthOrchestrationOperateScope,
   AuthOrchestrationReadScope,
   EnvironmentHttpApi,
-} from "@cod3/contracts";
-import { isDevProxiedPath } from "@cod3/shared/devProxy";
-import { injectMcpAppCookieBootstrap, injectMcpAppThemeBootstrap } from "@cod3/shared/mcpApp";
-import { FILE_PREVIEW_SCROLL_SCRIPT } from "@cod3/shared/htmlRender";
-import { decodeOtlpTraceRecords } from "@cod3/shared/observability";
+} from "@fieldpane/contracts";
+import { isDevProxiedPath } from "@fieldpane/shared/devProxy";
+import { injectMcpAppCookieBootstrap, injectMcpAppThemeBootstrap } from "@fieldpane/shared/mcpApp";
+import { FILE_PREVIEW_SCROLL_SCRIPT } from "@fieldpane/shared/htmlRender";
+import { decodeOtlpTraceRecords } from "@fieldpane/shared/observability";
 import * as ByteSize from "effect/ByteSize";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

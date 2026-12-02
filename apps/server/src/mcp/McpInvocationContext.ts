@@ -10,12 +10,12 @@ import {
   type OrchestrationV2LinkedSender,
   type RuntimeMode,
   type ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import type * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import { formatThreadLink, hostedThreadLink } from "@cod3/shared/threadLinks";
+import { formatThreadLink, hostedThreadLink } from "@fieldpane/shared/threadLinks";
 
 const ALL_MCP_CAPABILITIES = [
   "preview",
@@ -41,18 +41,18 @@ export interface McpClientCaller {
   readonly label: string;
   readonly access: AuthMcpClientAccess;
   /**
-   * Another cod3 environment's peer link. What it starts here carries its
+   * Another Fieldpane environment's peer link. What it starts here carries its
    * session as `linkOrigin`, and it changes only that work (`linkOrigin.ts`).
    */
   readonly linked?: boolean | undefined;
-  /** When a peer link's session ends unless it is used again, answered as `cod3-Link-Expires-At`. */
+  /** When a peer link's session ends unless it is used again, answered as `fieldpane-Link-Expires-At`. */
   readonly linkExpiresAt?: DateTime.Utc | undefined;
   /**
    * Narrower modes the client asked for on this request (`cod3-Mode-Limit`):
    * another environment passing on the limits of the agent it calls for.
    */
   readonly narrowedTo?: ClientModes | undefined;
-  /** A linked environment's thread this request is made for (`cod3-Sender-Thread`). */
+  /** A linked environment's thread this request is made for (`fieldpane-Sender-Thread`). */
   readonly senderThread?: OrchestrationV2LinkedSender | undefined;
   /** An outside client's thread links go through this hosted app, as Copy thread's do. */
   readonly hostedAppUrl?: string | undefined;
@@ -67,17 +67,17 @@ export interface McpClientCaller {
 export const MODE_LIMIT_HEADER = "cod3-mode-limit";
 
 /**
- * `cod3-Link-Expires-At: <ISO time>` answers a peer link's request with when its
+ * `fieldpane-Link-Expires-At: <ISO time>` answers a peer link's request with when its
  * session now ends. Using a link renews it, so the linking side keeps this.
  */
-export const LINK_EXPIRES_AT_HEADER = "cod3-link-expires-at";
+export const LINK_EXPIRES_AT_HEADER = "fieldpane-link-expires-at";
 
 /**
- * `cod3-Sender-Thread: <environmentId>/<threadId>/<title>`, each URI-encoded: the
+ * `fieldpane-Sender-Thread: <environmentId>/<threadId>/<title>`, each URI-encoded: the
  * thread another environment makes a request for, so what it sends here can name
  * it. Read only from a linked client.
  */
-export const SENDER_THREAD_HEADER = "cod3-sender-thread";
+export const SENDER_THREAD_HEADER = "fieldpane-sender-thread";
 
 export interface ClientModes {
   readonly runtimeMode: RuntimeMode;
@@ -158,16 +158,16 @@ export interface McpInvocationScope {
   /** True while Labs → Workflows is on here; `/mcp` reads it per request. Unset is off. */
   readonly workflows?: boolean;
   /**
-   * The origin this `/mcp` request reached, e.g. a cod3 Connect tunnel. Hosted clients cannot
+   * The origin this `/mcp` request reached, e.g. a Fieldpane Connect tunnel. Hosted clients cannot
    * see the URL they were configured with, so links they must fetch carry it. Unset in-process.
    */
   readonly origin?: string | undefined;
-  /** False when the calling thread's project is on no forge cod3 reads; `/mcp` reads it per request. */
+  /** False when the calling thread's project is on no forge fieldpane reads; `/mcp` reads it per request. */
   readonly forge?: boolean;
 }
 
 /**
- * cod3 renders `cod3-thread://` links as thread chips. Other MCP clients cannot open them, so
+ * fieldpane renders `fieldpane-thread://` links as thread chips. Other MCP clients cannot open them, so
  * they get the hosted link Copy thread copies, which opens the thread in either app or a browser.
  * A known `title` labels the chip for clients that cannot load this environment's threads.
  */
@@ -186,11 +186,11 @@ export const threadLinkFor = (
 export class McpInvocationContext extends Context.Service<
   McpInvocationContext,
   McpInvocationScope
->()("cod3/mcp/McpInvocationContext") {}
+>()("fieldpane/mcp/McpInvocationContext") {}
 
 /**
  * `McpSchema.EnabledWhen` for tools a delegated child must not see or call.
- * EnabledWhen only receives the MCP client profile, so read the cod3 caller from the request fiber.
+ * EnabledWhen only receives the MCP client profile, so read the Fieldpane caller from the request fiber.
  */
 export const hiddenFromSubagents = (): boolean => {
   const fiber = Fiber.getCurrent();
@@ -232,7 +232,7 @@ export const hiddenWhileLinksOff = (): boolean => {
   return scope?.linkedEnvironments !== false;
 };
 
-/** `McpSchema.EnabledWhen` for agent feedback tools, for every client including `cod3 feedback`. */
+/** `McpSchema.EnabledWhen` for agent feedback tools, for every client including `fieldpane feedback`. */
 export const hiddenWhileFeedbackOff = (): boolean => {
   const fiber = Fiber.getCurrent();
   const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
@@ -302,7 +302,7 @@ export const requireThreadMcpCapability = <const C extends "preview" | "device">
 const threadCallerRequired = (operation: string) =>
   new OrchestratorMcpFailure({
     code: "thread_credential_required",
-    message: `${operation} acts as the calling cod3 thread, so it needs an agent running inside cod3. This MCP client signed in from outside a thread.`,
+    message: `${operation} acts as the calling Fieldpane thread, so it needs an agent running inside Fieldpane. This MCP client signed in from outside a thread.`,
   });
 
 export type McpThreadInvocationScope = McpInvocationScope & { readonly thread: McpThreadCaller };

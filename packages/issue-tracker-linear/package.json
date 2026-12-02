@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/issue-tracker-linear",
+  "name": "@fieldpane/issue-tracker-linear",
   "private": true,
   "type": "module",
   "exports": {
@@ -18,8 +18,8 @@
     "generate": "graphqlgen"
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
-    "@cod3/source-control-core": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

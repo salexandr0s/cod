@@ -1,6 +1,6 @@
 import { Alert, AlertDescription } from "../ui/alert";
-import type { AuthSessionState } from "@cod3/contracts";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+import type { AuthSessionState } from "@fieldpane/contracts";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import React, { startTransition, useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -76,7 +76,7 @@ export function PairingRouteSurface({
     void submitCredential(token);
   });
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- strips the pairing token from the URL and submits it once when the route carries one
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- strips the pairing token from the URL and submits it once when the route carries one
   useEffect(() => {
     if (!autoPairToken || autoSubmitAttemptedRef.current) {
       return;
@@ -210,7 +210,7 @@ export function HostedPairingRouteSurface() {
     void submitHostedPairingRequest();
   });
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- strips the pairing token from the URL and submits the hosted pairing request once on mount
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- strips the pairing token from the URL and submits the hosted pairing request once on mount
   useEffect(() => {
     if (submitAttemptedRef.current) {
       return;

@@ -3,7 +3,7 @@ import {
   type OrchestrationV2ArchivedShellSnapshot,
   type ScopedThreadRef,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";

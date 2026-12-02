@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { DEFAULT_TERMINAL_ID } from "@cod3/contracts";
+import { DEFAULT_TERMINAL_ID } from "@fieldpane/contracts";
 
-import { getTerminalLabel } from "@cod3/shared/terminalLabels";
+import { getTerminalLabel } from "@fieldpane/shared/terminalLabels";
 
 import {
   nextOpenTerminalId,

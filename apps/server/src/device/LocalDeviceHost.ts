@@ -1,18 +1,21 @@
 import { pruneLocalDeviceTools } from "./deviceToolMaintenance.ts";
-import { deviceToolInstallMessage } from "@cod3/contracts";
-// The hub runs at origin root; cod3 strips its prefix and the Device panel derives stream URLs from it.
+import { deviceToolInstallMessage } from "@fieldpane/contracts";
+// The hub runs at origin root; fieldpane strips its prefix and the Device panel derives stream URLs from it.
 import {
   type DeviceHostSummary,
   type DevicePlatform,
   type DevicePlatformAvailability,
   LOCAL_DEVICE_HOST_ID,
   LOCAL_DEVICE_HOST_LABEL,
-} from "@cod3/contracts";
-import { waitForHttpReady } from "@cod3/shared/httpReadiness";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { resolveNodeExecutable, type NodeRuntimeUnavailableError } from "@cod3/shared/nodeRuntime";
-import * as NetService from "@cod3/shared/Net";
-import { isCommandAvailable } from "@cod3/shared/shell";
+} from "@fieldpane/contracts";
+import { waitForHttpReady } from "@fieldpane/shared/httpReadiness";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import {
+  resolveNodeExecutable,
+  type NodeRuntimeUnavailableError,
+} from "@fieldpane/shared/nodeRuntime";
+import * as NetService from "@fieldpane/shared/Net";
+import { isCommandAvailable } from "@fieldpane/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -30,7 +33,7 @@ import { HttpClient } from "effect/http";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { writeFileStringAtomically } from "@cod3/shared/atomicWrite";
+import { writeFileStringAtomically } from "@fieldpane/shared/atomicWrite";
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import { releaseAgentDeviceSession } from "./AgentDeviceTarget.ts";

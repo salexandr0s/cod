@@ -1,4 +1,4 @@
-import type { ServerSettings } from "@cod3/contracts";
+import type { ServerSettings } from "@fieldpane/contracts";
 import type { ComponentProps } from "react";
 
 import { Switch } from "../ui/switch";

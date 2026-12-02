@@ -2,7 +2,7 @@ import {
   applyServerProviderDeltas,
   type ServerConfig,
   type ServerConfigStreamEvent,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 

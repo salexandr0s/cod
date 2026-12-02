@@ -1,15 +1,15 @@
-import { EnvironmentRegistry } from "@cod3/client-runtime/connection";
+import { EnvironmentRegistry } from "@fieldpane/client-runtime/connection";
 import {
   EnvironmentRpcSubscriptionObserver,
   request,
   type EnvironmentRpcSubscriptionObservation,
-} from "@cod3/client-runtime/rpc";
+} from "@fieldpane/client-runtime/rpc";
 import {
   type BackgroundScope,
   type ClientActivityReportInput,
   type EnvironmentId,
   WS_METHODS,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

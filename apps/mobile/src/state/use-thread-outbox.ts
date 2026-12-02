@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentShellStatus } from "@cod3/client-runtime/state/shell";
-import type { EnvironmentId, MessageId } from "@cod3/contracts";
+import type { EnvironmentShellStatus } from "@fieldpane/client-runtime/state/shell";
+import type { EnvironmentId, MessageId } from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 
 import { appAtomRegistry } from "./atom-registry";

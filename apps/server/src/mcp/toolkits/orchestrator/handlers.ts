@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@cod3/contracts";
+import { OrchestratorMcpFailure } from "@fieldpane/contracts";
 import { OrchestratorToolkit } from "./tools.ts";
 import * as Effect from "effect/Effect";
 
@@ -41,7 +41,7 @@ const handlers = {
       return yield* service.cancelTask(scope, input);
     }),
   ),
-  cod3_workflow_stop: McpToolAccess.writesThreads(
+  fieldpane_workflow_stop: McpToolAccess.writesThreads(
     (input) => [input.threadId],
     (input) =>
       Effect.gen(function* () {
@@ -61,11 +61,14 @@ const handlers = {
         );
       }),
   ),
-  // Claude can start a turn by itself before cod3 starts its run, so a live-run check would refuse the mark.
-  cod3_background_wait: McpToolAccess.readsAsCaller((input) =>
+  // Claude can start a turn by itself before fieldpane starts its run, so a live-run check would refuse the mark.
+  fieldpane_background_wait: McpToolAccess.readsAsCaller((input) =>
     Effect.gen(function* () {
       const { scope, threads } = yield* readCaller();
-      const caller = yield* McpInvocationContext.requireThreadScope(scope, "cod3_background_wait");
+      const caller = yield* McpInvocationContext.requireThreadScope(
+        scope,
+        "fieldpane_background_wait",
+      );
       return yield* threads
         .awaitBackgroundTasks({
           threadId: caller.thread.threadId,
@@ -151,21 +154,21 @@ const handlers = {
       return yield* service.createThreads(scope, input);
     }),
   ),
-  cod3_thread_list: McpToolAccess.reads((input) =>
+  fieldpane_thread_list: McpToolAccess.reads((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const service = yield* OrchestratorMcpService.OrchestratorMcpService;
       return yield* service.listThreads(scope, input);
     }),
   ),
-  cod3_thread_read: McpToolAccess.reads((input) =>
+  fieldpane_thread_read: McpToolAccess.reads((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const service = yield* OrchestratorMcpService.OrchestratorMcpService;
       return yield* service.readThread(scope, input);
     }),
   ),
-  cod3_thread_update: McpToolAccess.writesThreads(
+  fieldpane_thread_update: McpToolAccess.writesThreads(
     (input) => [input.threadId],
     (input) =>
       Effect.gen(function* () {
@@ -174,7 +177,7 @@ const handlers = {
         return yield* service.update(scope, input);
       }),
   ),
-  cod3_thread_send: McpToolAccess.afterForwarding(
+  fieldpane_thread_send: McpToolAccess.afterForwarding(
     McpToolAccess.writesThreads(
       (input) => [input.threadId],
       (input) =>
@@ -192,14 +195,14 @@ const handlers = {
         return yield* remote.followUp(scope, environmentId, input, sent);
       }),
   ),
-  cod3_thread_wait: McpToolAccess.reads((input) =>
+  fieldpane_thread_wait: McpToolAccess.reads((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const service = yield* OrchestratorMcpService.OrchestratorMcpService;
       return yield* service.waitForThread(scope, input);
     }),
   ),
-  cod3_environment_links: McpToolAccess.reads(() =>
+  fieldpane_environment_links: McpToolAccess.reads(() =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const forwarding = yield* PeerForwarding.PeerForwarding;
@@ -208,14 +211,14 @@ const handlers = {
   ),
   // A link lets every agent here reach the other environment, so it is an
   // environment setting: full access, and never for linked work.
-  cod3_environment_link: McpToolAccess.writesEnvironment((input) =>
+  fieldpane_environment_link: McpToolAccess.writesEnvironment((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;
       const requests = yield* PeerLinkRequests.PeerLinkRequests;
       return yield* requests.request(scope, input);
     }),
   ),
-  cod3_environment_unlink: McpToolAccess.writesEnvironment(({ environmentId }) =>
+  fieldpane_environment_unlink: McpToolAccess.writesEnvironment(({ environmentId }) =>
     Effect.gen(function* () {
       const links = yield* PeerLinks.PeerLinks;
       const result = yield* links
@@ -229,7 +232,7 @@ const handlers = {
       return { environmentId, ...result };
     }),
   ),
-  cod3_thread_interrupt: McpToolAccess.writesThreads(
+  fieldpane_thread_interrupt: McpToolAccess.writesThreads(
     (input) => [input.threadId],
     (input) =>
       Effect.gen(function* () {

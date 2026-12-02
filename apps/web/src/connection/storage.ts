@@ -17,8 +17,8 @@ import {
   makeStoredShellSnapshotEncoder,
   makeStoredThreadSnapshotEncoder,
   makeThreadCacheWriteOrder,
-} from "@cod3/client-runtime/platform";
-import { TokenStore } from "@cod3/client-runtime/authorization";
+} from "@fieldpane/client-runtime/platform";
+import { TokenStore } from "@fieldpane/client-runtime/authorization";
 import { msg } from "gt-react";
 import {
   ConnectionTransientError,
@@ -29,9 +29,9 @@ import {
   StoredPullRequestRoutingPermission,
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
-} from "@cod3/client-runtime/connection";
-import { EnvironmentQueryStore } from "@cod3/client-runtime/state/query-persistence";
-import { EnvironmentId, ServerConfig, ThreadId, VcsListRefsResult } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/connection";
+import { EnvironmentQueryStore } from "@fieldpane/client-runtime/state/query-persistence";
+import { EnvironmentId, ServerConfig, ThreadId, VcsListRefsResult } from "@fieldpane/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

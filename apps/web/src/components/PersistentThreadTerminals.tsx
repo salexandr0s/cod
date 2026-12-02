@@ -4,10 +4,10 @@ import {
   type ResolvedKeybindingsConfig,
   type ScopedThreadRef,
   type ThreadId,
-} from "@cod3/contracts";
-import { scopeProjectRef } from "@cod3/client-runtime/environment";
-import { projectScriptCwd, projectScriptRuntimeEnv } from "@cod3/shared/projectScripts";
-import { resolveTerminalSessionLabel } from "@cod3/shared/terminalLabelsCopy";
+} from "@fieldpane/contracts";
+import { scopeProjectRef } from "@fieldpane/client-runtime/environment";
+import { projectScriptCwd, projectScriptRuntimeEnv } from "@fieldpane/shared/projectScripts";
+import { resolveTerminalSessionLabel } from "@fieldpane/shared/terminalLabelsCopy";
 import { useMessages } from "gt-react";
 import { memo, useEffect } from "react";
 import { useComposerDraftStore } from "../composerDraftStore";
@@ -129,7 +129,7 @@ export const PersistentThreadTerminalDrawer = memo(function PersistentThreadTerm
   const storeCloseTerminal = useTerminalUiStateStore((state) => state.closeTerminal);
   const reconcileTerminalIds = useTerminalUiStateStore((state) => state.reconcileTerminalIds);
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- feeds the server's terminal list into the terminal UI store, which owns how local ids follow it
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- feeds the server's terminal list into the terminal UI store, which owns how local ids follow it
   useEffect(() => {
     if (snapshotId === undefined) return;
     reconcileTerminalIds(threadRef, serverOrderedTerminalIds, snapshotId);

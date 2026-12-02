@@ -1,10 +1,10 @@
 import * as Dialog from "../../components/ui/Dialog";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import {
   clampFileAttachmentUploadBytes,
   formatAttachmentSize,
-} from "@cod3/client-runtime/state/attachments";
+} from "@fieldpane/client-runtime/state/attachments";
 import { msg, useGT } from "gt-react-native";
 import { useRef, useState } from "react";
 import { View } from "react-native";

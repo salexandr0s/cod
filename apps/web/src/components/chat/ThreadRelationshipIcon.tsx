@@ -1,4 +1,4 @@
-import type { ProviderDriverKind, ServerProvider } from "@cod3/contracts";
+import type { ProviderDriverKind, ServerProvider } from "@fieldpane/contracts";
 import { msg } from "gt-react";
 import { BotIcon, type LucideIcon } from "lucide-react";
 import { m, type MessageResolver } from "../../i18n/messages";

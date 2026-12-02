@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/desktop",
+  "name": "@fieldpane/desktop",
   "version": "0.1.11",
   "private": true,
   "type": "module",
@@ -13,13 +13,13 @@
   "dependencies": {
     "@clerk/electron": "catalog:",
     "@clerk/electron-passkeys": "catalog:",
-    "@cod3/client-runtime": "workspace:*",
-    "@cod3/contracts": "workspace:*",
-    "@cod3/shared": "workspace:*",
-    "@cod3/ssh": "workspace:*",
-    "@cod3/tailscale": "workspace:*",
     "@crowecawcaw/xa11y": "0.15.4",
     "@effect/platform-node": "catalog:",
+    "@fieldpane/client-runtime": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
+    "@fieldpane/ssh": "workspace:*",
+    "@fieldpane/tailscale": "workspace:*",
     "@napi-rs/keyring": "^1.3.0",
     "dbus-next": "0.10.2",
     "effect": "catalog:",
@@ -44,5 +44,5 @@
     "tailwindcss": "^4.0.0",
     "vite-plus": "catalog:"
   },
-  "productName": "cod3"
+  "productName": "Fieldpane"
 }

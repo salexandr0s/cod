@@ -1,4 +1,4 @@
-import type { AssetResource, EnvironmentId, ThreadId } from "@cod3/contracts";
+import type { AssetResource, EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { useMemo } from "react";
 
 import { useAssetUrlState, useRefreshAssetUrl } from "../../state/assets";

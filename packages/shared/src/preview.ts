@@ -1,4 +1,4 @@
-import type { BrowserSearchEngine } from "@cod3/contracts";
+import type { BrowserSearchEngine } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 
 import { isLocalLoopbackHost } from "./hostClassification.ts";

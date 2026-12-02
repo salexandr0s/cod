@@ -8,16 +8,16 @@ import {
   issueOrder,
   type EnvironmentIssueEntry,
   type HeldIssuePage,
-} from "@cod3/client-runtime/issue-list";
-import { issueTrackerDetailText } from "@cod3/client-runtime/state/issue-trackers";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/issue-list";
+import { issueTrackerDetailText } from "@fieldpane/client-runtime/state/issue-trackers";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   IssueInvolvement,
   IssueListInput,
   IssueListSort,
   IssueListState,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { use, useRef, useState, type ReactNode } from "react";
@@ -511,7 +511,7 @@ export function IssuesScreen(
                     : capable.length > 0
                       ? gt("Reconnect to load issues.")
                       : environments.length > 0
-                        ? gt("Update the environment's cod3 server to browse issues.")
+                        ? gt("Update the environment's Fieldpane server to browse issues.")
                         : gt("Add an environment in Settings to browse its issues."))
                 }
                 variant="plain"

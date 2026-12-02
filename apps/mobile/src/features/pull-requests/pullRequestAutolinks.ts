@@ -1,5 +1,5 @@
-import { githubEmojiAliases } from "@cod3/client-runtime/pull-request-markdown";
-import type { ReferenceAutolink } from "@cod3/client-runtime/source-control-clients";
+import { githubEmojiAliases } from "@fieldpane/client-runtime/pull-request-markdown";
+import type { ReferenceAutolink } from "@fieldpane/client-runtime/source-control-clients";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";

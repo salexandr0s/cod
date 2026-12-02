@@ -1,5 +1,5 @@
-import type { EnvironmentShellStatus } from "@cod3/client-runtime/state/shell";
-import type { EnvironmentId, MessageId, ProjectId } from "@cod3/contracts";
+import type { EnvironmentShellStatus } from "@fieldpane/client-runtime/state/shell";
+import type { EnvironmentId, MessageId, ProjectId } from "@fieldpane/contracts";
 
 import { msg } from "gt-react-native";
 import { m, type MessageResolver } from "../i18n/messages";

@@ -2,8 +2,8 @@ import {
   type ModelCapabilities,
   ProviderDriverKind,
   type ProviderOptionDescriptor,
-} from "@cod3/contracts";
-import { type CustomModelDefinition, createModelCapabilities } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import { type CustomModelDefinition, createModelCapabilities } from "@fieldpane/shared/model";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

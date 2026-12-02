@@ -1,6 +1,6 @@
-import { formatAttachmentSize } from "@cod3/client-runtime/state/attachments";
-import { imageMimeType } from "@cod3/shared/image";
-import { videoMimeType } from "@cod3/shared/video";
+import { formatAttachmentSize } from "@fieldpane/client-runtime/state/attachments";
+import { imageMimeType } from "@fieldpane/shared/image";
+import { videoMimeType } from "@fieldpane/shared/video";
 
 import type { CONTEXT_CHIP_ICON_SOURCES } from "./contextChipIcons.generated";
 import { resolveMarkdownFileIcon, type MarkdownFileIcon } from "./markdownLinks";

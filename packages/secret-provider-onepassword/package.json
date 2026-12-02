@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/secret-provider-onepassword",
+  "name": "@fieldpane/secret-provider-onepassword",
   "private": true,
   "type": "module",
   "exports": {
@@ -17,10 +17,10 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
-    "@cod3/provider-core": "workspace:*",
-    "@cod3/secret-provider-core": "workspace:*",
-    "@cod3/shared": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/provider-core": "workspace:*",
+    "@fieldpane/secret-provider-core": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

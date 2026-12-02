@@ -1,12 +1,12 @@
-import { isTransportConnectionErrorMessage } from "@cod3/client-runtime/errors";
+import { isTransportConnectionErrorMessage } from "@fieldpane/client-runtime/errors";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@cod3/client-runtime/state/attachments";
-import type { EnvironmentShellStatus } from "@cod3/client-runtime/state/shell";
-import type { ThreadFamilyRead } from "@cod3/client-runtime/state/threads";
+} from "@fieldpane/client-runtime/state/attachments";
+import type { EnvironmentShellStatus } from "@fieldpane/client-runtime/state/shell";
+import type { ThreadFamilyRead } from "@fieldpane/client-runtime/state/threads";
 import {
   CommandId,
   DEFAULT_PROVIDER_INTERACTION_MODE,
@@ -25,12 +25,12 @@ import {
   type RuntimeMode as RuntimeModeType,
   type ServerProvider,
   type ServerProviderModel,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 
 import { DraftComposerAttachmentSchema } from "../lib/composer-image-schema";
 import { withImplicitFastModeSelection } from "../lib/providerOptions";
-import type { ComposerDispatchMode } from "@cod3/client-runtime/state/composer-dispatch";
+import type { ComposerDispatchMode } from "@fieldpane/client-runtime/state/composer-dispatch";
 import type { DraftComposerAttachment } from "../lib/composerImages";
 import { scopedThreadKey } from "../lib/scopedEntities";
 

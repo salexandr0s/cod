@@ -1,4 +1,4 @@
-import { createIssueTrackerEnvironmentAtoms } from "@cod3/client-runtime/state/issue-trackers";
+import { createIssueTrackerEnvironmentAtoms } from "@fieldpane/client-runtime/state/issue-trackers";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

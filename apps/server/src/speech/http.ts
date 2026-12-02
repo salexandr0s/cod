@@ -1,4 +1,4 @@
-import { decodeSpeechPcmRequest } from "@cod3/shared/speech";
+import { decodeSpeechPcmRequest } from "@fieldpane/shared/speech";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
@@ -10,7 +10,7 @@ import {
   EnvironmentVoiceBodyLimit,
   SPEECH_MAX_OPTIONS_BYTES,
   TextGenerationError,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as ByteSize from "effect/ByteSize";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -1,6 +1,6 @@
 import { T, Var, useGT } from "gt-react";
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
-import type { EnvironmentId, OrchestrationV2ProjectedTurnItem } from "@cod3/contracts";
+import type { EnvironmentId, OrchestrationV2ProjectedTurnItem } from "@fieldpane/contracts";
 import {
   isJsonToolText,
   toolCallLines,
@@ -8,9 +8,9 @@ import {
   turnItemNeedsDetailFetch,
   turnItemOutputImages,
   turnItemOutputText,
-} from "@cod3/client-runtime/work-log/item-detail";
-import { formatDiffCount } from "@cod3/client-runtime/diff-count";
-import { isJavaScriptReplTool } from "@cod3/shared/toolActivity";
+} from "@fieldpane/client-runtime/work-log/item-detail";
+import { formatDiffCount } from "@fieldpane/client-runtime/diff-count";
+import { isJavaScriptReplTool } from "@fieldpane/shared/toolActivity";
 import { ExternalLinkIcon } from "lucide-react";
 import { memo, type ReactNode, Suspense, use } from "react";
 

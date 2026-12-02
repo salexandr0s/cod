@@ -5,15 +5,15 @@ import { absoluteUrl, SITE_TAGLINE } from "../lib/seo";
 
 // https://llmstxt.org: a plain index that tells AI agents which domain and links are official.
 export const GET: APIRoute = () => {
-  const body = `# cod3
+  const body = `# fieldpane
 
-> ${SITE_TAGLINE}. cod3 is a free, MIT-licensed fork of T3 Code. It runs Claude Code, Codex, Cursor, OpenCode, Grok, Antigravity, and other coding agents from one desktop, web, and mobile app.
+> ${SITE_TAGLINE}. Fieldpane is a free, MIT-licensed fork of T3 Code. It runs Claude Code, Codex, Cursor, OpenCode, Grok, Antigravity, and other coding agents from one desktop, web, and mobile app.
 
-The repository provides source code, build instructions, and releases for cod3.
+The repository provides source code, build instructions, and releases for Fieldpane.
 
 ## Official links
 
-- [Download cod3](${absoluteUrl("/download")}): macOS, Windows, and Linux installers
+- [Download fieldpane](${absoluteUrl("/download")}): macOS, Windows, and Linux installers
 - [Run the web app](${GITHUB_REPOSITORY_URL}#install)
 - [Source code](${GITHUB_REPOSITORY_URL}): the MIT-licensed repository
 - [Releases](${GITHUB_REPOSITORY_URL}/releases): release builds and changelogs

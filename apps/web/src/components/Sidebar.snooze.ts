@@ -1,12 +1,12 @@
-import type { EnvironmentId } from "@cod3/contracts";
-import type { TimestampFormat } from "@cod3/contracts/settings";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import type { TimestampFormat } from "@fieldpane/contracts/settings";
 import { msg } from "gt-react";
 import {
   pickSnoozePreset as pickSharedSnoozePreset,
   resolveSnoozePresets as resolveSharedSnoozePresets,
   snoozeWakeLabel,
   type SnoozePreset,
-} from "@cod3/client-runtime/state/thread-settled";
+} from "@fieldpane/client-runtime/state/thread-settled";
 
 import { m, type MessageResolver } from "../i18n/messages";
 import { getFormattingLocale } from "../i18n/runtime";

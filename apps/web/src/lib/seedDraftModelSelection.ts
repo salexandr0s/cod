@@ -1,6 +1,6 @@
-import type { ScopedProjectRef } from "@cod3/contracts";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@cod3/shared/usageLimits";
+import type { ScopedProjectRef } from "@fieldpane/contracts";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@fieldpane/shared/usageLimits";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
 import { resolveProjectDefaultProviderModelSelection } from "../providerInstances";

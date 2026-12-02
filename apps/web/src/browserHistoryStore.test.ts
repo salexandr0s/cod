@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { scopeProjectRef } from "@cod3/client-runtime/environment";
+import { scopeProjectRef } from "@fieldpane/client-runtime/environment";
 import {
   type BrowserProfileId,
   EnvironmentId,
@@ -8,7 +8,7 @@ import {
   type PreviewSessionSnapshot,
   ProjectId,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 const { readPreparedConnection, entities, settingsHydration } = vi.hoisted(() => ({
   readPreparedConnection: vi.fn<() => { httpBaseUrl: string } | null>(() => null),
@@ -35,7 +35,7 @@ vi.mock("~/state/entities", () => ({
   useQuietThreadShell: () => null,
 }));
 vi.mock("./hooks/useSettings", async () => {
-  const { DEFAULT_CLIENT_SETTINGS } = await import("@cod3/contracts/settings");
+  const { DEFAULT_CLIENT_SETTINGS } = await import("@fieldpane/contracts/settings");
   return {
     getClientSettings: () => DEFAULT_CLIENT_SETTINGS,
     useClientSettings: () => DEFAULT_CLIENT_SETTINGS,

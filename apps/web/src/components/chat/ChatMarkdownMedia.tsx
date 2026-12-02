@@ -1,5 +1,9 @@
-import { mediaFileReference, mediaUrlReference } from "@cod3/client-runtime/media-reference";
-import type { AssetResource, EnvironmentId, SOURCE_CONTROL_MEDIA_ASSET } from "@cod3/contracts";
+import { mediaFileReference, mediaUrlReference } from "@fieldpane/client-runtime/media-reference";
+import type {
+  AssetResource,
+  EnvironmentId,
+  SOURCE_CONTROL_MEDIA_ASSET,
+} from "@fieldpane/contracts";
 import { msg, useGT, useMessages } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import {

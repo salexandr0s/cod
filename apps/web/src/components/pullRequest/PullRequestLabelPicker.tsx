@@ -1,5 +1,9 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-import type { EnvironmentId, PullRequestLabelCandidate, PullRequestRef } from "@cod3/contracts";
+import type {
+  EnvironmentId,
+  PullRequestLabelCandidate,
+  PullRequestRef,
+} from "@fieldpane/contracts";
 import { CheckIcon, TagIcon } from "lucide-react";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
@@ -8,14 +12,14 @@ import { m } from "~/i18n/messages";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import {
   emptySelection,
   isSelected,
   changeBatches,
   selectionChanges,
   toggleSelection,
-} from "@cod3/client-runtime/pull-request-selection";
+} from "@fieldpane/client-runtime/pull-request-selection";
 
 import { toastManager } from "../ui/toast";
 import { PullRequestCandidatePicker } from "./PullRequestCandidatePicker";

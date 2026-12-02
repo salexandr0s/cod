@@ -7,7 +7,7 @@ import {
   type PullRequestLinkedThreadsResult,
   type RepositoryIdentity,
   type ThreadPullRequestLink,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -29,27 +29,27 @@ describe("findPromptLinkProjects", () => {
     const projects = [
       {
         id: "fork",
-        repositoryIdentity: identity("github.com/pingdotgg/cod3", "github.com/me/cod3"),
+        repositoryIdentity: identity("github.com/pingdotgg/fieldpane", "github.com/me/fieldpane"),
       },
       { id: "none", repositoryIdentity: null },
-      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/Cod3") },
-      { id: "older", repositoryIdentity: identity("github.com/pingdotgg/cod3") },
+      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/Fieldpane") },
+      { id: "older", repositoryIdentity: identity("github.com/pingdotgg/fieldpane") },
     ];
     const ids = (owner: string, name: string) =>
       findPromptLinkProjects(projects, { owner, name }).map((project) => project.id);
-    expect(ids("pingdotgg", "cod3")).toEqual(["recent", "older"]);
-    expect(ids("me", "cod3")).toEqual(["fork"]);
+    expect(ids("pingdotgg", "fieldpane")).toEqual(["recent", "older"]);
+    expect(ids("me", "fieldpane")).toEqual(["fork"]);
     expect(ids("gitlab", "x")).toEqual([]);
   });
 
   it("matches a checkout of the repository's GitCafe mirror", () => {
     const projects = [
-      { id: "gitcafe", repositoryIdentity: identity("git.cafe/pingdotgg/cod3") },
-      { id: "staging", repositoryIdentity: identity("staging.git.cafe/pingdotgg/cod3") },
-      { id: "gitlab", repositoryIdentity: identity("gitlab.com/pingdotgg/cod3") },
+      { id: "gitcafe", repositoryIdentity: identity("git.cafe/pingdotgg/fieldpane") },
+      { id: "staging", repositoryIdentity: identity("staging.git.cafe/pingdotgg/fieldpane") },
+      { id: "gitlab", repositoryIdentity: identity("gitlab.com/pingdotgg/fieldpane") },
     ];
     expect(
-      findPromptLinkProjects(projects, { owner: "pingdotgg", name: "cod3" }).map(
+      findPromptLinkProjects(projects, { owner: "pingdotgg", name: "fieldpane" }).map(
         (project) => project.id,
       ),
     ).toEqual(["gitcafe", "staging"]);

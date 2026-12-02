@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import * as Dialog from "../../components/ui/Dialog";
 import {
   StackActions,
@@ -6,26 +6,26 @@ import {
   type PartialState,
   type StackActionType,
 } from "@react-navigation/native";
-import { availableScratchWorkspaceRoot } from "@cod3/client-runtime/operations/projects";
+import { availableScratchWorkspaceRoot } from "@fieldpane/client-runtime/operations/projects";
 import {
   findPromptLinkProjects,
   findPromptLinkPullRequestThread,
   resolvePromptLinkModelSelection,
-} from "@cod3/client-runtime/prompt-links";
+} from "@fieldpane/client-runtime/prompt-links";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import type { EnvironmentId, ThreadId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import type { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import type {
   LinkedPrompt,
   PromptLinkPullRequest,
   PromptLinkRepository,
-} from "@cod3/shared/promptLinks";
-import { parseNewThreadLink } from "@cod3/shared/promptLinksCopy";
+} from "@fieldpane/shared/promptLinks";
+import { parseNewThreadLink } from "@fieldpane/shared/promptLinksCopy";
 import { Atom, type AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react-native";
 

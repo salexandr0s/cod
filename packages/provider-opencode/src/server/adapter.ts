@@ -9,9 +9,9 @@ import type {
   Todo as OpenCodeTodo,
   ToolPart,
 } from "@opencode-ai/sdk/v2";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { getModelSelectionStringOptionValue } from "@cod3/shared/model";
-import { causeErrorTag } from "@cod3/shared/observability";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { getModelSelectionStringOptionValue } from "@fieldpane/shared/model";
+import { causeErrorTag } from "@fieldpane/shared/observability";
 import {
   type AgentFeedbackMode,
   defaultInstanceIdForDriver,
@@ -38,7 +38,7 @@ import {
   type RuntimeRequestId,
   type ThreadId,
   settingsSecretLiteral,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -56,35 +56,35 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import { brokenVersionDetail } from "@cod3/provider-core/server/compatibility";
-import * as ProviderHost from "@cod3/provider-core/server/ProviderHost";
-import { mcpToolPresentation } from "@cod3/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
+import { brokenVersionDetail } from "@fieldpane/provider-core/server/compatibility";
+import * as ProviderHost from "@fieldpane/provider-core/server/ProviderHost";
+import { mcpToolPresentation } from "@fieldpane/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@cod3/provider-core/server/nativeProtocolLogging";
-import { mergeProviderInstanceEnvironment } from "@cod3/provider-core/server/instanceEnvironment";
-import { cod3OrchestrationSystemPrompt } from "@cod3/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@cod3/provider-core/server/runtimeInstructions";
+} from "@fieldpane/provider-core/server/nativeProtocolLogging";
+import { mergeProviderInstanceEnvironment } from "@fieldpane/provider-core/server/instanceEnvironment";
+import { fieldpaneOrchestrationSystemPrompt } from "@fieldpane/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@fieldpane/provider-core/server/runtimeInstructions";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "./providerErrorMessage.ts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@cod3/provider-core/server/ProviderContinuationRequests";
-import { makeProviderFailure } from "@cod3/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@cod3/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@cod3/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@fieldpane/provider-core/server/ProviderContinuationRequests";
+import { makeProviderFailure } from "@fieldpane/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@fieldpane/provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@fieldpane/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@cod3/provider-core/server/adapterDriver";
+} from "@fieldpane/provider-core/server/adapterDriver";
 import {
   makeSubagentChildThread,
   subagentThreadTitle,
-} from "@cod3/provider-core/server/subagentProjection";
+} from "@fieldpane/provider-core/server/subagentProjection";
 import { openCodeCommandFailed, openCodeToolOutput, openCodeToolTurnItem } from "./toolItems.ts";
 
 export const OPENCODE_PROVIDER = ProviderDriverKind.make("opencode");
@@ -409,7 +409,7 @@ interface OpenCodeSubagentContext {
   launch: ToolPart | null;
 }
 
-/** Root work OpenCode began with no cod3 turn, such as a background task's result; held until a run admits it. */
+/** Root work OpenCode began with no fieldpane turn, such as a background task's result; held until a run admits it. */
 interface OpenCodeWake {
   readonly events: Array<OpenCodeEvent>;
   // A user message alone can be a late update; only a busy root is work worth a run.
@@ -1093,15 +1093,15 @@ export const makeOpenCodeAdapterV2 = Effect.fn("makeOpenCodeAdapterV2")(function
         });
 
         const mcpSession = yield* mcpSessions.read(input.threadId);
-        const hasCod3Mcp = mcpSession !== undefined && !connection.external;
-        const orchestrationSystemPrompt = cod3OrchestrationSystemPrompt(
-          hasCod3Mcp,
+        const hasFieldpaneMcp = mcpSession !== undefined && !connection.external;
+        const orchestrationSystemPrompt = fieldpaneOrchestrationSystemPrompt(
+          hasFieldpaneMcp,
           mcpSession?.capabilities?.has("device") === true,
         );
-        if (hasCod3Mcp) {
+        if (hasFieldpaneMcp) {
           yield* OpenCodeRuntime.runOpenCodeSdk("mcp.add", () =>
             client.mcp.add({
-              name: "cod3",
+              name: "fieldpane",
               config: {
                 type: "remote",
                 url: mcpSession.endpoint,
@@ -2902,7 +2902,7 @@ export const makeOpenCodeAdapterV2 = Effect.fn("makeOpenCodeAdapterV2")(function
             onRunEndedWithoutStarting: () => stopWake(state, wake),
           });
 
-        // Callers hold eventPermit. A root user message with no cod3 turn starts a wake; its work stays
+        // Callers hold eventPermit. A root user message with no fieldpane turn starts a wake; its work stays
         // held, with that of children no turn has claimed yet, until startTurn takes it.
         const acceptEvent = Effect.fnUntraced(function* (event: OpenCodeEvent) {
           const sessionId = sessionWorkEventSessionId(event);
@@ -3517,7 +3517,7 @@ export const makeOpenCodeAdapterV2 = Effect.fn("makeOpenCodeAdapterV2")(function
               buildRuntimeInstructions({
                 harness: "OpenCode",
                 model: turn.modelSelection.model,
-                agentFeedback: hasCod3Mcp ? turn.agentFeedback : "off",
+                agentFeedback: hasFieldpaneMcp ? turn.agentFeedback : "off",
                 runtimePolicy: turn.runtimePolicy,
               }),
             ]

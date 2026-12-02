@@ -1,12 +1,12 @@
-import { fileBasename } from "@cod3/shared/path";
-import { fileLinkLabel } from "@cod3/shared/fileLinks";
+import { fileBasename } from "@fieldpane/shared/path";
+import { fileLinkLabel } from "@fieldpane/shared/fileLinks";
 import {
   inlineCodeFilePathCandidate,
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
-} from "@cod3/shared/markdownLinks";
-import { parseThreadLinkHref } from "@cod3/shared/threadLinks";
-import { videoMimeType } from "@cod3/shared/video";
+} from "@fieldpane/shared/markdownLinks";
+import { parseThreadLinkHref } from "@fieldpane/shared/threadLinks";
+import { videoMimeType } from "@fieldpane/shared/video";
 
 import type { MARKDOWN_FILE_ICON_SOURCES } from "./markdownFileIcons.generated";
 

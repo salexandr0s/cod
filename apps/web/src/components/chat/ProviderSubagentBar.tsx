@@ -1,8 +1,8 @@
 import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
-} from "@cod3/client-runtime/state/thread-execution";
-import { isOrchestrationV2WorkActive } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/thread-execution";
+import { isOrchestrationV2WorkActive } from "@fieldpane/contracts";
 import { T, useGT, useMessages } from "gt-react";
 import { ArrowUpLeftIcon } from "lucide-react";
 import type { ReactNode } from "react";

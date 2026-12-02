@@ -1,6 +1,6 @@
 import { shortcutLabelForCommand } from "./keybindings";
 import { describe, expect, it } from "vite-plus/test";
-import { settleProjectScript, setupProjectScript } from "@cod3/shared/projectScripts";
+import { settleProjectScript, setupProjectScript } from "@fieldpane/shared/projectScripts";
 
 import {
   commandForProjectScript,

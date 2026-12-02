@@ -1,4 +1,4 @@
-import { RunId, RuntimeRequestId } from "@cod3/contracts";
+import { RunId, RuntimeRequestId } from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

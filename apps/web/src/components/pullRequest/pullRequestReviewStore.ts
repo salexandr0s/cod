@@ -1,4 +1,4 @@
-import type { PullRequestRef, PullRequestReviewCommentDraft } from "@cod3/contracts";
+import type { PullRequestRef, PullRequestReviewCommentDraft } from "@fieldpane/contracts";
 import { create } from "zustand";
 
 export type PendingReviewComment = PullRequestReviewCommentDraft & { readonly id: string };

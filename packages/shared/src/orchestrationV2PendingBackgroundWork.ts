@@ -6,11 +6,11 @@ import type {
   OrchestrationV2TurnItem,
   ThreadId,
   ThreadPullRequestLink,
-} from "@cod3/contracts";
-import { isOrchestrationV2WorkActive } from "@cod3/contracts";
+} from "@fieldpane/contracts";
+import { isOrchestrationV2WorkActive } from "@fieldpane/contracts";
 import * as Predicate from "effect/Predicate";
 
-import { resolveCod3McpToolId } from "./cod3McpToolPresentation.ts";
+import { resolveFieldpaneMcpToolId } from "./fieldpaneMcpToolPresentation.ts";
 
 const BACKGROUND_TURN_ITEM_TYPES = new Set<OrchestrationV2TurnItem["type"]>([
   "command_execution",
@@ -71,9 +71,9 @@ export function deriveBlockedOnThreadWait(input: {
       continue;
     }
     if (item.type !== "dynamic_tool") return false;
-    const tool = resolveCod3McpToolId(item.toolName);
+    const tool = resolveFieldpaneMcpToolId(item.toolName);
     if (
-      tool !== "cod3_thread_wait" &&
+      tool !== "fieldpane_thread_wait" &&
       !(
         tool === "delegate_task" &&
         Predicate.isObject(item.input) &&

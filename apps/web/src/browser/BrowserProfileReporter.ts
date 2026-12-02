@@ -1,7 +1,7 @@
-import type { EnvironmentServerConfig } from "@cod3/client-runtime/connection";
-import { runAtomCommand } from "@cod3/client-runtime/state/runtime";
-import { AuthPreviewOperateScope, type EnvironmentId } from "@cod3/contracts";
-import type { ClientSettings } from "@cod3/contracts/settings";
+import type { EnvironmentServerConfig } from "@fieldpane/client-runtime/connection";
+import { runAtomCommand } from "@fieldpane/client-runtime/state/runtime";
+import { AuthPreviewOperateScope, type EnvironmentId } from "@fieldpane/contracts";
+import type { ClientSettings } from "@fieldpane/contracts/settings";
 import { Atom } from "effect/reactivity";
 
 import {

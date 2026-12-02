@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@cod3/contracts";
-import type { ServerUpdateState } from "@cod3/client-runtime/state/server";
+import { EnvironmentId } from "@fieldpane/contracts";
+import type { ServerUpdateState } from "@fieldpane/client-runtime/state/server";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const branding = vi.hoisted(() => ({ APP_VERSION: "0.0.34" }));
@@ -17,30 +17,30 @@ import {
 } from "./versionSkew";
 
 const MISMATCH_HINT =
-  "Version mismatch. Try syncing the client and server to the same cod3 version.";
+  "Version mismatch. Try syncing the client and server to the same Fieldpane version.";
 
 describe("versionSkew", () => {
   it("updates only the proven install and safely quotes its paths", () => {
     expect(manualServerUpdateCommand("0.0.45", { kind: "npm-global", prefix: "/opt/node" })).toBe(
-      "npm install --global --prefix '/opt/node' cod3@0.0.45",
+      "npm install --global --prefix '/opt/node' fieldpane@0.0.45",
     );
     expect(
       manualServerUpdateCommand("0.0.45", { kind: "npm-global", prefix: "/opt/maria's node" }),
-    ).toBe("npm install --global --prefix '/opt/maria'\\''s node' cod3@0.0.45");
+    ).toBe("npm install --global --prefix '/opt/maria'\\''s node' fieldpane@0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
         kind: "cod3-launcher",
-        launcher: "cod3",
-        baseDir: "/home/u/.cod3",
+        launcher: "fieldpane",
+        baseDir: "/home/u/.fieldpane",
       }),
-    ).toBe("'cod3' update --base-dir '/home/u/.cod3' 0.0.45");
+    ).toBe("'fieldpane' update --base-dir '/home/u/.fieldpane' 0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
         kind: "cod3-launcher",
-        launcher: "/opt/maria's bin/cod3",
-        baseDir: "/data/cod3 home",
+        launcher: "/opt/maria's bin/fieldpane",
+        baseDir: "/data/fieldpane home",
       }),
-    ).toBe("'/opt/maria'\\''s bin/cod3' update --base-dir '/data/cod3 home' 0.0.45");
+    ).toBe("'/opt/maria'\\''s bin/fieldpane' update --base-dir '/data/fieldpane home' 0.0.45");
   });
   beforeEach(() => {
     branding.APP_VERSION = "0.0.34";

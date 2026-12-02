@@ -7,9 +7,9 @@ import {
   RelayWebClientId,
   type RelayPublicClientId,
   type RelayEnvironmentLinkChallengeRequest,
-} from "@cod3/contracts/relay";
-import { encodeOAuthScope, parseAllowedOAuthScope } from "@cod3/shared/oauthScope";
-import { normalizeRelayIssuer, RelayJwtError } from "@cod3/shared/relayJwt";
+} from "@fieldpane/contracts/relay";
+import { encodeOAuthScope, parseAllowedOAuthScope } from "@fieldpane/shared/oauthScope";
+import { normalizeRelayIssuer, RelayJwtError } from "@fieldpane/shared/relayJwt";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -18,8 +18,8 @@ import * as Schema from "effect/Schema";
 import * as RelayConfiguration from "../Config.ts";
 import * as CloudMintSigner from "./CloudMintSigner.ts";
 
-const LINK_CHALLENGE_TYP = "cod3-link-challenge+jwt";
-const ACCESS_TOKEN_TYP = "cod3-relay-dpop-access+jwt";
+const LINK_CHALLENGE_TYP = "fieldpane-link-challenge+jwt";
+const ACCESS_TOKEN_TYP = "fieldpane-relay-dpop-access+jwt";
 const LINK_CHALLENGE_KIND = "environment_link_challenge";
 export const RELAY_DPOP_ACCESS_TOKEN_TTL = "30 minutes";
 
@@ -103,7 +103,7 @@ export class RelayTokens extends Context.Service<
       readonly token: string;
     }) => Effect.Effect<RelayDpopAccessTokenClaims | null>;
   }
->()("cod3-relay/auth/RelayTokens") {}
+>()("fieldpane-relay/auth/RelayTokens") {}
 
 const make = Effect.gen(function* () {
   const config = yield* RelayConfiguration.RelayConfiguration;

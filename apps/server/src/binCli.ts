@@ -8,7 +8,7 @@ import * as Layer from "effect/Layer";
 import { Argument, Command } from "effect/cli";
 import * as CliError from "effect/cli/CliError";
 
-import * as NetService from "@cod3/shared/Net";
+import * as NetService from "@fieldpane/shared/Net";
 import packageJson from "../package.json" with { type: "json" };
 import { acpMcpBridgeCommand, acpMcpCallCommand } from "./cli/acpMcpBridge.ts";
 import { authCommand } from "./cli/auth.ts";
@@ -46,7 +46,7 @@ import { connectCommand, statusCommand, upCommand } from "./cli/up.ts";
 const layerCliRuntime = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer);
 
 const connectPublicConfigMissingMessage =
-  "cod3 Connect commands are unavailable: this build is missing cod3 Connect public configuration.";
+  "Fieldpane Connect commands are unavailable: this build is missing Fieldpane Connect public configuration.";
 
 class ConnectPublicConfigMissingError extends CliError.UserError {
   override get message() {
@@ -57,12 +57,14 @@ class ConnectPublicConfigMissingError extends CliError.UserError {
 const connectUnavailableCommand = Command.make("connect", {
   command: Argument.String("command").pipe(Argument.variadic),
 }).pipe(
-  Command.withDescription("cod3 Connect is unavailable in builds without public configuration."),
+  Command.withDescription(
+    "Fieldpane Connect is unavailable in builds without public configuration.",
+  ),
   Command.unlisted,
   Command.withHandler(() =>
     Effect.fail(
       new CliError.ShowHelp({
-        commandPath: ["cod3", "connect"],
+        commandPath: ["fieldpane", "connect"],
         errors: [new ConnectPublicConfigMissingError({ cause: connectPublicConfigMissingMessage })],
       }),
     ),
@@ -70,16 +72,16 @@ const connectUnavailableCommand = Command.make("connect", {
 );
 
 export const makeCli = ({ cloudEnabled = hasCloudPublicConfig } = {}) =>
-  Command.make("cod3", { ...sharedServerCommandFlags }).pipe(
+  Command.make("fieldpane", { ...sharedServerCommandFlags }).pipe(
     Command.withDescription(
-      "Run cod3 in this terminal and open it in your browser. To use it from your other devices, run `cod3 up`.",
+      "Run Fieldpane in this terminal and open it in your browser. To use it from your other devices, run `fieldpane up`.",
     ),
     Command.withHandler(runDefaultServerCommand),
     Command.withSubcommands([
       Command.make("help").pipe(
         Command.withDescription("Show command help."),
         Command.withHandler(() =>
-          Effect.fail(new CliError.ShowHelp({ commandPath: ["cod3"], errors: [] })),
+          Effect.fail(new CliError.ShowHelp({ commandPath: ["fieldpane"], errors: [] })),
         ),
       ),
       acpMcpBridgeCommand,

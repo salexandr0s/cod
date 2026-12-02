@@ -7,9 +7,9 @@ import {
   WORKTREE_SETUP_STAGE_ORDER,
   type WorktreeSetupSnapshot,
   type WorktreeSetupStage,
-} from "@cod3/contracts";
-import { worktreeSetupAgentStarted } from "@cod3/client-runtime/worktree-setup";
-import { formatDuration } from "@cod3/shared/orchestrationTimingCopy";
+} from "@fieldpane/contracts";
+import { worktreeSetupAgentStarted } from "@fieldpane/client-runtime/worktree-setup";
+import { formatDuration } from "@fieldpane/shared/orchestrationTimingCopy";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";

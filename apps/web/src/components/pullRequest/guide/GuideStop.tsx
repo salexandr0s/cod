@@ -1,5 +1,8 @@
 import type { FileDiffContentsLoader, FileDiffMetadata } from "@pierre/diffs";
-import type { PullRequestReviewGuideAttention, PullRequestReviewGuideStop } from "@cod3/contracts";
+import type {
+  PullRequestReviewGuideAttention,
+  PullRequestReviewGuideStop,
+} from "@fieldpane/contracts";
 import {
   ArrowRightIcon,
   ChevronDownIcon,
@@ -26,7 +29,7 @@ import { GuideExcerpt, type ExcerptCommenting } from "./GuideExcerpt";
 import { GuideFileDiff } from "./GuideFileDiff";
 import { GuideNotes } from "./GuideNotes";
 import { GuideProse } from "./GuideProse";
-import { letterStopNotes } from "@cod3/client-runtime/review-guide-tour";
+import { letterStopNotes } from "@fieldpane/client-runtime/review-guide-tour";
 
 const ATTENTION_LABELS = {
   tradeoff: msg("A tradeoff to weigh"),

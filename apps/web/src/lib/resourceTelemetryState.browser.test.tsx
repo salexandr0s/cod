@@ -3,7 +3,7 @@ import {
   EnvironmentId,
   type ResourceTelemetryHistory,
   type ResourceTelemetrySnapshot,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
@@ -96,7 +96,12 @@ function setup({ retryFails = false, holdRetry = false } = {}) {
     readAt,
     sampleIntervalMs: 1000,
     processes: [],
-    groups: { backend: aggregate, electron: aggregate, monitor: aggregate, allCod3: aggregate },
+    groups: {
+      backend: aggregate,
+      electron: aggregate,
+      monitor: aggregate,
+      allFieldpane: aggregate,
+    },
     power: {
       source: "unknown",
       idle: "unknown",

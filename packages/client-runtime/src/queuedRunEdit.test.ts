@@ -1,4 +1,4 @@
-import { RunId } from "@cod3/contracts";
+import { RunId } from "@fieldpane/contracts";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";
 

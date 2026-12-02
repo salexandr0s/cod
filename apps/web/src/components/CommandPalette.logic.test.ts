@@ -1,6 +1,6 @@
-import { threadKey } from "@cod3/client-runtime/state/entities";
+import { threadKey } from "@fieldpane/client-runtime/state/entities";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, ProjectId, ProviderInstanceId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, ProjectId, ProviderInstanceId, ThreadId } from "@fieldpane/contracts";
 import type { Thread } from "../types";
 import { makeThreadFixture } from "../test-fixtures";
 import {
@@ -229,7 +229,10 @@ describe("buildThreadActionItems", () => {
       icon: null,
       run: async () => undefined,
     });
-    const projects = [action("new-thread-in:cod3", "cod3"), action("new-thread-in:web", "web")];
+    const projects = [
+      action("new-thread-in:fieldpane", "fieldpane"),
+      action("new-thread-in:web", "web"),
+    ];
     const newThreadIn = {
       kind: "submenu" as const,
       value: "action:new-thread-in",
@@ -253,7 +256,7 @@ describe("buildThreadActionItems", () => {
         projectSearchItems: [],
         threadSearchItems: [
           ...buildThreadActionItems({
-            threads: [makeThread({ title: "Thread about cod3" })],
+            threads: [makeThread({ title: "Thread about Fieldpane" })],
             projectByKey: new Map(),
             icon: null,
             runThread: async () => undefined,
@@ -261,9 +264,12 @@ describe("buildThreadActionItems", () => {
         ],
       }).map((group) => [group.label, group.items.map((item) => item.title)]);
 
-    expect(search("new thread in cod3", false)[0]).toEqual(["Suggestions", ["New thread in cod3"]]);
+    expect(search("new thread in Fieldpane", false)[0]).toEqual([
+      "Suggestions",
+      ["New thread in Fieldpane"],
+    ]);
     expect(search("new thread", false).map(([label]) => label)).not.toContain("Suggestions");
-    expect(search("cod3", true)).toEqual([["Projects", ["cod3"]]]);
+    expect(search("fieldpane", true)).toEqual([["Projects", ["fieldpane"]]]);
     expect(search("add project", true)).toEqual([["Actions", ["Add project"]]]);
   });
 
@@ -422,8 +428,8 @@ describe("buildThreadActionItems", () => {
             {
               kind: "action",
               value: "action:new-thread",
-              searchTerms: ["New thread in cod3"],
-              title: "New thread in cod3",
+              searchTerms: ["New thread in Fieldpane"],
+              title: "New thread in Fieldpane",
               icon: null,
               run: async () => undefined,
             },
@@ -557,15 +563,15 @@ describe("buildThreadActionItems", () => {
               value: "action:new-thread",
               searchTerms: ["new thread", "chat"],
               // Styled: not a string, so only `searchTitle` holds its words.
-              title: ["New thread in ", "cod3"],
-              searchTitle: "New thread in cod3",
+              title: ["New thread in ", "fieldpane"],
+              searchTitle: "New thread in Fieldpane",
               icon: null,
               run: async () => undefined,
             },
           ],
         },
       ],
-      query: "> new cod3",
+      query: "> new Fieldpane",
       isInSubmenu: false,
       projectSearchItems: [],
       threadSearchItems: [],
@@ -644,7 +650,7 @@ describe("buildThreadActionItems", () => {
     });
     const items = buildThreadActionItems({
       threads: [idThread, titleThread],
-      projectByKey: new Map([[`${LOCAL_ENVIRONMENT_ID}:${PROJECT_ID}`, { title: "cod3" }]]),
+      projectByKey: new Map([[`${LOCAL_ENVIRONMENT_ID}:${PROJECT_ID}`, { title: "Fieldpane" }]]),
       icon: null,
       runThread: async (_thread) => undefined,
     });
@@ -824,8 +830,8 @@ describe("filterPinnedBrowseEntries", () => {
 it.each([
   "#10839",
   "10839",
-  "pingdotgg/cod3#10839",
-  "https://github.com/pingdotgg/cod3/pull/10839",
+  "pingdotgg/fieldpane#10839",
+  "https://github.com/pingdotgg/fieldpane/pull/10839",
 ])("finds linked threads from PR query %s", (query) => {
   const items = buildThreadActionItems({
     threads: [
@@ -834,9 +840,9 @@ it.each([
         pullRequests: [
           {
             host: "github.com",
-            repository: "pingdotgg/cod3",
+            repository: "pingdotgg/fieldpane",
             number: 10839,
-            url: "https://github.com/pingdotgg/cod3/pull/10839",
+            url: "https://github.com/pingdotgg/fieldpane/pull/10839",
             source: "manual",
             linkedAt: "2026-09-08T00:00:00Z",
             snapshot: null,

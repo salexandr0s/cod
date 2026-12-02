@@ -39,11 +39,11 @@ With `origin` on the mirror, use `src` instead of `gh`. PRs into `main` still me
 ## Running dev servers
 
 - `vp run dev` (server + web), `vp run dev:desktop` (Electron), `vp run dev:server`, `vp run dev:web`. See [apps/mobile/README.md](../../apps/mobile/README.md) for mobile.
-- Pass flags directly after the task name (e.g. `vp run dev --home-dir /tmp/cod3-dev`, `--browser`).
-- **State and ports:** Linked worktrees default to `<worktree>/.cod3/userdata` (outranking `COD3_HOME`) and seed on first start from a read-only snapshot of `~/.cod3/userdata/statev2.sqlite` when it is at most 500 MiB (`--no-seed` or `COD3_DEV_SEED=0` skips; `vp run migrate-dev-db` refreshes manually). Plain clones and the main checkout default to `~/.cod3/dev`. Never point a dev server at `~/.cod3/userdata`. Read actual ports from `[dev-runner]` output (`COD3_PORT_OFFSET` / `COD3_DEV_INSTANCE` override).
+- Pass flags directly after the task name (e.g. `vp run dev --home-dir /tmp/fieldpane-dev`, `--browser`).
+- **State and ports:** Linked worktrees default to `<worktree>/.fieldpane/userdata` (outranking `FIELDPANE_HOME`) and seed on first start from a read-only snapshot of `~/.fieldpane/userdata/statev2.sqlite` when it is at most 500 MiB (`--no-seed` or `FIELDPANE_DEV_SEED=0` skips; `vp run migrate-dev-db` refreshes manually). Plain clones and the main checkout default to `~/.fieldpane/dev`. Never point a dev server at `~/.fieldpane/userdata`. Read actual ports from `[dev-runner]` output (`FIELDPANE_PORT_OFFSET` / `FIELDPANE_DEV_INSTANCE` override).
 - **Resource monitor:** First start builds `native/resource-monitor` via Cargo when missing; without Rust, dev starts without process telemetry.
 - **Sharing:** `vp run dev --share` exposes the web port over Tailscale and prints a pairing URL. Add `--built` to serve `apps/web/dist` via `vp build --watch` (no HMR, faster over slow links). Never set `VITE_HTTP_URL` or `VITE_WS_URL` in dev—Vite proxies `/api` and `/ws` single-origin.
-- **Startup profiling:** `vp run profile:startup` captures the first 20 s of Node processes under `.cod3/startup-profiles/<timestamp>`.
+- **Startup profiling:** `vp run profile:startup` captures the first 20 s of Node processes under `.fieldpane/startup-profiles/<timestamp>`.
 
 ### Replay provider
 
@@ -51,11 +51,11 @@ With `origin` on the mirror, use `src` instead of `gh`. PRs into `main` still me
 
 ### Reusable dev credential
 
-Only use this on a hostname where you trust every service (browsers share cookies across ports on the same hostname). Generate one secret once and put it in the main checkout's gitignored `.env` (which `cod3.json` links into worktrees):
+Only use this on a hostname where you trust every service (browsers share cookies across ports on the same hostname). Generate one secret once and put it in the main checkout's gitignored `.env` (which `fieldpane.json` links into worktrees):
 
 ```sh
 openssl rand -hex 32
-# Add to .env: COD3_DEV_AUTH_TOKEN=<value>
+# Add to .env: FIELDPANE_DEV_AUTH_TOKEN=<value>
 ```
 
 Restart `vp run dev --share` and open its printed pairing URL once per browser profile. Never commit or publish the token or startup URLs. Desktop and non-dev servers ignore it; see [environment auth](../internals/04_environment-auth.md#reusable-dev-credential).

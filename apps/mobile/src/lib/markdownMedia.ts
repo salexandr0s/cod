@@ -1,16 +1,19 @@
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@cod3/client-runtime/markdown-images";
-import { audioMimeTypeFromExtension, mediaMimeTypeFromExtension } from "@cod3/shared/mediaPreview";
-import { splitFilePathPosition } from "@cod3/shared/fileLinks";
-import { parseMarkdownFileLink } from "@cod3/shared/markdownLinks";
+} from "@fieldpane/client-runtime/markdown-images";
+import {
+  audioMimeTypeFromExtension,
+  mediaMimeTypeFromExtension,
+} from "@fieldpane/shared/mediaPreview";
+import { splitFilePathPosition } from "@fieldpane/shared/fileLinks";
+import { parseMarkdownFileLink } from "@fieldpane/shared/markdownLinks";
 import {
   mediaFileReference,
   mediaUrlReference,
   mediaReferenceFileName,
-} from "@cod3/client-runtime/media-reference";
-import type { EnvironmentId, ThreadId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/media-reference";
+import type { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { normalizeNativeMarkdownUrl, resolveMarkdownLinkPresentation } from "./markdownLinks";
 import { resolveMobileMarkdownMediaSource } from "./markdownMediaSource";
 

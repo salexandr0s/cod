@@ -1,5 +1,5 @@
-import type { EnvironmentRpcSubscriptionObservation } from "@cod3/client-runtime/rpc";
-import { type BackgroundScope, type EnvironmentId, WS_METHODS } from "@cod3/contracts";
+import type { EnvironmentRpcSubscriptionObservation } from "@fieldpane/client-runtime/rpc";
+import { type BackgroundScope, type EnvironmentId, WS_METHODS } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 
 interface RetainedScope {

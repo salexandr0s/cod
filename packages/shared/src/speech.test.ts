@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
-import { DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS, SPEECH_MAX_OPTIONS_BYTES } from "@cod3/contracts";
+import {
+  DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
+  SPEECH_MAX_OPTIONS_BYTES,
+} from "@fieldpane/contracts";
 
 import {
   chooseSetupSpeechModel,
@@ -61,9 +64,9 @@ describe("resolveSpeechVocabulary", () => {
     const resolved = resolveSpeechVocabulary({
       personal,
       project: [{ term: "effect", aliases: ["a fact"] }],
-      hints: ["  cod3   Code ", "word1", "", "x".repeat(51), "cod3 code"],
+      hints: ["  fieldpane   Code ", "word1", "", "x".repeat(51), "fieldpane code"],
     });
-    expect(resolved.speechHints).toEqual(["cod3"]);
+    expect(resolved.speechHints).toEqual(["fieldpane"]);
     expect(resolved.speechCustomWords).toHaveLength(100);
     expect(resolved.speechCustomWords.slice(0, 2)).toEqual([
       { term: "effect", aliases: ["a fact"] },

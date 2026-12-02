@@ -1,4 +1,4 @@
-import type { DeviceServiceState } from "@cod3/contracts";
+import type { DeviceServiceState } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { deviceHubReadiness, platformSetupStatus } from "./DeviceSetup";

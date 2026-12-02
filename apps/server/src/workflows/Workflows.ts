@@ -4,7 +4,7 @@ import {
   WorkflowQuestion,
   type WorkflowRunReference,
   type WorkflowRunsSnapshot,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Context from "effect/Context";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -151,12 +151,12 @@ export class Workflows extends Context.Service<
      */
     readonly sweep: Effect.Effect<void>;
   }
->()("cod3/workflows/Workflows") {}
+>()("fieldpane/workflows/Workflows") {}
 
 const refuse = Effect.fn("Workflows.disabled")(function* () {
   return yield* new WorkflowInputError({
     problem:
-      "This server defines no workflows yet. Add a file to the workflows folder of its cod3 home.",
+      "This server defines no workflows yet. Add a file to the workflows folder of its Fieldpane home.",
   });
 });
 
@@ -194,7 +194,7 @@ export const disabled = Workflows.of({
 export const layerDisabled = Layer.succeed(Workflows, disabled);
 
 export const OFF =
-  'Workflows are off on this server. Turn them on in its Settings → Labs → Workflows, or without a desktop, set "workflowsEnabled": true in userdata/settings.json in its cod3 home (~/.cod3 by default).';
+  'Workflows are off on this server. Turn them on in its Settings → Labs → Workflows, or without a desktop, set "workflowsEnabled": true in userdata/settings.json in its Fieldpane home (~/.fieldpane by default).';
 
 const refuseOff = Effect.fn("Workflows.off")(function* () {
   return yield* new WorkflowInputError({ problem: OFF });

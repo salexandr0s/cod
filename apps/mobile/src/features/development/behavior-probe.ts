@@ -9,7 +9,7 @@ interface Fiber {
 }
 interface DevToolsHook {
   onCommitFiberRoot?: (id: unknown, root: { current: Fiber }, ...rest: unknown[]) => unknown;
-  __cod3BehaviorProbe?: true;
+  __fieldpaneBehaviorProbe?: true;
 }
 interface ListState {
   readonly scroll: number;
@@ -41,8 +41,8 @@ function installCommitHook() {
     setTimeout(installCommitHook, 50);
     return;
   }
-  if (hook.__cod3BehaviorProbe) return;
-  hook.__cod3BehaviorProbe = true;
+  if (hook.__fieldpaneBehaviorProbe) return;
+  hook.__fieldpaneBehaviorProbe = true;
   const original = hook.onCommitFiberRoot.bind(hook);
   hook.onCommitFiberRoot = (id, next, ...rest) => {
     roots.add(next);
@@ -237,12 +237,12 @@ function jsFrame(time: number) {
 
 function uiFramesStart() {
   "worklet";
-  const ui = globalThis as { __cod3UiFrames?: number[]; __cod3UiFramesOn?: boolean };
-  ui.__cod3UiFrames = [];
-  ui.__cod3UiFramesOn = true;
+  const ui = globalThis as { __fieldpaneUiFrames?: number[]; __fieldpaneUiFramesOn?: boolean };
+  ui.__fieldpaneUiFrames = [];
+  ui.__fieldpaneUiFramesOn = true;
   const tick = (time: number) => {
-    if (!ui.__cod3UiFramesOn) return;
-    ui.__cod3UiFrames!.push(time);
+    if (!ui.__fieldpaneUiFramesOn) return;
+    ui.__fieldpaneUiFrames!.push(time);
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -250,9 +250,9 @@ function uiFramesStart() {
 
 function uiFramesStop() {
   "worklet";
-  const ui = globalThis as { __cod3UiFrames?: number[]; __cod3UiFramesOn?: boolean };
-  ui.__cod3UiFramesOn = false;
-  return ui.__cod3UiFrames ?? [];
+  const ui = globalThis as { __fieldpaneUiFrames?: number[]; __fieldpaneUiFramesOn?: boolean };
+  ui.__fieldpaneUiFramesOn = false;
+  return ui.__fieldpaneUiFrames ?? [];
 }
 
 let samples: Array<Record<string, unknown>> = [];
@@ -274,7 +274,7 @@ function visibleFeed(feeds: ReadonlyArray<Feed>) {
 installCommitHook();
 
 Object.assign(globalThis, {
-  __cod3Behavior: {
+  __fieldpaneBehavior: {
     open(url: string) {
       const { Linking } = require("react-native") as typeof import("react-native");
       void Linking.openURL(url);
@@ -289,7 +289,7 @@ Object.assign(globalThis, {
     state: () => JSON.stringify(snapshot()),
     /** Removes these saved environments (and their cached threads) through the app's own command. */
     async forgetEnvironments(ids: ReadonlyArray<string>) {
-      const { runAtomCommand } = require("@cod3/client-runtime/state/runtime") as {
+      const { runAtomCommand } = require("@fieldpane/client-runtime/state/runtime") as {
         runAtomCommand: (
           registry: unknown,
           command: unknown,

@@ -4,7 +4,7 @@ import { msg, T, useMessages } from "gt-react-native";
 import { View } from "react-native";
 
 import { AppText as Text } from "./ui/AppText";
-import { COD3_BRAND_MARK_SOURCE } from "./brandAssets";
+import { FIELDPANE_BRAND_MARK_SOURCE } from "./brandAssets";
 
 const appVariant = Constants.expoConfig?.extra?.appVariant;
 const DEFAULT_STAGE_LABEL =
@@ -23,7 +23,9 @@ export function BrandMark(props: { readonly compact?: boolean; readonly stageLab
   return (
     <View className="flex-row items-center gap-3">
       <Image
-        source={COD3_BRAND_MARK_SOURCE}
+        source={FIELDPANE_BRAND_MARK_SOURCE}
+        accessibilityLabel="Fieldpane"
+        accessible
         accessibilityIgnoresInvertColors
         style={{
           width: iconSize,
@@ -32,13 +34,10 @@ export function BrandMark(props: { readonly compact?: boolean; readonly stageLab
         }}
       />
       <View className="gap-1">
-        <View className="flex-row items-center gap-2">
-          <Text className="text-lg font-cod3-bold tracking-[-0.4px] text-foreground">cod3</Text>
-          <View className="rounded-full bg-subtle px-2 py-1">
-            <Text className="text-3xs font-cod3-bold tracking-[1.1px] uppercase text-foreground-muted">
-              {stageLabel}
-            </Text>
-          </View>
+        <View className="self-start rounded-full bg-subtle px-2 py-1">
+          <Text className="text-3xs font-fieldpane-bold tracking-[1.1px] uppercase text-foreground-muted">
+            {stageLabel}
+          </Text>
         </View>
         {!compact ? (
           <Text className="text-xs font-medium text-foreground-muted">

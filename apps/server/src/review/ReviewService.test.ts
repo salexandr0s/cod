@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";
-import { ProjectId } from "@cod3/contracts";
+import { ProjectId } from "@fieldpane/contracts";
 
 import * as ServerConfig from "../config.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
@@ -109,9 +109,13 @@ describe("ReviewService", () => {
   it.effect("rejects diff preview cwd outside the configured workspace roots", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-workspace-" });
-      const outsideRoot = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-outside-" });
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-base-" });
+      const workspaceRoot = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-review-workspace-",
+      });
+      const outsideRoot = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-review-outside-",
+      });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-base-" });
       const detectCalls: Array<{ readonly cwd: string }> = [];
 
       const error = yield* Effect.gen(function* () {
@@ -132,10 +136,16 @@ describe("ReviewService", () => {
   it.effect("allows previous custom worktree locations but never a filesystem root", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-workspace-" });
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-base-" });
-      const previous = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-old-worktrees-" });
-      const outsideRoot = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-outside-" });
+      const workspaceRoot = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-review-workspace-",
+      });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-base-" });
+      const previous = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-review-old-worktrees-",
+      });
+      const outsideRoot = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-review-outside-",
+      });
 
       const result = yield* Effect.gen(function* () {
         const review = yield* ReviewService.ReviewService;
@@ -167,9 +177,13 @@ describe("ReviewService", () => {
   it.effect("allows registered project roots outside the server cwd", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-workspace-" });
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-base-" });
-      const projectRoot = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-project-" });
+      const workspaceRoot = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-review-workspace-",
+      });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-base-" });
+      const projectRoot = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-review-project-",
+      });
       const projectChild = `${projectRoot}/packages/app`;
       yield* fs.makeDirectory(projectChild, { recursive: true });
       const sibling = `${projectRoot}-sibling`;
@@ -201,10 +215,14 @@ describe("ReviewService", () => {
   it.effect("allows a project's tracked folders outside the project folder", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-workspace-" });
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-base-" });
-      const projectRoot = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-project-" });
-      const outside = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-tracked-" });
+      const workspaceRoot = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-review-workspace-",
+      });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-base-" });
+      const projectRoot = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-review-project-",
+      });
+      const outside = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-tracked-" });
       const repository = `${outside}/api`;
       const nested = `${repository}/src`;
       const untracked = `${outside}/web`;
@@ -247,13 +265,15 @@ describe("ReviewService", () => {
   it.effect("allows the worktree a thread is bound to, and nothing else outside the project", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-workspace-" });
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-base-" });
-      const project = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-project-" });
-      const bound = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-bound-" });
-      const deleted = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-deleted-" });
-      const unbound = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-unbound-" });
-      const claimed = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-claimed-" });
+      const workspaceRoot = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-review-workspace-",
+      });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-base-" });
+      const project = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-project-" });
+      const bound = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-bound-" });
+      const deleted = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-deleted-" });
+      const unbound = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-unbound-" });
+      const claimed = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-claimed-" });
       yield* fs.makeDirectory(`${bound}/sub`);
 
       const review = (cwd: string) =>
@@ -271,7 +291,7 @@ describe("ReviewService", () => {
                 { worktreePath: bound },
                 { worktreePath: claimed },
                 { worktreePath: deleted, deleted: true },
-                { worktreePath: "cod3-review-relative" },
+                { worktreePath: "fieldpane-review-relative" },
                 { worktreePath: "/" },
               ],
             }),
@@ -281,7 +301,7 @@ describe("ReviewService", () => {
       for (const cwd of [bound, `${bound}/sub`]) {
         assert.strictEqual((yield* review(cwd)).cwd, cwd);
       }
-      for (const cwd of [deleted, unbound, claimed, `${process.cwd()}/cod3-review-relative`]) {
+      for (const cwd of [deleted, unbound, claimed, `${process.cwd()}/fieldpane-review-relative`]) {
         const error = yield* review(cwd).pipe(Effect.flip);
         assert.strictEqual(error._tag, "VcsRepositoryDetectionError");
       }
@@ -291,12 +311,14 @@ describe("ReviewService", () => {
   it.effect("allows a thread's worktree linked from a managed folder to a checkout elsewhere", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-workspace-" });
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-base-" });
+      const workspaceRoot = yield* fs.makeTempDirectoryScoped({
+        prefix: "fieldpane-review-workspace-",
+      });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-base-" });
       const managed = yield* fs.realPath(
-        yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-worktrees-" }),
+        yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-worktrees-" }),
       );
-      const checkout = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-review-checkout-" });
+      const checkout = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-review-checkout-" });
       yield* fs.symlink(checkout, `${managed}/feature`);
 
       const result = yield* Effect.gen(function* () {

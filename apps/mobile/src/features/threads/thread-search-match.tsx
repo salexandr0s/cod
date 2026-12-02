@@ -1,5 +1,5 @@
-import { findSearchTokenRanges, splitSearchText } from "@cod3/shared/paletteSearch";
-import type { EnvironmentThreadSearchMatch } from "@cod3/client-runtime/state/thread-search";
+import { findSearchTokenRanges, splitSearchText } from "@fieldpane/shared/paletteSearch";
+import type { EnvironmentThreadSearchMatch } from "@fieldpane/client-runtime/state/thread-search";
 
 import { useGT } from "gt-react-native";
 
@@ -33,7 +33,7 @@ export function ThreadSearchMatchExcerpt(props: {
     >
       <Text
         className={cn(
-          props.compact ? "text-sm font-cod3-medium" : "text-xs font-cod3-medium",
+          props.compact ? "text-sm font-fieldpane-medium" : "text-xs font-fieldpane-medium",
           props.selected
             ? "text-thread-selected-foreground"
             : isUser
@@ -51,7 +51,7 @@ export function ThreadSearchMatchExcerpt(props: {
         <Text
           className={cn(
             props.compact ? "text-sm" : "text-xs",
-            part.highlighted && "font-cod3-bold",
+            part.highlighted && "font-fieldpane-bold",
             props.selected
               ? "text-thread-selected-foreground"
               : part.highlighted

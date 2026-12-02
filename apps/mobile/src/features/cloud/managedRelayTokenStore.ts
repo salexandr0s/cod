@@ -1,4 +1,4 @@
-import { ManagedRelay } from "@cod3/client-runtime/relay";
+import { ManagedRelay } from "@fieldpane/client-runtime/relay";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SecureStore from "expo-secure-store";
@@ -8,7 +8,7 @@ const MANAGED_RELAY_TOKEN_CACHE_VERSION = 1;
 
 const ManagedRelayAccessTokenCacheEntrySchema = Schema.Struct({
   accountId: Schema.String,
-  clientId: Schema.Literals(["cod3-mobile", "cod3-web"]),
+  clientId: Schema.Literals(["fieldpane-mobile", "fieldpane-web"]),
   relayUrl: Schema.String,
   thumbprint: Schema.String,
   scopes: Schema.Array(

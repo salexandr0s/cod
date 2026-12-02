@@ -3,7 +3,7 @@ import {
   TERMINAL_SEQUENCE_GROUND,
   terminalSequenceEnd,
   terminalSequenceStateAfter,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 export interface TerminalOutputChunk {
   readonly startOffset: number;

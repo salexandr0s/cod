@@ -1,4 +1,4 @@
-import { AuthGrantScope } from "@cod3/contracts";
+import { AuthGrantScope } from "@fieldpane/contracts";
 import { Flag } from "effect/cli";
 
 export const authScopesFlag = (defaults: ReadonlyArray<AuthGrantScope>) =>

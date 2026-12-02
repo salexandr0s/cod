@@ -1,15 +1,15 @@
 import { T, Var, msg, useGT, useMessages } from "gt-react";
 import { ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { AgentElapsed } from "./AgentElapsed";
-import { projectedSubagentsToRuntime } from "@cod3/client-runtime/state/subagentRuntime";
+import { projectedSubagentsToRuntime } from "@fieldpane/client-runtime/state/subagentRuntime";
 import { use, type ReactNode } from "react";
 import { useThreadShell, useProject } from "../../state/entities";
-import type { SideThreadOpenIntent } from "@cod3/client-runtime/side-thread";
+import type { SideThreadOpenIntent } from "@fieldpane/client-runtime/side-thread";
 import { SideThreadsOpenContext, useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import { useLinkedThreadOpener } from "../../state/linkedThreadView";
 import { SubagentTooltipContent } from "./SubagentTooltipContent";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef, scopeProjectRef } from "@cod3/client-runtime/environment";
+import { scopeThreadRef, scopeProjectRef } from "@fieldpane/client-runtime/environment";
 import { environmentThreadDetails } from "../../state/threads";
 import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../state/server";
 import { MiddleTruncate } from "../ui/middle-truncate";
@@ -20,11 +20,11 @@ import {
   type HandoffEndpoints,
   type HandoffTimelineRun,
   resolveModelSwitchChange,
-} from "@cod3/client-runtime/handoff";
+} from "@fieldpane/client-runtime/handoff";
 import {
   formatSubagentDisplayTitle,
   subagentCardDetail,
-} from "@cod3/client-runtime/state/subagent-display";
+} from "@fieldpane/client-runtime/state/subagent-display";
 import {
   ProviderDriverKind,
   type ModelSelection,
@@ -39,8 +39,8 @@ import {
   type EnvironmentId,
   type NodeId,
   type ScopedThreadRef,
-} from "@cod3/contracts";
-import type { TimestampFormat } from "@cod3/contracts/settings";
+} from "@fieldpane/contracts";
+import type { TimestampFormat } from "@fieldpane/contracts/settings";
 import {
   BotIcon,
   ChevronRightIcon,
@@ -68,9 +68,9 @@ import { cn } from "~/lib/utils";
 import { TimelineSystemDivider } from "./TimelineSystemDivider";
 import { subagentResumedSince } from "./V2LifecycleRow.logic";
 import { Button, InlineButton } from "../ui/button";
-import { Cod3Wordmark } from "../Cod3Wordmark";
+import { FieldpaneIcon } from "../FieldpaneIcon";
 
-export type { HandoffTimelineRun } from "@cod3/client-runtime/handoff";
+export type { HandoffTimelineRun } from "@fieldpane/client-runtime/handoff";
 
 export function V2LifecycleRow(props: {
   readonly item: OrchestrationV2TurnItem;
@@ -148,7 +148,7 @@ export function V2LifecycleRow(props: {
     return (
       <WorkLogRow
         data-v2-item-type={item.type}
-        icon={<Cod3Wordmark className="size-4 text-icon-muted" aria-hidden />}
+        icon={<FieldpaneIcon className="size-4 text-icon-muted" aria-hidden />}
         label={
           item.title ? (
             <T>

@@ -1,8 +1,8 @@
 import {
   findProjectByPath,
   normalizeProjectPathForComparison,
-} from "@cod3/client-runtime/state/projects";
-import type { AgentSessionProjectCandidate, EnvironmentId, ProjectId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/projects";
+import type { AgentSessionProjectCandidate, EnvironmentId, ProjectId } from "@fieldpane/contracts";
 
 const RECENT_PROJECT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const DEFAULT_SELECTION_MIN_THREADS = 3;

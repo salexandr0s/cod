@@ -1,4 +1,4 @@
-import { compileResolvedKeybindingsConfig } from "@cod3/shared/keybindings";
+import { compileResolvedKeybindingsConfig } from "@fieldpane/shared/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 
@@ -19,7 +19,8 @@ vi.mock(import("@effect/atom-react"), async (original) => ({
 vi.mock(import("../state/server"), async (original) => {
   const actual = await original();
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig: compile } = await import("@cod3/shared/keybindings");
+  const { compileResolvedKeybindingsConfig: compile } =
+    await import("@fieldpane/shared/keybindings");
   // Factories are hoisted above the module's own constants.
   const compiled = compile([
     { key: "mod+u", command: "navigation.back", when: "usagePageOpen" },

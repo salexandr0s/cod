@@ -1,22 +1,26 @@
 import { expect } from "e2e";
 
 import { MOBILE } from "../e2e.config.ts";
-import { environmentId, runPromise } from "./cod3.ts";
-import { IOS, test } from "./cod3-mobile.ts";
+import { environmentId, runPromise } from "./fieldpane.ts";
+import { IOS, test } from "./fieldpane-mobile.ts";
 
 test(
   "A latched terminal ctrl key reads as selected to iOS accessibility",
   IOS,
-  async ({ cod3, app, screen, device }) => {
-    const project = await cod3.project("demo");
-    const { threadId } = await cod3.thread({ project, title: "Latched keys", messages: ["hello"] });
-    await cod3.open();
+  async ({ fieldpane, app, screen, device }) => {
+    const project = await fieldpane.project("demo");
+    const { threadId } = await fieldpane.thread({
+      project,
+      title: "Latched keys",
+      messages: ["hello"],
+    });
+    await fieldpane.open();
     await screen.getByText("Latched keys", { exact: false }).first().waitFor({ timeout: 120_000 });
 
     const environment = await runPromise(
       environmentId(`http://${MOBILE.host}:${MOBILE.serverPort}`),
     );
-    await device.openLink(`cod3-dev://threads/${environment}/${threadId}/terminal`, {
+    await device.openLink(`fieldpane-dev://threads/${environment}/${threadId}/terminal`, {
       app: "io.github.salexandr0s.cod3.dev",
     });
     await device.alert("accept").catch(() => {});

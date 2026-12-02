@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import {
   EnvironmentId,
   ProjectId,
@@ -8,7 +8,7 @@ import {
   PullRequestOperationError,
   type PullRequestListResult,
   type PullRequestSummary,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -24,8 +24,9 @@ vi.mock("@effect/atom-react", async (importOriginal) => ({
   useAtomValue: (atom: Atom.Atom<unknown>) => registry.get(atom),
 }));
 vi.mock("../rpc/atomRegistry", () => ({ appAtomRegistry: registry }));
-vi.mock("@cod3/client-runtime/state/pull-requests", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@cod3/client-runtime/state/pull-requests")>();
+vi.mock("@fieldpane/client-runtime/state/pull-requests", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@fieldpane/client-runtime/state/pull-requests")>();
   return {
     ...actual,
     createPullRequestEnvironmentAtoms: (
@@ -287,11 +288,11 @@ describe("pull request list answers across a reload", () => {
       provider: SourceControlProviderKind.make("github"),
       host: "github.com",
       projectId: ProjectId.make("project-1"),
-      projectTitle: "cod3",
-      repository: "pingdotgg/cod3",
+      projectTitle: "fieldpane",
+      repository: "pingdotgg/fieldpane",
       number,
       title: `Pull request ${number}`,
-      url: `https://github.com/pingdotgg/cod3/pull/${number}`,
+      url: `https://github.com/pingdotgg/fieldpane/pull/${number}`,
       author: { login: "octocat", name: null, avatarUrl: null },
       headBranch: `feat/branch-${number}`,
       baseBranch: "main",
@@ -319,9 +320,11 @@ describe("pull request list answers across a reload", () => {
           detail: null,
         },
       ],
-      errors: [{ projectId: ProjectId.make("project-1"), projectTitle: "cod3", message: "boom" }],
+      errors: [
+        { projectId: ProjectId.make("project-1"), projectTitle: "fieldpane", message: "boom" },
+      ],
       truncated: true,
-      nextCursors: { "pingdotgg/cod3": "cursor-1" },
+      nextCursors: { "pingdotgg/fieldpane": "cursor-1" },
     }) as PullRequestListResult;
   const local = EnvironmentId.make("env-local");
   const remote = EnvironmentId.make("env-remote");
@@ -378,7 +381,7 @@ describe("pull request list answers across a reload", () => {
     rememberPullRequestListAnswer(storage, { environmentId: local, input }, answer(rows));
     const searched = { ...input, query: "fix" };
     rememberPullRequestListAnswer(storage, { environmentId: local, input: searched }, answer(rows));
-    const continued = { ...input, cursors: { "pingdotgg/cod3": "cursor-1" } };
+    const continued = { ...input, cursors: { "pingdotgg/fieldpane": "cursor-1" } };
     rememberPullRequestListAnswer(
       storage,
       { environmentId: local, input: continued },
@@ -583,13 +586,13 @@ describe("pull request list answers across a reload", () => {
 
   it("removes the composite snapshots it replaced", () => {
     const storage = makeStorage();
-    storage.held.set("cod3.pullRequests.list:env-local,env-remote", "{}");
-    storage.held.set("cod3.pullRequests.list:env-local", "{}");
-    storage.held.set("cod3.other", "kept");
+    storage.held.set("fieldpane.pullRequests.list:env-local,env-remote", "{}");
+    storage.held.set("fieldpane.pullRequests.list:env-local", "{}");
+    storage.held.set("fieldpane.other", "kept");
     rememberPullRequestListAnswer(storage, { environmentId: local, input }, answer([]));
     expect(
-      [...storage.held.keys()].filter((key) => key.startsWith("cod3.pullRequests.list:")),
+      [...storage.held.keys()].filter((key) => key.startsWith("fieldpane.pullRequests.list:")),
     ).toEqual([]);
-    expect(storage.held.get("cod3.other")).toBe("kept");
+    expect(storage.held.get("fieldpane.other")).toBe("kept");
   });
 });

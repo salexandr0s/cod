@@ -843,7 +843,7 @@
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": "'cod3 Environment'",
+      "default": "'fieldpane Environment'",
       "generated": null,
       "identity": null,
       "entityType": "columns"

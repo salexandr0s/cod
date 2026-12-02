@@ -7,8 +7,8 @@ import type {
   PreviewViewportSetting,
   PreviewZoomFactor,
   ScopedThreadRef,
-} from "@cod3/contracts";
-import type { AtomCommandResult } from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/contracts";
+import type { AtomCommandResult } from "@fieldpane/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 

@@ -1,5 +1,5 @@
-import type { SourceControlProviderAuth } from "@cod3/contracts";
-import type { HostCredentialSettings } from "@cod3/client-runtime/source-control-clients";
+import type { SourceControlProviderAuth } from "@fieldpane/contracts";
+import type { HostCredentialSettings } from "@fieldpane/client-runtime/source-control-clients";
 
 export type DiscoveredAccount = NonNullable<SourceControlProviderAuth["accounts"]>[number];
 

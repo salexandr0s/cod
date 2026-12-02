@@ -1,4 +1,4 @@
-import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@cod3/contracts";
+import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@fieldpane/contracts";
 
 export type ConfirmDialogState =
   | { readonly status: "idle" }

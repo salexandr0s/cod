@@ -1,4 +1,4 @@
-import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH } from "@cod3/contracts";
+import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveAssistantCitationCommentDismissal } from "./assistantCitationCommentDismissal";

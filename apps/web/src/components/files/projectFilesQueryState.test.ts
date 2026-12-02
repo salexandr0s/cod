@@ -1,5 +1,5 @@
-import type { ProjectReadFileResult } from "@cod3/contracts";
-import { EnvironmentId } from "@cod3/contracts";
+import type { ProjectReadFileResult } from "@fieldpane/contracts";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 

@@ -1,4 +1,4 @@
-import { readHostedPairingRequest } from "@cod3/shared/remote";
+import { readHostedPairingRequest } from "@fieldpane/shared/remote";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react-native";
 
@@ -81,7 +81,7 @@ export function extractPairingUrlFromQrPayload(payload: string): string {
 
   try {
     const url = new URL(trimmed);
-    if (url.protocol === "cod3:") {
+    if (url.protocol === "fieldpane:" || url.protocol === "cod3:") {
       const pairingUrl = url.searchParams.get(MOBILE_PAIRING_URL_PARAM)?.trim() ?? "";
       if (pairingUrl.length > 0) {
         return pairingUrl;

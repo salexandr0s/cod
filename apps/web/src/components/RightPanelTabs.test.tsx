@@ -1,4 +1,4 @@
-import { EnvironmentId, type ThreadPullRequestLink } from "@cod3/contracts";
+import { EnvironmentId, type ThreadPullRequestLink } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";
 
-import type { OtlpEndpointSource } from "@cod3/contracts";
+import type { OtlpEndpointSource } from "@fieldpane/contracts";
 
 import { OtlpHeadersFromString, OtlpProtocol, type SignalExport } from "./observability.ts";
 
@@ -77,8 +77,8 @@ const flag = (
   );
 
 // `Config.Boolean`'s literals, which effect does not export on their own.
-const COD3_TRUE = ["true", "yes", "on", "1", "y"];
-const COD3_FALSE = ["false", "no", "off", "0", "n"];
+const FIELDPANE_TRUE = ["true", "yes", "on", "1", "y"];
+const FIELDPANE_FALSE = ["false", "no", "off", "0", "n"];
 
 const RESOURCE_ATTRIBUTES = "OTEL_RESOURCE_ATTRIBUTES";
 
@@ -176,7 +176,7 @@ const exporter = (name: string): Config.Config<Setting<Exporter>> =>
         ? { value }
         : {
             value,
-            warning: `${name} names ${ignored.join(", ")}, which cod3 does not export to, so ${ignored.length === 1 ? "it was" : "they were"} ignored`,
+            warning: `${name} names ${ignored.join(", ")}, which fieldpane does not export to, so ${ignored.length === 1 ? "it was" : "they were"} ignored`,
           };
     }),
   );
@@ -252,11 +252,11 @@ const endpointSignal = (name: OtlpSignalName, own: Settings, generic: Settings):
 };
 
 const sdkFlags = {
-  cod3: flag(
-    "COD3_OTEL_SDK_DISABLED",
-    COD3_TRUE,
-    COD3_FALSE,
-    (value) => `COD3_OTEL_SDK_DISABLED=${value} is not a yes or a no and was ignored`,
+  fieldpane: flag(
+    "FIELDPANE_OTEL_SDK_DISABLED",
+    FIELDPANE_TRUE,
+    FIELDPANE_FALSE,
+    (value) => `FIELDPANE_OTEL_SDK_DISABLED=${value} is not a yes or a no and was ignored`,
   ),
   // OTEL booleans are true only for case-insensitive true; warn on unrecognized values.
   spec: flag(
@@ -264,7 +264,7 @@ const sdkFlags = {
     ["true"],
     ["false"],
     (value) =>
-      `OTEL_SDK_DISABLED=${value} was read as false; the OpenTelemetry specification recognizes only the string true, so use OTEL_SDK_DISABLED=true or COD3_OTEL_SDK_DISABLED to say it any other way`,
+      `OTEL_SDK_DISABLED=${value} was read as false; the OpenTelemetry specification recognizes only the string true, so use OTEL_SDK_DISABLED=true or FIELDPANE_OTEL_SDK_DISABLED to say it any other way`,
   ),
 };
 
@@ -281,8 +281,8 @@ export const load: Effect.Effect<OtelEnvironment> = Config.all({
     logs: exporter("OTEL_LOGS_EXPORTER"),
   }),
 }).pipe(
-  Effect.map(({ cod3, spec, resource, generic, exporters, ...own }) => {
-    const disabled = cod3.value ?? spec.value ?? false;
+  Effect.map(({ fieldpane, spec, resource, generic, exporters, ...own }) => {
+    const disabled = fieldpane.value ?? spec.value ?? false;
     const signals = disabled
       ? undefined
       : {
@@ -294,16 +294,16 @@ export const load: Effect.Effect<OtelEnvironment> = Config.all({
       signals === undefined ? [] : Object.values(signals).flatMap((resolved) => resolved.used),
     );
     const warnings = [
-      cod3.warning,
+      fieldpane.warning,
       spec.warning,
       resource.warning,
       ...Array.from(used, (setting) => setting.warning),
     ].filter((warning) => warning !== undefined);
     if (disabled) {
       warnings.push(
-        cod3.value
-          ? "COD3_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it"
-          : "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set COD3_OTEL_SDK_DISABLED=false to export anyway",
+        fieldpane.value
+          ? "FIELDPANE_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it"
+          : "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set FIELDPANE_OTEL_SDK_DISABLED=false to export anyway",
       );
     }
     return {
@@ -321,11 +321,11 @@ export const load: Effect.Effect<OtelEnvironment> = Config.all({
 export const isRelayTracingEnabled = (env: Readonly<Record<string, string | undefined>>) =>
   Config.all({
     ...sdkFlags,
-    telemetry: flag("COD3_TELEMETRY_ENABLED", COD3_TRUE, COD3_FALSE, String),
+    telemetry: flag("FIELDPANE_TELEMETRY_ENABLED", FIELDPANE_TRUE, FIELDPANE_FALSE, String),
   }).pipe(
     Effect.map(
-      ({ telemetry, cod3, spec }) =>
-        telemetry.value !== false && !(cod3.value ?? spec.value ?? false),
+      ({ telemetry, fieldpane, spec }) =>
+        telemetry.value !== false && !(fieldpane.value ?? spec.value ?? false),
     ),
     Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnvRecord(env))),
     Effect.orDie,
@@ -345,25 +345,25 @@ export interface SignalEndpoint {
 export const resolveSignalEndpoint = (
   otel: OtelEnvironment,
   signal: SignalName,
-  cod3: { readonly url: string | undefined; readonly export: SignalExport },
+  fieldpane: { readonly url: string | undefined; readonly export: SignalExport },
   fallback: { readonly bootstrapUrl: string | undefined; readonly settingsUrl: string | undefined },
 ): SignalEndpoint | undefined => {
   if (otel.disabled) {
     return undefined;
   }
-  const cod3Url = blankAsUnset(cod3.url);
-  if (cod3Url !== undefined) {
+  const fieldpaneUrl = blankAsUnset(fieldpane.url);
+  if (fieldpaneUrl !== undefined) {
     return {
-      url: cod3Url,
-      export: cod3.export,
+      url: fieldpaneUrl,
+      export: fieldpane.export,
       source: "environment",
-      variable: `COD3_OTLP_${signal.toUpperCase()}_URL`,
+      variable: `FIELDPANE_OTLP_${signal.toUpperCase()}_URL`,
     };
   }
   return OtelSignal.$match(otel[signal], {
     Export: ({ url, variable, protocol, headers }): SignalEndpoint => ({
       url,
-      export: { protocol, headers, exportIntervalMs: cod3.export.exportIntervalMs },
+      export: { protocol, headers, exportIntervalMs: fieldpane.export.exportIntervalMs },
       source: "environment",
       variable,
     }),
@@ -374,7 +374,11 @@ export const resolveSignalEndpoint = (
       // the desktop's own.
       const url = blankAsUnset(fallback.bootstrapUrl) ?? settingsUrl;
       if (url === undefined) return undefined;
-      return { url, export: cod3.export, source: url === settingsUrl ? "settings" : "bootstrap" };
+      return {
+        url,
+        export: fieldpane.export,
+        source: url === settingsUrl ? "settings" : "bootstrap",
+      };
     },
   });
 };

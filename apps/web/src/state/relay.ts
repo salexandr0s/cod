@@ -1,4 +1,4 @@
-import { createRelayEnvironmentDiscoveryAtoms } from "@cod3/client-runtime/state/relay";
+import { createRelayEnvironmentDiscoveryAtoms } from "@fieldpane/client-runtime/state/relay";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

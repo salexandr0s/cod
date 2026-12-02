@@ -1,32 +1,32 @@
-import type { AgentFeedbackMode } from "@cod3/contracts";
+import type { AgentFeedbackMode } from "@fieldpane/contracts";
 import type { V2TurnStartParams__AdditionalContextEntry } from "effect-codex-app-server/schema";
-import { buildRuntimeInstructions } from "@cod3/provider-core/server/runtimeInstructions";
+import { buildRuntimeInstructions } from "@fieldpane/provider-core/server/runtimeInstructions";
 
 import {
-  COD3_BROWSER_TOOL_INSTRUCTIONS,
-  COD3_DEVICE_TOOL_INSTRUCTIONS,
-  COD3_ORCHESTRATION_SECTIONS,
-} from "@cod3/provider-core/server/orchestrationInstructions";
+  FIELDPANE_BROWSER_TOOL_INSTRUCTIONS,
+  FIELDPANE_DEVICE_TOOL_INSTRUCTIONS,
+  FIELDPANE_ORCHESTRATION_SECTIONS,
+} from "@fieldpane/provider-core/server/orchestrationInstructions";
 
 /** Codex silently truncates additionalContext values over 1,000 tokens, counted as UTF-8 bytes / 4. */
 export const CODEX_ADDITIONAL_CONTEXT_VALUE_MAX_BYTES = 4_000;
 
-export interface Cod3ToolAvailability {
+export interface FieldpaneToolAvailability {
   readonly browser: boolean;
   readonly device: boolean;
 }
 
 const normalizeAvailability = (
-  availability: boolean | Cod3ToolAvailability,
-): Cod3ToolAvailability =>
+  availability: boolean | FieldpaneToolAvailability,
+): FieldpaneToolAvailability =>
   typeof availability === "boolean" ? { browser: availability, device: false } : availability;
 
 /** Instructions for unavailable tools would steer the model away from its remaining automation. */
-const toolInstructions = (availability: boolean | Cod3ToolAvailability): string => {
+const toolInstructions = (availability: boolean | FieldpaneToolAvailability): string => {
   const tools = normalizeAvailability(availability);
   return [
-    tools.browser ? COD3_BROWSER_TOOL_INSTRUCTIONS : "",
-    tools.device ? COD3_DEVICE_TOOL_INSTRUCTIONS : "",
+    tools.browser ? FIELDPANE_BROWSER_TOOL_INSTRUCTIONS : "",
+    tools.device ? FIELDPANE_DEVICE_TOOL_INSTRUCTIONS : "",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -42,21 +42,21 @@ export interface CodexRuntimeInfo {
 /** Keep this outside collaboration mode; model-catalog mode text overrides client developer_instructions. */
 export function buildCodexAdditionalContext(
   runtime: CodexRuntimeInfo,
-  toolsAvailable: boolean | Cod3ToolAvailability = true,
+  toolsAvailable: boolean | FieldpaneToolAvailability = true,
 ): Record<string, V2TurnStartParams__AdditionalContextEntry> {
   const tools = toolInstructions(toolsAvailable);
   // Split values to fit per-entry caps; number keys because Codex emits them in key order.
   return {
     ...Object.fromEntries(
-      COD3_ORCHESTRATION_SECTIONS.map((section, index) => [
-        `cod3_code_orchestration_${String(index + 1).padStart(2, "0")}`,
+      FIELDPANE_ORCHESTRATION_SECTIONS.map((section, index) => [
+        `fieldpane_code_orchestration_${String(index + 1).padStart(2, "0")}`,
         { kind: "application" as const, value: section },
       ]),
     ),
-    cod3_code_runtime: {
+    fieldpane_code_runtime: {
       kind: "application",
       value: buildRuntimeInstructions({ harness: "Codex", ...runtime }),
     },
-    ...(tools ? { cod3_code_tools: { kind: "application", value: tools } } : {}),
+    ...(tools ? { fieldpane_code_tools: { kind: "application", value: tools } } : {}),
   };
 }

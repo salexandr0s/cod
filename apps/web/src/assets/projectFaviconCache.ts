@@ -3,7 +3,7 @@ import {
   createProjectFaviconImageLoader,
   PROJECT_FAVICON_MAX_DATA_URL_LENGTH,
   PROJECT_FAVICON_THUMBNAIL_SIZE,
-} from "@cod3/client-runtime/project-favicon-cache";
+} from "@fieldpane/client-runtime/project-favicon-cache";
 
 const DATABASE_NAME = "cod3:project-favicons";
 const DATABASE_VERSION = 2;

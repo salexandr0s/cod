@@ -2,14 +2,14 @@
 // The DOM lib types the function this scenario runs in the page.
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 const FILE = "C#/Program.cs";
 
 test(
   "An @-mention of a file whose folder has # opens it after the message is sent",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
+  async ({ fieldpane, app, screen, browser }) => {
     // The editor renders in a shadow root that locators do not reach.
     const editorText = () =>
       browser.evaluate(() => {
@@ -20,9 +20,15 @@ test(
         return null;
       });
 
-    const project = await cod3.project("demo", { [FILE]: "static void Main() {}\nProgram body\n" });
-    const thread = await cod3.thread({ project, title: "Mention", messages: ["Show me around"] });
-    await cod3.open(thread);
+    const project = await fieldpane.project("demo", {
+      [FILE]: "static void Main() {}\nProgram body\n",
+    });
+    const thread = await fieldpane.thread({
+      project,
+      title: "Mention",
+      messages: ["Show me around"],
+    });
+    await fieldpane.open(thread);
 
     const composer = screen.getByRole("textbox");
     await composer.pressSequentially("Review @Program");

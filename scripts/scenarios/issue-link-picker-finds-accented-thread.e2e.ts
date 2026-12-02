@@ -1,15 +1,15 @@
 /// <reference lib="dom" />
-import type { IssueDetail, IssueRef } from "@cod3/contracts";
+import type { IssueDetail, IssueRef } from "@fieldpane/contracts";
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "The issue link picker finds a thread title without its accent",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const project = await cod3.project("demo");
-    await cod3.thread({ project, title: "Café planning", messages: ["first"] });
+  async ({ fieldpane, app, browser, screen }) => {
+    const project = await fieldpane.project("demo");
+    await fieldpane.thread({ project, title: "Café planning", messages: ["first"] });
     await browser.addInitScript(() => {
       const send = WebSocket.prototype.send;
       WebSocket.prototype.send = function (data) {
@@ -74,7 +74,7 @@ test(
       };
     });
 
-    await cod3.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
+    await fieldpane.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
     await screen.getByText("Publish the release notes", { exact: true }).waitFor();
     await screen.getByRole("button", "Link to thread", { exact: true }).tap();
     const dialog = screen.getByRole("dialog", "Link issue to a thread");

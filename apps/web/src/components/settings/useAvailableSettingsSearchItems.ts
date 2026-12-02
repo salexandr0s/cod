@@ -1,6 +1,6 @@
 import { useMessages } from "gt-react";
-import { hasFeatureFlag } from "@cod3/client-runtime/state/server";
-import { AuthEnvironmentMaintainScope } from "@cod3/contracts";
+import { hasFeatureFlag } from "@fieldpane/client-runtime/state/server";
+import { AuthEnvironmentMaintainScope } from "@fieldpane/contracts";
 
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";

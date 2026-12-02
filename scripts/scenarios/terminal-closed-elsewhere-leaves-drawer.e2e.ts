@@ -1,16 +1,16 @@
-import { ThreadId } from "@cod3/contracts";
+import { ThreadId } from "@fieldpane/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { COD3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./cod3.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./fieldpane.ts";
 
 test(
   "The drawer removes a terminal closed by another client",
   WEB,
-  async ({ cod3, app, screen }) => {
-    const cwd = await cod3.project("demo");
-    const thread = await cod3.thread({
+  async ({ fieldpane, app, screen }) => {
+    const cwd = await fieldpane.project("demo");
+    const thread = await fieldpane.thread({
       project: cwd,
       title: "Shared terminals",
       messages: ["first"],
@@ -22,13 +22,13 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(COD3_HOME, origin);
+        const client = yield* rpcClient(FIELDPANE_HOME, origin);
         for (const terminalId of [kept, closed]) {
           yield* client["terminal.open"]({ threadId, terminalId, cwd });
         }
       }).pipe(Effect.scoped),
     );
-    await cod3.open(thread);
+    await fieldpane.open(thread);
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     await screen.getByRole("button", kept, { exact: true }).tap();
     const closedTab = screen.getByRole("button", closed, { exact: true });
@@ -36,7 +36,7 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(COD3_HOME, origin);
+        const client = yield* rpcClient(FIELDPANE_HOME, origin);
         yield* client["terminal.close"]({ threadId, terminalId: closed, deleteHistory: true });
       }).pipe(Effect.scoped),
     );

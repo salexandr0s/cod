@@ -1,4 +1,4 @@
-import { EnvironmentId, PeerLinkError } from "@cod3/contracts";
+import { EnvironmentId, PeerLinkError } from "@fieldpane/contracts";
 import * as Result from "effect/Result";
 import { describe, expect, it } from "vite-plus/test";
 

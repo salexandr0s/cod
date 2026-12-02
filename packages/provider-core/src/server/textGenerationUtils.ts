@@ -1,4 +1,4 @@
-import { TextGenerationError } from "@cod3/contracts";
+import { TextGenerationError } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

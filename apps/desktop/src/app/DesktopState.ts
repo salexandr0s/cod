@@ -21,7 +21,7 @@ export class DesktopState extends Context.Service<
     readonly canInstallUpdates: Ref.Ref<boolean>;
     readonly primaryBackendStartup: SubscriptionRef.SubscriptionRef<PrimaryBackendStartup>;
   }
->()("@cod3/desktop/app/DesktopState") {}
+>()("@fieldpane/desktop/app/DesktopState") {}
 
 const make = Effect.all({
   backendReady: Ref.make(false),

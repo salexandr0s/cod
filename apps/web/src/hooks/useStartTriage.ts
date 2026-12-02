@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import { scopeProjectRef } from "@cod3/client-runtime/environment";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import { scopeProjectRef } from "@fieldpane/client-runtime/environment";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import { useRouter } from "@tanstack/react-router";
 import { msg } from "gt-react";
 
@@ -19,7 +19,7 @@ import { writeTextToClipboard } from "./useCopyToClipboard";
 import { useNewThreadHandler } from "./useHandleNewThread";
 import { useScratchProject } from "./useScratchProject";
 
-export const TRIAGE_CLI_COMMAND = "npx cod3 triage";
+export const TRIAGE_CLI_COMMAND = "npx fieldpane triage";
 
 const copyTriageCliCommand = () =>
   writeTextToClipboard(TRIAGE_CLI_COMMAND, {
@@ -34,7 +34,7 @@ const copyTriageCliCommand = () =>
   );
 
 /**
- * In-app `cod3 triage`: the server writes the session files and starts cloning
+ * In-app `fieldpane triage`: the server writes the session files and starts cloning
  * the matching source, then a No project draft opens with the playbook linked.
  * The draft hero explains the rest; the user picks a provider and describes
  * the problem.
@@ -89,7 +89,7 @@ export function useStartTriage() {
     // A null result means the user went elsewhere; only a throw is a failure.
     await handleNewThread(scopeProjectRef(project.value.environmentId, project.value.id), {
       prompt: prepared.value.prompt,
-    }).catch(() => fail(m(msg("cod3 could not open a new thread."))));
+    }).catch(() => fail(m(msg("Fieldpane could not open a new thread."))));
   };
 
   return async (environmentId: EnvironmentId) => {

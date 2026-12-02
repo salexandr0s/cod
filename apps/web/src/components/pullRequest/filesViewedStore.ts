@@ -2,8 +2,12 @@ import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
-} from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId, PullRequestFilesViewedResult, PullRequestRef } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/runtime";
+import type {
+  EnvironmentId,
+  PullRequestFilesViewedResult,
+  PullRequestRef,
+} from "@fieldpane/contracts";
 
 import { msg } from "gt-react";
 

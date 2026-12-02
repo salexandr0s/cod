@@ -1,4 +1,4 @@
-import { normalizeHost } from "@cod3/source-control-core/server/pullRequestUtils";
+import { normalizeHost } from "@fieldpane/source-control-core/server/pullRequestUtils";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import { dual } from "effect/Function";
@@ -9,8 +9,11 @@ import * as Stream from "effect/Stream";
 import { HttpClient, HttpClientError, HttpClientResponse } from "effect/http";
 import * as Headers from "effect/http/Headers";
 import { GraphQLClientError, GraphQLMiddleware, GraphQLProtocol } from "effect/graphql";
-import * as SourceControlRateLimit from "@cod3/source-control-core/server/SourceControlRateLimit";
-import { collectUint8StreamChunks, decodeUtf8 } from "@cod3/provider-core/server/collectStreamText";
+import * as SourceControlRateLimit from "@fieldpane/source-control-core/server/SourceControlRateLimit";
+import {
+  collectUint8StreamChunks,
+  decodeUtf8,
+} from "@fieldpane/provider-core/server/collectStreamText";
 
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
@@ -31,7 +34,7 @@ export class GitHubGraphQlTarget extends Context.Service<
     /** A longer answer fails as a `GitHubApiResponseError`. Defaults to 8 MB. */
     readonly maxResponseBytes?: number | undefined;
   }
->()("@cod3/source-control-github/server/gitHubGraphQlClient/GitHubGraphQlTarget") {}
+>()("@fieldpane/source-control-github/server/gitHubGraphQlClient/GitHubGraphQlTarget") {}
 
 // Group traces by query without exposing query text.
 function queryHash(query: string): string {
@@ -73,7 +76,7 @@ export const describeErrors = (error: GraphQLClientError.GraphQLClientError) =>
 export class GitHubGraphQlAuth extends GraphQLMiddleware.Service<
   GitHubGraphQlAuth,
   { requires: GitHubGraphQlTarget; error: GitHubRequestPolicy.GitHubApiError }
->()("@cod3/source-control-github/server/gitHubGraphQlClient/GitHubGraphQlAuth") {
+>()("@fieldpane/source-control-github/server/gitHubGraphQlClient/GitHubGraphQlAuth") {
   static readonly layer = Layer.effect(
     GitHubGraphQlAuth,
     Effect.gen(function* () {

@@ -166,13 +166,13 @@ pub fn destination(windows: Vec<Window>, pid: u32, title: &str) -> Result<Option
         .filter(|w| w.pid == pid && w.title == title && w.mapped && !w.hidden);
     let found = matches.next();
     if matches.next().is_some() {
-        return Err("More than one cod3 window matches the capture destination.".into());
+        return Err("More than one fieldpane window matches the capture destination.".into());
     }
     Ok(found)
 }
 
 pub fn activate(pid: u32, title: &str) -> Result<()> {
-    // Subscribe before looking up a newly mapped cod3 window, so no map/title event is missed.
+    // Subscribe before looking up a newly mapped fieldpane window, so no map/title event is missed.
     let socket = UnixStream::connect(session_directory()?.join(".socket2.sock"))?;
     let deadline = Instant::now() + Duration::from_secs(3);
     let mut events = BufReader::new(socket);
@@ -184,7 +184,7 @@ pub fn activate(pid: u32, title: &str) -> Result<()> {
             if request(&lua)?.trim() != "ok"
                 && request(&format!("/dispatch focuswindow address:0x{address:x}"))?.trim() != "ok"
             {
-                return Err("Hyprland could not focus cod3.".into());
+                return Err("Hyprland could not focus fieldpane.".into());
             }
             return Ok(());
         }
@@ -192,9 +192,9 @@ pub fn activate(pid: u32, title: &str) -> Result<()> {
     }
 }
 
-/// Waits for one Hyprland event, or explains that cod3 never appeared before `deadline`.
+/// Waits for one Hyprland event, or explains that Fieldpane never appeared before `deadline`.
 fn next_event(events: &mut BufReader<UnixStream>, deadline: Instant) -> Result<()> {
-    let not_visible = "cod3 did not become visible.";
+    let not_visible = "Fieldpane did not become visible.";
     let left = deadline.checked_duration_since(Instant::now());
     events.get_ref().set_read_timeout(Some(
         left.filter(|left| !left.is_zero()).ok_or(not_visible)?,
@@ -222,7 +222,7 @@ mod tests {
             address: "0x123456789abcdef".into(),
             pid,
             title: title.into(),
-            class: "cod3".into(),
+            class: "fieldpane".into(),
             at: [-1920, 20],
             size: [1000, 800],
             mapped: true,
@@ -236,18 +236,18 @@ mod tests {
     #[test]
     fn destination_requires_unique_process_and_title() {
         assert!(
-            destination(vec![window(2, "cod3")], 1, "cod3")
+            destination(vec![window(2, "fieldpane")], 1, "fieldpane")
                 .unwrap()
                 .is_none()
         );
         assert!(
-            destination(vec![window(1, "other")], 1, "cod3")
+            destination(vec![window(1, "other")], 1, "fieldpane")
                 .unwrap()
                 .is_none()
         );
-        assert!(destination(vec![window(1, "cod3"), window(1, "cod3")], 1, "cod3").is_err());
+        assert!(destination(vec![window(1, "fieldpane"), window(1, "fieldpane")], 1, "fieldpane").is_err());
         assert!(
-            destination(vec![window(2, "cod3"), window(1, "cod3")], 1, "cod3")
+            destination(vec![window(2, "fieldpane"), window(1, "fieldpane")], 1, "fieldpane")
                 .unwrap()
                 .is_some()
         );
@@ -261,9 +261,9 @@ mod tests {
         let deadline = Instant::now() + Duration::from_secs(3);
         assert_eq!(
             next_event(&mut events, deadline).unwrap_err().to_string(),
-            "cod3 did not become visible."
+            "Fieldpane did not become visible."
         );
-        hyprland.write_all(b"openwindow>>1,1,cod3,cod3\n").unwrap();
+        hyprland.write_all(b"openwindow>>1,1,fieldpane,fieldpane\n").unwrap();
         assert!(next_event(&mut events, deadline).is_ok());
         drop(hyprland);
         assert_eq!(

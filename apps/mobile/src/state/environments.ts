@@ -3,9 +3,9 @@ import {
   connectionCatalogDisplayUrl,
   hasRelayRoute,
   type EnvironmentPresentation as BaseEnvironmentPresentation,
-} from "@cod3/client-runtime/connection";
-import type { ComposerEnvironmentCandidate } from "@cod3/client-runtime/composerThreadItems";
-import { type EnvironmentId, resolveEnvironmentMachineKind } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/connection";
+import type { ComposerEnvironmentCandidate } from "@fieldpane/client-runtime/composerThreadItems";
+import { type EnvironmentId, resolveEnvironmentMachineKind } from "@fieldpane/contracts";
 
 import { environmentCatalog } from "../connection/catalog";
 import { environmentPresentations } from "./presentation";

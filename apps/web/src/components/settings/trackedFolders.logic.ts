@@ -1,11 +1,11 @@
-import type { ProjectTrackedFolder } from "@cod3/contracts";
-import { hasTrailingPathSeparator } from "@cod3/client-runtime/state/projects";
+import type { ProjectTrackedFolder } from "@fieldpane/contracts";
+import { hasTrailingPathSeparator } from "@fieldpane/client-runtime/state/projects";
 import {
   fileBasename,
   isAbsolutePath,
   normalizeProjectPathForDispatch,
   workspaceRelativeFilePath,
-} from "@cod3/shared/path";
+} from "@fieldpane/shared/path";
 
 /** Relative to the project folder when inside it, absolute otherwise. */
 export function trackedFolderDisplayPath(path: string, workspaceRoot: string): string {

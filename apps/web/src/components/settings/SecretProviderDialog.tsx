@@ -1,4 +1,4 @@
-import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@cod3/contracts";
+import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@fieldpane/contracts";
 import * as Result from "effect/Result";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
@@ -154,7 +154,7 @@ export function SecretProviderDialog({
             {draft.kind === "proton_pass" ? (
               <p className="text-sm text-muted-foreground">
                 <T>
-                  Run <code>pass-cli login</code> as the user running the cod3 server.
+                  Run <code>pass-cli login</code> as the user running the Fieldpane server.
                 </T>
               </p>
             ) : (

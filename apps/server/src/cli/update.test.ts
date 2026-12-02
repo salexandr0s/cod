@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { ManagedUpdatesPolicy } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import type { ManagedUpdatesPolicy } from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -58,7 +58,7 @@ it.effect("authenticates each release page until the requested channel is found"
     const httpClient = HttpClient.make((request) => {
       const url = new URL(request.url);
       assert.equal(url.origin, "https://api.github.com");
-      assert.equal(url.pathname, "/repos/pingdotgg/cod3/releases");
+      assert.equal(url.pathname, "/repos/pingdotgg/fieldpane/releases");
       assert.equal(request.headers.accept, "application/vnd.github+json");
       assert.equal(request.headers.authorization, "Bearer gh-token");
       const page = url.searchParams.get("page") ?? "";
@@ -80,7 +80,7 @@ it.effect("reads the newest version from the update feed file a mirror publishes
     const requested: string[] = [];
     const mirror = {
       organization: "Example Corp",
-      feedUrl: "https://updates.example.com/cod3/?token=abc",
+      feedUrl: "https://updates.example.com/fieldpane/?token=abc",
     };
     const resolve = (
       channel: "stable" | "nightly" | "preview",
@@ -111,8 +111,8 @@ it.effect("reads the newest version from the update feed file a mirror publishes
       "1.5.0-nightly.20261101.2",
     );
     assert.deepStrictEqual(requested, [
-      "https://updates.example.com/cod3/latest-mac.yml?token=abc",
-      "https://updates.example.com/cod3/nightly-linux-arm64.yml?token=abc",
+      "https://updates.example.com/fieldpane/latest-mac.yml?token=abc",
+      "https://updates.example.com/fieldpane/nightly-linux-arm64.yml?token=abc",
     ]);
     // A feed for the wrong track is not trusted to mean the requested one.
     assert.include(
@@ -123,7 +123,7 @@ it.effect("reads the newest version from the update feed file a mirror publishes
   }),
 );
 
-it.layer(NodeServices.layer)("cod3 update under a managed policy", (it) => {
+it.layer(NodeServices.layer)("fieldpane update under a managed policy", (it) => {
   const runWithPolicy = (
     updates: ManagedUpdatesPolicy,
     input: { readonly channel?: "stable" | "nightly"; readonly requestedVersion?: string } = {},
@@ -158,7 +158,7 @@ it.layer(NodeServices.layer)("cod3 update under a managed policy", (it) => {
   it.effect("refuses to update when updates are off", () =>
     Effect.gen(function* () {
       const error = yield* runWithPolicy({ mode: "off" });
-      assert.equal(error.message, "Example Corp manages cod3 updates.");
+      assert.equal(error.message, "Example Corp manages fieldpane updates.");
     }),
   );
 
@@ -175,7 +175,7 @@ it.layer(NodeServices.layer)("cod3 update under a managed policy", (it) => {
       for (const error of [byChannel, byVersion]) {
         assert.equal(
           error.message,
-          "Example Corp manages cod3 updates. Only stable releases can be installed.",
+          "Example Corp manages fieldpane updates. Only stable releases can be installed.",
         );
       }
     }),
@@ -185,7 +185,7 @@ it.layer(NodeServices.layer)("cod3 update under a managed policy", (it) => {
     Effect.gen(function* () {
       const requested: string[] = [];
       const error = yield* runWithPolicy(
-        { mode: "auto", feedUrl: "https://updates.example.com/cod3" },
+        { mode: "auto", feedUrl: "https://updates.example.com/fieldpane" },
         { channel: "stable" },
         HttpClient.make((request) => {
           requested.push(new URL(request.url).origin);
@@ -200,15 +200,15 @@ it.layer(NodeServices.layer)("cod3 update under a managed policy", (it) => {
   );
 });
 
-it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
+it.layer(NodeServices.layer)("fieldpane update launcher", (it) => {
   it.effect("replaces a legacy symlink with a script that execs the new version", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
-      const oldExe = path.join(root, "runtime/versions/1.0.0/cod3");
-      const newExe = path.join(root, "runtime/versions/2.0.0/cod3");
-      const launcher = path.join(root, "bin/cod3");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
+      const oldExe = path.join(root, "runtime/versions/1.0.0/fieldpane");
+      const newExe = path.join(root, "runtime/versions/2.0.0/fieldpane");
+      const launcher = path.join(root, "bin/fieldpane");
       for (const file of [oldExe, newExe]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -236,9 +236,9 @@ it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
       const root = yield* fs.makeTempDirectoryScoped();
       const baseDir = path.join(root, "home");
       const runtimeDir = path.join(baseDir, "runtime");
-      const launcher = path.join(root, "custom bin", "cod3.cmd");
-      const launchedAs = path.join(runtimeDir, "versions", "1.0.0", "cod3.exe");
-      const targetEntryPath = path.join(runtimeDir, "versions", "2.0.0", "cod3.exe");
+      const launcher = path.join(root, "custom bin", "fieldpane.cmd");
+      const launchedAs = path.join(runtimeDir, "versions", "1.0.0", "fieldpane.exe");
+      const targetEntryPath = path.join(runtimeDir, "versions", "2.0.0", "fieldpane.exe");
       yield* fs.makeDirectory(runtimeDir, { recursive: true });
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.writeFileString(launcher, `@echo off\r\n"${launchedAs}" %*`);
@@ -263,19 +263,20 @@ it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
         const path = yield* Path.Path;
         const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
         const root = yield* fs.realPath(
-          yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" }),
+          yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" }),
         );
         // A quote and a space in the home path exercise the script's quoting.
         const home = path.join(root, "it's home");
-        const entry = (version: string) => path.join(home, "runtime/versions", version, "cod3");
+        const entry = (version: string) =>
+          path.join(home, "runtime/versions", version, "fieldpane");
         for (const version of ["1.0.0", "2.0.0"]) {
           yield* fs.makeDirectory(path.dirname(entry(version)), { recursive: true });
           yield* fs.writeFileString(entry(version), '#!/bin/sh\nprintf \'[%s]\\n\' "$0" "$@"\n', {
             mode: 0o755,
           });
         }
-        const launcher = path.join(root, "bin/cod3");
-        const alias = path.join(root, "alias/cod3");
+        const launcher = path.join(root, "bin/fieldpane");
+        const alias = path.join(root, "alias/fieldpane");
         yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
         yield* fs.makeDirectory(path.dirname(alias), { recursive: true });
         yield* fs.writeFileString(launcher, posixLauncherScript(entry("1.0.0")), { mode: 0o755 });
@@ -301,7 +302,7 @@ it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
 
         // Like the shell, a relative PATH entry resolves from the working directory, and a
         // script nobody can execute is passed over.
-        const unrunnable = path.join(root, "unrunnable/cod3");
+        const unrunnable = path.join(root, "unrunnable/fieldpane");
         yield* fs.makeDirectory(path.dirname(unrunnable), { recursive: true });
         yield* fs.writeFileString(unrunnable, posixLauncherScript(entry("2.0.0")), { mode: 0o644 });
         yield* fs.writeFileString(launcher, posixLauncherScript(entry("2.0.0")), { mode: 0o755 });
@@ -329,37 +330,37 @@ it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
   it.effect.each([
     { name: "no launcher records", recorded: undefined },
     { name: "an empty launcher record", recorded: "" },
-    { name: "whole launcher records", recorded: "/opt/cod3\n" },
-    { name: "Windows launcher records", recorded: "C:\\cod3.cmd\r\n" },
+    { name: "whole launcher records", recorded: "/opt/fieldpane\n" },
+    { name: "Windows launcher records", recorded: "C:\\fieldpane.cmd\r\n" },
     // An interrupted append cut this record short.
     { name: "an unterminated launcher record", recorded: "/opt/t" },
-    // Another process's append is cut short after cod3 update reads the records.
-    { name: "a record cut short after the read", recorded: "/opt/cod3\n", cut: "/opt/t" },
+    // Another process's append is cut short after fieldpane update reads the records.
+    { name: "a record cut short after the read", recorded: "/opt/fieldpane\n", cut: "/opt/t" },
   ])("keeps the runtime a repointed launcher off PATH points at with $name", ({ recorded, cut }) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
       yield* TestClock.setTime(Duration.toMillis(Duration.days(1)));
       for (const version of ["1.0.0", "2.0.0"]) {
         const directory = path.join(root, "runtime/versions", version);
         yield* fs.makeDirectory(directory, { recursive: true });
-        yield* fs.writeFileString(path.join(directory, "cod3"), "");
+        yield* fs.writeFileString(path.join(directory, "fieldpane"), "");
         yield* fs.writeFileString(path.join(directory, ".install-complete"), `${version}\n`);
         yield* fs.utimes(path.join(directory, ".install-complete"), 0, 0);
       }
       if (recorded !== undefined) {
         yield* fs.writeFileString(path.join(root, "runtime/launchers"), recorded);
       }
-      // A launcher in the cod3 home itself, which neither PATH nor the default bin dir reaches.
-      const launcher = path.join(root, "cod3");
-      yield* fs.symlink(path.join(root, "runtime/versions/1.0.0/cod3"), launcher);
+      // A launcher in the Fieldpane home itself, which neither PATH nor the default bin dir reaches.
+      const launcher = path.join(root, "fieldpane");
+      yield* fs.symlink(path.join(root, "runtime/versions/1.0.0/fieldpane"), launcher);
 
       const launchersFile = path.join(root, "runtime/launchers");
       yield* repointLauncher({
         launchedAs: launcher,
         baseDir: root,
-        targetEntryPath: path.join(root, "runtime/versions/2.0.0/cod3"),
+        targetEntryPath: path.join(root, "runtime/versions/2.0.0/fieldpane"),
       }).pipe(
         Effect.provideService(FileSystem.FileSystem, {
           ...fs,
@@ -375,7 +376,7 @@ it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
               ),
         }),
       );
-      // A later server start prunes with no idea how this machine launches cod3.
+      // A later server start prunes with no idea how this machine launches fieldpane.
       const removed = yield* prunePinnedRuntimes({ baseDir: root, keep: [] }).pipe(
         Effect.provideService(ProcessRunner.ProcessRunner, unrelatedLsof),
         Effect.provideService(HostProcess.Platform, "darwin"),
@@ -386,7 +387,7 @@ it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
       assert.deepStrictEqual(removed, ["1.0.0"]);
       assert.equal(
         yield* readPosixLauncherTarget(launcher),
-        path.join(root, "runtime/versions/2.0.0/cod3"),
+        path.join(root, "runtime/versions/2.0.0/fieldpane"),
       );
     }).pipe(Effect.provideService(HostProcess.Platform, "linux")),
   );
@@ -394,10 +395,10 @@ it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
   const launcherFixture = Effect.fnUntraced(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
-    const oldExe = path.join(root, "runtime/versions/1.0.0/cod3");
-    const newExe = path.join(root, "runtime/versions/2.0.0/cod3");
-    const launcher = path.join(root, "cod3");
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
+    const oldExe = path.join(root, "runtime/versions/1.0.0/fieldpane");
+    const newExe = path.join(root, "runtime/versions/2.0.0/fieldpane");
+    const launcher = path.join(root, "fieldpane");
     for (const file of [oldExe, newExe]) {
       yield* fs.makeDirectory(path.dirname(file), { recursive: true });
       yield* fs.writeFileString(file, "");
@@ -441,7 +442,7 @@ it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
   );
 
   it.effect.each(["recording", "repointing"] as const)(
-    "never leaves a repointed launcher unrecorded when cod3 update dies while %s",
+    "never leaves a repointed launcher unrecorded when fieldpane update dies while %s",
     (step) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -456,11 +457,11 @@ it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
             ...fs,
             writeFileString: (path, data, options) =>
               step === "recording" && path === launchersFile
-                ? Effect.die("cod3 update was killed")
+                ? Effect.die("fieldpane update was killed")
                 : fs.writeFileString(path, data, options),
             rename: (from, to) =>
               step === "repointing" && to === launcher
-                ? Effect.die("cod3 update was killed")
+                ? Effect.die("fieldpane update was killed")
                 : fs.rename(from, to),
           }),
           Effect.exit,
@@ -480,13 +481,13 @@ it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
-      const newExe = path.join(root, "runtime/versions/2.0.0/cod3");
-      const copy = path.join(root, "copy/cod3");
-      const foreign = path.join(root, "foreign/cod3");
-      const elsewhere = path.join(root, "elsewhere/cod3");
-      const otherHome = path.join(root, "other/runtime/versions/1.0.0/cod3");
-      const otherLauncher = path.join(root, "other/bin/cod3");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
+      const newExe = path.join(root, "runtime/versions/2.0.0/fieldpane");
+      const copy = path.join(root, "copy/fieldpane");
+      const foreign = path.join(root, "foreign/fieldpane");
+      const elsewhere = path.join(root, "elsewhere/fieldpane");
+      const otherHome = path.join(root, "other/runtime/versions/1.0.0/fieldpane");
+      const otherLauncher = path.join(root, "other/bin/fieldpane");
       for (const file of [newExe, copy, elsewhere, otherHome]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -514,25 +515,25 @@ it.layer(NodeServices.layer)("cod3 update launcher", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const delimiter = (yield* HostProcess.Platform) === "win32" ? ";" : ":";
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
-      const launcher = path.join(root, "bin/cod3");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
+      const launcher = path.join(root, "bin/fieldpane");
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.writeFileString(launcher, "", { mode: 0o755 });
 
       const bare = yield* resolveLauncherPath.pipe(
-        Effect.provideService(HostProcess.InvokedAs, "cod3"),
+        Effect.provideService(HostProcess.InvokedAs, "fieldpane"),
         Effect.provideService(HostProcess.Environment, {
           PATH: [path.join(root, "missing"), path.join(root, "bin")].join(delimiter),
         }),
         Effect.provideService(HostProcess.WorkingDirectory, root),
       );
       const relative = yield* resolveLauncherPath.pipe(
-        Effect.provideService(HostProcess.InvokedAs, "./bin/cod3"),
+        Effect.provideService(HostProcess.InvokedAs, "./bin/fieldpane"),
         Effect.provideService(HostProcess.Environment, { PATH: "" }),
         Effect.provideService(HostProcess.WorkingDirectory, root),
       );
       const absent = yield* resolveLauncherPath.pipe(
-        Effect.provideService(HostProcess.InvokedAs, "cod3"),
+        Effect.provideService(HostProcess.InvokedAs, "fieldpane"),
         Effect.provideService(HostProcess.Environment, { PATH: path.join(root, "missing") }),
         Effect.provideService(HostProcess.WorkingDirectory, root),
       );
@@ -562,13 +563,13 @@ const withoutTerminals = Effect.acquireRelease(
     }),
 );
 
-it.layer(NodeServices.layer)("cod3 update with a background service", (it) => {
+it.layer(NodeServices.layer)("fieldpane update with a background service", (it) => {
   it.effect("names the version a service with a pending restart still runs", () =>
     Effect.gen(function* () {
       yield* withoutTerminals;
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
       const version = packageJson.version;
       const runtime = pinnedRuntimePaths(path, baseDir, version, "linux");
       yield* fs.makeDirectory(runtime.versionDir, { recursive: true });
@@ -576,7 +577,7 @@ it.layer(NodeServices.layer)("cod3 update with a background service", (it) => {
       yield* fs.writeFileString(runtime.sentinelPath, `${version}\n`);
       const unitPath = path.join(baseDir, "cod3.service");
       const logPath = path.join(baseDir, "boot-service.log");
-      // An earlier `cod3 update` pointed the service at this version without restarting it.
+      // An earlier `fieldpane update` pointed the service at this version without restarting it.
       const service = Layer.mock(BootService.BootService, {
         status: Effect.succeed<BootService.BootServiceStatus>({
           supported: true,
@@ -635,7 +636,7 @@ it.layer(NodeServices.layer)("cod3 update with a background service", (it) => {
 
       assert.include(
         output,
-        `Background service still running the version before ${version}. Run \`cod3 service restart\` when you are ready to switch it to ${version}.`,
+        `Background service still running the version before ${version}. Run \`fieldpane service restart\` when you are ready to switch it to ${version}.`,
       );
     }).pipe(
       Effect.provideService(HostProcess.Platform, "linux"),
@@ -644,7 +645,7 @@ it.layer(NodeServices.layer)("cod3 update with a background service", (it) => {
   );
 });
 
-it.layer(NodeServices.layer)("cod3 update checks the database before switching", (it) => {
+it.layer(NodeServices.layer)("fieldpane update checks the database before switching", (it) => {
   const preflightOutput = (stdout: string, code = 0) => ({
     stdout,
     stderr: code === 0 ? "" : "Unknown command: __service-preflight",
@@ -655,7 +656,8 @@ it.layer(NodeServices.layer)("cod3 update checks the database before switching",
     stdoutInvalidUtf8: false,
     stderrInvalidUtf8: false,
   });
-  const blockedReason = "This database has migrations that cod3@0.1.8 does not know: 79_example.";
+  const blockedReason =
+    "This database has migrations that Fieldpane@0.1.8 does not know: 79_example.";
 
   it.effect.each([
     {
@@ -682,7 +684,7 @@ it.layer(NodeServices.layer)("cod3 update checks the database before switching",
       launcherProtocol: 3,
       preflight: preflightOutput("", 1),
       failure:
-        "cod3@0.1.8 could not confirm it supports this database (its check exited with code 1), so cod3 did not switch to it.",
+        "fieldpane@0.1.8 could not confirm it supports this database (its check exited with code 1), so Fieldpane did not switch to it.",
     },
     {
       // Newer builds keep accepting the current launcher protocol, which may drop 3.
@@ -702,7 +704,7 @@ it.layer(NodeServices.layer)("cod3 update checks the database before switching",
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-update-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-update-" });
       const databasePath = path.join(baseDir, "userdata", "statev2.sqlite");
       const runtime = pinnedRuntimePaths(path, baseDir, targetVersion, "linux");
       yield* fs.makeDirectory(runtime.versionDir, { recursive: true });
@@ -726,7 +728,7 @@ it.layer(NodeServices.layer)("cod3 update checks the database before switching",
           }
           // A target's --version always answers, whatever its database support.
           return input.args?.includes("--version") === true
-            ? Effect.succeed(preflightOutput(`cod3 v${targetVersion}\n`))
+            ? Effect.succeed(preflightOutput(`fieldpane v${targetVersion}\n`))
             : unrelatedLsof.run(input);
         },
       });

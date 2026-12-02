@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { ExternalLinkIcon, PackagePlusIcon, PaletteIcon, SearchIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";

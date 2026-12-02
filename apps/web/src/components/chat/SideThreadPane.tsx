@@ -1,13 +1,13 @@
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import { sideThreadKindOf } from "@cod3/client-runtime/side-thread";
-import { formatSubagentDisplayTitle } from "@cod3/client-runtime/state/subagent-display";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import { sideThreadKindOf } from "@fieldpane/client-runtime/side-thread";
+import { formatSubagentDisplayTitle } from "@fieldpane/client-runtime/state/subagent-display";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@cod3/contracts";
-import { threadContextRecord } from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@fieldpane/contracts";
+import { threadContextRecord } from "@fieldpane/shared/composerContextReferences";
 import { T, useGT } from "gt-react";
 import { Trash2Icon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -51,7 +51,7 @@ export default function SideThreadPane(props: {
   const { threadId } = surface;
   const gt = useGT();
   const threadRef = scopeThreadRef(parentRef.environmentId, threadId);
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- registers the parent panel as host in the panel store
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- registers the parent panel as host in the panel store
   useEffect(
     () => hostRightPanel(scopeThreadRef(parentRef.environmentId, threadId), parentRef),
     [parentRef, threadId],

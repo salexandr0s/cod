@@ -5,9 +5,12 @@ import type {
   PreviewOpenInput,
   PreviewSessionSnapshot,
   ScopedThreadRef,
-} from "@cod3/contracts";
-import { mediaFileReference } from "@cod3/client-runtime/media-reference";
-import { type AtomCommandResult, mapAtomCommandResult } from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/contracts";
+import { mediaFileReference } from "@fieldpane/client-runtime/media-reference";
+import {
+  type AtomCommandResult,
+  mapAtomCommandResult,
+} from "@fieldpane/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";

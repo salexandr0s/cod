@@ -1,4 +1,4 @@
-import type { EnvironmentThreadStatus } from "@cod3/client-runtime/state/threads";
+import type { EnvironmentThreadStatus } from "@fieldpane/client-runtime/state/threads";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "./i18n/messages";

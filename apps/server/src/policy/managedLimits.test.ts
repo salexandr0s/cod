@@ -1,4 +1,4 @@
-import type { ManagedPolicyDocument } from "@cod3/contracts";
+import type { ManagedPolicyDocument } from "@fieldpane/contracts";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -8,7 +8,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { ChildProcessSpawner } from "effect/process";
 
-import * as NetService from "@cod3/shared/Net";
+import * as NetService from "@fieldpane/shared/Net";
 
 import * as EnvironmentAuthPolicy from "../auth/EnvironmentAuthPolicy.ts";
 import * as ManagedLimits from "./managedLimits.ts";
@@ -68,7 +68,7 @@ it.effect("binds only the loopback address it approved when remote clients are n
       tailscaleServeEnabled: false,
       privateNetworkOnly: true,
     }).pipe(Effect.flip);
-    assert.include(service.message, "set COD3_HOST=127.0.0.1 in its service.env");
+    assert.include(service.message, "set FIELDPANE_HOST=127.0.0.1 in its service.env");
     assert.equal(yield* bind("localhost", { document: undefined }), "localhost");
     assert.equal(yield* bind(undefined, { document: undefined }), "127.0.0.1");
   }),
@@ -256,7 +256,7 @@ it.effect(
     return Effect.gen(function* () {
       // A route that shares the port with this server's stays, as does one to another loopback
       // address on the same port; a TCP forward here goes too.
-      for (const mount of ["/cod3", "/"]) {
+      for (const mount of ["/fieldpane", "/"]) {
         const web: Web = {
           "box.tailnet.ts.net:443": {
             [mount]: "http://127.0.0.1:3773",
@@ -330,8 +330,10 @@ it.effect(
             },
           },
           Services: {
-            "svc:cod3": {
-              Web: { "cod3:443": { Handlers: { "/cod3": { Proxy: "http://127.0.0.1:3773" } } } },
+            "svc:fieldpane": {
+              Web: {
+                "fieldpane:443": { Handlers: { "/fieldpane": { Proxy: "http://127.0.0.1:3773" } } },
+              },
             },
           },
         }),
@@ -343,7 +345,7 @@ it.effect(
       assert.include(owned.message, 'stop the "tailscale serve" command that runs it');
       assert.include(
         owned.message,
-        '"tailscale serve --service=svc:cod3 --https=443 --set-path=/cod3 off"',
+        '"tailscale serve --service=svc:fieldpane --https=443 --set-path=/fieldpane off"',
       );
       // An answer that cannot be read might hide a mapping, so the server does not start.
       const dialFailure = (reason: string) =>

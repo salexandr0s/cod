@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 
@@ -10,9 +10,9 @@ import type { MessageResolver } from "../../i18n/messages";
 import {
   deriveAvailableInstanceId,
   deriveInstanceId,
-} from "@cod3/client-runtime/provider-instance-ids";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import type { ProviderClientDefinition } from "@cod3/provider-core/client";
+} from "@fieldpane/client-runtime/provider-instance-ids";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import type { ProviderClientDefinition } from "@fieldpane/provider-core/client";
 import {
   type AcpRegistrySearchAgent,
   AuthProvidersManageScope,
@@ -22,7 +22,7 @@ import {
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   isManagedDriverAllowed,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import {
   useEnvironmentSettings,

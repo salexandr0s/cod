@@ -1,4 +1,4 @@
-import type { RelayDeviceRegistrationRequest } from "@cod3/contracts/relay";
+import type { RelayDeviceRegistrationRequest } from "@fieldpane/contracts/relay";
 
 import type { Preferences } from "../../persistence/mobile-preferences";
 import { supportsAgentAwarenessPush } from "./capabilities";

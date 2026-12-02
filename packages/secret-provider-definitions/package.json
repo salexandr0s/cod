@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/secret-provider-definitions",
+  "name": "@fieldpane/secret-provider-definitions",
   "private": true,
   "type": "module",
   "exports": {
@@ -12,8 +12,8 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
-    "@cod3/secret-provider-core": "workspace:*",
-    "@cod3/secret-provider-onepassword": "workspace:*",
-    "@cod3/secret-provider-protonpass": "workspace:*"
+    "@fieldpane/secret-provider-core": "workspace:*",
+    "@fieldpane/secret-provider-onepassword": "workspace:*",
+    "@fieldpane/secret-provider-protonpass": "workspace:*"
   }
 }

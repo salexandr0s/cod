@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
-import { DesktopSnapShotId } from "@cod3/contracts";
+import { DesktopSnapShotId } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
@@ -20,7 +20,7 @@ vi.mock("electron", async (importOriginal) => ({
   ...(await importOriginal<typeof import("electron")>()),
   session: {
     fromPartition: vi.fn(() => ({
-      getUserAgent: vi.fn(() => "Mozilla/5.0 Electron/41.5.0 cod3/1.2.3"),
+      getUserAgent: vi.fn(() => "Mozilla/5.0 Electron/41.5.0 fieldpane/1.2.3"),
       setPermissionRequestHandler: vi.fn(),
       setUserAgent: vi.fn(),
     })),
@@ -221,7 +221,7 @@ const layerDesktopEnvironmentFor = (platform: NodeJS.Platform) =>
       Layer.mergeAll(
         NodeServices.layer,
         DesktopConfig.layerTest({
-          COD3_PORT: "3773",
+          FIELDPANE_PORT: "3773",
           VITE_DEV_SERVER_URL: "http://127.0.0.1:5733",
         }),
       ),
@@ -554,10 +554,10 @@ describe("DesktopWindow", () => {
       );
     }
     for (const navigationUrl of [
-      "cod3://other/",
+      "fieldpane://other/",
       "cod3://app.example/",
       "cod3://app:8080/",
-      "cod3://user@other/",
+      "fieldpane://user@other/",
       "cod3:app",
       "cod3-dev://app/",
       "file:///etc/passwd",
@@ -1589,7 +1589,7 @@ describe("DesktopWindow", () => {
         }
         for (const [url, expectedPrevented] of [
           ["cod3-dev://app/threads?id=1#latest", false],
-          ["cod3-dev://other/", true],
+          ["fieldpane-dev://other/", true],
           ["cod3://app/", true],
         ] as const) {
           const preventDefault = vi.fn();
@@ -1710,7 +1710,7 @@ describe("DesktopWindow", () => {
         createCount,
         mainWindow,
         onReveal: () => {
-          foreground = "cod3";
+          foreground = "fieldpane";
           operations.push("reveal");
         },
       });
@@ -1723,7 +1723,7 @@ describe("DesktopWindow", () => {
         operations.length = 0;
         foreground = "Discord";
         yield* desktopWindow.dispatchSnapShotEvent({ type: "started", id: captureOne });
-        assert.equal(foreground, "cod3");
+        assert.equal(foreground, "fieldpane");
         foreground = "Explorer";
         yield* desktopWindow.dispatchSnapShotEvent({ type: "ready", id: captureOne });
         yield* desktopWindow.dispatchSnapShotEvent({ type: "failed", id: captureTwo });

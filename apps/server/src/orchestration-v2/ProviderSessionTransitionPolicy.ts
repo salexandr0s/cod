@@ -3,11 +3,11 @@ import type {
   ProviderDriverKind,
   ProviderInteractionMode,
   RuntimeMode,
-} from "@cod3/contracts";
-import { modelSelectionsEqual } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import { modelSelectionsEqual } from "@fieldpane/shared/model";
 
-import type { ProviderContinuationIdentity } from "@cod3/provider-core/server/driver";
-import type { ProviderSelectionTransitionPlan } from "@cod3/provider-core/server/selectionTransition";
+import type { ProviderContinuationIdentity } from "@fieldpane/provider-core/server/driver";
+import type { ProviderSelectionTransitionPlan } from "@fieldpane/provider-core/server/selectionTransition";
 
 export type ProviderSessionTransition =
   | { readonly type: "reuse" }

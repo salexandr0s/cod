@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
@@ -6,12 +6,12 @@ import {
   type ProjectScript,
   type ProjectScriptIcon,
   type ResolvedKeybindingsConfig,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import {
   BugIcon,
   FlaskConicalIcon,
@@ -301,7 +301,7 @@ function ProjectScriptEditorForm({
   const pendingSubmissionRef = useRef<object | null>(null);
   // A save that settles after this form is replaced must not close or error
   // the request that replaced it.
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- drops the pending save on unmount so a late result cannot close or fail the next request
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- drops the pending save on unmount so a late result cannot close or fail the next request
   useEffect(
     () => () => {
       pendingSubmissionRef.current = null;
@@ -506,7 +506,7 @@ function ProjectScriptEditorForm({
               </Label>
               <Textarea
                 id="script-command"
-                // oxlint-disable-next-line cod3/no-untranslated-copy -- example shell command
+                // oxlint-disable-next-line fieldpane/no-untranslated-copy -- example shell command
                 placeholder="bun test"
                 value={command}
                 onChange={(event) => setCommand(event.target.value)}

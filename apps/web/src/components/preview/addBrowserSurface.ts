@@ -1,5 +1,8 @@
-import { mapAtomCommandResult, type AtomCommandResult } from "@cod3/client-runtime/state/runtime";
-import type { PreviewSessionSnapshot, ScopedThreadRef } from "@cod3/contracts";
+import {
+  mapAtomCommandResult,
+  type AtomCommandResult,
+} from "@fieldpane/client-runtime/state/runtime";
+import type { PreviewSessionSnapshot, ScopedThreadRef } from "@fieldpane/contracts";
 
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";
 import { selectThreadRightPanelState, useRightPanelStore } from "~/rightPanelStore";

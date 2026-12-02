@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
-import { removeAgentCredits } from "@cod3/source-control-core/server/mergeMessage";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
+import { removeAgentCredits } from "@fieldpane/source-control-core/server/mergeMessage";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
@@ -12,9 +12,9 @@ import type {
   PullRequestCheck,
   PullRequestReaction,
   PullRequestViewerPermissions,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
-import * as SourceControlRateLimit from "@cod3/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@fieldpane/source-control-core/server/SourceControlRateLimit";
 import * as GitHubPullRequestApi from "./GitHubPullRequestApi.ts";
 import {
   PullRequestProviderError,
@@ -23,7 +23,7 @@ import {
   type ProviderChangeRequestDetail,
   type PullRequestProviderApi,
   type ProviderRepositoryRef,
-} from "@cod3/source-control-core/server/PullRequestProvider";
+} from "@fieldpane/source-control-core/server/PullRequestProvider";
 import type { GitHubCredentialSource } from "./GitHubCredentials.ts";
 import type {
   GitHubRepositoryAccess,

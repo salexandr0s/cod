@@ -1,6 +1,6 @@
-import { formatFilePathPosition, resolvePathLinkTarget } from "@cod3/shared/fileLinks";
+import { formatFilePathPosition, resolvePathLinkTarget } from "@fieldpane/shared/fileLinks";
 
-import { workspaceRelativeFilePath } from "@cod3/shared/path";
+import { workspaceRelativeFilePath } from "@fieldpane/shared/path";
 import type { MarkdownFileLinkMeta } from "./markdown-links";
 
 interface MarkdownFileHostPath {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ThreadId } from "@cod3/contracts";
+import { ThreadId } from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 
 import {

@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import type { ThreadTitleRegenerationOutcome } from "@cod3/contracts";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import type { ThreadTitleRegenerationOutcome } from "@fieldpane/contracts";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";

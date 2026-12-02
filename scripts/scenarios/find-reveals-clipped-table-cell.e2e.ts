@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 const MATCH = "quartzneedle";
 const columns = Array.from({ length: 16 }, (_, index) => `DiagnosticsColumn${index + 1}`);
@@ -15,10 +15,14 @@ const TABLE = [
 test(
   "Find reveals a match in the last column of a wide table",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    const project = await cod3.project("wide-table");
-    const thread = await cod3.thread({ project, title: "Diagnostics table", messages: [TABLE] });
-    await cod3.open(thread);
+  async ({ fieldpane, app, screen, browser }) => {
+    const project = await fieldpane.project("wide-table");
+    const thread = await fieldpane.thread({
+      project,
+      title: "Diagnostics table",
+      messages: [TABLE],
+    });
+    await fieldpane.open(thread);
     await screen.getByText("first fixture turn complete", { exact: false }).waitFor({
       timeout: 120_000,
     });
@@ -32,7 +36,7 @@ test(
         .poll(
           () =>
             browser.evaluate((query) => {
-              const active = CSS.highlights.get("cod3-thread-find-active");
+              const active = CSS.highlights.get("fieldpane-thread-find-active");
               const match =
                 active &&
                 [...active].find((range) => range instanceof Range && range.toString() === query);

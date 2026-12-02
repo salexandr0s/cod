@@ -1,9 +1,9 @@
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
-import type { ContextMenuSource } from "@cod3/contracts";
+import type { ContextMenuSource } from "@fieldpane/contracts";
 import { contextMenuSourceOf } from "../../contextMenuSource";
-import { assistantCitationsToPlainText } from "@cod3/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@cod3/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@cod3/shared/composerInlineTokens";
+import { assistantCitationsToPlainText } from "@fieldpane/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@fieldpane/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@fieldpane/shared/composerInlineTokens";
 import { T, useGT } from "gt-react";
 import { SquarePenIcon, XIcon } from "lucide-react";
 import {
@@ -12,8 +12,8 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import type { EnvironmentId } from "@cod3/contracts";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import { useShallow } from "zustand/react/shallow";
 import { cn } from "~/lib/utils";
 import { useTerminalLabelsByThreadKey } from "~/state/terminalSessions";

@@ -1,4 +1,4 @@
-import type { FilePreviewKind } from "@cod3/shared/filePreview";
+import type { FilePreviewKind } from "@fieldpane/shared/filePreview";
 
 export function attachmentDocumentPresentation(input: {
   kind: FilePreviewKind;

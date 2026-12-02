@@ -1,13 +1,13 @@
 import * as Dialog from "../components/ui/Dialog";
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
-import { Discovery } from "@cod3/client-runtime/relay";
-import type { EnvironmentId } from "@cod3/contracts";
+import { Discovery } from "@fieldpane/client-runtime/relay";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import { msg } from "gt-react-native";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { runAtomCommand } from "@cod3/client-runtime/state/runtime";
+import { runAtomCommand } from "@fieldpane/client-runtime/state/runtime";
 
 import { hasCloudPublicConfig } from "../features/cloud/publicConfig";
 import { m } from "../i18n/messages";
@@ -28,12 +28,12 @@ import { connectPairingUrl as connectPairingUrlCommand } from "../connection/onb
 const RELAY_REMOVAL_ACCOUNT_NOTE: Record<Discovery.RelayEnvironmentRegistration, string> = {
   registered: msg(
     "It stays on your {connect} account and keeps its host space. Deregister it under {account} → {connect} to free it.",
-    { connect: "cod3 Connect", account: "cod3 Account" },
+    { connect: "Fieldpane Connect", account: "Fieldpane Account" },
   ),
-  unregistered: msg("It's no longer on your {connect} account.", { connect: "cod3 Connect" }),
+  unregistered: msg("It's no longer on your {connect} account.", { connect: "Fieldpane Connect" }),
   unknown: msg(
     "This doesn't change your {connect} account. To deregister it there, use {account} → {connect}.",
-    { connect: "cod3 Connect", account: "cod3 Account" },
+    { connect: "Fieldpane Connect", account: "Fieldpane Account" },
   ),
 };
 
@@ -202,7 +202,7 @@ export function useRemoteConnections() {
         environmentId,
       );
       const openAccount = {
-        text: m(msg("Open {account}", { account: "cod3 Account" })),
+        text: m(msg("Open {account}", { account: "Fieldpane Account" })),
         onPress: () => navigation.navigate("SettingsAuth"),
       };
       const cancel = { text: m(msg("Cancel")), style: "cancel" } as const;

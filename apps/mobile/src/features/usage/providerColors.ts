@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@cod3/contracts";
+import type { UsageProviderKind } from "@fieldpane/contracts";
 
 export function providerColors(scheme: "light" | "dark"): Record<UsageProviderKind, string> {
   return {

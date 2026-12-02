@@ -1,4 +1,4 @@
-import type { SnapShotSource } from "@cod3/contracts";
+import type { SnapShotSource } from "@fieldpane/contracts";
 
 import type { ComposerFileAttachment } from "../../composerDraftStore";
 import { type ChatFileAttachment, type ChatImageAttachment, isVideoAttachment } from "../../types";
@@ -7,16 +7,16 @@ import type {
   AssetResource,
   EnvironmentId,
   ScopedThreadRef,
-} from "@cod3/contracts";
-import { videoMimeType } from "@cod3/shared/video";
+} from "@fieldpane/contracts";
+import { videoMimeType } from "@fieldpane/shared/video";
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
-import { resolveMediaSource } from "@cod3/client-runtime/media-source";
-import { resolveAssetUrl } from "@cod3/client-runtime/state/assets";
+import { resolveMediaSource } from "@fieldpane/client-runtime/media-source";
+import { resolveAssetUrl } from "@fieldpane/client-runtime/state/assets";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import type { MediaActionSource } from "../media/MediaActions";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";

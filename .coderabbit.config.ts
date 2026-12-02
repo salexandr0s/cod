@@ -38,9 +38,10 @@ const DOC_RULES = [
       "Hold remote route, peer link, SSH, and preview tunnel changes to docs/internals/05_remote.md.",
   },
   {
-    files: "docs/internals/06_cod3-connect.md",
+    files: "docs/internals/06_fieldpane-connect.md",
     applyTo: "{infra/relay/src,apps/server/src/cloud}/**/*.ts",
-    instructions: "Hold relay and cod3 Connect changes to docs/internals/06_cod3-connect.md.",
+    instructions:
+      "Hold relay and Fieldpane Connect changes to docs/internals/06_fieldpane-connect.md.",
   },
   {
     files: "SECURITY.md",

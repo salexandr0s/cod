@@ -1,4 +1,8 @@
-import { type EnvironmentId, type ProviderInstanceId, type ServerProvider } from "@cod3/contracts";
+import {
+  type EnvironmentId,
+  type ProviderInstanceId,
+  type ServerProvider,
+} from "@fieldpane/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { memo, useRef, useState, useSyncExternalStore } from "react";

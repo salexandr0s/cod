@@ -13,9 +13,9 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { resolveSelfInvocation } from "@cod3/shared/nodeRuntime";
+} from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { resolveSelfInvocation } from "@fieldpane/shared/nodeRuntime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -25,11 +25,11 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as AcpSessionRuntime from "@cod3/provider-acp/server/AcpSessionRuntime";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
-import * as TestProviderHost from "@cod3/provider-testing/TestProviderHost";
+import * as AcpSessionRuntime from "@fieldpane/provider-acp/server/AcpSessionRuntime";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
+import * as TestProviderHost from "@fieldpane/provider-testing/TestProviderHost";
 import { GrokSettings } from "../settings.ts";
 import { makeGrokAcpAdapterFlavor, makeGrokAdapterV2 } from "./adapter.ts";
 
@@ -90,7 +90,9 @@ const writesPerSelection = (
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-grok-effort-" });
+    const directory = yield* fileSystem.makeTempDirectoryScoped({
+      prefix: "fieldpane-grok-effort-",
+    });
     const requestLogPath = path.join(directory, "requests.ndjson");
     yield* fileSystem.writeFileString(requestLogPath, "");
     const agentPath = yield* path.fromFileUrl(
@@ -111,7 +113,7 @@ const writesPerSelection = (
                 command: process.execPath,
                 args: [agentPath],
                 cwd: runtimeInput.cwd,
-                env: { ...agentEnvironment, COD3_ACP_REQUEST_LOG_PATH: requestLogPath },
+                env: { ...agentEnvironment, FIELDPANE_ACP_REQUEST_LOG_PATH: requestLogPath },
               },
               authMethodId: "cached_token",
             }),
@@ -219,27 +221,33 @@ describe("Grok reasoning effort", () => {
 
   it.live("protocol 1 carries the selected effort on session/set_model", () =>
     Effect.gen(function* () {
-      assert.deepEqual(yield* writesPerSelection(selections, { COD3_GROK_MOCK_PROTOCOL: "1" }), [
-        ["set_model grok-4.6 effort=low"],
-        ["set_model grok-4.6 effort=high"],
-        [],
-        ["set_model grok-4.6 effort=high"],
-        ["set_model grok-4.6-fast"],
-        ["set_model grok-4.6 effort=low"],
-      ]);
+      assert.deepEqual(
+        yield* writesPerSelection(selections, { FIELDPANE_GROK_MOCK_PROTOCOL: "1" }),
+        [
+          ["set_model grok-4.6 effort=low"],
+          ["set_model grok-4.6 effort=high"],
+          [],
+          ["set_model grok-4.6 effort=high"],
+          ["set_model grok-4.6-fast"],
+          ["set_model grok-4.6 effort=low"],
+        ],
+      );
     }),
   );
 
   it.live("newer protocols write the session's own reasoning_effort option", () =>
     Effect.gen(function* () {
-      assert.deepEqual(yield* writesPerSelection(selections, { COD3_GROK_MOCK_PROTOCOL: "2" }), [
-        ["set_config_option reasoning_effort=low"],
-        ["set_config_option reasoning_effort=high"],
-        [],
-        [],
-        ["set_config_option model=grok-4.6-fast"],
-        ["set_config_option model=grok-4.6", "set_config_option reasoning_effort=low"],
-      ]);
+      assert.deepEqual(
+        yield* writesPerSelection(selections, { FIELDPANE_GROK_MOCK_PROTOCOL: "2" }),
+        [
+          ["set_config_option reasoning_effort=low"],
+          ["set_config_option reasoning_effort=high"],
+          [],
+          [],
+          ["set_config_option model=grok-4.6-fast"],
+          ["set_config_option model=grok-4.6", "set_config_option reasoning_effort=low"],
+        ],
+      );
     }),
   );
 
@@ -248,15 +256,15 @@ describe("Grok reasoning effort", () => {
       const refused = [select("grok-4.6-fast", "low")];
       assert.deepEqual(
         yield* writesPerSelection(refused, {
-          COD3_GROK_MOCK_PROTOCOL: "1",
-          COD3_GROK_MOCK_REJECT_EFFORT: "low",
+          FIELDPANE_GROK_MOCK_PROTOCOL: "1",
+          FIELDPANE_GROK_MOCK_REJECT_EFFORT: "low",
         }),
         [["set_model grok-4.6-fast effort=low", "set_model grok-4.6-fast"]],
       );
       assert.deepEqual(
         yield* writesPerSelection(refused, {
-          COD3_GROK_MOCK_PROTOCOL: "2",
-          COD3_GROK_MOCK_REJECT_EFFORT: "low",
+          FIELDPANE_GROK_MOCK_PROTOCOL: "2",
+          FIELDPANE_GROK_MOCK_REJECT_EFFORT: "low",
         }),
         [["set_config_option model=grok-4.6-fast", "set_config_option reasoning_effort=low"]],
       );

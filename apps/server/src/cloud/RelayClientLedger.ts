@@ -1,5 +1,5 @@
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { writeFileStringAtomically } from "@cod3/shared/atomicWrite";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { writeFileStringAtomically } from "@fieldpane/shared/atomicWrite";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -35,7 +35,7 @@ export class RelayClientLedger extends Context.Service<
     /** Records a started relay client; the returned effect forgets it once it has stopped. */
     readonly track: (pid: number) => Effect.Effect<Effect.Effect<void>>;
   }
->()("cod3/cloud/RelayClientLedger") {}
+>()("fieldpane/cloud/RelayClientLedger") {}
 
 const ENTRY_DIRECTORY = "relay-clients";
 const ENTRY_FILE = /^\d+\.json$/;
@@ -193,7 +193,7 @@ export const make = Effect.fn("RelayClientLedger.make")(function* (input: {
   const stopOrphan = Effect.fn("RelayClientLedger.stopOrphan")(function* (client: ProcessIdentity) {
     let state = yield* compare(client);
     if (state !== "same") return state === "gone";
-    yield* Effect.logInfo("Stopping a relay client left by a previous cod3 server", {
+    yield* Effect.logInfo("Stopping a relay client left by a previous Fieldpane server", {
       pid: client.pid,
     });
     for (const name of ["SIGTERM", "SIGKILL"] as const) {

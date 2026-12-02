@@ -1,8 +1,8 @@
 import {
   nextThreadAnnouncement,
   type ThreadAnnouncementMemory,
-} from "@cod3/client-runtime/state/thread-activity-announcement";
-import { RunId } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/thread-activity-announcement";
+import { RunId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

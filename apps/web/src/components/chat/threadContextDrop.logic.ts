@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@cod3/contracts";
-import { threadContextRecord } from "@cod3/shared/composerContextReferences";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
+import { threadContextRecord } from "@fieldpane/shared/composerContextReferences";
 
 export type ThreadContextDropRef = ScopedThreadRef & { readonly title?: string };
 

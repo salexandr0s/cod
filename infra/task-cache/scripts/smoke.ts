@@ -10,12 +10,12 @@ import * as NodePath from "node:path";
 const project = NodePath.join(import.meta.dirname, "../../..");
 const env = {
   ...process.env,
-  COD3_TASK_CACHE_TELEMETRY: "off",
+  FIELDPANE_TASK_CACHE_TELEMETRY: "off",
   VP_REMOTE_CACHE: "read-write",
   VP_REMOTE_CACHE_URL: undefined,
 };
-const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "cod3-cache-probe-"));
-const name = `cod3-cache-probe-${NodeCrypto.randomUUID()}`;
+const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "fieldpane-cache-probe-"));
+const name = `fieldpane-cache-probe-${NodeCrypto.randomUUID()}`;
 
 async function run(directory: string, home = NodeOS.homedir()) {
   return new Promise<string>((resolve, reject) => {

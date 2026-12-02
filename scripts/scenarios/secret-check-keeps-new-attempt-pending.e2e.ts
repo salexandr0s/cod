@@ -1,11 +1,11 @@
 /// <reference lib="dom" />
-import { SecretProviderId, SecretProviderKind } from "@cod3/contracts";
+import { SecretProviderId, SecretProviderKind } from "@fieldpane/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { COD3_HOME } from "../e2e.config.ts";
-import { environmentId, rpcClient, runPromise, test, WEB } from "./cod3.ts";
+import { FIELDPANE_HOME } from "../e2e.config.ts";
+import { environmentId, rpcClient, runPromise, test, WEB } from "./fieldpane.ts";
 
 const PROVIDER = SecretProviderId.make("scenario");
 const REFERENCE_A = "op://Scenario/GitHub/first";
@@ -23,16 +23,16 @@ declare global {
 test(
   "An earlier check of the same reference leaves the new check pending",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
+  async ({ fieldpane, app, browser, screen }) => {
     const origin = app.baseUrl ?? "";
     const environment = await runPromise(environmentId(origin));
-    await cod3.project("demo");
+    await fieldpane.project("demo");
     await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        yield* fs.writeFileString(`${COD3_HOME}/bin/op`, "#!/bin/sh\nexit 1\n");
-        yield* fs.chmod(`${COD3_HOME}/bin/op`, 0o755);
-        const client = yield* rpcClient(COD3_HOME, origin);
+        yield* fs.writeFileString(`${FIELDPANE_HOME}/bin/op`, "#!/bin/sh\nexit 1\n");
+        yield* fs.chmod(`${FIELDPANE_HOME}/bin/op`, 0o755);
+        const client = yield* rpcClient(FIELDPANE_HOME, origin);
         yield* client["server.updateSettings"]({
           patch: {
             secretProviders: {
@@ -101,7 +101,7 @@ test(
       };
     });
 
-    await cod3.open(`/settings/source-control?machine=${encodeURIComponent(environment)}`);
+    await fieldpane.open(`/settings/source-control?machine=${encodeURIComponent(environment)}`);
     await screen.getByRole("button", "Toggle GitHub details", { exact: true }).tap();
     const input = screen.getByRole("textbox", "GitHub token reference", { exact: true });
     const check = screen.getByRole("button", "Check GitHub token", { exact: true });

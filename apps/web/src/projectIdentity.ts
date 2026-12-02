@@ -1,5 +1,5 @@
 import { PROJECT_ICON_COLORS } from "./projectIconColors";
-import type { ProjectIconColor } from "@cod3/contracts";
+import type { ProjectIconColor } from "@fieldpane/contracts";
 
 export interface ProjectIdentity {
   readonly monogram: string;

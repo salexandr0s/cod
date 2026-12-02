@@ -1,4 +1,4 @@
-import { IssueTrackerKind } from "@cod3/contracts";
+import { IssueTrackerKind } from "@fieldpane/contracts";
 
 export const LINEAR_KIND = IssueTrackerKind.make("linear");
 export const LINEAR_HOST = "linear.app";

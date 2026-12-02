@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useAuth } from "@clerk/react";
-import { findErrorTraceId, thrownErrorMessage } from "@cod3/client-runtime/errors";
-import { AuthRelayReadScope, AuthRelayWriteScope, type EnvironmentId } from "@cod3/contracts";
-import { ManagedRelay } from "@cod3/client-runtime/relay";
+import { findErrorTraceId, thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import { AuthRelayReadScope, AuthRelayWriteScope, type EnvironmentId } from "@fieldpane/contracts";
+import { ManagedRelay } from "@fieldpane/client-runtime/relay";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 import { useState } from "react";
 import { msg } from "gt-react";
@@ -32,7 +32,7 @@ import {
 } from "./linkEnvironmentAtoms";
 import { readCachedCloudLinkState, useCloudLinkState } from "./cloudLinkState";
 import { resolveRelayClerkTokenOptions } from "./publicConfig";
-import { cloudChangeReplacesLink, isManagedTunnelActive } from "./cod3ConnectState";
+import { cloudChangeReplacesLink, isManagedTunnelActive } from "./fieldpaneConnectState";
 
 export interface CloudLinkDesiredState {
   readonly managedTunnel: boolean;
@@ -76,16 +76,21 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
   const [tunnelLimit, setTunnelLimit] = useState<number | null>(null);
 
   const reportUpdateFailure = (cause: unknown, reason?: string) => {
-    const message = thrownErrorMessage(cause, m) ?? m(msg("Could not update cod3 Connect access."));
+    const message =
+      thrownErrorMessage(cause, m) ?? m(msg("Could not update Fieldpane Connect access."));
     const traceId = findErrorTraceId(cause);
-    console.error("[cod3-connect] Could not update cod3 Connect", { message, traceId, cause });
+    console.error("[fieldpane-connect] Could not update Fieldpane Connect", {
+      message,
+      traceId,
+      cause,
+    });
     setOperationError(
       traceId ? m(msg("{message} Trace ID: {traceId}", { message, traceId })) : message,
     );
     toastManager.add(
       stackedThreadToast({
         type: "error",
-        title: m(msg("Could not update cod3 Connect")),
+        title: m(msg("Could not update Fieldpane Connect")),
         description: reason ?? relayFailureReason(cause) ?? message,
         ...(traceId
           ? {
@@ -131,7 +136,11 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
       ) {
         reportUpdateFailure(
           new Error(
-            m(msg("This connection needs permission to view and manage cod3 Connect settings.")),
+            m(
+              msg(
+                "This connection needs permission to view and manage Fieldpane Connect settings.",
+              ),
+            ),
           ),
         );
         return false;
@@ -142,7 +151,7 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
       const state = readCachedCloudLinkState(target);
       if (state === null) {
         reportUpdateFailure(
-          new Error(m(msg("Wait until the current cod3 Connect settings can be read."))),
+          new Error(m(msg("Wait until the current Fieldpane Connect settings can be read."))),
         );
       }
       return state;
@@ -170,7 +179,11 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
           reportUpdateFailure(
             cause,
             relayKeptLink
-              ? m(msg("Disconnected here, but cod3 Connect still lists it. Remove it in Account."))
+              ? m(
+                  msg(
+                    "Disconnected here, but Fieldpane Connect still lists it. Remove it in Account.",
+                  ),
+                )
               : undefined,
           );
         }
@@ -187,7 +200,9 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
       }
       const clerkToken = tokenResult.value;
       if (!clerkToken) {
-        reportUpdateFailure(new Error(m(msg("Sign in to cod3 Connect before enabling this."))));
+        reportUpdateFailure(
+          new Error(m(msg("Sign in to Fieldpane Connect before enabling this."))),
+        );
         return false;
       }
       if (cloudChangeReplacesLink(currentLinkState, relayProviderKind, desired)) {
@@ -196,7 +211,7 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
             new Error(
               m(
                 msg(
-                  "This connection needs the relay configuration permission to configure cod3 Connect.",
+                  "This connection needs the relay configuration permission to configure Fieldpane Connect.",
                 ),
               ),
             ),

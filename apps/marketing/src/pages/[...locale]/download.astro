@@ -30,7 +30,7 @@ const imageProps = {
   jsonLd={[
     softwareJsonLd(messagesFor(locale).layout.defaultDescription),
     breadcrumbJsonLd([
-      { name: "cod3", path: localizedHref(locale, "/") },
+      { name: "Fieldpane", path: localizedHref(locale, "/") },
       { name: t.breadcrumb, path: localizedHref(locale, "/download") },
     ]),
   ]}
@@ -172,8 +172,8 @@ const imageProps = {
         </div>
         <code class="cli-line cli-line--stable">curl -fsSL https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.sh | sh</code>
         <code class="cli-line cli-line--stable">irm https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.ps1 | iex</code>
-        <code class="cli-line cli-line--nightly">curl -fsSL https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.sh | COD3_CHANNEL=nightly sh</code>
-        <code class="cli-line cli-line--nightly">$env:COD3_CHANNEL="nightly"; irm https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.ps1 | iex</code>
+        <code class="cli-line cli-line--nightly">curl -fsSL https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.sh | FIELDPANE_CHANNEL=nightly sh</code>
+        <code class="cli-line cli-line--nightly">$env:FIELDPANE_CHANNEL="nightly"; irm https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.ps1 | iex</code>
       </section>
     </div>
 

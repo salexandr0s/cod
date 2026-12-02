@@ -1,4 +1,4 @@
-import type { ThreadTitleMessage } from "@cod3/provider-core/server/threadTitleContext";
+import type { ThreadTitleMessage } from "@fieldpane/provider-core/server/threadTitleContext";
 
 export const threadTitleEvaluationCases = [
   {
@@ -9,7 +9,7 @@ export const threadTitleEvaluationCases = [
     messages: [
       {
         role: "user",
-        text: "[xlsx: chart data labels use the cells' number format](cod3-context://v1/thread/thread_labels) why could this thread not start up? [Run chart format tests on external target](cod3-context://v1/thread/thread_tests) why did i have to say it like this over here to get it working?",
+        text: "[xlsx: chart data labels use the cells' number format](fieldpane-context://v1/thread/thread_labels) why could this thread not start up? [Run chart format tests on external target](fieldpane-context://v1/thread/thread_tests) why did i have to say it like this over here to get it working?",
       },
     ],
     rubric:
@@ -23,7 +23,7 @@ export const threadTitleEvaluationCases = [
     messages: [
       {
         role: "user",
-        text: "Continue [xlsx: chart data labels use the cells' number format](cod3-context://v1/thread/thread_labels). Make the chart labels inherit the cells' number formats.",
+        text: "Continue [xlsx: chart data labels use the cells' number format](fieldpane-context://v1/thread/thread_labels). Make the chart labels inherit the cells' number formats.",
       },
     ],
     rubric:
@@ -119,10 +119,10 @@ export const threadTitleEvaluationCases = [
   {
     id: "research",
     source: "Maintainer title generation request",
-    request: "How can we improve title generation in cod3?",
+    request: "How can we improve title generation in Fieldpane?",
     previousTitle: "Research title gen improvements",
     messages: [
-      { role: "user", text: "How can we improve title gen further in cod3?" },
+      { role: "user", text: "How can we improve title gen further in Fieldpane?" },
       {
         role: "assistant",
         text: "Prioritize user messages, refine vague titles once, and resolve PR subjects.",

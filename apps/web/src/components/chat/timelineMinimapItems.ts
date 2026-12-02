@@ -1,9 +1,9 @@
-import { assistantCitationsToPlainText } from "@cod3/shared/assistantCitations";
-import { parseThreadLinkHref } from "@cod3/shared/threadLinks";
+import { assistantCitationsToPlainText } from "@fieldpane/shared/assistantCitations";
+import { parseThreadLinkHref } from "@fieldpane/shared/threadLinks";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 import type { Nodes } from "hast";
 
 import { markdownTree } from "~/markdown/wordsHast";

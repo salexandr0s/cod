@@ -1,5 +1,5 @@
 import { SettingsGroup } from "./SettingsGroup";
-import { AuthSettingsWriteScope } from "@cod3/contracts";
+import { AuthSettingsWriteScope } from "@fieldpane/contracts";
 import { usePrimaryEnvironmentId, usePrimaryEnvironment } from "../../state/environments";
 import { useEnvironmentScope, useEnvironmentsWithScope } from "../../state/session";
 import { useServerConfigs } from "../../state/entities";
@@ -8,7 +8,7 @@ import {
   DEFAULT_SERVER_SETTINGS,
   isManagedSettingPath,
   type ServerSettings,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Equal from "effect/Equal";
 import { useGT } from "gt-react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
@@ -497,8 +497,8 @@ export function SettingsRow({
     ? { state: "mixed", summary: gt("Mixed across selected environments") }
     : source === "project"
       ? { state: "overridden", summary: gt("Overridden for this project") }
-      : source === "cod3.json"
-        ? { state: "inherited", summary: gt("Inherited from the repository's cod3.json") }
+      : source === "fieldpane.json"
+        ? { state: "inherited", summary: gt("Inherited from the repository's fieldpane.json") }
         : source === "environment" && scopedKeys.length > 0
           ? {
               state: "inherited",

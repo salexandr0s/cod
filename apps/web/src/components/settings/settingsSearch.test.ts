@@ -3,8 +3,8 @@ import {
   EnvironmentId,
   makeProviderSettingsSchema,
   SourceControlProviderKind,
-} from "@cod3/contracts";
-import { UNKNOWN_SOURCE_CONTROL_CLIENT } from "@cod3/client-runtime/source-control-clients";
+} from "@fieldpane/contracts";
+import { UNKNOWN_SOURCE_CONTROL_CLIENT } from "@fieldpane/client-runtime/source-control-clients";
 import * as Schema from "effect/Schema";
 import { decodeMsg } from "gt-react";
 
@@ -161,7 +161,7 @@ describe("searchSettings", () => {
       "review-guide-model",
       "review-guide-instructions",
       "source-control-writing-style",
-      "cod3-connect",
+      "fieldpane-connect",
       "hold-webhooks-while-offline",
       "tailscale-https",
       "wsl-backend",

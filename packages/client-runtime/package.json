@@ -1,8 +1,20 @@
 {
-  "name": "@cod3/client-runtime",
+  "name": "@fieldpane/client-runtime",
   "private": true,
   "type": "module",
   "exports": {
+    "./pet-motion-dom": {
+      "types": "./src/petMotionDom.ts",
+      "default": "./src/petMotionDom.ts"
+    },
+    "./pet-motion": {
+      "types": "./src/petMotion.ts",
+      "default": "./src/petMotion.ts"
+    },
+    "./pets": {
+      "types": "./src/pets.ts",
+      "default": "./src/pets.ts"
+    },
     "./pull-request-diff-fold": {
       "types": "./src/pullRequestDiffFold.ts",
       "default": "./src/pullRequestDiffFold.ts"
@@ -187,6 +199,10 @@
       "types": "./src/platform/index.ts",
       "default": "./src/platform/index.ts"
     },
+    "./skill-catalog-presentation": {
+      "types": "./src/skillCatalogPresentation.ts",
+      "default": "./src/skillCatalogPresentation.ts"
+    },
     "./providerSkills": {
       "types": "./src/providerSkills.ts",
       "default": "./src/providerSkills.ts"
@@ -203,9 +219,9 @@
       "types": "./src/voice-input/index.ts",
       "default": "./src/voice-input/index.ts"
     },
-    "./cod3ToolSummary": {
-      "types": "./src/cod3ToolSummary.ts",
-      "default": "./src/cod3ToolSummary.ts"
+    "./fieldpaneToolSummary": {
+      "types": "./src/fieldpaneToolSummary.ts",
+      "default": "./src/fieldpaneToolSummary.ts"
     },
     "./relay": {
       "types": "./src/relay/index.ts",
@@ -673,21 +689,21 @@
     "test": "vp test run"
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
-    "@cod3/issue-tracker-linear": "workspace:*",
-    "@cod3/provider-acp-registry": "workspace:*",
-    "@cod3/provider-core": "workspace:*",
-    "@cod3/provider-cursor": "workspace:*",
-    "@cod3/provider-fx": "workspace:*",
-    "@cod3/provider-grok": "workspace:*",
-    "@cod3/provider-kiro": "workspace:*",
-    "@cod3/provider-muse": "workspace:*",
-    "@cod3/provider-opencode": "workspace:*",
-    "@cod3/provider-pi": "workspace:*",
-    "@cod3/secret-provider-definitions": "workspace:*",
-    "@cod3/shared": "workspace:*",
-    "@cod3/source-control-core": "workspace:*",
-    "@cod3/source-control-definitions": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/issue-tracker-linear": "workspace:*",
+    "@fieldpane/provider-acp-registry": "workspace:*",
+    "@fieldpane/provider-core": "workspace:*",
+    "@fieldpane/provider-cursor": "workspace:*",
+    "@fieldpane/provider-fx": "workspace:*",
+    "@fieldpane/provider-grok": "workspace:*",
+    "@fieldpane/provider-kiro": "workspace:*",
+    "@fieldpane/provider-muse": "workspace:*",
+    "@fieldpane/provider-opencode": "workspace:*",
+    "@fieldpane/provider-pi": "workspace:*",
+    "@fieldpane/secret-provider-definitions": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
+    "@fieldpane/source-control-core": "workspace:*",
+    "@fieldpane/source-control-definitions": "workspace:*",
     "@pierre/diffs": "catalog:",
     "effect": "catalog:",
     "gt-i18n": "1.0.40",

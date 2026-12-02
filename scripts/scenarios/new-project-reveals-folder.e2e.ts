@@ -1,16 +1,16 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "A project created from the picker appears in the Projects section",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    await cod3.project("original-project");
-    await cod3.open("/settings/labs");
+  async ({ fieldpane, app, screen, browser }) => {
+    await fieldpane.project("original-project");
+    await fieldpane.open("/settings/labs");
     await screen.getByLabel("Boring sidebar (group by project)", { exact: true }).tap();
     await screen.getByLabel("Two-line folder rows", { exact: true }).waitFor();
-    await cod3.open();
+    await fieldpane.open();
 
     await screen.getByRole("button", "Projects", { exact: true }).tap();
     const picker = screen.getByRole("combobox", "Projects");

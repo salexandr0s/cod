@@ -1,6 +1,6 @@
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import { threadSupportsProviderHandoff } from "@cod3/client-runtime/state/thread-workflows";
-import type { ThreadStructure } from "@cod3/client-runtime/state/models";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import { threadSupportsProviderHandoff } from "@fieldpane/client-runtime/state/thread-workflows";
+import type { ThreadStructure } from "@fieldpane/client-runtime/state/models";
 
 type ThreadStartMarkers = Pick<
   EnvironmentThreadShell,

@@ -1,4 +1,4 @@
-import type { ProjectEntry } from "@cod3/contracts";
+import type { ProjectEntry } from "@fieldpane/contracts";
 
 const names = [
   ["checklist", "checklists", "projectchecklist", "implementationchecklist", "launchchecklist"],

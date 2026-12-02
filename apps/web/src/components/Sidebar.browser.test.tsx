@@ -1,9 +1,9 @@
 import appCss from "../index.css?inline";
-import type { EnvironmentServerConfig } from "@cod3/client-runtime/connection";
-import { scopeProjectRef, scopeThreadRef } from "@cod3/client-runtime/environment";
+import type { EnvironmentServerConfig } from "@fieldpane/client-runtime/connection";
+import { scopeProjectRef, scopeThreadRef } from "@fieldpane/client-runtime/environment";
 import * as shelfHooks from "../state/olderSettledShelf";
 import { createWorkspaceFocusController, workspaceAreaProps } from "../lib/workspaceFocus";
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
 import {
   DEFAULT_CLIENT_SETTINGS,
   EnvironmentId,
@@ -11,8 +11,8 @@ import {
   ProjectId,
   ThreadId,
   type ScopedThreadRef,
-} from "@cod3/contracts";
-import { isMacPlatform } from "@cod3/shared/keybindings";
+} from "@fieldpane/contracts";
+import { isMacPlatform } from "@fieldpane/shared/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 
@@ -51,7 +51,7 @@ vi.mock("../state/use-orchestration-command", { spy: true });
 vi.mock("../localApi", { spy: true });
 vi.mock(import("../state/server"), async (original) => {
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@cod3/shared/keybindings");
+  const { compileResolvedKeybindingsConfig } = await import("@fieldpane/shared/keybindings");
   // The desktop defaults: holding Mod alone already matches a thread jump.
   const keybindings = compileResolvedKeybindingsConfig([
     { key: "mod+1", command: "thread.jump.1" },
@@ -186,7 +186,7 @@ describe("sidebar device and project sections", () => {
       {
         ...project("studio"),
         workspaceRoot: "/Users/studio",
-        faviconPath: ".cod3/project-icons/mac-studio.webp",
+        faviconPath: ".fieldpane/project-icons/mac-studio.webp",
       },
       { ...project("site"), workspaceRoot: "/Users/studio/GitHub/site" },
     ]);
@@ -213,7 +213,7 @@ describe("sidebar device and project sections", () => {
       {
         ...project("studio"),
         workspaceRoot: "/Users/studio",
-        faviconPath: ".cod3/project-icons/mac-studio.webp",
+        faviconPath: ".fieldpane/project-icons/mac-studio.webp",
       },
     ]);
     await screen.rerender(

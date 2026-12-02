@@ -1,4 +1,4 @@
-import { settlePromise } from "@cod3/client-runtime/state/runtime";
+import { settlePromise } from "@fieldpane/client-runtime/state/runtime";
 import { useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
@@ -28,7 +28,7 @@ export function NotificationSettings() {
       description={
         permissionMessage ??
         gt(
-          "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while cod3 is open.",
+          "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Fieldpane is open.",
         )
       }
       control={

@@ -18,7 +18,7 @@ export class Admission extends Context.Service<
       task: Effect.Effect<A, E, R>,
     ) => Effect.Effect<A, E | AdmissionRejected, R>;
   }
->()("@cod3/task-cache/Admission") {}
+>()("@fieldpane/task-cache/Admission") {}
 
 const make = Effect.gen(function* () {
   // Never queue fibers across Worker requests: their async contexts cannot cross request boundaries.

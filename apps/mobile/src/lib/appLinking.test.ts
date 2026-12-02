@@ -10,7 +10,7 @@ import {
 } from "./appLinking";
 
 describe("shouldHandleAppLink", () => {
-  it.each(["cod3://", "cod3:///", "cod3-dev://", "cod3-preview://"])(
+  it.each(["fieldpane://", "fieldpane:///", "fieldpane-dev://", "fieldpane-preview://"])(
     "ignores scheme-only URL %s",
     (url) => {
       expect(shouldHandleAppLink(url, true)).toBe(false);
@@ -18,15 +18,15 @@ describe("shouldHandleAppLink", () => {
   );
 
   it.each([
-    "cod3://threads/env-1/thread-1",
-    "cod3://pair?pairingUrl=x",
-    "cod3-dev://settings/usage?tab=limits",
-    "https://app.t3.codes/threads/env/thread?prompt=Fix%20expo-development-client%20and%20cod3://expo-sharing",
+    "fieldpane://threads/env-1/thread-1",
+    "fieldpane://pair?pairingUrl=x",
+    "fieldpane-dev://settings/usage?tab=limits",
+    "https://app.t3.codes/threads/env/thread?prompt=Fix%20expo-development-client%20and%20fieldpane://expo-sharing",
   ])("handles path-bearing URL %s", (url) => {
     expect(shouldHandleAppLink(url, true)).toBe(true);
   });
 
-  it.each(["cod3://expo-development-client/?url=x", "cod3://expo-sharing/anything"])(
+  it.each(["fieldpane://expo-development-client/?url=x", "fieldpane://expo-sharing/anything"])(
     "ignores lifecycle URL %s",
     (url) => {
       expect(shouldHandleAppLink(url, true)).toBe(false);
@@ -36,10 +36,10 @@ describe("shouldHandleAppLink", () => {
 
 describe("cloud-only deep links", () => {
   it.each([
-    "cod3://connect-onboarding",
-    "cod3-dev://connect-onboarding/?source=x",
-    "cod3://settings/waitlist",
-    "cod3://settings/auth",
+    "fieldpane://connect-onboarding",
+    "fieldpane-dev://connect-onboarding/?source=x",
+    "fieldpane://settings/waitlist",
+    "fieldpane://settings/auth",
     "exp://192.168.1.2:8081/--/settings/auth",
   ])("ignores %s without cloud config", (url) => {
     expect(shouldHandleAppLink(url, false)).toBe(false);
@@ -47,11 +47,11 @@ describe("cloud-only deep links", () => {
   });
 
   it.each([
-    "cod3://settings",
-    "cod3://settings/authors",
-    "cod3://pair?next=settings/auth",
-    "cod3://threads/env/thread/files/scripts/connect-onboarding",
-    "cod3://new/draft/files/settings/auth",
+    "fieldpane://settings",
+    "fieldpane://settings/authors",
+    "fieldpane://pair?next=settings/auth",
+    "fieldpane://threads/env/thread/files/scripts/connect-onboarding",
+    "fieldpane://new/draft/files/settings/auth",
     "exp://192.168.1.2:8081/--/threads/env/thread/files/settings/waitlist",
   ])("still handles %s without cloud config", (url) => {
     expect(shouldHandleAppLink(url, false)).toBe(true);

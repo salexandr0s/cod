@@ -1,6 +1,6 @@
-import { ORCHESTRATION_V2_WS_METHODS } from "@cod3/contracts";
-import { createOrchestrationEnvironmentAtoms } from "@cod3/client-runtime/state/orchestration";
-import { createEnvironmentRpcCommand } from "@cod3/client-runtime/state/runtime";
+import { ORCHESTRATION_V2_WS_METHODS } from "@fieldpane/contracts";
+import { createOrchestrationEnvironmentAtoms } from "@fieldpane/client-runtime/state/orchestration";
+import { createEnvironmentRpcCommand } from "@fieldpane/client-runtime/state/runtime";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell } from "./shell";

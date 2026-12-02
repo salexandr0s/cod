@@ -1,7 +1,7 @@
 import type { AgentMessage, InteractionUpdate, RunResult, SteerAckOutcome } from "@cursor/sdk";
-import * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
-import { AgentScope } from "@cod3/shared/AgentScope";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
+import { AgentScope } from "@fieldpane/shared/AgentScope";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";

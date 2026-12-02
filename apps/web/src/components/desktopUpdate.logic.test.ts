@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { DesktopUpdateState } from "@cod3/contracts";
+import type { DesktopUpdateState } from "@fieldpane/contracts";
 
 import {
   canCheckForUpdate,

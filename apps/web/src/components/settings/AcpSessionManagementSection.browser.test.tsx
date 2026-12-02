@@ -6,7 +6,7 @@ import {
   ThreadId,
   type ServerProvider,
   type AcpRegistryConfigurableProvider,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type { ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

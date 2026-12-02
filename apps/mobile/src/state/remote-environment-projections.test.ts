@@ -1,7 +1,10 @@
-import type { EnvironmentPresentation, PreparedConnection } from "@cod3/client-runtime/connection";
-import { PrimaryConnectionTarget } from "@cod3/client-runtime/connection";
-import type { ServerConfig } from "@cod3/contracts";
-import { EnvironmentId } from "@cod3/contracts";
+import type {
+  EnvironmentPresentation,
+  PreparedConnection,
+} from "@fieldpane/client-runtime/connection";
+import { PrimaryConnectionTarget } from "@fieldpane/client-runtime/connection";
+import type { ServerConfig } from "@fieldpane/contracts";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
 import { Atom, AtomRegistry } from "effect/reactivity";

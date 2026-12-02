@@ -1,4 +1,4 @@
-import type { ThreadStructure } from "@cod3/client-runtime/state/shell";
+import type { ThreadStructure } from "@fieldpane/client-runtime/state/shell";
 import {
   EnvironmentId,
   ChatAttachmentId,
@@ -7,13 +7,13 @@ import {
   RunId,
   ThreadId,
   type ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useImperativeHandle, type RefObject } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   threadContextRecord,
-} from "@cod3/shared/composerContextReferences";
+} from "@fieldpane/shared/composerContextReferences";
 import { toastManager } from "../ui/toast";
 
 import { act, render } from "../../../test/render";

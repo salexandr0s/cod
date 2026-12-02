@@ -1,4 +1,4 @@
-import { ChatFileAttachment, ChatImageAttachment } from "@cod3/contracts";
+import { ChatFileAttachment, ChatImageAttachment } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 

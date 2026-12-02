@@ -49,7 +49,7 @@ const config = {
 const input = {
   token: "device-token",
   packageName: "io.github.salexandr0s.cod3.dev",
-  data: { cod3_kind: "agent_activity", active: "true" },
+  data: { fieldpane_kind: "agent_activity", active: "true" },
   alert: false,
 };
 
@@ -133,7 +133,7 @@ describe("FCM delivery", () => {
             android: {
               priority: "HIGH",
               ttl: "300s",
-              collapse_key: "cod3-agent-activity",
+              collapse_key: "fieldpane-agent-activity",
               restricted_package_name: input.packageName,
             },
           },

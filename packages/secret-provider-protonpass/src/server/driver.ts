@@ -1,5 +1,5 @@
-import { spawnAndCollect } from "@cod3/provider-core/server/snapshotProbe";
-import { defineSecretProviderDriver } from "@cod3/secret-provider-core/server/driver";
+import { spawnAndCollect } from "@fieldpane/provider-core/server/snapshotProbe";
+import { defineSecretProviderDriver } from "@fieldpane/secret-provider-core/server/driver";
 import * as Effect from "effect/Effect";
 import { ChildProcess } from "effect/process";
 

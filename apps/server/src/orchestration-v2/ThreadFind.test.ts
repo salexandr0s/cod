@@ -1,5 +1,5 @@
 import { assert, it, describe } from "@effect/vitest";
-import { searchableMessageSegments } from "@cod3/shared/threadFindText";
+import { searchableMessageSegments } from "@fieldpane/shared/threadFindText";
 import {
   EventId,
   MessageId,
@@ -14,7 +14,7 @@ import {
   ProviderInstanceId,
   ThreadId,
   type OrchestrationV2DomainEvent,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -35,7 +35,7 @@ import {
 } from "./threadHistoryPaging.ts";
 import { projectTurnItemForWire } from "./WireProjection.ts";
 
-vi.mock("@cod3/shared/threadFindText", { spy: true });
+vi.mock("@fieldpane/shared/threadFindText", { spy: true });
 
 const layerTest = Layer.mergeAll(EventStore.layer, ProjectionStore.layer, ProjectStore.layer).pipe(
   Layer.provideMerge(SqlitePersistence.layerMemory),
@@ -442,21 +442,21 @@ describe("V2 thread find", () => {
   it.effect("searches displayed skill labels and invalidates parsed text when labels change", () =>
     Effect.gen(function* () {
       const projection = yield* setup;
-      yield* putItems([item("skill", 1, "Use $test-cod3-app now")]);
+      yield* putItems([item("skill", 1, "Use $test-fieldpane-app now")]);
       const input = {
         threadId,
-        query: "cod3 App Testing",
-        skills: [{ name: "test-cod3-app", displayName: "cod3 App Testing" }],
+        query: "fieldpane App Testing",
+        skills: [{ name: "test-fieldpane-app", displayName: "Fieldpane App Testing" }],
       };
       assert.equal((yield* projection.searchThread(input)).totalMatches, 1);
       assert.equal((yield* projection.searchThread({ ...input, skills: [] })).totalMatches, 0);
       yield* putItems(
-        [item("skill-plan", 2, "# Verify\nUse $test-cod3-app now", "proposed_plan")],
+        [item("skill-plan", 2, "# Verify\nUse $test-fieldpane-app now", "proposed_plan")],
         "plan",
       );
       assert.equal((yield* projection.searchThread(input)).totalMatches, 1);
       assert.equal(
-        (yield* projection.searchThread({ ...input, query: "$test-cod3-app" })).totalMatches,
+        (yield* projection.searchThread({ ...input, query: "$test-fieldpane-app" })).totalMatches,
         1,
       );
       assert.equal((yield* projection.searchThread({ ...input, query: "App" })).totalMatches, 2);

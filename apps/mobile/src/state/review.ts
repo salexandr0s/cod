@@ -1,5 +1,5 @@
-import { createReviewEnvironmentAtoms } from "@cod3/client-runtime/state/review";
-import type { EnvironmentId, ReviewDiffPreviewSource } from "@cod3/contracts";
+import { createReviewEnvironmentAtoms } from "@fieldpane/client-runtime/state/review";
+import type { EnvironmentId, ReviewDiffPreviewSource } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import { Atom } from "effect/reactivity";
 

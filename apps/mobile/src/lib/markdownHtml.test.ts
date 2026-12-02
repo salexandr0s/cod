@@ -11,7 +11,7 @@ import { markdownImageSources } from "./markdownImageSources";
 import { markdownFileEmbedLabel, resolveMarkdownMediaPreview } from "./markdownMedia";
 import { resolveMarkdownLinkPresentation } from "./markdownLinks";
 import { ENRICHED_INLINE_FILE_LINK_REGEX } from "./enrichedLinkPresentation";
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { parseMarkdown } from "react-native-enriched-markdown/src/web/parseMarkdown";
 
 describe("HTML in native Markdown", () => {
@@ -369,17 +369,17 @@ describe("file embeds in native thread and file Markdown", () => {
 });
 
 describe("Windows paths in native Markdown", () => {
-  // regression: #23722 Markdown escapes ate the separator before `.cod3` and `_build`
+  // regression: #23722 Markdown escapes ate the separator before `.fieldpane` and `_build`
   it("keeps backslashes in Windows image and link destinations", async () => {
-    const image = String.raw`C:\work\.cod3\_build\shot.png`;
-    const link = String.raw`\\server\share\.cod3\notes.md`;
+    const image = String.raw`C:\work\.fieldpane\_build\shot.png`;
+    const link = String.raw`\\server\share\.fieldpane\notes.md`;
     const markdown = [
       `![shot](${image} "Shot")`,
       String.raw`![paren](C:\a\)b.png)`,
       `[notes](<${link}>)`,
       `<img src="${image}">`,
-      String.raw`![amp](C:\R&D\.cod3\a&amp;b.png)`,
-      String.raw`<img src="C:\R&amp;D\.cod3\b.png">`,
+      String.raw`![amp](C:\R&D\.fieldpane\a&amp;b.png)`,
+      String.raw`<img src="C:\R&amp;D\.fieldpane\b.png">`,
       "> ![quoted](\n> " + image + ")",
     ].join("\n\n");
 
@@ -393,15 +393,15 @@ describe("Windows paths in native Markdown", () => {
     };
     collect(native);
     const paren = String.raw`C:\a\)b.png`;
-    const amp = String.raw`C:\R&D\.cod3\a&b.png`;
-    const htmlAmp = String.raw`C:\R&D\.cod3\b.png`;
+    const amp = String.raw`C:\R&D\.fieldpane\a&b.png`;
+    const htmlAmp = String.raw`C:\R&D\.fieldpane\b.png`;
     expect(urls).toEqual([image, paren, link, image, amp, htmlAmp, image]);
     expect(markdownImageSources(markdown)).toEqual([image, paren, amp, htmlAmp]);
   });
 });
 
 it("keeps backslashes in drive paths in mobile Markdown prose", () => {
-  const path = String.raw`Saved to C:\Users\me\.cod3\_build\shot.png and C:/work\.config.`;
+  const path = String.raw`Saved to C:\Users\me\.fieldpane\_build\shot.png and C:/work\.config.`;
 
   expect(parseMarkdownDocument(String.raw`${path} Then \*this\*.`).children).toMatchObject([
     { type: "paragraph", children: [{ type: "text", value: `${path} Then *this*.` }] },

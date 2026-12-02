@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef } from "@cod3/contracts";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import type { EnvironmentId, ScopedThreadRef } from "@fieldpane/contracts";
 
 import { useProjects } from "~/state/entities";
 

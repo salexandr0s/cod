@@ -1,4 +1,4 @@
-import "@cod3/client-runtime/assembly-highlighting";
+import "@fieldpane/client-runtime/assembly-highlighting";
 import {
   getSharedHighlighter,
   setCustomExtension,

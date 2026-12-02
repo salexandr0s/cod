@@ -1,19 +1,22 @@
-import { createEnvironmentProjectAtoms } from "@cod3/client-runtime/state/projects";
-import { createProjectEnvironmentAtoms } from "@cod3/client-runtime/state/projects";
-import { createEnvironmentRpcQueryAtomFamily } from "@cod3/client-runtime/state/runtime";
-import { WS_METHODS } from "@cod3/contracts";
+import { createEnvironmentProjectAtoms } from "@fieldpane/client-runtime/state/projects";
+import { createProjectEnvironmentAtoms } from "@fieldpane/client-runtime/state/projects";
+import { createEnvironmentRpcQueryAtomFamily } from "@fieldpane/client-runtime/state/runtime";
+import { WS_METHODS } from "@fieldpane/contracts";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell, environmentSnapshotAtom, expectsPrimaryEnvironment } from "./shell";
-import { parseScopedProjectKey } from "@cod3/client-runtime/environment";
-import { AVAILABLE_CONNECTION_STATE } from "@cod3/client-runtime/connection";
+import { parseScopedProjectKey } from "@fieldpane/client-runtime/environment";
+import { AVAILABLE_CONNECTION_STATE } from "@fieldpane/client-runtime/connection";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { serverEnvironment } from "./server";
+
+import { environmentHomeDirectoryAtom } from "./deviceHomes";
 
 export const environmentProjects = createEnvironmentProjectAtoms({
   catalogValueAtom: environmentCatalog.catalogValueAtom,
   snapshotAtom: environmentSnapshotAtom,
+  homeDirectoryAtom: environmentHomeDirectoryAtom,
   serverConfigValueAtom: serverEnvironment.configValueAtom,
 });
 export const projectEnvironment = createProjectEnvironmentAtoms(connectionAtomRuntime, {

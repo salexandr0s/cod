@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import {
   databaseReclaimMinutes,
   type DatabaseStorageStatus,
   type EnvironmentId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { msg, T, useGT, Var } from "gt-react";
 import { type ReactNode, useState } from "react";
@@ -161,7 +161,7 @@ function ReclaimRow({
       toastManager.add({
         type: "success",
         title: gt("Reclaiming {amount} on {environment}", { amount, environment: label }),
-        description: gt("cod3 there restarts and is back in about {minutes} min.", {
+        description: gt("Fieldpane there restarts and is back in about {minutes} min.", {
           minutes,
         }),
       });
@@ -184,7 +184,7 @@ function ReclaimRow({
       title={gt("{amount} on {environment}", { amount, environment: label })}
       description={
         status.reclaimFailure === undefined
-          ? gt("Restarts cod3 there. It will be offline for about {minutes} min.", { minutes })
+          ? gt("Restarts Fieldpane there. It will be offline for about {minutes} min.", { minutes })
           : gt("The last attempt failed: {reason}", { reason: status.reclaimFailure })
       }
       control={
@@ -208,9 +208,9 @@ function ReclaimRow({
                 </AlertDialogTitle>
                 <AlertDialogDescription>
                   <T>
-                    cod3 on <Var>{label}</Var> stops, rebuilds its database, and starts again. It
-                    will be offline for about <Var>{minutes}</Var> min. Running agents stop when it
-                    restarts.
+                    Fieldpane on <Var>{label}</Var> stops, rebuilds its database, and starts again.
+                    It will be offline for about <Var>{minutes}</Var> min. Running agents stop when
+                    it restarts.
                   </T>
                 </AlertDialogDescription>
               </AlertDialogHeader>

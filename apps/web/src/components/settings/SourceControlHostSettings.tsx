@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@cod3/contracts";
-import type { SourceControlDefinition } from "@cod3/client-runtime/source-control-clients";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import type { SourceControlDefinition } from "@fieldpane/client-runtime/source-control-clients";
 import * as Equal from "effect/Equal";
 import { T } from "gt-react";
 import { useState } from "react";

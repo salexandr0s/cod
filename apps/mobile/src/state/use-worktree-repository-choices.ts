@@ -1,8 +1,8 @@
 import {
   worktreeRepositoryChoices,
   type WorktreeRepositoryChoice,
-} from "@cod3/client-runtime/state/thread-repositories";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/client-runtime/state/thread-repositories";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
 
 import { filesystemEnvironment } from "./filesystem";
 import { useEnvironmentQuery } from "./query";

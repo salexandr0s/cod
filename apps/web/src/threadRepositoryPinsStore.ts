@@ -2,8 +2,8 @@ import {
   pinThreadRepository,
   unpinThreadRepository,
   type PinnedThreadRepository,
-} from "@cod3/client-runtime/state/thread-repositories";
-import type { ScopedThreadRef } from "@cod3/contracts";
+} from "@fieldpane/client-runtime/state/thread-repositories";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
 import { create } from "zustand";
 
 const NO_PINS: ReadonlyArray<PinnedThreadRepository> = Object.freeze([]);

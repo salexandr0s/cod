@@ -1,4 +1,4 @@
-import { isWebhookDedupeTemplate, scheduledTaskThreadMode } from "@cod3/contracts";
+import { isWebhookDedupeTemplate, scheduledTaskThreadMode } from "@fieldpane/contracts";
 import type {
   ModelSelection,
   ServerConfig,
@@ -9,20 +9,20 @@ import type {
   ScheduledTaskUpsertSchedule,
   ScheduledTaskWebhookSignature,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
-import { DEFAULT_SERVER_SETTINGS } from "@cod3/contracts";
+import { DEFAULT_SERVER_SETTINGS } from "@fieldpane/contracts";
 import {
   parseMaxDeliveryAge,
   parseWebhookFilterDrafts,
   webhookFilterDrafts,
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
-} from "@cod3/client-runtime/scheduled-task-webhook";
+} from "@fieldpane/client-runtime/scheduled-task-webhook";
 import {
   resolveProjectSettings,
   type LegacyProjectSettingsFields,
-} from "@cod3/shared/projectSettings";
+} from "@fieldpane/shared/projectSettings";
 import {
   buildModelOptions,
   resolveDefaultableModelSelection,

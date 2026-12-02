@@ -1,4 +1,4 @@
-import type { ShortcutKeyboardLayoutMap } from "@cod3/shared/keybindings";
+import type { ShortcutKeyboardLayoutMap } from "@fieldpane/shared/keybindings";
 
 interface KeyboardLayoutSource extends Partial<
   Pick<EventTarget, "addEventListener" | "removeEventListener">

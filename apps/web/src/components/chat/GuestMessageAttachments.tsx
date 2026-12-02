@@ -1,6 +1,6 @@
-import type { ChatAttachment } from "@cod3/contracts";
+import type { ChatAttachment } from "@fieldpane/contracts";
 import { useGT, useMessages } from "gt-react";
-import { formatAttachmentSize } from "@cod3/client-runtime/state/attachments";
+import { formatAttachmentSize } from "@fieldpane/client-runtime/state/attachments";
 
 import { useTheme } from "~/hooks/useTheme";
 import { cn } from "~/lib/utils";

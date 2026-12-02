@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { SnapShotSource } from "@cod3/contracts";
+import type { SnapShotSource } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

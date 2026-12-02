@@ -2,18 +2,18 @@ import {
   backgroundWorkHoldsCompletion,
   isPullRequestWatchTask,
   turnItemUpdateCanEndBackgroundWork,
-} from "@cod3/shared/orchestrationV2PendingBackgroundWork";
-import { resolveProjectScripts, settleProjectScript } from "@cod3/shared/projectScripts";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
-import { visibleThreadPullRequests } from "@cod3/shared/threadPullRequests";
+} from "@fieldpane/shared/orchestrationV2PendingBackgroundWork";
+import { resolveProjectScripts, settleProjectScript } from "@fieldpane/shared/projectScripts";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
+import { visibleThreadPullRequests } from "@fieldpane/shared/threadPullRequests";
 import {
   CommandId,
   isOrchestrationV2WorkActive,
   type ThreadId,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ThreadShell,
-} from "@cod3/contracts";
-import { makeDrainableWorker } from "@cod3/shared/DrainableWorker";
+} from "@fieldpane/contracts";
+import { makeDrainableWorker } from "@fieldpane/shared/DrainableWorker";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -288,9 +288,11 @@ export class ThreadSettlementServiceV2 extends Context.Service<
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
     readonly drain: Effect.Effect<void>;
   }
->()("cod3/orchestration-v2/ThreadSettlementService/ThreadSettlementServiceV2") {}
+>()("fieldpane/orchestration-v2/ThreadSettlementService/ThreadSettlementServiceV2") {}
 
-function autoSettlementConfigured(settings: import("@cod3/contracts").ServerSettings): boolean {
+function autoSettlementConfigured(
+  settings: import("@fieldpane/contracts").ServerSettings,
+): boolean {
   if (settings.sidebarAutoSettleOnMerge || settings.sidebarAutoSettleAfterDays !== null) {
     return true;
   }
@@ -303,7 +305,7 @@ function autoSettlementConfigured(settings: import("@cod3/contracts").ServerSett
 
 /** @internal Exported for tests. */
 export function autoSettlementSettingsKey(
-  settings: import("@cod3/contracts").ServerSettings,
+  settings: import("@fieldpane/contracts").ServerSettings,
 ): string {
   return JSON.stringify([
     settings.sidebarAutoSettleOnMerge,

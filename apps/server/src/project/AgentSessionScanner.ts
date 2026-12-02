@@ -14,7 +14,7 @@ import {
   type AgentSessionProjectGit,
   type AgentSessionScanResult,
   type ProviderInstanceConfig,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -29,20 +29,20 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import { splitsSurrogatePair } from "@cod3/shared/assistantCitations";
-import { isBareGitConfig, parseOriginUrlFromGitConfig } from "@cod3/shared/git";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { normalizeProjectPathForComparison } from "@cod3/shared/path";
-import { repositoryPathFromRemoteUrl } from "@cod3/source-control-core/server/SourceControlProvider";
+import { splitsSurrogatePair } from "@fieldpane/shared/assistantCitations";
+import { isBareGitConfig, parseOriginUrlFromGitConfig } from "@fieldpane/shared/git";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { normalizeProjectPathForComparison } from "@fieldpane/shared/path";
+import { repositoryPathFromRemoteUrl } from "@fieldpane/source-control-core/server/SourceControlProvider";
 
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
 import * as ProviderSessionRuntime from "../persistence/ProviderSessionRuntime.ts";
 import { resolveCodexHomeLayout } from "../provider/Drivers/CodexHomeLayout.ts";
-import { mergeProviderInstanceEnvironment } from "@cod3/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@cod3/provider-core/server/pathExpansion";
-import { piHome, resolvePiSessionsDir } from "@cod3/provider-pi/server/usage";
+import { mergeProviderInstanceEnvironment } from "@fieldpane/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@fieldpane/provider-core/server/pathExpansion";
+import { piHome, resolvePiSessionsDir } from "@fieldpane/provider-pi/server/usage";
 import * as ServerSettings from "../serverSettings.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import {
@@ -251,7 +251,7 @@ export class AgentSessionScanner extends Context.Service<
       completedSources?: ReadonlyArray<AgentSessionImportSource>,
     ) => Stream.Stream<AgentSessionRecentThread, AgentSessionScanError>;
   }
->()("cod3/project/AgentSessionScanner") {}
+>()("fieldpane/project/AgentSessionScanner") {}
 
 type AgentSessionSource = AgentSessionProjectCandidate["sources"][number];
 
@@ -830,7 +830,7 @@ function normalizeForWorktreeMatch(value: string, caseFold: boolean): string {
   return caseFold ? normalized.toLowerCase() : normalized;
 }
 
-function isCod3ManagedWorktree(
+function isFieldpaneManagedWorktree(
   candidatePath: string,
   worktreesDir: string,
   caseFold: boolean,
@@ -838,7 +838,7 @@ function isCod3ManagedWorktree(
   const normalized = normalizeForWorktreeMatch(candidatePath, caseFold);
   return (
     normalized.startsWith(normalizeForWorktreeMatch(worktreesDir, caseFold)) ||
-    normalized.includes("/.cod3/worktrees/")
+    normalized.includes("/.fieldpane/worktrees/")
   );
 }
 
@@ -949,7 +949,7 @@ export const make = Effect.gen(function* () {
     normalizeForWorktreeMatch(candidatePath, foldWorktreeCase).startsWith(
       normalizeForWorktreeMatch(baseDir, foldWorktreeCase),
     ) ||
-    isCod3ManagedWorktree(candidatePath, worktreesDir, foldWorktreeCase);
+    isFieldpaneManagedWorktree(candidatePath, worktreesDir, foldWorktreeCase);
 
   const listDirectory = (directory: string) =>
     fileSystem.readDirectory(directory).pipe(Effect.orElseSucceed((): ReadonlyArray<string> => []));

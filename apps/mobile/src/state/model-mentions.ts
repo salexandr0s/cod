@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { collectComposerModelMentions } from "@cod3/client-runtime/composer-model-mentions";
-import type { EnvironmentId } from "@cod3/contracts";
+import { collectComposerModelMentions } from "@fieldpane/client-runtime/composer-model-mentions";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 

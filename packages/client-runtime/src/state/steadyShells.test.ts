@@ -1,4 +1,4 @@
-import { EnvironmentId, type OrchestrationV2ShellSnapshot } from "@cod3/contracts";
+import { EnvironmentId, type OrchestrationV2ShellSnapshot } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";

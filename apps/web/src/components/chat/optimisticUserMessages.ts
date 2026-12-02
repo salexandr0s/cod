@@ -1,5 +1,5 @@
-import type { MessageId, ThreadId } from "@cod3/contracts";
-import { parseUrl } from "@cod3/shared/url";
+import type { MessageId, ThreadId } from "@fieldpane/contracts";
+import { parseUrl } from "@fieldpane/shared/url";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";

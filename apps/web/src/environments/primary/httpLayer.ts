@@ -1,4 +1,4 @@
-import { layerRemoteHttpClient } from "@cod3/client-runtime/rpc";
+import { layerRemoteHttpClient } from "@fieldpane/client-runtime/rpc";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { FetchHttpClient, HttpClient, HttpClientError, HttpClientRequest } from "effect/http";

@@ -1,5 +1,5 @@
-import type { MediaReference } from "@cod3/client-runtime/media-reference";
-import type { AssetResource, EnvironmentId, ThreadId } from "@cod3/contracts";
+import type { MediaReference } from "@fieldpane/client-runtime/media-reference";
+import type { AssetResource, EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import type { FileBackedComposerAttachment } from "./composerImages";
 
 export type MediaActionsSource = {

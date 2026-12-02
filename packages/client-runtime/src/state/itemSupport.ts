@@ -1,4 +1,4 @@
-import type { OrchestrationV2ThreadProjection, TurnItemId } from "@cod3/contracts";
+import type { OrchestrationV2ThreadProjection, TurnItemId } from "@fieldpane/contracts";
 
 type Projection = OrchestrationV2ThreadProjection;
 

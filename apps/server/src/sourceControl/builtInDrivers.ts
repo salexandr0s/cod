@@ -1,9 +1,9 @@
 import type {
   SourceControlDriver,
   SourceControlDriverInstance,
-} from "@cod3/source-control-core/server/driver";
-import * as SourceControlRateLimit from "@cod3/source-control-core/server/SourceControlRateLimit";
-import * as FeatureFlags from "@cod3/shared/FeatureFlags";
+} from "@fieldpane/source-control-core/server/driver";
+import * as SourceControlRateLimit from "@fieldpane/source-control-core/server/SourceControlRateLimit";
+import * as FeatureFlags from "@fieldpane/shared/FeatureFlags";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -20,7 +20,7 @@ export interface SourceControlDriverEntry {
 export class SourceControlDrivers extends Context.Service<
   SourceControlDrivers,
   ReadonlyArray<SourceControlDriverEntry>
->()("cod3/sourceControl/builtInDrivers/SourceControlDrivers") {}
+>()("fieldpane/sourceControl/builtInDrivers/SourceControlDrivers") {}
 
 /** Drivers offered only while their feature flag is on. */
 const FLAGGED_DRIVERS: Readonly<Record<string, "tanstackSource">> = {

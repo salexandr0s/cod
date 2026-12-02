@@ -1,20 +1,25 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { Tooltip, TooltipTrigger, TooltipPopup } from "../ui/tooltip";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import { visibleLinkedThreads } from "@cod3/client-runtime/state/threads";
-import { settlePromise, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId, PullRequestRef, ScopedThreadRef, ThreadId } from "@cod3/contracts";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import { visibleLinkedThreads } from "@fieldpane/client-runtime/state/threads";
+import { settlePromise, squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import type {
+  EnvironmentId,
+  PullRequestRef,
+  ScopedThreadRef,
+  ThreadId,
+} from "@fieldpane/contracts";
 import { MessageSquareIcon } from "lucide-react";
 import { Branch, msg, T, useGT } from "gt-react";
 import { useState } from "react";
 
 import { m } from "~/i18n/messages";
-import { threadPullRequestLinkMode } from "@cod3/client-runtime/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@fieldpane/client-runtime/thread-pull-request-compatibility";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
-import { normalizeThreadPullRequestKey } from "@cod3/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
+import { normalizeThreadPullRequestKey } from "@fieldpane/client-runtime/thread-pull-requests";
 import {
   useAnyEnvironmentHiding,
   useEnvironmentThreadRefs,

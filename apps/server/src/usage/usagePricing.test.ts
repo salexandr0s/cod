@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import { cursorRateModel } from "@cod3/provider-cursor/server/accountUsage";
-import type { UsageSpeed } from "@cod3/provider-core/server/usage";
+import { cursorRateModel } from "@fieldpane/provider-cursor/server/accountUsage";
+import type { UsageSpeed } from "@fieldpane/provider-core/server/usage";
 import {
   cacheSavingsUsd,
   createOverrideRateTable,

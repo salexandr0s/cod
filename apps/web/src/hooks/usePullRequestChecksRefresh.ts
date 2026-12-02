@@ -1,5 +1,5 @@
-import { pullRequestChecksRefreshIntervalMs } from "@cod3/client-runtime/pull-request-checks";
-import type { PullRequestCheck } from "@cod3/contracts";
+import { pullRequestChecksRefreshIntervalMs } from "@fieldpane/client-runtime/pull-request-checks";
+import type { PullRequestCheck } from "@fieldpane/contracts";
 
 import { useLiveRefresh } from "./useLiveRefresh";
 

@@ -1,11 +1,11 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import type { PullRequestDetail, PullRequestMergeMethod } from "@cod3/contracts";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
+import type { PullRequestDetail, PullRequestMergeMethod } from "@fieldpane/contracts";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
 import { AsyncResult } from "effect/reactivity";
 import { useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";

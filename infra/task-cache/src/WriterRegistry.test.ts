@@ -93,7 +93,7 @@ it.effect("writes credentials for the supplied deployed worker endpoint", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const home = yield* fs.makeTempDirectoryScoped();
-    const endpoint = "https://preview-cache.example/projects/cod3";
+    const endpoint = "https://preview-cache.example/projects/fieldpane";
     const file = yield* WriterRegistry.WriterRegistry.pipe(
       Effect.flatMap((registry) => registry.update("maria", false, endpoint, true)),
       Effect.provide(

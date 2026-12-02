@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import {
   CommandId,
   type EnvironmentId,
   type WorkspaceDiscoverProjectsResult,
-} from "@cod3/contracts";
-import { fileBasename, workspaceRelativeFilePath } from "@cod3/shared/path";
+} from "@fieldpane/contracts";
+import { fileBasename, workspaceRelativeFilePath } from "@fieldpane/shared/path";
 import { T, useGT } from "gt-react";
 import {
   BookMarkedIcon,

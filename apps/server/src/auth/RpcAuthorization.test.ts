@@ -2,6 +2,7 @@ import {
   AuthEnvironmentMaintainScope,
   AuthDiagnosticsReadScope,
   AuthFilesystemReadScope,
+  AuthFilesystemWriteScope,
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
   AuthAccessWriteScope,
@@ -25,7 +26,7 @@ import {
   RunId,
   WS_METHODS,
   WsRpcGroup,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -168,6 +169,39 @@ describe("RPC scope middleware", () => {
     }),
   );
 });
+
+it.effect.each([
+  { scopes: [AuthProvidersManageScope], missing: AuthFilesystemWriteScope },
+  { scopes: [AuthFilesystemWriteScope], missing: AuthProvidersManageScope },
+])("rejects a public skill change without $missing", ({ scopes, missing }) =>
+  Effect.gen(function* () {
+    const method = WS_METHODS.skillCatalogChange;
+    const group = WsRpcGroup.omit(
+      ...[...WsRpcGroup.requests.keys()].filter(
+        (tag): tag is Exclude<keyof typeof RPC_REQUIRED_SCOPES, typeof method> => tag !== method,
+      ),
+    );
+    const client = yield* RpcTest.makeClient(group).pipe(
+      Effect.provide(
+        Layer.merge(
+          group.toLayerHandler(method, () => Effect.die("Unauthorized skill change")),
+          RpcAuthorization.layer(scopes),
+        ),
+      ),
+    );
+    const error = yield* client[method]({
+      action: "remove",
+      projectId: ProjectId.make("project"),
+      instanceId: ProviderInstanceId.make("codex"),
+      source: "publisher/skills",
+      skillId: "review",
+    }).pipe(Effect.flip);
+    expect(error).toMatchObject({
+      _tag: "EnvironmentAuthorizationError",
+      requiredPermission: missing,
+    });
+  }),
+);
 
 it.effect("allows issue reads but requires a source-control grant before commenting", () =>
   Effect.gen(function* () {
@@ -483,7 +517,7 @@ describe("settings mutation authorization", () => {
   );
 
   it.effect(
-    "does not let a settings grant manage providers or turn off cod3 Connect device approval",
+    "does not let a settings grant manage providers or turn off Fieldpane Connect device approval",
     () =>
       Effect.gen(function* () {
         let handled = false;

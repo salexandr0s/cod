@@ -4,12 +4,12 @@ import {
   AcpRegistryOperationError,
   ProviderInstanceId,
   type ServerProvider,
-} from "@cod3/contracts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
-import * as TestProviderHost from "@cod3/provider-testing/TestProviderHost";
-import { toCustomModelSetting } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
+import * as TestProviderHost from "@fieldpane/provider-testing/TestProviderHost";
+import { toCustomModelSetting } from "@fieldpane/shared/model";
 import { AcpRegistrySettings } from "../settings.ts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

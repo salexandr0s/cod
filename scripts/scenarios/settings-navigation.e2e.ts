@@ -1,17 +1,17 @@
 import { expect } from "e2e";
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "Browse and search Settings on wide and compact windows",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const project = await cod3.project("Design tools");
-    await cod3.thread({
+  async ({ fieldpane, app, browser, screen }) => {
+    const project = await fieldpane.project("Design tools");
+    await fieldpane.thread({
       project,
       title: "Review preferences",
       messages: ["Review the settings layout."],
     });
-    await cod3.open("/settings/general");
+    await fieldpane.open("/settings/general");
     await expect(screen.getByRole("switch", "In-app notifications")).toBeVisible();
     await app.screenshot("general-wide");
     await browser.setViewport({ width: 390, height: 740 });
@@ -48,7 +48,7 @@ test(
     await expect(sections).toHaveAttribute("aria-expanded", "false");
     await notifications.tap();
     await expect(notifications).toHaveAttribute("aria-checked", "true");
-    await cod3.open("/settings/general");
+    await fieldpane.open("/settings/general");
     await expect(notifications).toHaveAttribute("aria-checked", "true");
     await notifications.tap();
     await expect(notifications).toHaveAttribute("aria-checked", "false");

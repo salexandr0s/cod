@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
-import type { ScopedThreadRef } from "@cod3/contracts";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
 import { useEffect, useRef } from "react";
 import { create } from "zustand";
 
@@ -232,7 +232,7 @@ export function useSubmitAfterPreparingImages(targetKey: string, blocked = false
     readonly cancelGeneration: number;
     readonly submit: () => void;
   } | null>(null);
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- sends only after the render where the compressed images joined the draft
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- sends only after the render where the compressed images joined the draft
   useEffect(() => {
     const pending = pendingRef.current;
     if (!pending) return;

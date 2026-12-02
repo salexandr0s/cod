@@ -1,4 +1,4 @@
-import { type OrchestrationV2Command, WS_METHODS } from "@cod3/contracts";
+import { type OrchestrationV2Command, WS_METHODS } from "@fieldpane/contracts";
 
 export interface FeatureUsage {
   readonly feature: string;

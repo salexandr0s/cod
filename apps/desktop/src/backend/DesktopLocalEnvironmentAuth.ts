@@ -1,7 +1,7 @@
-import { bootstrapRemoteBearerSession } from "@cod3/client-runtime/authorization";
-import type { RemoteEnvironmentRequestError } from "@cod3/client-runtime/rpc";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@cod3/contracts";
-import { currentDesktopBootstrapToken } from "@cod3/shared/desktopBootstrapToken";
+import { bootstrapRemoteBearerSession } from "@fieldpane/client-runtime/authorization";
+import type { RemoteEnvironmentRequestError } from "@fieldpane/client-runtime/rpc";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@fieldpane/contracts";
+import { currentDesktopBootstrapToken } from "@fieldpane/shared/desktopBootstrapToken";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -63,7 +63,7 @@ export class DesktopLocalEnvironmentAuth extends Context.Service<
   {
     readonly getBearerToken: Effect.Effect<string, DesktopLocalEnvironmentAuthError>;
   }
->()("@cod3/desktop/backend/DesktopLocalEnvironmentAuth") {}
+>()("@fieldpane/desktop/backend/DesktopLocalEnvironmentAuth") {}
 
 /** @public */
 export const make = Effect.gen(function* () {
@@ -106,7 +106,7 @@ export const make = Effect.gen(function* () {
           httpBaseUrl: config.httpBaseUrl.href,
           credential,
           clientMetadata: {
-            label: "cod3 Desktop",
+            label: "Fieldpane Desktop",
             deviceType: "desktop",
           },
         }).pipe(

@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel } from "@cod3/contracts";
+import type { EnvironmentSpeechModel } from "@fieldpane/contracts";
 import catalog from "./catalog.json" with { type: "json" };
 
 export type SpeechModel = {
@@ -30,4 +30,4 @@ export const DEFAULT_SPEECH_MODEL_ID = "handy-computer/parakeet-unified-en-0.6b-
 export const getSpeechModel = (modelId: string): SpeechModel | undefined =>
   SPEECH_MODELS.find((model) => model.id === modelId);
 
-export { effectiveSpeechLanguage } from "@cod3/shared/speech";
+export { effectiveSpeechLanguage } from "@fieldpane/shared/speech";

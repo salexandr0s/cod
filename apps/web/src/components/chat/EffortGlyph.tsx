@@ -1,4 +1,4 @@
-import type { ProviderOptionDescriptor } from "@cod3/contracts";
+import type { ProviderOptionDescriptor } from "@fieldpane/contracts";
 import { ZapIcon } from "lucide-react";
 
 import type { ComposerControlSize } from "./ComposerControl";

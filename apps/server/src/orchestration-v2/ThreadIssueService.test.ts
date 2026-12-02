@@ -1,4 +1,4 @@
-import { IssueTrackerKind, ThreadId } from "@cod3/contracts";
+import { IssueTrackerKind, ThreadId } from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -20,7 +20,7 @@ describe("ThreadIssueService", () => {
           key: {
             tracker: IssueTrackerKind.make("github"),
             host: "github.com",
-            scope: "cod3tools/cod3",
+            scope: "fieldpanetools/fieldpane",
             key: "7",
           },
         })

@@ -1,4 +1,4 @@
-import { settlePromise } from "@cod3/client-runtime/state/runtime";
+import { settlePromise } from "@fieldpane/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import { PlayIcon, RotateCwIcon, TriangleAlertIcon } from "lucide-react";
 import { useGT } from "gt-react";

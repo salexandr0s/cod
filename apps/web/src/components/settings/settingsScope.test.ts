@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@cod3/contracts";
+import { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import type {
@@ -18,7 +18,7 @@ function member(id: string, environmentId: EnvironmentId): SidebarProjectGroupMe
   return {
     id: ProjectId.make(id),
     environmentId,
-    title: "cod3",
+    title: "Fieldpane",
     workspaceRoot: `/repos/${id}`,
     physicalProjectKey: `${environmentId}:/repos/${id}`,
     environmentLabel:
@@ -59,7 +59,7 @@ function group(
   };
 }
 
-const groups = [group("cod3", [first, second, third]), group("other", [other])];
+const groups = [group("fieldpane", [first, second, third]), group("other", [other])];
 
 describe("settings scope search", () => {
   it("retains an orphan checkout so it cannot turn into all environments", () => {
@@ -76,7 +76,7 @@ describe("settings scope search", () => {
 
 describe("settings scope resolution", () => {
   it("keeps all physical members in a project aggregate, including several on one environment", () => {
-    expect(resolveSettingsScope({ project: "cod3" }, groups, environments)).toMatchObject({
+    expect(resolveSettingsScope({ project: "fieldpane" }, groups, environments)).toMatchObject({
       kind: "project",
       environmentId: null,
       members: [first, second, third],
@@ -87,7 +87,7 @@ describe("settings scope resolution", () => {
   it("narrows a checkout target to exactly one member, deriving its environment when omitted", () => {
     expect(
       resolveSettingsScope(
-        { project: "cod3", checkout: second.physicalProjectKey },
+        { project: "fieldpane", checkout: second.physicalProjectKey },
         groups,
         environments,
       ),
@@ -95,7 +95,7 @@ describe("settings scope resolution", () => {
       kind: "checkout",
       checkout: second,
       environmentId: laptopId,
-      label: "cod3 / Laptop · /repos/second",
+      label: "fieldpane / Laptop · /repos/second",
       members: [second],
       environmentIds: [laptopId],
     });
@@ -104,11 +104,11 @@ describe("settings scope resolution", () => {
   it.each([
     { project: "missing" },
     { machine: "removed" },
-    { project: "cod3", machine: "removed" },
-    { project: "cod3", checkout: "deleted" },
+    { project: "fieldpane", machine: "removed" },
+    { project: "fieldpane", checkout: "deleted" },
     { project: "other", machine: laptopId },
     { project: "other", checkout: first.physicalProjectKey },
-    { project: "cod3", machine: serverId, checkout: first.physicalProjectKey },
+    { project: "fieldpane", machine: serverId, checkout: first.physicalProjectKey },
   ])("never widens an invalid or stale target: %j", (search) => {
     expect(resolveSettingsScope(search, groups, environments)).toMatchObject({
       kind: "unavailable",
@@ -119,7 +119,7 @@ describe("settings scope resolution", () => {
 
   it("leaves a removed checkout unavailable while sibling checkouts remain", () => {
     const search = {
-      project: "cod3",
+      project: "fieldpane",
       machine: laptopId,
       checkout: first.physicalProjectKey,
     };
@@ -128,27 +128,29 @@ describe("settings scope resolution", () => {
       members: [first],
     });
     expect(
-      resolveSettingsScope(search, [group("cod3", [second, third])], environments),
+      resolveSettingsScope(search, [group("fieldpane", [second, third])], environments),
     ).toMatchObject({ kind: "unavailable", members: [], environmentIds: [] });
   });
 
   it("does not select another environment after removing a project's last local checkout", () => {
-    const search = { project: "cod3", machine: laptopId };
+    const search = { project: "fieldpane", machine: laptopId };
     expect(resolveSettingsScope(search, groups, environments)).toMatchObject({
       kind: "project",
       members: [first, second],
     });
-    expect(resolveSettingsScope(search, [group("cod3", [third])], environments)).toMatchObject({
-      kind: "unavailable",
-      members: [],
-      environmentIds: [],
-    });
+    expect(resolveSettingsScope(search, [group("fieldpane", [third])], environments)).toMatchObject(
+      {
+        kind: "unavailable",
+        members: [],
+        environmentIds: [],
+      },
+    );
   });
 
   it("rejects a cached checkout whose environment was removed", () => {
     expect(
       resolveSettingsScope(
-        { project: "cod3", checkout: third.physicalProjectKey },
+        { project: "fieldpane", checkout: third.physicalProjectKey },
         groups,
         environments.slice(0, 1),
       ),

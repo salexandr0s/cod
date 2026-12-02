@@ -1,7 +1,7 @@
-import type { ProviderDriverKind, ServerProvider } from "@cod3/contracts";
+import type { ProviderDriverKind, ServerProvider } from "@fieldpane/contracts";
 
-import type { ProviderInstance } from "@cod3/provider-core/server/driver";
-import type { ServerProviderDraft } from "@cod3/provider-core/server/snapshotProbe";
+import type { ProviderInstance } from "@fieldpane/provider-core/server/driver";
+import type { ServerProviderDraft } from "@fieldpane/provider-core/server/snapshotProbe";
 
 export const withInstanceIdentity =
   (input: {

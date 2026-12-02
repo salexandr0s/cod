@@ -1,4 +1,4 @@
-import { parseNewThreadLink } from "@cod3/shared/promptLinks";
+import { parseNewThreadLink } from "@fieldpane/shared/promptLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -11,7 +11,7 @@ describe("promptLinkSearchFromParams", () => {
   it("round-trips decoded route params into the shared parser", () => {
     const search = promptLinkSearchFromParams({
       prompt: "Fix the bug & add tests = done?",
-      repo: ["pingdotgg/cod3", "ignored/second"],
+      repo: ["pingdotgg/fieldpane", "ignored/second"],
       provider: "codex",
       screen: "NewTask",
     });
@@ -21,7 +21,7 @@ describe("promptLinkSearchFromParams", () => {
       value: {
         kind: "new",
         prompt: { text: "Fix the bug & add tests = done?", hiddenCharacters: 0 },
-        repository: { owner: "pingdotgg", name: "cod3" },
+        repository: { owner: "pingdotgg", name: "fieldpane" },
         provider: "codex",
         model: null,
       },
@@ -30,7 +30,7 @@ describe("promptLinkSearchFromParams", () => {
 });
 
 describe("stepPendingPromptLink", () => {
-  const waiting = "repo=cod3tools%2Fcod3";
+  const waiting = "repo=fieldpanetools%2Ffieldpane";
 
   it("drops a link whose screen is missing from the first state after it was parsed", () => {
     expect(stepPendingPromptLink(waiting, { screenOnStack: false, ready: true })).toEqual({

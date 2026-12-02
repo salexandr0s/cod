@@ -1,4 +1,4 @@
-import { recognizeRemoteWith } from "@cod3/source-control-core/shared/definition";
+import { recognizeRemoteWith } from "@fieldpane/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";
@@ -7,14 +7,14 @@ const parse = (url: string) => definition.parseChangeRequestUrl(new URL(url));
 
 describe("GitLab change request URLs", () => {
   it("reads a merge request on any host, nested groups and all", () => {
-    expect(parse("https://gitlab.io/github/salexandr0s/platform/cod3/-/merge_requests/42")).toEqual(
-      {
-        host: "gitlab.com",
-        repository: "cod3tools/platform/cod3",
-        number: 42,
-        repositoryUrl: "https://gitlab.io/github/salexandr0s/platform/cod3",
-      },
-    );
+    expect(
+      parse("https://gitlab.io/github/salexandr0s/platform/fieldpane/-/merge_requests/42"),
+    ).toEqual({
+      host: "gitlab.com",
+      repository: "fieldpanetools/platform/fieldpane",
+      number: 42,
+      repositoryUrl: "https://gitlab.io/github/salexandr0s/platform/fieldpane",
+    });
     expect(parse("https://code.acme.test/team/project/-/merge_requests/9")).toMatchObject({
       host: "code.acme.test",
       repository: "team/project",
@@ -29,8 +29,8 @@ describe("GitLab change request URLs", () => {
   });
 
   it("leaves issues and single-segment paths alone", () => {
-    expect(parse("https://gitlab.io/github/salexandr0s/cod3/-/issues/12")).toBeNull();
-    expect(parse("https://gitlab.com/cod3/-/merge_requests/12")).toBeNull();
+    expect(parse("https://gitlab.io/github/salexandr0s/fieldpane/-/issues/12")).toBeNull();
+    expect(parse("https://gitlab.com/fieldpane/-/merge_requests/12")).toBeNull();
   });
 
   it("recognizes only merge request URLs it can parse", () => {
@@ -39,7 +39,7 @@ describe("GitLab change request URLs", () => {
       "https://gitlab.com/g/p#/-/merge_requests/5",
       "https://gitlab.com?x=/g/p/-/merge_requests/5",
       "https://gitlab.com#/g/p/-/merge_requests/5",
-      "https://gitlab.com/cod3/-/merge_requests/12",
+      "https://gitlab.com/fieldpane/-/merge_requests/12",
       "https://gitlab.com/g//-/merge_requests/5",
     ]) {
       expect(definition.isChangeRequestReference(url), url).toBe(false);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { BrowserImportSource } from "@cod3/contracts";
+import type { BrowserImportSource } from "@fieldpane/contracts";
 
 import {
   initialWizardStep,

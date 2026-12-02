@@ -12,14 +12,14 @@ import {
   UsageLimitSourceConfig,
   isSecretReference,
   secretSettingsFields,
-} from "@cod3/contracts";
-import { acpRegistryClient } from "@cod3/provider-acp-registry/client";
-import { cursorClient } from "@cod3/provider-cursor/client";
-import { grokClient } from "@cod3/provider-grok/client";
-import { kiroClient } from "@cod3/provider-kiro/client";
-import { museClient } from "@cod3/provider-muse/client";
-import { openCodeClient } from "@cod3/provider-opencode/client";
-import { piClient } from "@cod3/provider-pi/client";
+} from "@fieldpane/contracts";
+import { acpRegistryClient } from "@fieldpane/provider-acp-registry/client";
+import { cursorClient } from "@fieldpane/provider-cursor/client";
+import { grokClient } from "@fieldpane/provider-grok/client";
+import { kiroClient } from "@fieldpane/provider-kiro/client";
+import { museClient } from "@fieldpane/provider-muse/client";
+import { openCodeClient } from "@fieldpane/provider-opencode/client";
+import { piClient } from "@fieldpane/provider-pi/client";
 import {
   readSecretFieldValues,
   SOURCE_CONTROL_HOST_SECRET_FIELDS,

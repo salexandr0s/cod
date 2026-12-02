@@ -1,9 +1,9 @@
-import type { ProjectFaviconTarget } from "@cod3/client-runtime/project-favicon-cache";
+import type { ProjectFaviconTarget } from "@fieldpane/client-runtime/project-favicon-cache";
 import {
   createAssetEnvironmentAtoms,
   createProjectFaviconUrlAtomFamily,
   projectFaviconResource,
-} from "@cod3/client-runtime/state/assets";
+} from "@fieldpane/client-runtime/state/assets";
 import { Atom } from "effect/reactivity";
 
 import { connectionAtomRuntime } from "../connection/runtime";

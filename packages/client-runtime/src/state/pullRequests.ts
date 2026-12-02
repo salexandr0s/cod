@@ -31,7 +31,7 @@ import {
   PullRequestOperationError,
   PullRequestSummary,
   type VcsStatusResult,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { persistPullRequestStats } from "./pullRequestStatsPersistence.ts";

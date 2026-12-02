@@ -1,4 +1,4 @@
-import { WsRpcGroup } from "@cod3/contracts";
+import { WsRpcGroup } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import { RpcClient } from "effect/rpc";
 

@@ -7,7 +7,7 @@ import type {
   DesktopPreviewRecordingInputEvent,
   DesktopPreviewTabState,
   DesktopSnapShotEvent,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { exposeClerkBridge } from "@clerk/electron/preload";
 import { contextBridge, ipcRenderer, webFrame, webUtils } from "electron";
 
@@ -43,7 +43,7 @@ try {
   }
 } catch {}
 
-// oxlint-disable-next-line cod3/no-global-process-runtime -- Electron exposes the client platform in its sandboxed preload process.
+// oxlint-disable-next-line fieldpane/no-global-process-runtime -- Electron exposes the client platform in its sandboxed preload process.
 const clientPlatform = process.platform;
 
 if (clientPlatform === "darwin") {
@@ -161,6 +161,8 @@ contextBridge.exposeInMainWorld("desktopBridge", {
   setLocalEnvironmentEnabled: (enabled) =>
     ipcRenderer.invoke(IpcChannels.SET_LOCAL_ENVIRONMENT_ENABLED_CHANNEL, enabled),
   getHostEnvironmentId: () => ipcRenderer.invoke(IpcChannels.GET_HOST_ENVIRONMENT_ID_CHANNEL),
+  setPetThreads: (threads) => ipcRenderer.invoke(IpcChannels.SET_PET_THREADS_CHANNEL, threads),
+  setPetActivity: (activity) => ipcRenderer.invoke(IpcChannels.SET_PET_ACTIVITY_CHANNEL, activity),
   getClientSettings: () => ipcRenderer.invoke(IpcChannels.GET_CLIENT_SETTINGS_CHANNEL),
   setClientSettings: (settings) =>
     ipcRenderer.invoke(IpcChannels.SET_CLIENT_SETTINGS_CHANNEL, settings),
@@ -360,6 +362,15 @@ contextBridge.exposeInMainWorld("desktopBridge", {
     onOpen: (listener) => {
       const wrappedListener = (_event: Electron.IpcRendererEvent, url: unknown) => {
         if (typeof url === "string") listener(url);
+        else if (
+          url &&
+          typeof url === "object" &&
+          "kind" in url &&
+          url.kind === "petPrompt" &&
+          "prompt" in url &&
+          typeof url.prompt === "string"
+        )
+          listener({ kind: "petPrompt", prompt: url.prompt });
       };
       ipcRenderer.on(IpcChannels.WEB_LINK_OPEN_CHANNEL, wrappedListener);
       return () => {

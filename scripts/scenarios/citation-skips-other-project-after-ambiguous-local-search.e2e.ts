@@ -1,23 +1,23 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "A bare citation leaves the file unresolved when the thread project has ambiguous matches",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const project = await cod3.project("support", {
+  async ({ fieldpane, app, browser, screen }) => {
+    const project = await fieldpane.project("support", {
       "current/Handoff.txt": "Current support handoff",
       "archive/HANDOFF.txt": "Archived support handoff",
     });
-    await cod3.project("reports", { "notes/HANDOFF.txt": "Report handoff" });
-    const thread = await cod3.thread({
+    await fieldpane.project("reports", { "notes/HANDOFF.txt": "Report handoff" });
+    const thread = await fieldpane.thread({
       project,
       title: "Find the handoff",
       messages: ['See :codex-file-citation{path="handoff.txt" line_range_start="1"}'],
     });
 
-    await cod3.open(thread);
+    await fieldpane.open(thread);
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^handoff\.txt/).tap();
 

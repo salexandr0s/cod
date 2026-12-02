@@ -1,4 +1,4 @@
-import type { RuntimeMode } from "@cod3/contracts";
+import type { RuntimeMode } from "@fieldpane/contracts";
 import { useGT } from "gt-react";
 import { memo, useRef } from "react";
 import { EllipsisIcon } from "lucide-react";

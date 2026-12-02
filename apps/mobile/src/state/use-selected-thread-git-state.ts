@@ -1,8 +1,8 @@
-import { vcsActionLabelText } from "@cod3/client-runtime/state/vcs";
+import { vcsActionLabelText } from "@fieldpane/client-runtime/state/vcs";
 import { useMessages } from "gt-react-native";
 import { useMemo } from "react";
 
-import { dedupeRemoteBranchesWithLocalMatches } from "@cod3/shared/git";
+import { dedupeRemoteBranchesWithLocalMatches } from "@fieldpane/shared/git";
 
 import { useBranches } from "./queries";
 import { useEnvironmentQuery } from "./query";

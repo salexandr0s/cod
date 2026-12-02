@@ -5,8 +5,8 @@ import type {
   ProviderInstanceId,
   ServerProvider,
   UsageLimitSourceSnapshots,
-} from "@cod3/contracts";
-import { collectProviderUsageLimits, hasProviderUsageLimits } from "@cod3/shared/usageLimits";
+} from "@fieldpane/contracts";
+import { collectProviderUsageLimits, hasProviderUsageLimits } from "@fieldpane/shared/usageLimits";
 import { useState } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { toastManager } from "../ui/toast";

@@ -1,10 +1,10 @@
-import { scopedThreadKey, scopeThreadRef } from "@cod3/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@fieldpane/client-runtime/environment";
 import {
   type DeviceServiceState,
   type EnvironmentId,
   type PreviewSessionSnapshot,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "../../previewMiniPlayerStore";

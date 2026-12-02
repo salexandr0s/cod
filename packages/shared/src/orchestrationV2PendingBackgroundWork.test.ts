@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ProviderInstanceId, ProviderThreadId } from "@cod3/contracts";
+import { ProviderInstanceId, ProviderThreadId } from "@fieldpane/contracts";
 import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,

@@ -6,7 +6,7 @@ import {
   selectRunningSubprocessTerminalIds,
   type KnownTerminalSession,
   type TerminalSessionState,
-} from "@cod3/client-runtime/state/terminal";
+} from "@fieldpane/client-runtime/state/terminal";
 import {
   EnvironmentId,
   ThreadId,
@@ -14,7 +14,7 @@ import {
   AuthTerminalOperateScope,
   TerminalAttachInput,
   type TerminalSummary,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

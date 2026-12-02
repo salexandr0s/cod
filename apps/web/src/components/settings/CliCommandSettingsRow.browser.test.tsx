@@ -1,5 +1,5 @@
 import { RegistryContext } from "@effect/atom-react";
-import type { DesktopCliCommandState } from "@cod3/contracts";
+import type { DesktopCliCommandState } from "@fieldpane/contracts";
 import { AtomRegistry } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 
@@ -7,16 +7,16 @@ import { act, render, stubGlobal } from "../../../test/render";
 import { desktopCliCommandStateAtom } from "../../state/desktopCliCommand";
 import { CliCommandSettingsRow } from "./CliCommandSettingsRow";
 
-it("blocks installation behind another cod3 without blocking removal of our installation", async () => {
+it("blocks installation behind another fieldpane without blocking removal of our installation", async () => {
   const state: DesktopCliCommandState = {
     supported: true,
     installedPath: null,
     onPath: false,
-    launcherPath: "/home/test/.cod3/bin/cod3",
+    launcherPath: "/home/test/.fieldpane/bin/fieldpane",
   };
   const getState = vi.fn(async (): Promise<DesktopCliCommandState> => ({
     ...state,
-    shadowedBy: "/usr/local/bin/cod3",
+    shadowedBy: "/usr/local/bin/fieldpane",
   }));
   const uninstall = vi.fn(async () => state);
   using _bridge = stubGlobal("desktopBridge", {
@@ -40,8 +40,8 @@ it("blocks installation behind another cod3 without blocking removal of our inst
 
   getState.mockResolvedValue({
     ...state,
-    installedPath: "/home/test/.local/bin/cod3",
-    shadowedBy: "/usr/local/bin/cod3",
+    installedPath: "/home/test/.local/bin/fieldpane",
+    shadowedBy: "/usr/local/bin/fieldpane",
   });
   await act(() => registry.refresh(desktopCliCommandStateAtom));
   const remove = screen.getByRole("button", { name: "Remove" });

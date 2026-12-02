@@ -1,14 +1,17 @@
 import {
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
-} from "@cod3/contracts";
-import type { DesktopSshEnvironmentBootstrap, DesktopSshEnvironmentTarget } from "@cod3/contracts";
-import { waitForHttpReady as waitForHttpReadyShared } from "@cod3/shared/httpReadiness";
-import { cliReleaseDownloadBaseUrl } from "@cod3/shared/cliRelease";
-import * as KeyedLock from "@cod3/shared/KeyedLock";
-import * as NetService from "@cod3/shared/Net";
-import { extractJsonObject, fromLenientJson } from "@cod3/shared/schemaJson";
-import { satisfiesSemverRange } from "@cod3/shared/semver";
+} from "@fieldpane/contracts";
+import type {
+  DesktopSshEnvironmentBootstrap,
+  DesktopSshEnvironmentTarget,
+} from "@fieldpane/contracts";
+import { waitForHttpReady as waitForHttpReadyShared } from "@fieldpane/shared/httpReadiness";
+import { cliReleaseDownloadBaseUrl } from "@fieldpane/shared/cliRelease";
+import * as KeyedLock from "@fieldpane/shared/KeyedLock";
+import * as NetService from "@fieldpane/shared/Net";
+import { extractJsonObject, fromLenientJson } from "@fieldpane/shared/schemaJson";
+import { satisfiesSemverRange } from "@fieldpane/shared/semver";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";
@@ -104,7 +107,7 @@ const REMOTE_LAUNCH_TIMEOUT_MS =
   REMOTE_OWNER_WAIT_MS +
   REMOTE_LAUNCH_BASE_TIMEOUT_MS;
 
-export interface RemoteCod3RunnerOptions {
+export interface RemoteFieldpaneRunnerOptions {
   readonly nodeScriptPath?: string | null;
   readonly nodeEngineRange?: string | null;
   readonly archiveVersion?: string | null;
@@ -112,7 +115,7 @@ export interface RemoteCod3RunnerOptions {
 }
 
 export interface SshEnvironmentManagerOptions {
-  readonly resolveCliRunner?: Effect.Effect<RemoteCod3RunnerOptions>;
+  readonly resolveCliRunner?: Effect.Effect<RemoteFieldpaneRunnerOptions>;
   // Identifies this install to the remote across edits of a connection; null when unknown.
   readonly resolveLauncherId?: Effect.Effect<string | null>;
 }
@@ -147,11 +150,11 @@ type SshEnvironmentEffectError =
   | SshPasswordPromptError
   | NetService.NetError;
 
-function isNodeScriptRunner(runner: RemoteCod3RunnerOptions | undefined): boolean {
+function isNodeScriptRunner(runner: RemoteFieldpaneRunnerOptions | undefined): boolean {
   return Boolean(runner?.nodeScriptPath?.trim());
 }
 
-function sshRunnerLogFields(runner: RemoteCod3RunnerOptions | undefined) {
+function sshRunnerLogFields(runner: RemoteFieldpaneRunnerOptions | undefined) {
   if (runner?.nodeScriptPath?.trim()) {
     return { runner: "node-script", nodeScriptPath: runner.nodeScriptPath.trim() };
   }
@@ -379,12 +382,12 @@ const REMOTE_NODE_ENV_SCRIPT = `prepend_path_if_dir() {
 }
 
 remote_node_satisfies_engine() {
-  COD3_NODE_ENGINE_RANGE=@@COD3_NODE_ENGINE_RANGE@@
-  if [ -z "$COD3_NODE_ENGINE_RANGE" ]; then
+  FIELDPANE_NODE_ENGINE_RANGE=@@FIELDPANE_NODE_ENGINE_RANGE@@
+  if [ -z "$FIELDPANE_NODE_ENGINE_RANGE" ]; then
     return 0
   fi
-  node - "$COD3_NODE_ENGINE_RANGE" <<'NODE'
-@@COD3_NODE_ENGINE_CHECK_SCRIPT@@
+  node - "$FIELDPANE_NODE_ENGINE_RANGE" <<'NODE'
+@@FIELDPANE_NODE_ENGINE_CHECK_SCRIPT@@
 NODE
 }
 
@@ -451,9 +454,9 @@ ensure_remote_node_path() {
   fi
 
   if ! command -v node >/dev/null 2>&1 && [ -d "$NVM_DIR/versions/node" ]; then
-    for COD3_NODE_BIN in "$NVM_DIR"/versions/node/*/bin; do
-      if [ -x "$COD3_NODE_BIN/node" ]; then
-        PATH="$COD3_NODE_BIN:$PATH"
+    for FIELDPANE_NODE_BIN in "$NVM_DIR"/versions/node/*/bin; do
+      if [ -x "$FIELDPANE_NODE_BIN/node" ]; then
+        PATH="$FIELDPANE_NODE_BIN:$PATH"
         export PATH
       fi
     done
@@ -465,9 +468,9 @@ ensure_remote_node_path() {
 
 const REMOTE_RUNNER_SCRIPT = `#!/bin/sh
 set -eu
-@@COD3_NODE_ENV_SCRIPT@@
-COD3_NODE_SCRIPT_PATH=@@COD3_NODE_SCRIPT_PATH@@
-if [ -n "$COD3_NODE_SCRIPT_PATH" ]; then
+@@FIELDPANE_NODE_ENV_SCRIPT@@
+FIELDPANE_NODE_SCRIPT_PATH=@@FIELDPANE_NODE_SCRIPT_PATH@@
+if [ -n "$FIELDPANE_NODE_SCRIPT_PATH" ]; then
   # Dev mode: a source checkout on the remote. This is the only path that
   # needs Node, so Node discovery runs here and nowhere else.
   ensure_remote_node_path || true
@@ -475,114 +478,114 @@ if [ -n "$COD3_NODE_SCRIPT_PATH" ]; then
     printf 'Remote host is missing node on PATH. Install Node or configure a supported version manager for non-interactive shells.\\n' >&2
     exit 1
   fi
-  exec node "$COD3_NODE_SCRIPT_PATH" "$@"
+  exec node "$FIELDPANE_NODE_SCRIPT_PATH" "$@"
 fi
-COD3_ARCHIVE_VERSION=@@COD3_ARCHIVE_VERSION@@
-if [ -z "$COD3_ARCHIVE_VERSION" ]; then
-  printf 'No cod3 release version was provided for the remote runtime.\\n' >&2
+FIELDPANE_ARCHIVE_VERSION=@@FIELDPANE_ARCHIVE_VERSION@@
+if [ -z "$FIELDPANE_ARCHIVE_VERSION" ]; then
+  printf 'No fieldpane release version was provided for the remote runtime.\\n' >&2
   exit 1
 fi
-COD3_SYSTEM_EXECUTABLE="$(command -v cod3 2>/dev/null || true)"
-if [ -n "$COD3_SYSTEM_EXECUTABLE" ] && COD3_SYSTEM_VERSION="$("$COD3_SYSTEM_EXECUTABLE" --version 2>/dev/null)" && [ "$COD3_SYSTEM_VERSION" = "cod3 v$COD3_ARCHIVE_VERSION" ]; then
+FIELDPANE_SYSTEM_EXECUTABLE="$(command -v fieldpane 2>/dev/null || true)"
+if [ -n "$FIELDPANE_SYSTEM_EXECUTABLE" ] && FIELDPANE_SYSTEM_VERSION="$("$FIELDPANE_SYSTEM_EXECUTABLE" --version 2>/dev/null)" && [ "$FIELDPANE_SYSTEM_VERSION" = "fieldpane v$FIELDPANE_ARCHIVE_VERSION" ]; then
   # A matching host-provided runtime supports platforms such as musl Linux,
   # where the portable release archive cannot run.
-  exec "$COD3_SYSTEM_EXECUTABLE" "$@"
+  exec "$FIELDPANE_SYSTEM_EXECUTABLE" "$@"
 fi
 # Self-contained release archive: no Node, npm, or compiler on the remote.
-# Unpacked into the pinned-runtime layout so \`cod3 service install\` reuses it.
-COD3_RELEASE_BASE_URL=@@COD3_RELEASE_BASE_URL@@
-COD3_RUNTIME_DIR="$HOME/.cod3/runtime/versions/$COD3_ARCHIVE_VERSION"
-cod3_runtime_ready() {
-  [ -x "$COD3_RUNTIME_DIR/cod3" ] && [ "$(cat "$COD3_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$COD3_ARCHIVE_VERSION" ]
+# Unpacked into the pinned-runtime layout so \`fieldpane service install\` reuses it.
+FIELDPANE_RELEASE_BASE_URL=@@FIELDPANE_RELEASE_BASE_URL@@
+FIELDPANE_RUNTIME_DIR="$HOME/.fieldpane/runtime/versions/$FIELDPANE_ARCHIVE_VERSION"
+fieldpane_runtime_ready() {
+  [ -x "$FIELDPANE_RUNTIME_DIR/fieldpane" ] && [ "$(cat "$FIELDPANE_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$FIELDPANE_ARCHIVE_VERSION" ]
 }
-if ! cod3_runtime_ready; then
-  mkdir -p "$HOME/.cod3/runtime/versions"
-  COD3_LOCK="$HOME/.cod3/runtime/versions/.$COD3_ARCHIVE_VERSION.install.lock"
+if ! fieldpane_runtime_ready; then
+  mkdir -p "$HOME/.fieldpane/runtime/versions"
+  FIELDPANE_LOCK="$HOME/.fieldpane/runtime/versions/.$FIELDPANE_ARCHIVE_VERSION.install.lock"
   # uutils mkdir can report success on EEXIST, so use shell noclobber.
   # An empty lock gets a short grace period for its owner to publish a PID.
-  COD3_LOCK_WAITED=0
-  COD3_LOCK_UNOWNED=0
-  while ! (set -C; printf '%s\\n' "$$" > "$COD3_LOCK") 2>/dev/null; do
-    COD3_LOCK_OWNER="$(cat "$COD3_LOCK" 2>/dev/null || true)"
-    if [ -n "$COD3_LOCK_OWNER" ]; then
-      COD3_LOCK_UNOWNED=0
-      if ! kill -0 "$COD3_LOCK_OWNER" 2>/dev/null; then
-        rm -rf "$COD3_LOCK"
+  FIELDPANE_LOCK_WAITED=0
+  FIELDPANE_LOCK_UNOWNED=0
+  while ! (set -C; printf '%s\\n' "$$" > "$FIELDPANE_LOCK") 2>/dev/null; do
+    FIELDPANE_LOCK_OWNER="$(cat "$FIELDPANE_LOCK" 2>/dev/null || true)"
+    if [ -n "$FIELDPANE_LOCK_OWNER" ]; then
+      FIELDPANE_LOCK_UNOWNED=0
+      if ! kill -0 "$FIELDPANE_LOCK_OWNER" 2>/dev/null; then
+        rm -rf "$FIELDPANE_LOCK"
         continue
       fi
     else
-      COD3_LOCK_UNOWNED=$((COD3_LOCK_UNOWNED + 1))
-      if [ "$COD3_LOCK_UNOWNED" -ge 5 ]; then
-        rm -rf "$COD3_LOCK"
+      FIELDPANE_LOCK_UNOWNED=$((FIELDPANE_LOCK_UNOWNED + 1))
+      if [ "$FIELDPANE_LOCK_UNOWNED" -ge 5 ]; then
+        rm -rf "$FIELDPANE_LOCK"
         continue
       fi
     fi
-    if [ "$COD3_LOCK_WAITED" -ge @@COD3_ARCHIVE_LOCK_WAIT_SECONDS@@ ]; then
-      printf 'Another cod3 %s installation has held %s for too long.\\n' "$COD3_ARCHIVE_VERSION" "$COD3_LOCK" >&2
+    if [ "$FIELDPANE_LOCK_WAITED" -ge @@FIELDPANE_ARCHIVE_LOCK_WAIT_SECONDS@@ ]; then
+      printf 'Another fieldpane %s installation has held %s for too long.\\n' "$FIELDPANE_ARCHIVE_VERSION" "$FIELDPANE_LOCK" >&2
       exit 1
     fi
     sleep 1
-    COD3_LOCK_WAITED=$((COD3_LOCK_WAITED + 1))
+    FIELDPANE_LOCK_WAITED=$((FIELDPANE_LOCK_WAITED + 1))
   done
-  trap 'rm -rf "$COD3_LOCK"' EXIT
+  trap 'rm -rf "$FIELDPANE_LOCK"' EXIT
 fi
-if ! cod3_runtime_ready; then
+if ! fieldpane_runtime_ready; then
   # Keep aligned with CLI_ARCHIVE_PLATFORM_KEYS in packages/shared/src/cliRelease.ts.
   case "$(uname -s) $(uname -m)" in
-    "Darwin arm64") COD3_PLATFORM_KEY="darwin-arm64" ;;
-    "Linux arm64" | "Linux aarch64") COD3_PLATFORM_KEY="linux-arm64" ;;
-    "Linux x86_64" | "Linux amd64") COD3_PLATFORM_KEY="linux-x64" ;;
-    *) printf 'Remote host %s has no cod3 release archive.\\n' "$(uname -s) $(uname -m)" >&2; exit 1 ;;
+    "Darwin arm64") FIELDPANE_PLATFORM_KEY="darwin-arm64" ;;
+    "Linux arm64" | "Linux aarch64") FIELDPANE_PLATFORM_KEY="linux-arm64" ;;
+    "Linux x86_64" | "Linux amd64") FIELDPANE_PLATFORM_KEY="linux-x64" ;;
+    *) printf 'Remote host %s has no fieldpane release archive.\\n' "$(uname -s) $(uname -m)" >&2; exit 1 ;;
   esac
-  COD3_ARCHIVE="cod3-$COD3_ARCHIVE_VERSION-$COD3_PLATFORM_KEY.tar.gz"
+  FIELDPANE_ARCHIVE="fieldpane-$FIELDPANE_ARCHIVE_VERSION-$FIELDPANE_PLATFORM_KEY.tar.gz"
   if ! command -v tar >/dev/null 2>&1; then
-    printf 'Remote host needs tar to unpack %s. Install tar on it and try again.\\n' "$COD3_ARCHIVE" >&2
+    printf 'Remote host needs tar to unpack %s. Install tar on it and try again.\\n' "$FIELDPANE_ARCHIVE" >&2
     exit 1
   fi
-  COD3_STAGING="$(mktemp -d "$HOME/.cod3/runtime/versions/.staging-XXXXXX")"
-  trap 'rm -rf "$COD3_STAGING" "$COD3_LOCK"' EXIT
-  cod3_fetch() {
+  FIELDPANE_STAGING="$(mktemp -d "$HOME/.fieldpane/runtime/versions/.staging-XXXXXX")"
+  trap 'rm -rf "$FIELDPANE_STAGING" "$FIELDPANE_LOCK"' EXIT
+  fieldpane_fetch() {
     if command -v curl >/dev/null 2>&1; then curl -fsSL --connect-timeout 30 --max-time "$3" "$1" -o "$2"
     elif command -v wget >/dev/null 2>&1; then wget -q --timeout=30 --tries=1 "$1" -O "$2"
-    else printf 'Remote host needs curl or wget to download %s.\\n' "$COD3_ARCHIVE" >&2; exit 1
+    else printf 'Remote host needs curl or wget to download %s.\\n' "$FIELDPANE_ARCHIVE" >&2; exit 1
     fi || {
-      printf 'Could not download cod3 %s from %s. If this host cannot reach it, install cod3 %s on it with https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.sh (COD3_VERSION=%s; COD3_RELEASE_BASE_URL selects a mirror).\\n' "$COD3_ARCHIVE_VERSION" "$1" "$COD3_ARCHIVE_VERSION" "$COD3_ARCHIVE_VERSION" >&2
+      printf 'Could not download fieldpane %s from %s. If this host cannot reach it, install Fieldpane %s on it with https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.sh (FIELDPANE_VERSION=%s; FIELDPANE_RELEASE_BASE_URL selects a mirror).\\n' "$FIELDPANE_ARCHIVE_VERSION" "$1" "$FIELDPANE_ARCHIVE_VERSION" "$FIELDPANE_ARCHIVE_VERSION" >&2
       exit 1
     }
   }
-  cod3_fetch "$COD3_RELEASE_BASE_URL/v$COD3_ARCHIVE_VERSION/SHA256SUMS" "$COD3_STAGING/SHA256SUMS" @@COD3_ARCHIVE_CHECKSUMS_SECONDS@@
-  cod3_fetch "$COD3_RELEASE_BASE_URL/v$COD3_ARCHIVE_VERSION/$COD3_ARCHIVE" "$COD3_STAGING/$COD3_ARCHIVE" @@COD3_ARCHIVE_DOWNLOAD_SECONDS@@
-  COD3_EXPECTED="$(grep " \\*\\{0,1\\}$COD3_ARCHIVE$" "$COD3_STAGING/SHA256SUMS" | cut -d' ' -f1)"
+  fieldpane_fetch "$FIELDPANE_RELEASE_BASE_URL/v$FIELDPANE_ARCHIVE_VERSION/SHA256SUMS" "$FIELDPANE_STAGING/SHA256SUMS" @@FIELDPANE_ARCHIVE_CHECKSUMS_SECONDS@@
+  fieldpane_fetch "$FIELDPANE_RELEASE_BASE_URL/v$FIELDPANE_ARCHIVE_VERSION/$FIELDPANE_ARCHIVE" "$FIELDPANE_STAGING/$FIELDPANE_ARCHIVE" @@FIELDPANE_ARCHIVE_DOWNLOAD_SECONDS@@
+  FIELDPANE_EXPECTED="$(grep " \\*\\{0,1\\}$FIELDPANE_ARCHIVE$" "$FIELDPANE_STAGING/SHA256SUMS" | cut -d' ' -f1)"
   if command -v sha256sum >/dev/null 2>&1; then
-    COD3_ACTUAL="$(sha256sum < "$COD3_STAGING/$COD3_ARCHIVE" | cut -d' ' -f1)"
+    FIELDPANE_ACTUAL="$(sha256sum < "$FIELDPANE_STAGING/$FIELDPANE_ARCHIVE" | cut -d' ' -f1)"
   else
-    COD3_ACTUAL="$(shasum -a 256 < "$COD3_STAGING/$COD3_ARCHIVE" | cut -d' ' -f1)"
+    FIELDPANE_ACTUAL="$(shasum -a 256 < "$FIELDPANE_STAGING/$FIELDPANE_ARCHIVE" | cut -d' ' -f1)"
   fi
-  if [ -z "$COD3_EXPECTED" ] || [ "$COD3_ACTUAL" != "$COD3_EXPECTED" ]; then
-    printf 'Checksum mismatch for %s.\\n' "$COD3_ARCHIVE" >&2; exit 1
+  if [ -z "$FIELDPANE_EXPECTED" ] || [ "$FIELDPANE_ACTUAL" != "$FIELDPANE_EXPECTED" ]; then
+    printf 'Checksum mismatch for %s.\\n' "$FIELDPANE_ARCHIVE" >&2; exit 1
   fi
-  if ! COD3_TAR_ERROR="$(tar -xzf "$COD3_STAGING/$COD3_ARCHIVE" -C "$COD3_STAGING" --strip-components=1 2>&1)"; then
+  if ! FIELDPANE_TAR_ERROR="$(tar -xzf "$FIELDPANE_STAGING/$FIELDPANE_ARCHIVE" -C "$FIELDPANE_STAGING" --strip-components=1 2>&1)"; then
     # Some tars (BusyBox) gunzip internally, so gzip is only blamed once extraction fails.
-    if command -v gzip >/dev/null 2>&1; then printf '%s\\n' "$COD3_TAR_ERROR" >&2
-    else printf 'Remote host needs gzip to unpack %s. Install gzip on it and try again.\\n' "$COD3_ARCHIVE" >&2
+    if command -v gzip >/dev/null 2>&1; then printf '%s\\n' "$FIELDPANE_TAR_ERROR" >&2
+    else printf 'Remote host needs gzip to unpack %s. Install gzip on it and try again.\\n' "$FIELDPANE_ARCHIVE" >&2
     fi
     exit 1
   fi
-  rm -f "$COD3_STAGING/$COD3_ARCHIVE" "$COD3_STAGING/SHA256SUMS"
+  rm -f "$FIELDPANE_STAGING/$FIELDPANE_ARCHIVE" "$FIELDPANE_STAGING/SHA256SUMS"
   # Prove the binary runs here (libc, arch) before marking it ready, or every
   # later launch would exec a broken install instead of retrying.
-  if ! "$COD3_STAGING/cod3" --version >/dev/null 2>&1; then
-    printf 'The cod3 %s executable does not run on this host.\\n' "$COD3_ARCHIVE_VERSION" >&2; exit 1
+  if ! "$FIELDPANE_STAGING/fieldpane" --version >/dev/null 2>&1; then
+    printf 'The Fieldpane %s executable does not run on this host.\\n' "$FIELDPANE_ARCHIVE_VERSION" >&2; exit 1
   fi
-  printf '%s\\n' "$COD3_ARCHIVE_VERSION" > "$COD3_STAGING/.install-complete"
-  rm -rf "$COD3_RUNTIME_DIR"
-  mv "$COD3_STAGING" "$COD3_RUNTIME_DIR"
+  printf '%s\\n' "$FIELDPANE_ARCHIVE_VERSION" > "$FIELDPANE_STAGING/.install-complete"
+  rm -rf "$FIELDPANE_RUNTIME_DIR"
+  mv "$FIELDPANE_STAGING" "$FIELDPANE_RUNTIME_DIR"
 fi
-if [ -n "\${COD3_LOCK:-}" ]; then
-  rm -rf "$COD3_LOCK"
+if [ -n "\${FIELDPANE_LOCK:-}" ]; then
+  rm -rf "$FIELDPANE_LOCK"
   trap - EXIT
 fi
-exec "$COD3_RUNTIME_DIR/cod3" "$@"
+exec "$FIELDPANE_RUNTIME_DIR/fieldpane" "$@"
 `;
 
 // kill -0 also passes for a zombie, a reused PID and, on Linux, a thread ID,
@@ -599,28 +602,28 @@ const REMOTE_MANAGED_SERVER_RUNNING_SCRIPT = `managed_server_running() {
   ! ps -ww -o args= -p "$$" >/dev/null 2>&1
 }`;
 
-// NFS-shared homes can link ~/.cod3 to a directory that does not exist yet, and
+// NFS-shared homes can link ~/.fieldpane to a directory that does not exist yet, and
 // mkdir -p fails with EEXIST on a dangling symlink, so create its target first.
-const REMOTE_ENSURE_COD3_HOME_SCRIPT = `if [ -L "$HOME/.cod3" ] && [ ! -e "$HOME/.cod3" ]; then
-  (cd "$HOME" && mkdir -p "$(readlink .cod3)")
+const REMOTE_ENSURE_FIELDPANE_HOME_SCRIPT = `if [ -L "$HOME/.fieldpane" ] && [ ! -e "$HOME/.fieldpane" ]; then
+  (cd "$HOME" && mkdir -p "$(readlink .fieldpane)")
 fi`;
 
 const REMOTE_LAUNCH_SCRIPT = `set -eu
-@@COD3_NODE_ENV_SCRIPT@@
+@@FIELDPANE_NODE_ENV_SCRIPT@@
 STATE_KEY="$1"
 LAUNCHER_ID="\${2:-}"
-STATE_DIR="$HOME/.cod3/ssh-launch/$STATE_KEY"
-DEFAULT_SERVER_HOME="$HOME/.cod3"
+STATE_DIR="$HOME/.fieldpane/ssh-launch/$STATE_KEY"
+DEFAULT_SERVER_HOME="$HOME/.fieldpane"
 DEFAULT_RUNTIME_FILE="$DEFAULT_SERVER_HOME/userdata/server-runtime.json"
 PORT_FILE="$STATE_DIR/port"
 PID_FILE="$STATE_DIR/pid"
 MANAGED_FILE="$STATE_DIR/managed"
 LOG_FILE="$STATE_DIR/server.log"
-RUNNER_FILE="$STATE_DIR/run-cod3.sh"
-RUNNER_NEXT="$STATE_DIR/run-cod3.next.$$"
+RUNNER_FILE="$STATE_DIR/run-fieldpane.sh"
+RUNNER_NEXT="$STATE_DIR/run-fieldpane.next.$$"
 LAUNCH_LOCK="$DEFAULT_SERVER_HOME/ssh-launch/.launch.lock"
 LAUNCH_BREAK_LOCK="$LAUNCH_LOCK.break"
-@@COD3_ENSURE_COD3_HOME_SCRIPT@@
+@@FIELDPANE_ENSURE_FIELDPANE_HOME_SCRIPT@@
 mkdir -p "$STATE_DIR"
 cleanup_launch() {
   rm -f "$RUNNER_NEXT"
@@ -635,11 +638,11 @@ trap cleanup_launch EXIT
 # the lock is released.
 trap 'exit 1' HUP INT PIPE TERM
 cat >"$RUNNER_NEXT" <<'SH'
-@@COD3_RUNNER_SCRIPT@@
+@@FIELDPANE_RUNNER_SCRIPT@@
 SH
 chmod 700 "$RUNNER_NEXT"
-COD3_ARCHIVE_MODE=@@COD3_ARCHIVE_MODE@@
-if [ "$COD3_ARCHIVE_MODE" = "1" ]; then
+FIELDPANE_ARCHIVE_MODE=@@FIELDPANE_ARCHIVE_MODE@@
+if [ "$FIELDPANE_ARCHIVE_MODE" = "1" ]; then
   # The archive ships the helpers below inside the executable; the remote
   # needs no Node at all. Resolving the runner once here also downloads the
   # archive before the port and readiness probes rely on it.
@@ -681,11 +684,11 @@ while ! (set -C; printf '%s\\n' "$$" >"$LAUNCH_LOCK") 2>/dev/null; do
       continue
     fi
   fi
-  if [ "$LAUNCH_LOCK_WAITED" -ge @@COD3_LAUNCH_LOCK_WAIT_SECONDS@@ ]; then
+  if [ "$LAUNCH_LOCK_WAITED" -ge @@FIELDPANE_LAUNCH_LOCK_WAIT_SECONDS@@ ]; then
     if [ -e "$LAUNCH_BREAK_LOCK" ]; then
-      printf 'A cod3 server launch stopped while recovering %s. If no launch is running, delete %s.\\n' "$LAUNCH_LOCK" "$LAUNCH_BREAK_LOCK" >&2
+      printf 'A Fieldpane server launch stopped while recovering %s. If no launch is running, delete %s.\\n' "$LAUNCH_LOCK" "$LAUNCH_BREAK_LOCK" >&2
     else
-      printf 'Another cod3 server launch has held %s for too long.\\n' "$LAUNCH_LOCK" >&2
+      printf 'Another Fieldpane server launch has held %s for too long.\\n' "$LAUNCH_LOCK" >&2
     fi
     exit 1
   fi
@@ -701,27 +704,27 @@ if [ -n "$LAUNCHER_ID" ]; then
   printf '%s\\n' "$LAUNCHER_ID" >"$STATE_DIR/launcher"
 fi
 pick_port() {
-  if [ "$COD3_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper pick-port "$PORT_FILE" "@@COD3_DEFAULT_REMOTE_PORT@@" "@@COD3_REMOTE_PORT_SCAN_WINDOW@@"
+  if [ "$FIELDPANE_ARCHIVE_MODE" = "1" ]; then
+    "$RUNNER_FILE" __ssh-helper pick-port "$PORT_FILE" "@@FIELDPANE_DEFAULT_REMOTE_PORT@@" "@@FIELDPANE_REMOTE_PORT_SCAN_WINDOW@@"
     return
   fi
-  node - "$PORT_FILE" "@@COD3_DEFAULT_REMOTE_PORT@@" "@@COD3_REMOTE_PORT_SCAN_WINDOW@@" <<'NODE'
-@@COD3_PICK_PORT_SCRIPT@@
+  node - "$PORT_FILE" "@@FIELDPANE_DEFAULT_REMOTE_PORT@@" "@@FIELDPANE_REMOTE_PORT_SCAN_WINDOW@@" <<'NODE'
+@@FIELDPANE_PICK_PORT_SCRIPT@@
 NODE
 }
 wait_ready() {
-  if [ "$COD3_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper wait-ready "$REMOTE_PORT" "$1" "@@COD3_READY_PROBE_TIMEOUT_MS@@"
+  if [ "$FIELDPANE_ARCHIVE_MODE" = "1" ]; then
+    "$RUNNER_FILE" __ssh-helper wait-ready "$REMOTE_PORT" "$1" "@@FIELDPANE_READY_PROBE_TIMEOUT_MS@@"
     return
   fi
-  node - "$REMOTE_PORT" "$1" "@@COD3_READY_PROBE_TIMEOUT_MS@@" <<'NODE'
-@@COD3_WAIT_READY_SCRIPT@@
+  node - "$REMOTE_PORT" "$1" "@@FIELDPANE_READY_PROBE_TIMEOUT_MS@@" <<'NODE'
+@@FIELDPANE_WAIT_READY_SCRIPT@@
 NODE
 }
 wait_for_pid_exit() {
   PID_TO_WAIT="$1"
   WAIT_COUNT=0
-  while kill -0 "$PID_TO_WAIT" 2>/dev/null && [ "$WAIT_COUNT" -lt @@COD3_PID_EXIT_WAIT_TICKS@@ ]; do
+  while kill -0 "$PID_TO_WAIT" 2>/dev/null && [ "$WAIT_COUNT" -lt @@FIELDPANE_PID_EXIT_WAIT_TICKS@@ ]; do
     WAIT_COUNT=$((WAIT_COUNT + 1))
     sleep 0.1
   done
@@ -736,17 +739,17 @@ server_running() {
 }
 # An older client replacing a same-or-newer server would run below the database's migrations.
 keeps_running_server() {
-  [ "$COD3_ARCHIVE_MODE" = "1" ] &&
+  [ "$FIELDPANE_ARCHIVE_MODE" = "1" ] &&
     "$RUNNER_FILE" __ssh-helper keep-server "$DEFAULT_RUNTIME_FILE" "$REMOTE_PID" >/dev/null 2>&1
 }
-@@COD3_MANAGED_SERVER_RUNNING_SCRIPT@@
+@@FIELDPANE_MANAGED_SERVER_RUNNING_SCRIPT@@
 # The server publishes its runtime record only after it answers, so one that
 # has published and now refuses every connection has closed its listener to
 # shut down; a starting server has not published yet. Exit 2 means refused.
 managed_server_stopping() {
   [ "$DEFAULT_RUNTIME_PID" = "$REMOTE_PID" ] || return 1
   READY_STATUS=0
-  wait_ready "@@COD3_REUSE_READY_TIMEOUT_MS@@" || READY_STATUS=$?
+  wait_ready "@@FIELDPANE_REUSE_READY_TIMEOUT_MS@@" || READY_STATUS=$?
   [ "$READY_STATUS" -eq 2 ]
 }
 # Both are SQLite locks the OS drops with their holder: a server holds
@@ -754,7 +757,7 @@ managed_server_stopping() {
 # before it starts a server, between two of them during its own update, until
 # it stops or idles behind another server.
 home_owned() {
-  if [ "$COD3_ARCHIVE_MODE" = "1" ]; then
+  if [ "$FIELDPANE_ARCHIVE_MODE" = "1" ]; then
     "$RUNNER_FILE" __ssh-helper home-owned "$DEFAULT_SERVER_HOME" 2>/dev/null
     return
   fi
@@ -783,7 +786,7 @@ process.exitCode =
 NODE
 }
 resolve_default_runtime_port() {
-  if [ "$COD3_ARCHIVE_MODE" = "1" ]; then
+  if [ "$FIELDPANE_ARCHIVE_MODE" = "1" ]; then
     "$RUNNER_FILE" __ssh-helper runtime-port "$DEFAULT_RUNTIME_FILE"
     return
   fi
@@ -810,11 +813,11 @@ NODE
 }
 # This script ships with the SSH client; older clients do not honor this marker.
 update_remaining() {
-  if [ "$COD3_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper update-remaining "$DEFAULT_SERVER_HOME/runtime/@@COD3_UPDATE_MARKER_FILE@@"
+  if [ "$FIELDPANE_ARCHIVE_MODE" = "1" ]; then
+    "$RUNNER_FILE" __ssh-helper update-remaining "$DEFAULT_SERVER_HOME/runtime/@@FIELDPANE_UPDATE_MARKER_FILE@@"
     return
   fi
-  node - "$DEFAULT_SERVER_HOME/runtime/@@COD3_UPDATE_MARKER_FILE@@" <<'NODE'
+  node - "$DEFAULT_SERVER_HOME/runtime/@@FIELDPANE_UPDATE_MARKER_FILE@@" <<'NODE'
 const fs = require("node:fs");
 const path = process.argv[2];
 try {
@@ -822,7 +825,7 @@ try {
   const now = Date.now();
   if (Number.isFinite(startedAt) && Number.isFinite(expiresAt) &&
       startedAt <= now && expiresAt > now && expiresAt > startedAt) {
-    process.stdout.write(String(Math.min(expiresAt - now, @@COD3_UPDATE_TTL_MS@@)));
+    process.stdout.write(String(Math.min(expiresAt - now, @@FIELDPANE_UPDATE_TTL_MS@@)));
   }
 } catch {}
 NODE
@@ -848,7 +851,7 @@ if [ -n "$DEFAULT_REMOTE_PORT" ] && [ "$REMOTE_MANAGED" = "managed" ] && [ "$DEF
   return 0
 elif [ -n "$DEFAULT_REMOTE_PORT" ]; then
   REMOTE_PORT="$DEFAULT_REMOTE_PORT"
-  if wait_ready "@@COD3_REUSE_READY_TIMEOUT_MS@@"; then
+  if wait_ready "@@FIELDPANE_REUSE_READY_TIMEOUT_MS@@"; then
     ADOPTED_PID="$DEFAULT_RUNTIME_PID"
     if [ "$REMOTE_MANAGED" = "managed" ]; then
       if managed_server_running "$REMOTE_PID"; then
@@ -893,7 +896,7 @@ if adopt_default_server && [ -n "$ADOPTED_PID" ] && [ -n "$LAUNCHER_ID" ]; then
     printf 'external\\n' >"$SIBLING_DIR/managed"
     rm -f "$SIBLING_DIR/pid"
     RUNNER_CHANGED=1
-    if cmp -s "$RUNNER_FILE" "$SIBLING_DIR/run-cod3.sh"; then
+    if cmp -s "$RUNNER_FILE" "$SIBLING_DIR/run-fieldpane.sh"; then
       RUNNER_CHANGED=0
     fi
     break
@@ -904,7 +907,7 @@ if [ "$REMOTE_MANAGED" = "external" ]; then
   # it again could catch a momentary stall and launch a second server beside it.
   if server_running "$ADOPTED_PID"; then
     :
-  elif [ -z "$REMOTE_PORT" ] || ! wait_ready "@@COD3_REUSE_READY_TIMEOUT_MS@@"; then
+  elif [ -z "$REMOTE_PORT" ] || ! wait_ready "@@FIELDPANE_REUSE_READY_TIMEOUT_MS@@"; then
     REMOTE_PID=""
     REMOTE_PORT=""
     REMOTE_MANAGED=""
@@ -921,14 +924,14 @@ elif [ -n "$REMOTE_PORT" ] && managed_server_running "$REMOTE_PID"; then
   elif managed_server_stopping; then
     wait_for_pid_exit "$REMOTE_PID"
     if managed_server_running "$REMOTE_PID"; then
-      printf 'The previous remote cod3 server (PID %s) is still shutting down. Retry once it has exited.\\n' "$REMOTE_PID" >&2
+      printf 'The previous remote Fieldpane server (PID %s) is still shutting down. Retry once it has exited.\\n' "$REMOTE_PID" >&2
       exit 1
     fi
     REMOTE_PID=""
     REMOTE_PORT=""
     REMOTE_MANAGED=""
-  elif ! wait_ready "@@COD3_READY_TIMEOUT_MS@@"; then
-    printf 'Remote cod3 server is still running but did not become ready. Retry the connection; the server was left running.\\n' >&2
+  elif ! wait_ready "@@FIELDPANE_READY_TIMEOUT_MS@@"; then
+    printf 'Remote Fieldpane server is still running but did not become ready. Retry the connection; the server was left running.\\n' >&2
     exit 1
   fi
 else
@@ -944,7 +947,7 @@ if [ -z "$REMOTE_PORT" ] && [ -z "$DEFAULT_RUNTIME_INFO" ]; then
     [ "$SIBLING_DIR" != "$STATE_DIR" ] && [ "$(cat "$SIBLING_DIR/managed" 2>/dev/null || true)" = "managed" ] || continue
     managed_server_running "$(cat "$SIBLING_DIR/pid" 2>/dev/null || true)" || continue
     REMOTE_PORT="$(cat "$SIBLING_DIR/port" 2>/dev/null || true)"
-    if [ -n "$REMOTE_PORT" ] && wait_ready "@@COD3_REUSE_READY_TIMEOUT_MS@@"; then
+    if [ -n "$REMOTE_PORT" ] && wait_ready "@@FIELDPANE_REUSE_READY_TIMEOUT_MS@@"; then
       REMOTE_MANAGED="external"
       rm -f "$PID_FILE"
       printf '%s\\n' "$REMOTE_PORT" >"$PORT_FILE"
@@ -959,11 +962,11 @@ if [ -z "$REMOTE_PORT" ]; then
   # The sleep count bounds a host clock that stops advancing.
   UPDATE_WAITED=0
   UPDATE_SAW_MARKER=0
-  while [ "$UPDATE_WAITED" -le @@COD3_UPDATE_TTL_SECONDS@@ ]; do
+  while [ "$UPDATE_WAITED" -le @@FIELDPANE_UPDATE_TTL_SECONDS@@ ]; do
     UPDATE_REMAINING="$(update_remaining 2>/dev/null || true)"
     [ -n "$UPDATE_REMAINING" ] || break
     UPDATE_SAW_MARKER=1
-    [ "$UPDATE_WAITED" -lt @@COD3_UPDATE_TTL_SECONDS@@ ] || break
+    [ "$UPDATE_WAITED" -lt @@FIELDPANE_UPDATE_TTL_SECONDS@@ ] || break
     if adopt_default_server; then break; fi
     REMOTE_PID=""
     REMOTE_PORT=""
@@ -985,14 +988,14 @@ fi
 # held and start one only once it is free. The managed server an update just
 # stopped may still be exiting. The sleep count bounds a host clock that stops.
 OWNER_WAITED=0
-OWNER_DEADLINE=$(($(date +%s) + @@COD3_READY_TIMEOUT_SECONDS@@))
+OWNER_DEADLINE=$(($(date +%s) + @@FIELDPANE_READY_TIMEOUT_SECONDS@@))
 while [ -z "$REMOTE_PORT" ] && ! managed_server_running "$(cat "$PID_FILE" 2>/dev/null || true)" && home_owned; do
   if adopt_default_server; then break; fi
   REMOTE_PID=""
   REMOTE_PORT=""
   REMOTE_MANAGED=""
-  if [ "$OWNER_WAITED" -ge @@COD3_READY_TIMEOUT_SECONDS@@ ] || [ "$(date +%s)" -ge "$OWNER_DEADLINE" ]; then
-    printf 'A cod3 server or boot service holds %s but did not become ready, so no second server was started. Retry once it has started.\\n' "$DEFAULT_SERVER_HOME" >&2
+  if [ "$OWNER_WAITED" -ge @@FIELDPANE_READY_TIMEOUT_SECONDS@@ ] || [ "$(date +%s)" -ge "$OWNER_DEADLINE" ]; then
+    printf 'A Fieldpane server or boot service holds %s but did not become ready, so no second server was started. Retry once it has started.\\n' "$DEFAULT_SERVER_HOME" >&2
     exit 1
   fi
   sleep 1
@@ -1001,7 +1004,7 @@ done
 if [ -z "$REMOTE_PORT" ]; then
   REMOTE_PORT="$(pick_port)" || true
   if [ -z "$REMOTE_PORT" ]; then
-    if [ "$COD3_ARCHIVE_MODE" = "1" ]; then
+    if [ "$FIELDPANE_ARCHIVE_MODE" = "1" ]; then
       printf 'Failed to find an available port on the remote host.\\n' >&2
     else
       printf 'Failed to find an available port on the remote host. Ensure node is available on PATH.\\n' >&2
@@ -1011,7 +1014,7 @@ if [ -z "$REMOTE_PORT" ]; then
   # Start this launch's log empty. Unlink rather than truncate: a process from an
   # earlier launch can still hold the old log open and keep writing to it.
   rm -f "$LOG_FILE"
-  nohup env COD3_NO_BROWSER=1 "$RUNNER_FILE" serve --host 127.0.0.1 --port "$REMOTE_PORT" --base-dir "$DEFAULT_SERVER_HOME" >>"$LOG_FILE" 2>&1 < /dev/null &
+  nohup env FIELDPANE_NO_BROWSER=1 "$RUNNER_FILE" serve --host 127.0.0.1 --port "$REMOTE_PORT" --base-dir "$DEFAULT_SERVER_HOME" >>"$LOG_FILE" 2>&1 < /dev/null &
   REMOTE_PID="$!"
   printf '%s\\n' "$REMOTE_PID" >"$PID_FILE"
   printf '%s\\n' "$REMOTE_PORT" >"$PORT_FILE"
@@ -1020,8 +1023,8 @@ if [ -z "$REMOTE_PORT" ]; then
   if [ -z "$LAUNCHER_ID" ]; then
     rm -f "$STATE_DIR/launcher"
   fi
-  if ! wait_ready "@@COD3_READY_TIMEOUT_MS@@"; then
-    printf 'Remote cod3 server did not become ready on 127.0.0.1:%s.\\n' "$REMOTE_PORT" >&2
+  if ! wait_ready "@@FIELDPANE_READY_TIMEOUT_MS@@"; then
+    printf 'Remote Fieldpane server did not become ready on 127.0.0.1:%s.\\n' "$REMOTE_PORT" >&2
     if [ -s "$LOG_FILE" ]; then
       tail -n 80 "$LOG_FILE" >&2 2>/dev/null || true
     else
@@ -1034,7 +1037,7 @@ if [ -z "$REMOTE_PORT" ]; then
   fi
   # Keep the lock until another alias's launch can find this server, or it
   # would start a second one that loses the home's owner lock.
-  RECORD_DEADLINE=$(($(date +%s) + @@COD3_RUNTIME_RECORD_WAIT_SECONDS@@))
+  RECORD_DEADLINE=$(($(date +%s) + @@FIELDPANE_RUNTIME_RECORD_WAIT_SECONDS@@))
   while [ "$(date +%s)" -lt "$RECORD_DEADLINE" ]; do
     DEFAULT_RUNTIME_INFO="$(resolve_default_runtime_port 2>/dev/null || true)"
     [ "\${DEFAULT_RUNTIME_INFO%% *}" = "$REMOTE_PID" ] && break
@@ -1058,13 +1061,13 @@ printf '{"remotePort":%s,"serverKind":"%s"}\\n' "$REMOTE_PORT" "\${REMOTE_MANAGE
 `;
 
 const REMOTE_PAIRING_SCRIPT = `set -eu
-STATE_DIR="$HOME/.cod3/ssh-launch/@@COD3_STATE_KEY@@"
-DEFAULT_SERVER_HOME="$HOME/.cod3"
-RUNNER_FILE="$STATE_DIR/run-cod3.sh"
-@@COD3_ENSURE_COD3_HOME_SCRIPT@@
+STATE_DIR="$HOME/.fieldpane/ssh-launch/@@FIELDPANE_STATE_KEY@@"
+DEFAULT_SERVER_HOME="$HOME/.fieldpane"
+RUNNER_FILE="$STATE_DIR/run-fieldpane.sh"
+@@FIELDPANE_ENSURE_FIELDPANE_HOME_SCRIPT@@
 mkdir -p "$STATE_DIR"
 cat >"$RUNNER_FILE" <<'SH'
-@@COD3_RUNNER_SCRIPT@@
+@@FIELDPANE_RUNNER_SCRIPT@@
 SH
 chmod 700 "$RUNNER_FILE"
 PAIRING_BASE_DIR="$DEFAULT_SERVER_HOME"
@@ -1072,13 +1075,13 @@ PAIRING_BASE_DIR="$DEFAULT_SERVER_HOME"
 `;
 
 const REMOTE_STOP_SCRIPT = `set -eu
-STATE_DIR="$HOME/.cod3/ssh-launch/@@COD3_STATE_KEY@@"
+STATE_DIR="$HOME/.fieldpane/ssh-launch/@@FIELDPANE_STATE_KEY@@"
 PID_FILE="$STATE_DIR/pid"
 PORT_FILE="$STATE_DIR/port"
 MANAGED_FILE="$STATE_DIR/managed"
 REMOTE_MANAGED="$(cat "$MANAGED_FILE" 2>/dev/null || true)"
 REMOTE_PID="$(cat "$PID_FILE" 2>/dev/null || true)"
-@@COD3_MANAGED_SERVER_RUNNING_SCRIPT@@
+@@FIELDPANE_MANAGED_SERVER_RUNNING_SCRIPT@@
 if [ "$REMOTE_MANAGED" != "external" ] && managed_server_running "$REMOTE_PID"; then
   kill "$REMOTE_PID" 2>/dev/null || true
   WAIT_COUNT=0
@@ -1087,7 +1090,7 @@ if [ "$REMOTE_MANAGED" != "external" ] && managed_server_running "$REMOTE_PID"; 
     sleep 0.1
   done
   if kill -0 "$REMOTE_PID" 2>/dev/null; then
-    printf 'Remote cod3 server with PID %s did not stop within 2 seconds. Its ownership files were kept.\\n' "$REMOTE_PID" >&2
+    printf 'Remote Fieldpane server with PID %s did not stop within 2 seconds. Its ownership files were kept.\\n' "$REMOTE_PID" >&2
     exit 1
   fi
 fi
@@ -1096,7 +1099,7 @@ printf '{"stopped":true}\\n'
 `;
 
 const REMOTE_LOG_TAIL_SCRIPT = `set -eu
-STATE_DIR="$HOME/.cod3/ssh-launch/@@COD3_STATE_KEY@@"
+STATE_DIR="$HOME/.fieldpane/ssh-launch/@@FIELDPANE_STATE_KEY@@"
 LOG_FILE="$STATE_DIR/server.log"
 if [ -f "$LOG_FILE" ]; then
   tail -n 80 "$LOG_FILE" 2>/dev/null || true
@@ -1108,7 +1111,7 @@ export class SshInvalidArchiveVersionError extends Schema.TaggedError<SshInvalid
   { archiveVersion: Schema.String },
 ) {
   override get message(): string {
-    return `'${this.archiveVersion}' is not an exact cod3 version and cannot name a runtime directory.`;
+    return `'${this.archiveVersion}' is not an exact fieldpane version and cannot name a runtime directory.`;
   }
 }
 
@@ -1123,11 +1126,11 @@ export class SshMissingRunnerError extends Schema.TaggedError<SshMissingRunnerEr
   {},
 ) {
   override get message(): string {
-    return "A remote cod3 runner needs an archive version or a node script path.";
+    return "A remote fieldpane runner needs an archive version or a node script path.";
   }
 }
 
-export function buildRemoteCod3RunnerScript(input?: RemoteCod3RunnerOptions): string {
+export function buildRemoteFieldpaneRunnerScript(input?: RemoteFieldpaneRunnerOptions): string {
   const nodeScriptPath = input?.nodeScriptPath?.trim() || "";
   const archiveVersion = input?.archiveVersion?.trim() || "";
   if (nodeScriptPath === "" && archiveVersion === "") {
@@ -1142,68 +1145,68 @@ export function buildRemoteCod3RunnerScript(input?: RemoteCod3RunnerOptions): st
   );
   return stripTrailingNewlines(
     applyScriptPlaceholders(REMOTE_RUNNER_SCRIPT, {
-      COD3_NODE_SCRIPT_PATH: shellSingleQuote(nodeScriptPath),
-      COD3_ARCHIVE_VERSION: shellSingleQuote(archiveVersion),
-      COD3_RELEASE_BASE_URL: shellSingleQuote(releaseBaseUrl),
-      COD3_ARCHIVE_LOCK_WAIT_SECONDS: String(REMOTE_ARCHIVE_LOCK_WAIT_SECONDS),
-      COD3_ARCHIVE_DOWNLOAD_SECONDS: String(REMOTE_ARCHIVE_DOWNLOAD_SECONDS),
-      COD3_ARCHIVE_CHECKSUMS_SECONDS: String(REMOTE_ARCHIVE_CHECKSUMS_SECONDS),
-      COD3_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
+      FIELDPANE_NODE_SCRIPT_PATH: shellSingleQuote(nodeScriptPath),
+      FIELDPANE_ARCHIVE_VERSION: shellSingleQuote(archiveVersion),
+      FIELDPANE_RELEASE_BASE_URL: shellSingleQuote(releaseBaseUrl),
+      FIELDPANE_ARCHIVE_LOCK_WAIT_SECONDS: String(REMOTE_ARCHIVE_LOCK_WAIT_SECONDS),
+      FIELDPANE_ARCHIVE_DOWNLOAD_SECONDS: String(REMOTE_ARCHIVE_DOWNLOAD_SECONDS),
+      FIELDPANE_ARCHIVE_CHECKSUMS_SECONDS: String(REMOTE_ARCHIVE_CHECKSUMS_SECONDS),
+      FIELDPANE_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
     }),
   );
 }
 
-export function buildRemoteNodeEnvScript(input?: RemoteCod3RunnerOptions): string {
+export function buildRemoteNodeEnvScript(input?: RemoteFieldpaneRunnerOptions): string {
   return stripTrailingNewlines(
     applyScriptPlaceholders(REMOTE_NODE_ENV_SCRIPT, {
-      COD3_NODE_ENGINE_RANGE: shellSingleQuote(input?.nodeEngineRange?.trim() || ""),
-      COD3_NODE_ENGINE_CHECK_SCRIPT: stripTrailingNewlines(buildRemoteNodeEngineCheckScript()),
+      FIELDPANE_NODE_ENGINE_RANGE: shellSingleQuote(input?.nodeEngineRange?.trim() || ""),
+      FIELDPANE_NODE_ENGINE_CHECK_SCRIPT: stripTrailingNewlines(buildRemoteNodeEngineCheckScript()),
     }),
   );
 }
 
-export function buildRemoteLaunchScript(input?: RemoteCod3RunnerOptions): string {
+export function buildRemoteLaunchScript(input?: RemoteFieldpaneRunnerOptions): string {
   return applyScriptPlaceholders(REMOTE_LAUNCH_SCRIPT, {
-    COD3_UPDATE_MARKER_FILE: DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
-    COD3_UPDATE_TTL_MS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS),
-    COD3_UPDATE_TTL_SECONDS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS / 1000),
-    COD3_ARCHIVE_MODE: isNodeScriptRunner(input) ? "0" : "1",
-    COD3_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
-    COD3_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteCod3RunnerScript(input)),
-    COD3_PICK_PORT_SCRIPT: stripTrailingNewlines(REMOTE_PICK_PORT_SCRIPT),
-    COD3_WAIT_READY_SCRIPT: stripTrailingNewlines(REMOTE_WAIT_READY_SCRIPT),
-    COD3_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
-    COD3_ENSURE_COD3_HOME_SCRIPT: REMOTE_ENSURE_COD3_HOME_SCRIPT,
-    COD3_DEFAULT_REMOTE_PORT: String(DEFAULT_REMOTE_PORT),
-    COD3_REMOTE_PORT_SCAN_WINDOW: String(REMOTE_PORT_SCAN_WINDOW),
-    COD3_READY_TIMEOUT_MS: String(REMOTE_READY_TIMEOUT_MS),
-    COD3_READY_TIMEOUT_SECONDS: String(REMOTE_READY_TIMEOUT_MS / 1000),
-    COD3_REUSE_READY_TIMEOUT_MS: String(REMOTE_REUSE_READY_TIMEOUT_MS),
-    COD3_READY_PROBE_TIMEOUT_MS: String(SSH_READY_PROBE_TIMEOUT_MS),
-    COD3_PID_EXIT_WAIT_TICKS: String(REMOTE_PID_EXIT_WAIT_MS / 100),
-    COD3_LAUNCH_LOCK_WAIT_SECONDS: String(REMOTE_LAUNCH_LOCK_WAIT_SECONDS),
-    COD3_RUNTIME_RECORD_WAIT_SECONDS: String(REMOTE_RUNTIME_RECORD_WAIT_SECONDS),
+    FIELDPANE_UPDATE_MARKER_FILE: DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
+    FIELDPANE_UPDATE_TTL_MS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS),
+    FIELDPANE_UPDATE_TTL_SECONDS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS / 1000),
+    FIELDPANE_ARCHIVE_MODE: isNodeScriptRunner(input) ? "0" : "1",
+    FIELDPANE_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
+    FIELDPANE_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteFieldpaneRunnerScript(input)),
+    FIELDPANE_PICK_PORT_SCRIPT: stripTrailingNewlines(REMOTE_PICK_PORT_SCRIPT),
+    FIELDPANE_WAIT_READY_SCRIPT: stripTrailingNewlines(REMOTE_WAIT_READY_SCRIPT),
+    FIELDPANE_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
+    FIELDPANE_ENSURE_FIELDPANE_HOME_SCRIPT: REMOTE_ENSURE_FIELDPANE_HOME_SCRIPT,
+    FIELDPANE_DEFAULT_REMOTE_PORT: String(DEFAULT_REMOTE_PORT),
+    FIELDPANE_REMOTE_PORT_SCAN_WINDOW: String(REMOTE_PORT_SCAN_WINDOW),
+    FIELDPANE_READY_TIMEOUT_MS: String(REMOTE_READY_TIMEOUT_MS),
+    FIELDPANE_READY_TIMEOUT_SECONDS: String(REMOTE_READY_TIMEOUT_MS / 1000),
+    FIELDPANE_REUSE_READY_TIMEOUT_MS: String(REMOTE_REUSE_READY_TIMEOUT_MS),
+    FIELDPANE_READY_PROBE_TIMEOUT_MS: String(SSH_READY_PROBE_TIMEOUT_MS),
+    FIELDPANE_PID_EXIT_WAIT_TICKS: String(REMOTE_PID_EXIT_WAIT_MS / 100),
+    FIELDPANE_LAUNCH_LOCK_WAIT_SECONDS: String(REMOTE_LAUNCH_LOCK_WAIT_SECONDS),
+    FIELDPANE_RUNTIME_RECORD_WAIT_SECONDS: String(REMOTE_RUNTIME_RECORD_WAIT_SECONDS),
   });
 }
 
-function buildRemotePairingScript(stateKey: string, input?: RemoteCod3RunnerOptions): string {
+function buildRemotePairingScript(stateKey: string, input?: RemoteFieldpaneRunnerOptions): string {
   return applyScriptPlaceholders(REMOTE_PAIRING_SCRIPT, {
-    COD3_STATE_KEY: stateKey,
-    COD3_ENSURE_COD3_HOME_SCRIPT: REMOTE_ENSURE_COD3_HOME_SCRIPT,
-    COD3_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteCod3RunnerScript(input)),
+    FIELDPANE_STATE_KEY: stateKey,
+    FIELDPANE_ENSURE_FIELDPANE_HOME_SCRIPT: REMOTE_ENSURE_FIELDPANE_HOME_SCRIPT,
+    FIELDPANE_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteFieldpaneRunnerScript(input)),
   });
 }
 
 function buildRemoteStopScript(stateKey: string): string {
   return applyScriptPlaceholders(REMOTE_STOP_SCRIPT, {
-    COD3_STATE_KEY: stateKey,
-    COD3_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
+    FIELDPANE_STATE_KEY: stateKey,
+    FIELDPANE_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
   });
 }
 
 function buildRemoteLogTailScript(stateKey: string): string {
   return applyScriptPlaceholders(REMOTE_LOG_TAIL_SCRIPT, {
-    COD3_STATE_KEY: stateKey,
+    FIELDPANE_STATE_KEY: stateKey,
   });
 }
 
@@ -1221,7 +1224,7 @@ export const launchOrReuseRemoteServer = Effect.fn("ssh/tunnel.launchOrReuseRemo
   function* (
     target: DesktopSshEnvironmentTarget,
     input?: SshAuth.SshAuthOptions,
-    runner?: RemoteCod3RunnerOptions,
+    runner?: RemoteFieldpaneRunnerOptions,
     launcherId?: string | null,
   ): Effect.fn.Return<
     { readonly remotePort: number; readonly remoteServerKind: "external" | "managed" | null },
@@ -1287,7 +1290,7 @@ export const launchOrReuseRemoteServer = Effect.fn("ssh/tunnel.launchOrReuseRemo
 export const issueRemotePairingToken = Effect.fn("ssh/tunnel.issueRemotePairingToken")(function* (
   target: DesktopSshEnvironmentTarget,
   input?: SshAuth.SshAuthOptions,
-  runner?: RemoteCod3RunnerOptions,
+  runner?: RemoteFieldpaneRunnerOptions,
 ): Effect.fn.Return<
   {
     readonly credential: string;
@@ -1938,7 +1941,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
   const createTunnelEntry = Effect.fn("ssh/tunnel.ensureTunnelEntry.create")(function* (input: {
     readonly key: string;
     readonly resolvedTarget: DesktopSshEnvironmentTarget;
-    readonly runner?: RemoteCod3RunnerOptions;
+    readonly runner?: RemoteFieldpaneRunnerOptions;
   }): Effect.fn.Return<SshTunnelEntry, SshEnvironmentEffectError, SshEnvironmentEffectContext> {
     yield* Effect.logDebug("ssh.environment.tunnel.create.start", {
       ...sshTargetLogFields(input.resolvedTarget),
@@ -2070,7 +2073,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
   const ensureTunnelEntry = Effect.fn("ssh/tunnel.ensureTunnelEntry")(function* (
     key: string,
     resolvedTarget: DesktopSshEnvironmentTarget,
-    runner?: RemoteCod3RunnerOptions,
+    runner?: RemoteFieldpaneRunnerOptions,
   ): Effect.fn.Return<SshTunnelEntry, SshEnvironmentEffectError, SshEnvironmentEffectContext> {
     const entry = tunnels.get(key) ?? null;
 
@@ -2271,7 +2274,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
 export class SshEnvironmentManager extends Context.Service<
   SshEnvironmentManager,
   SshEnvironmentManagerShape
->()("@cod3/ssh/tunnel/SshEnvironmentManager") {
+>()("@fieldpane/ssh/tunnel/SshEnvironmentManager") {
   static readonly layer = (options: SshEnvironmentManagerOptions = {}) =>
     Layer.effect(SshEnvironmentManager, makeSshEnvironmentManager(options));
 }

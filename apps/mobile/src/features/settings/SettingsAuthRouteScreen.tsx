@@ -9,14 +9,14 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 
 import { hasCloudPublicConfig } from "../cloud/publicConfig";
-import { Cod3ConnectProfilePage } from "../cloud/Cod3ConnectProfilePage";
+import { FieldpaneConnectProfilePage } from "../cloud/FieldpaneConnectProfilePage";
 
 const USER_PROFILE_CUSTOM_PAGES = [
   {
-    path: "cod3-connect",
-    label: "cod3 Connect",
+    path: "fieldpane-connect",
+    label: "Fieldpane Connect",
     icon: "globe",
-    content: <Cod3ConnectProfilePage />,
+    content: <FieldpaneConnectProfilePage />,
   },
 ] satisfies UserProfileCustomPage[];
 
@@ -35,8 +35,8 @@ function ConfiguredSettingsAuthRouteScreen() {
   if (isSignedIn && !hasBeenSignedIn) setHasBeenSignedIn(true);
 
   // Clerk reports sign-out only through its auth store (the native profile view
-  // and the cod3 Connect page can both sign out), so this follows that store.
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- pops the navigator when Clerk's auth store reports a sign-out from the profile view or Connect page
+  // and the Fieldpane Connect page can both sign out), so this follows that store.
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- pops the navigator when Clerk's auth store reports a sign-out from the profile view or Connect page
   useEffect(() => {
     if (hasBeenSignedIn && isLoaded && isSignedIn === false) {
       navigation.goBack();

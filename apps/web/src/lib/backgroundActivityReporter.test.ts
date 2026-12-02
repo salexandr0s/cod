@@ -1,5 +1,5 @@
-import { EnvironmentRegistry } from "@cod3/client-runtime/connection";
-import { EnvironmentId, WS_METHODS } from "@cod3/contracts";
+import { EnvironmentRegistry } from "@fieldpane/client-runtime/connection";
+import { EnvironmentId, WS_METHODS } from "@fieldpane/contracts";
 import { afterEach, beforeEach, describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

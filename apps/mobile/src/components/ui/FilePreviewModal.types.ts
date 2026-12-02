@@ -1,4 +1,4 @@
-import type { AssetResource, EnvironmentId } from "@cod3/contracts";
+import type { AssetResource, EnvironmentId } from "@fieldpane/contracts";
 
 import type { FileBackedComposerAttachment } from "../../lib/composerImages";
 import type { MediaActionsSource } from "../../lib/mediaActionsSource";

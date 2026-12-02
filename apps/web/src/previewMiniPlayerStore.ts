@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
-import type { DevicePlatform, ScopedThreadRef } from "@cod3/contracts";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import type { DevicePlatform, ScopedThreadRef } from "@fieldpane/contracts";
 import { create } from "zustand";
 
 export interface PreviewMiniPlayerPosition {

@@ -1,6 +1,6 @@
-import { turnDiffSections } from "@cod3/client-runtime/state/thread-repositories";
-import type { EnvironmentId, OrchestrationGetTurnDiffResult, ThreadId } from "@cod3/contracts";
-import { quoteGitPatchPath, unquoteGitPatchPath } from "@cod3/shared/gitPatchPath";
+import { turnDiffSections } from "@fieldpane/client-runtime/state/thread-repositories";
+import type { EnvironmentId, OrchestrationGetTurnDiffResult, ThreadId } from "@fieldpane/contracts";
+import { quoteGitPatchPath, unquoteGitPatchPath } from "@fieldpane/shared/gitPatchPath";
 import * as Effect from "effect/Effect";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 
@@ -66,7 +66,7 @@ function patchInFolder(patch: string, folder: string): string {
       }
       const binary = BINARY_FILES.exec(line);
       return binary
-        ? // oxlint-disable-next-line cod3/no-untranslated-copy -- a line of Git patch text, parsed as a diff
+        ? // oxlint-disable-next-line fieldpane/no-untranslated-copy -- a line of Git patch text, parsed as a diff
           `Binary files ${pathInFolder(binary[1]!, folder, "a/")} and ${pathInFolder(binary[2]!, folder, "b/")} differ`
         : line;
     })

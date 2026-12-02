@@ -1,5 +1,5 @@
-import { revalidateOnMount } from "@cod3/client-runtime/state/runtime";
-import type { DesktopBridge, DesktopWslState } from "@cod3/contracts";
+import { revalidateOnMount } from "@fieldpane/client-runtime/state/runtime";
+import type { DesktopBridge, DesktopWslState } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";

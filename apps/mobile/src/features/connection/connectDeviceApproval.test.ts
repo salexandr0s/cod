@@ -1,4 +1,4 @@
-import type { AuthPairingLink } from "@cod3/contracts";
+import type { AuthPairingLink } from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

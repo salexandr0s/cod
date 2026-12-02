@@ -3,7 +3,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { mobile, type DeviceProvider } from "@e2e-dev/mobile";
 import { web } from "@e2e-dev/web";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import { createAgentDeviceClient } from "agent-device";
 import type { E2EConfig } from "e2e";
 import * as Effect from "effect/Effect";
@@ -18,7 +18,7 @@ const resolved = await Effect.gen(function* () {
   const path = yield* Path.Path;
   const env = yield* HostProcess.Environment;
   const scripts = yield* path.fromFileUrl(new URL(".", import.meta.url));
-  const home = path.resolve(scripts, "../.cod3/scenarios");
+  const home = path.resolve(scripts, "../.fieldpane/scenarios");
   // A pooled device reaches this machine over the tailnet, not localhost.
   const host = yield* run("tailscale", ["ip", "-4"]).pipe(
     Effect.map((result) => result.stdout.trim().split("\n")[0] ?? ""),
@@ -28,28 +28,28 @@ const resolved = await Effect.gen(function* () {
     node: yield* HostProcess.ExecutablePath,
     scripts,
     /** The checkout whose app runs. `prove-scenario.ts` points it at a base or head worktree. */
-    appDir: path.resolve(scripts, env.COD3_SCENARIO_APP_DIR ?? ".."),
+    appDir: path.resolve(scripts, env.FIELDPANE_SCENARIO_APP_DIR ?? ".."),
     home,
     startApp: path.join(scripts, "scenarios/start-app.ts"),
     // e2e gives the app only PATH, HOME and the temp directory. A scenario that needs more names
     // it here: exact names or prefixes ending in `*`, separated by commas.
-    inheritEnv: (env.COD3_SCENARIO_INHERIT_ENV ?? "")
+    inheritEnv: (env.FIELDPANE_SCENARIO_INHERIT_ENV ?? "")
       .split(",")
       .map((name) => name.trim())
       .filter((name) => name !== ""),
     mobile: {
       host: host || "127.0.0.1",
       // A mobile target has no `app.url`, so e2e cannot pick these ports.
-      serverPort: Number(env.COD3_SCENARIO_SERVER_PORT ?? 13_990),
-      metroPort: Number(env.COD3_SCENARIO_METRO_PORT ?? 8_190),
+      serverPort: Number(env.FIELDPANE_SCENARIO_SERVER_PORT ?? 13_990),
+      metroPort: Number(env.FIELDPANE_SCENARIO_METRO_PORT ?? 8_190),
     },
   };
 }).pipe(Effect.provide(NodeServices.layer), Effect.runPromise);
 
 export const APP_DIR = resolved.appDir;
-/** cod3 homes only scenarios use, recreated on every run. `.cod3` is gitignored. */
-export const COD3_HOME = resolved.home;
-export const MOBILE_COD3_HOME = `${COD3_HOME}-mobile`;
+/** fieldpane homes only scenarios use, recreated on every run. `.fieldpane` is gitignored. */
+export const FIELDPANE_HOME = resolved.home;
+export const MOBILE_FIELDPANE_HOME = `${FIELDPANE_HOME}-mobile`;
 export const MOBILE = resolved.mobile;
 const startApp = resolved.startApp;
 /**
@@ -95,7 +95,7 @@ const simlock = (device: string): DeviceProvider => {
         cwd: APP_DIR,
       },
     );
-    const scope = { tenant: "cod3-scenarios", runId: `${request.runId}-${request.slot}` };
+    const scope = { tenant: "fieldpane-scenarios", runId: `${request.runId}-${request.slot}` };
     // Simlock takes the lease id from the caller: 32 hex characters.
     const leaseId = (yield* (yield* SecureRandom.SecureRandom).uuidV4()).replaceAll("-", "");
     const lease = yield* call(`The pool leased no ${device}`, () =>
@@ -161,7 +161,7 @@ export default {
         readyUrl: `http://${LOOPBACK}:{port}/.well-known/cod3/environment`,
         command: {
           executable: resolved.node,
-          args: [startApp, "web", COD3_HOME, LOOPBACK, "{port}"],
+          args: [startApp, "web", FIELDPANE_HOME, LOOPBACK, "{port}"],
           cwd: APP_DIR,
           inheritEnv: resolved.inheritEnv,
           startupTimeout: 300_000,
@@ -174,7 +174,7 @@ export default {
       engine: mobile({
         platform: "ios",
         device: simlock("iPhone 18 Pro"),
-        session: "cod3-scenarios",
+        session: "fieldpane-scenarios",
       }),
       app: {
         bundleId: "io.github.salexandr0s.cod3.dev",
@@ -185,7 +185,7 @@ export default {
           args: [
             startApp,
             "mobile",
-            MOBILE_COD3_HOME,
+            MOBILE_FIELDPANE_HOME,
             String(MOBILE.serverPort),
             String(MOBILE.metroPort),
             MOBILE.host,

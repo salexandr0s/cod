@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@cod3/contracts";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@fieldpane/contracts";
 import { T, useLocale, Var } from "gt-react";
 
 import { languageLabel } from "./SpeechLanguageSelect";

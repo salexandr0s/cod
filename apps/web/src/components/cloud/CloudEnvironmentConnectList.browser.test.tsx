@@ -1,6 +1,6 @@
-import { BearerConnectionTarget } from "@cod3/client-runtime/connection";
-import type { Discovery } from "@cod3/client-runtime/relay";
-import { EnvironmentId } from "@cod3/contracts";
+import { BearerConnectionTarget } from "@fieldpane/client-runtime/connection";
+import type { Discovery } from "@fieldpane/client-runtime/relay";
+import { EnvironmentId } from "@fieldpane/contracts";
 import * as Option from "effect/Option";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -42,7 +42,7 @@ function discovered(
       endpoint: {
         httpBaseUrl: `https://${environmentId}.relay.test`,
         wsBaseUrl: `wss://${environmentId}.relay.test`,
-        providerKind: "cod3_relay",
+        providerKind: "fieldpane_relay",
       },
       linkedAt: "2026-10-01T00:00:00.000Z",
     },
@@ -71,7 +71,7 @@ function setup(discoveredEnvironments: Array<Discovery.RelayDiscoveredEnvironmen
 }
 
 describe("CloudEnvironmentConnectRows", () => {
-  it("does not offer a cod3 Connect route for the desktop's own WSL backend", async () => {
+  it("does not offer a Fieldpane Connect route for the desktop's own WSL backend", async () => {
     setup([
       discovered(primaryEnvironmentId, "This PC"),
       discovered(wslEnvironmentId, "Ubuntu (WSL)"),

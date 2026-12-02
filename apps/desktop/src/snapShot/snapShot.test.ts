@@ -1,6 +1,6 @@
 import { it as effectIt } from "@effect/vitest";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { parseKeybindingShortcut } from "@cod3/shared/keybindings";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { parseKeybindingShortcut } from "@fieldpane/shared/keybindings";
 import * as Effect from "effect/Effect";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -272,7 +272,7 @@ describe("findAccessibleWindow", () => {
   };
 
   const chromeCapture = {
-    title: "Issues · pingdotgg/cod3",
+    title: "Issues · pingdotgg/fieldpane",
     bounds: captured.bounds,
     platform: "darwin" as const,
     bundleId: "com.google.Chrome",
@@ -446,8 +446,8 @@ describe("findAccessibleWindow", () => {
   });
 
   it.each([
-    ["⠋ cod3", "cod3"],
-    ["cod3", "⠙ cod3"],
+    ["⠋ fieldpane", "fieldpane"],
+    ["fieldpane", "⠙ fieldpane"],
   ])("matches a Wayland spinner starting or stopping: %s → %s", (title, name) => {
     const windows = [{ name, bounds: captured.bounds }];
 
@@ -455,10 +455,10 @@ describe("findAccessibleWindow", () => {
   });
 
   it.each([
-    ["⠋ cod3", "⠙ private"],
-    ["cod3 ⠋", "cod3 ⠙"],
-    ["⠋cod3", "⠙cod3"],
-    ["⠁ cod3", "⠙ cod3"],
+    ["⠋ fieldpane", "⠙ private"],
+    ["fieldpane ⠋", "fieldpane ⠙"],
+    ["⠋fieldpane", "⠙fieldpane"],
+    ["⠁ fieldpane", "⠙ fieldpane"],
     ["⠋", "⠋"],
   ])("does not guess a Wayland title match: %s → %s", (title, name) => {
     expect(
@@ -493,7 +493,7 @@ describe("isWaylandSession", () => {
           const { createServer } = await import("node:net");
           const { tmpdir } = await import("node:os");
           const { join } = await import("node:path");
-          const runtimeDirectory = await mkdtemp(join(tmpdir(), "cod3-wayland-"));
+          const runtimeDirectory = await mkdtemp(join(tmpdir(), "fieldpane-wayland-"));
           const socketPath = join(runtimeDirectory, "wayland-0");
           const server = createServer();
           try {
@@ -512,9 +512,9 @@ describe("isWaylandSession", () => {
                 XDG_SESSION_TYPE: "x11",
               }),
             ).toBe(false);
-            expect(isWaylandSession("linux", { XDG_RUNTIME_DIR: "/nonexistent-cod3-test" })).toBe(
-              false,
-            );
+            expect(
+              isWaylandSession("linux", { XDG_RUNTIME_DIR: "/nonexistent-fieldpane-test" }),
+            ).toBe(false);
           } finally {
             if (server.listening) {
               await new Promise<void>((resolve, reject) => {

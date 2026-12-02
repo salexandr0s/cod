@@ -1,4 +1,4 @@
-import type { PromptLinkRepository } from "@cod3/shared/promptLinks";
+import type { PromptLinkRepository } from "@fieldpane/shared/promptLinks";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

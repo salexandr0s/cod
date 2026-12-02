@@ -1,4 +1,4 @@
-import type { ServerProviderSubProvider } from "@cod3/contracts";
+import type { ServerProviderSubProvider } from "@fieldpane/contracts";
 
 export interface SubProviderGroup<Model> {
   readonly subProvider: ServerProviderSubProvider;

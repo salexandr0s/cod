@@ -1,4 +1,4 @@
-import { EnvironmentId, type WorkflowRunReference } from "@cod3/contracts";
+import { EnvironmentId, type WorkflowRunReference } from "@fieldpane/contracts";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { FileCode2Icon } from "lucide-react";
@@ -214,7 +214,7 @@ export function WorkflowsPage() {
               >
                 <SelectTrigger
                   size="sm"
-                  aria-label={gt("Environment", { $context: "a cod3 server to pick" })}
+                  aria-label={gt("Environment", { $context: "a Fieldpane server to pick" })}
                 >
                   <SelectValue>
                     {away ??

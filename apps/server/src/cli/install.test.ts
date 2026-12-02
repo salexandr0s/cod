@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -14,20 +14,20 @@ import { installCli, isForegroundProcStat, isForegroundPs, offerCliInstall } fro
 
 const VERSION = packageJson.version;
 
-/** A standalone runtime in a temp cod3 home, started by the npm launcher from an npx cache. */
+/** A standalone runtime in a temp Fieldpane home, started by the npm launcher from an npx cache. */
 const setup = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-install-" });
-  const runtimeDir = path.join(root, ".cod3/runtime");
-  const executable = path.join(runtimeDir, "versions", VERSION, "cod3");
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-install-" });
+  const runtimeDir = path.join(root, ".fieldpane/runtime");
+  const executable = path.join(runtimeDir, "versions", VERSION, "fieldpane");
   yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
   yield* fs.writeFileString(executable, "");
-  const npmPackage = path.join(root, ".npm/_npx/abc/node_modules/cod3");
+  const npmPackage = path.join(root, ".npm/_npx/abc/node_modules/fieldpane");
   yield* fs.makeDirectory(path.join(npmPackage, "bin"), { recursive: true });
   yield* fs.writeFileString(
     path.join(npmPackage, "package.json"),
-    JSON.stringify({ name: "cod3", version: VERSION }),
+    JSON.stringify({ name: "fieldpane", version: VERSION }),
   );
   const binDir = path.join(root, "bin");
   const provide = <A, E, R>(effect: Effect.Effect<A, E, R>, env: NodeJS.ProcessEnv = {}) =>
@@ -39,22 +39,29 @@ const setup = Effect.gen(function* () {
       Effect.provideService(HostProcess.Environment, {
         PATH: "/usr/bin",
         SHELL: "/bin/zsh",
-        COD3_INSTALL_BIN_DIR: binDir,
-        COD3_NPM_LAUNCHER_PATH: path.join(npmPackage, "bin/cod3.mjs"),
+        FIELDPANE_INSTALL_BIN_DIR: binDir,
+        FIELDPANE_NPM_LAUNCHER_PATH: path.join(npmPackage, "bin/fieldpane.mjs"),
         ...env,
       }),
     );
-  return { root, npmPackage, runtimeDir, executable, link: path.join(binDir, "cod3"), provide };
+  return {
+    root,
+    npmPackage,
+    runtimeDir,
+    executable,
+    link: path.join(binDir, "fieldpane"),
+    provide,
+  };
 });
 
-it.layer(NodeServices.layer)("cod3 install", (it) => {
-  it.effect("installs the running runtime, records it, and never replaces another cod3", () =>
+it.layer(NodeServices.layer)("fieldpane install", (it) => {
+  it.effect("installs the running runtime, records it, and never replaces another fieldpane", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const { root, runtimeDir, executable, link, provide } = yield* setup;
 
-      const older = path.join(runtimeDir, "versions/0.0.1/cod3");
+      const older = path.join(runtimeDir, "versions/0.0.1/fieldpane");
       yield* fs.makeDirectory(path.dirname(link), { recursive: true });
       yield* fs.symlink(older, link);
       const installed = yield* provide(installCli());
@@ -62,47 +69,47 @@ it.layer(NodeServices.layer)("cod3 install", (it) => {
       assert.isFalse(installed.onPath);
       assert.include(installed.pathCommand, "$HOME/bin");
 
-      // A link written through a symlinked cod3 home is still ours.
+      // A link written through a symlinked Fieldpane home is still ours.
       const alias = path.join(root, "alias");
-      yield* fs.symlink(path.join(root, ".cod3"), alias);
+      yield* fs.symlink(path.join(root, ".fieldpane"), alias);
       yield* fs.remove(link);
-      yield* fs.symlink(path.join(alias, "runtime/versions", VERSION, "cod3"), link);
+      yield* fs.symlink(path.join(alias, "runtime/versions", VERSION, "fieldpane"), link);
       const onPath = yield* provide(installCli(), { PATH: `/usr/bin:${path.join(root, "bin")}/` });
       assert.isTrue(onPath.onPath);
-      // Another cod3 earlier on PATH still runs first, so `cod3` would not run this one.
+      // Another fieldpane earlier on PATH still runs first, so `fieldpane` would not run this one.
       const otherBin = path.join(root, "other-bin");
       yield* fs.makeDirectory(otherBin);
-      yield* fs.writeFileString(path.join(otherBin, "cod3"), "", { mode: 0o755 });
+      yield* fs.writeFileString(path.join(otherBin, "fieldpane"), "", { mode: 0o755 });
       const shadowed = yield* provide(installCli(), {
         PATH: `${otherBin}:${path.join(root, "bin")}`,
       });
       assert.isFalse(shadowed.onPath);
-      assert.equal(shadowed.shadowedBy, path.join(otherBin, "cod3"));
+      assert.equal(shadowed.shadowedBy, path.join(otherBin, "fieldpane"));
       assert.isUndefined(shadowed.pathCommand);
-      yield* fs.remove(path.join(otherBin, "cod3"));
-      yield* fs.makeDirectory(path.join(otherBin, "cod3"));
+      yield* fs.remove(path.join(otherBin, "fieldpane"));
+      yield* fs.makeDirectory(path.join(otherBin, "fieldpane"));
       const directory = yield* provide(installCli(), {
         PATH: `${otherBin}:${path.join(root, "bin")}`,
       });
       assert.isTrue(directory.onPath);
       assert.isUndefined(directory.shadowedBy);
       const recorded = yield* fs.readFileString(path.join(runtimeDir, "launchers"));
-      assert.equal(recorded, `\n${yield* fs.realPath(path.join(root, "bin"))}/cod3\n`);
+      assert.equal(recorded, `\n${yield* fs.realPath(path.join(root, "bin"))}/fieldpane\n`);
 
       yield* fs.remove(link);
       yield* fs.writeFileString(link, "#!/bin/sh\n");
       const error = yield* provide(installCli()).pipe(Effect.flip);
-      assert.include(error.message, "Another cod3 is already at");
+      assert.include(error.message, "Another Fieldpane is already at");
       assert.equal(yield* fs.readFileString(link), "#!/bin/sh\n");
 
-      // Only `<version>/cod3` is ours, not another program inside a version.
+      // Only `<version>/fieldpane` is ours, not another program inside a version.
       yield* fs.remove(link);
       yield* fs.symlink(path.join(runtimeDir, "versions/0.0.1/node"), link);
       const sibling = yield* provide(installCli()).pipe(Effect.flip);
-      assert.include(sibling.message, "Another cod3 is already at");
+      assert.include(sibling.message, "Another Fieldpane is already at");
       // This home's desktop launcher is replaced, as install.sh does.
       yield* fs.remove(link);
-      yield* fs.symlink(path.join(root, ".cod3/bin/cod3"), link);
+      yield* fs.symlink(path.join(root, ".fieldpane/bin/fieldpane"), link);
       yield* provide(installCli());
       assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
 
@@ -126,17 +133,18 @@ it.layer(NodeServices.layer)("cod3 install", (it) => {
       assert.equal(yield* fs.readFileString(link), "#!/bin/sh\necho raced\n");
       yield* fs.remove(link);
 
-      // Windows writes a cod3.cmd: only over its own, and only for paths cmd can run.
-      const shim = path.join(root, "bin", "cod3.cmd");
+      // Windows writes a fieldpane.cmd: only over its own, and only for paths cmd can run.
+      const shim = path.join(root, "bin", "fieldpane.cmd");
       const windows = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
         provide(effect.pipe(Effect.provideService(HostProcess.Platform, "win32")));
-      const desktopShim = '@echo off\r\nrem Written by cod3\r\n"C:\\cod3\\cod3.exe" "x" %*\r\n';
+      const desktopShim =
+        '@echo off\r\nrem Written by Fieldpane\r\n"C:\\fieldpane\\fieldpane.exe" "x" %*\r\n';
       yield* fs.writeFileString(shim, desktopShim);
       const foreignShim = yield* windows(installCli()).pipe(Effect.flip);
-      assert.include(foreignShim.message, "Another cod3 is already at");
+      assert.include(foreignShim.message, "Another Fieldpane is already at");
       assert.equal(yield* fs.readFileString(shim), desktopShim);
-      // A user's wrapper that also runs a managed cod3.exe is still theirs.
-      const wrapper = `@echo off\r\nset FOO=1\r\n"${path.join(runtimeDir, "versions/0.0.1/cod3.exe")}" %*`;
+      // A user's wrapper that also runs a managed fieldpane.exe is still theirs.
+      const wrapper = `@echo off\r\nset FOO=1\r\n"${path.join(runtimeDir, "versions/0.0.1/fieldpane.exe")}" %*`;
       yield* fs.writeFileString(shim, wrapper);
       yield* windows(installCli()).pipe(Effect.flip);
       assert.equal(yield* fs.readFileString(shim), wrapper);
@@ -149,7 +157,7 @@ it.layer(NodeServices.layer)("cod3 install", (it) => {
       yield* fs.remove(shim);
       yield* fs.writeFileString(
         shim,
-        `@echo off\r\n"${path.join(runtimeDir, "versions/0.0.1/cod3.exe")}" %*`,
+        `@echo off\r\n"${path.join(runtimeDir, "versions/0.0.1/fieldpane.exe")}" %*`,
       );
       const windowsInstalled = yield* windows(installCli());
       assert.equal(yield* fs.readFileString(shim), `@echo off\r\n"${executable}" %*`);
@@ -159,7 +167,7 @@ it.layer(NodeServices.layer)("cod3 install", (it) => {
         installCli().pipe(
           Effect.provideService(
             HostProcess.ExecutablePath,
-            path.join(runtimeDir, "versions/100%/cod3"),
+            path.join(runtimeDir, "versions/100%/fieldpane"),
           ),
         ),
       ).pipe(Effect.flip);
@@ -168,7 +176,7 @@ it.layer(NodeServices.layer)("cod3 install", (it) => {
   );
 
   it.effect(
-    "asks npx users without a cod3 command once per minor release and installs on yes",
+    "asks npx users without a Fieldpane command once per minor release and installs on yes",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -212,39 +220,39 @@ it.layer(NodeServices.layer)("cod3 install", (it) => {
         yield* offer(false, { args: ["status", "--json=true"] });
         const globalBin = path.join(root, "global-bin");
         yield* fs.makeDirectory(globalBin);
-        yield* fs.writeFileString(path.join(globalBin, "cod3"), "");
-        yield* fs.chmod(path.join(globalBin, "cod3"), 0o755);
+        yield* fs.writeFileString(path.join(globalBin, "fieldpane"), "");
+        yield* fs.chmod(path.join(globalBin, "fieldpane"), 0o755);
         yield* offer(false, { env: { PATH: globalBin } });
         assert.equal(asked, 0);
         assert.isFalse(yield* fs.exists(link));
 
-        // A directory or non-executable file named `cod3` on PATH is not an installed cod3.
+        // A directory or non-executable file named `fieldpane` on PATH is not an installed fieldpane.
         const dirBin = path.join(root, "dir-bin");
-        yield* fs.makeDirectory(path.join(dirBin, "cod3"), { recursive: true });
+        yield* fs.makeDirectory(path.join(dirBin, "fieldpane"), { recursive: true });
         const nonExecBin = path.join(root, "non-exec-bin");
         yield* fs.makeDirectory(nonExecBin);
-        yield* fs.writeFileString(path.join(nonExecBin, "cod3"), "");
+        yield* fs.writeFileString(path.join(nonExecBin, "fieldpane"), "");
         assert.isFalse(yield* offer(undefined, { env: { PATH: dirBin } }));
         assert.equal(asked, 1);
         assert.isFalse(yield* offer(undefined, { env: { PATH: nonExecBin } }));
         assert.equal(asked, 2);
         asked = 0;
 
-        // A runner's own .bin on PATH, even found through a bare launcher record, is not an installed cod3.
+        // A runner's own .bin on PATH, even found through a bare launcher record, is not an installed fieldpane.
         const npxBin = path.join(npmPackage, "../.bin");
         const pnpmBin = path.join(root, ".cache/pnpm/dlx/abc/node_modules/.bin");
         for (const bin of [npxBin, pnpmBin]) {
           yield* fs.makeDirectory(bin, { recursive: true });
-          yield* fs.writeFileString(path.join(bin, "cod3"), "");
-          yield* fs.chmod(path.join(bin, "cod3"), 0o755);
+          yield* fs.writeFileString(path.join(bin, "fieldpane"), "");
+          yield* fs.chmod(path.join(bin, "fieldpane"), 0o755);
         }
-        yield* fs.writeFileString(path.join(runtimeDir, "launchers"), "cod3\n");
+        yield* fs.writeFileString(path.join(runtimeDir, "launchers"), "fieldpane\n");
         assert.isFalse(yield* offer(undefined, { env: { PATH: `${npxBin}:${pnpmBin}` } }));
         assert.equal(asked, 1);
         assert.isFalse(yield* fs.exists(path.join(runtimeDir, "install-prompt-declined")));
         asked = 0;
 
-        // `service install` is not `cod3 install`; it still leaves the command unlinked.
+        // `service install` is not `fieldpane install`; it still leaves the command unlinked.
         yield* offer(false, { args: ["service", "install"] });
         assert.equal(asked, 1);
         yield* offer(false);
@@ -293,7 +301,7 @@ it.layer(NodeServices.layer)("cod3 install", (it) => {
     Effect.sync(() => {
       // The command name can hold spaces and parentheses.
       const stat = (pgrp: number, tpgid: number) =>
-        `4242 (cod3 (serve) x) S 100 ${pgrp} 100 34816 ${tpgid} 4194560 0 0`;
+        `4242 (fieldpane (serve) x) S 100 ${pgrp} 100 34816 ${tpgid} 4194560 0 0`;
       assert.isTrue(isForegroundProcStat(stat(4242, 4242)));
       assert.isFalse(isForegroundProcStat(stat(4242, 4300)));
       assert.isFalse(isForegroundProcStat(stat(4242, -1)));

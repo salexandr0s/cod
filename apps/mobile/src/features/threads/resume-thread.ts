@@ -3,8 +3,8 @@ import type {
   SetThreadInteractionModeInput,
   SetThreadRuntimeModeInput,
   StartThreadTurnInput,
-} from "@cod3/client-runtime/operations";
-import type { AtomCommandResult } from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/operations";
+import type { AtomCommandResult } from "@fieldpane/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   MessageId,
@@ -13,7 +13,7 @@ import type {
   RunId,
   RuntimeMode,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 type Command<Input, E> = (request: {
   readonly environmentId: EnvironmentId;

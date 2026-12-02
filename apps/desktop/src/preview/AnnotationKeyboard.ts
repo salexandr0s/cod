@@ -1,4 +1,4 @@
-import type { PreviewAnnotationSubmission } from "@cod3/contracts";
+import type { PreviewAnnotationSubmission } from "@fieldpane/contracts";
 
 interface AnnotationKeyboardEvent {
   readonly isTrusted: boolean;

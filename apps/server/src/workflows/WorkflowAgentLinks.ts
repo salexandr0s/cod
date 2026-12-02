@@ -1,4 +1,4 @@
-// Agent steps in a linked environment: the same three operations, as that environment's cod3 tools.
+// Agent steps in a linked environment: the same three operations, as that environment's fieldpane tools.
 import {
   type EnvironmentId,
   OrchestratorMcpFailure,
@@ -6,12 +6,12 @@ import {
   OrchestratorMcpThreadReadResult,
   OrchestratorMcpThreadSendResult,
   OrchestratorMcpThreadWaitResult,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   fileBasename,
   isWindowsDrivePath,
   normalizeProjectPathForComparison,
-} from "@cod3/shared/path";
+} from "@fieldpane/shared/path";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -35,7 +35,7 @@ import {
 // only ceiling on what it starts there is the access the link was paired with.
 const LIMITS = { runtimeMode: "full-access", interactionMode: "default" } as const;
 
-// cod3 Connect's edge drops a request that is idle for about 100 s, so a wait goes out in pieces.
+// Fieldpane Connect's edge drops a request that is idle for about 100 s, so a wait goes out in pieces.
 const WAIT_PIECE = Duration.seconds(50);
 
 /** The link is gone or the thread is: asking again cannot help. */
@@ -85,13 +85,14 @@ export const make = Effect.gen(function* () {
     const target = normalizeProjectPathForComparison(path);
     let cursor: number | null = 0;
     while (cursor !== null) {
-      const page: Schema.Schema.Type<typeof ProjectToolkit.tools.cod3_project_list.successSchema> =
-        yield* call(
-          environment,
-          "cod3_project_list",
-          ProjectToolkit.tools.cod3_project_list.successSchema,
-          { cursor, limit: 100 },
-        );
+      const page: Schema.Schema.Type<
+        typeof ProjectToolkit.tools.fieldpane_project_list.successSchema
+      > = yield* call(
+        environment,
+        "fieldpane_project_list",
+        ProjectToolkit.tools.fieldpane_project_list.successSchema,
+        { cursor, limit: 100 },
+      );
       const found = page.projects.find(
         (project) => normalizeProjectPathForComparison(project.workspaceRoot) === target,
       );
@@ -117,8 +118,8 @@ export const make = Effect.gen(function* () {
       : (path.split("/").findLast((part) => part.length > 0) ?? path);
     const created = yield* call(
       environment,
-      "cod3_project_create",
-      ProjectToolkit.tools.cod3_project_create.successSchema,
+      "fieldpane_project_create",
+      ProjectToolkit.tools.fieldpane_project_create.successSchema,
       { title, workspaceRoot: path },
     ).pipe(Effect.result);
     if (Result.isSuccess(created)) return created.success.id;
@@ -133,12 +134,17 @@ export const make = Effect.gen(function* () {
     let last: OrchestratorMcpThreadReadResult["items"][number] | undefined;
     let afterPosition: number | undefined;
     while (true) {
-      const read = yield* call(environment, "cod3_thread_read", OrchestratorMcpThreadReadResult, {
-        threadId: turn.threadId,
-        view: "messages",
-        limit: 100,
-        ...(afterPosition === undefined ? {} : { afterPosition }),
-      });
+      const read = yield* call(
+        environment,
+        "fieldpane_thread_read",
+        OrchestratorMcpThreadReadResult,
+        {
+          threadId: turn.threadId,
+          view: "messages",
+          limit: 100,
+          ...(afterPosition === undefined ? {} : { afterPosition }),
+        },
+      );
       last =
         read.items.findLast(
           (item) => item.type === "assistant_message" && item.runId === turn.turnId,
@@ -150,12 +156,17 @@ export const make = Effect.gen(function* () {
     let text = last.text ?? "";
     let textOffset = last.textTruncated ? (last.nextTextOffset ?? null) : null;
     while (textOffset !== null) {
-      const rest = yield* call(environment, "cod3_thread_read", OrchestratorMcpThreadReadResult, {
-        threadId: turn.threadId,
-        itemId: last.itemId,
-        textOffset,
-        maxCharsPerItem: 50_000,
-      });
+      const rest = yield* call(
+        environment,
+        "fieldpane_thread_read",
+        OrchestratorMcpThreadReadResult,
+        {
+          threadId: turn.threadId,
+          itemId: last.itemId,
+          textOffset,
+          maxCharsPerItem: 50_000,
+        },
+      );
       const part = rest.items[0];
       if (part === undefined) break;
       text += part.text ?? "";
@@ -180,13 +191,18 @@ export const make = Effect.gen(function* () {
       input.outputSchema === undefined ? {} : { outputSchema: input.outputSchema };
     if (input.thread !== undefined) {
       if (input.launch !== undefined) return yield* launchOnContinue;
-      const sent = yield* call(environment, "cod3_thread_send", OrchestratorMcpThreadSendResult, {
-        threadId: input.thread,
-        message: input.prompt,
-        mode: "queue",
-        ...outputSchema,
-        clientRequestId: requestId,
-      });
+      const sent = yield* call(
+        environment,
+        "fieldpane_thread_send",
+        OrchestratorMcpThreadSendResult,
+        {
+          threadId: input.thread,
+          message: input.prompt,
+          mode: "queue",
+          ...outputSchema,
+          clientRequestId: requestId,
+        },
+      );
       return { threadId: sent.threadId, turnId: sent.runId, environment };
     }
     if (input.project === undefined) {
@@ -199,8 +215,8 @@ export const make = Effect.gen(function* () {
       : input.project;
     const launched = yield* call(
       environment,
-      "cod3_thread_launch",
-      ProjectToolkit.tools.cod3_thread_launch.successSchema,
+      "fieldpane_thread_launch",
+      ProjectToolkit.tools.fieldpane_thread_launch.successSchema,
       {
         projectId,
         title: input.title,
@@ -244,7 +260,7 @@ export const make = Effect.gen(function* () {
         const piece = Math.min(left, Duration.toMillis(WAIT_PIECE));
         const waited = yield* call(
           environment,
-          "cod3_thread_wait",
+          "fieldpane_thread_wait",
           OrchestratorMcpThreadWaitResult,
           {
             threadId: turn.threadId,
@@ -258,11 +274,16 @@ export const make = Effect.gen(function* () {
         if (!waited.timedOut) return Option.none<Schema.Json>();
         left -= piece;
         if (left > 0) continue;
-        const read = yield* call(environment, "cod3_thread_read", OrchestratorMcpThreadReadResult, {
-          threadId: turn.threadId,
-          limit: 1,
-          runLimit: 1,
-        });
+        const read = yield* call(
+          environment,
+          "fieldpane_thread_read",
+          OrchestratorMcpThreadReadResult,
+          {
+            threadId: turn.threadId,
+            limit: 1,
+            runLimit: 1,
+          },
+        );
         const latest = read.recentRuns[0];
         if (latest === undefined || latest.runId === counted) return Option.none<Schema.Json>();
         // Quiet is counted from the thread's last turn: one under way, or one not yet counted.
@@ -271,17 +292,27 @@ export const make = Effect.gen(function* () {
       }
     });
     while (true) {
-      const waited = yield* call(environment, "cod3_thread_wait", OrchestratorMcpThreadWaitResult, {
-        threadId: turn.threadId,
-        runId: turn.turnId,
-        timeoutMs: Duration.toMillis(WAIT_PIECE),
-      });
+      const waited = yield* call(
+        environment,
+        "fieldpane_thread_wait",
+        OrchestratorMcpThreadWaitResult,
+        {
+          threadId: turn.threadId,
+          runId: turn.turnId,
+          timeoutMs: Duration.toMillis(WAIT_PIECE),
+        },
+      );
       if (waited.timedOut) continue;
-      const read = yield* call(environment, "cod3_thread_read", OrchestratorMcpThreadReadResult, {
-        threadId: turn.threadId,
-        limit: 1,
-        runLimit: 50,
-      });
+      const read = yield* call(
+        environment,
+        "fieldpane_thread_read",
+        OrchestratorMcpThreadReadResult,
+        {
+          threadId: turn.threadId,
+          limit: 1,
+          runLimit: 50,
+        },
+      );
       const status = read.recentRuns.find((run) => run.runId === turn.turnId)?.status;
       if (status === undefined) {
         return yield* new WorkflowAgentError({
@@ -315,7 +346,7 @@ export const make = Effect.gen(function* () {
 
   const interrupt = (threadId: string, environment: string, runId?: string) =>
     Effect.map(
-      call(environment, "cod3_thread_interrupt", OrchestratorMcpThreadInterruptResult, {
+      call(environment, "fieldpane_thread_interrupt", OrchestratorMcpThreadInterruptResult, {
         threadId,
         ...(runId === undefined ? {} : { runId }),
         reason: "Its workflow run was cancelled",

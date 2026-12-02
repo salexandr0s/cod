@@ -1,5 +1,5 @@
-import type { PullRequestActivity, PullRequestDetail } from "@cod3/contracts";
-import type { ReviewGuideGenerationInput } from "@cod3/provider-core/server/textGeneration";
+import type { PullRequestActivity, PullRequestDetail } from "@fieldpane/contracts";
+import type { ReviewGuideGenerationInput } from "@fieldpane/provider-core/server/textGeneration";
 
 const SETTLED_REMARK_CHARS = 200;
 

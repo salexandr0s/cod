@@ -13,10 +13,10 @@ import {
   type DesktopUpdateChannel,
   type DesktopUpdateStatusReport,
   type ResourceTelemetrySourceStatus,
-} from "@cod3/contracts";
-import { resolveServerBackgroundActivitySettings } from "@cod3/shared/backgroundActivitySettings";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { applyShellEnvironment } from "@cod3/shared/shell";
+} from "@fieldpane/contracts";
+import { resolveServerBackgroundActivitySettings } from "@fieldpane/shared/backgroundActivitySettings";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { applyShellEnvironment } from "@fieldpane/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -208,7 +208,7 @@ export class DesktopTelemetryReceiver extends Context.Service<
       Scope.Scope
     >;
   }
->()("cod3/resourceTelemetry/DesktopTelemetryReceiver") {}
+>()("fieldpane/resourceTelemetry/DesktopTelemetryReceiver") {}
 
 class DesktopShellCertificatesUpdateFailed extends Schema.TaggedError<DesktopShellCertificatesUpdateFailed>()(
   "DesktopShellCertificatesUpdateFailed",
@@ -270,7 +270,7 @@ export function makeApplyDesktopShellEnvironmentSnapshot(
         ),
       );
     }
-    if (message.discovered) delete environment.COD3_DESKTOP_SHELL_DISCOVERY_PENDING;
+    if (message.discovered) delete environment.FIELDPANE_DESKTOP_SHELL_DISCOVERY_PENDING;
   });
 }
 

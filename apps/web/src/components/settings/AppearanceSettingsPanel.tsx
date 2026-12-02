@@ -1,3 +1,4 @@
+import { PetSettings } from "../pets/PetSettings";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import { msg, useGT, useMessages } from "gt-react";
@@ -13,7 +14,7 @@ import {
   MIN_APPEARANCE_CONTRAST,
   MIN_GLASS_OPACITY,
   MIN_PANEL_ANIMATION_DURATION_MS,
-} from "@cod3/contracts/settings";
+} from "@fieldpane/contracts/settings";
 import {
   resolveSidebarStageBackdropVariant,
   type SidebarStageBackdropVariant,
@@ -495,6 +496,7 @@ export function AppearanceSettingsPanel() {
         </AdvancedSettings>
       </SettingsSection>
 
+      <PetSettings />
       <TypographySection />
     </SettingsPageContainer>
   );

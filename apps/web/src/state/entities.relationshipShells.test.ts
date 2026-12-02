@@ -1,4 +1,7 @@
-import type { OrchestrationV2ThreadProjection, OrchestrationV2ThreadShell } from "@cod3/contracts";
+import type {
+  OrchestrationV2ThreadProjection,
+  OrchestrationV2ThreadShell,
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { selectThreadRelationshipShells } from "./entities";

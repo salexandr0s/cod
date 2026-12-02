@@ -1,4 +1,4 @@
-import { ProviderInstanceId } from "@cod3/contracts";
+import { ProviderInstanceId } from "@fieldpane/contracts";
 import { assert, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

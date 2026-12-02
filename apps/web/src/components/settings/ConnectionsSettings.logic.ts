@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react";
 
 import { resolveDesktopPairingUrl, resolveHostedPairingUrl } from "./pairingUrls";
-import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@cod3/shared/remote";
+import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@fieldpane/shared/remote";
 import { readHostedPairingRequest } from "../../hostedPairing";
 import { m, type MessageResolver } from "../../i18n/messages";
 import {
@@ -27,7 +27,7 @@ import {
   type EnvironmentId,
   type ServerAuthPolicy,
   type ServerDirectEndpoint,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   getDesktopUpdateDownloadedVersion,
   resolveDesktopUpdateButtonAction,
@@ -509,7 +509,7 @@ export function resolveAccessEnvironmentId(input: {
   );
 }
 
-/** A short name for a cod3 Connect device: its label, or what it runs on. */
+/** A short name for a Fieldpane Connect device: its label, or what it runs on. */
 export function connectDeviceName(
   {
     client,
@@ -521,7 +521,7 @@ export function connectDeviceName(
   return client?.label ?? client?.os ?? client?.browser ?? resolve(msg("this device"));
 }
 
-/** How a cod3 Connect device describes itself. It can say anything, so the code is what to trust. */
+/** How a Fieldpane Connect device describes itself. It can say anything, so the code is what to trust. */
 export function describeConnectDeviceClient(
   {
     client,

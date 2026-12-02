@@ -1,5 +1,5 @@
 {
-  "name": "@cod3/source-control-core",
+  "name": "@fieldpane/source-control-core",
   "private": true,
   "type": "module",
   "exports": {
@@ -65,8 +65,8 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@cod3/contracts": "workspace:*",
-    "@cod3/shared": "workspace:*",
+    "@fieldpane/contracts": "workspace:*",
+    "@fieldpane/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

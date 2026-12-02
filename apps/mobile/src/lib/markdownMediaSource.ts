@@ -1,8 +1,8 @@
-import { classifyMarkdownImageSource } from "@cod3/client-runtime/markdown-images";
+import { classifyMarkdownImageSource } from "@fieldpane/client-runtime/markdown-images";
 import {
   resolveMediaSource,
   type ResolveMediaSourceInput,
-} from "@cod3/client-runtime/media-source";
+} from "@fieldpane/client-runtime/media-source";
 
 export function resolveMobileMarkdownMediaSource(href: string, input: ResolveMediaSourceInput) {
   const media = resolveMediaSource(href, input);

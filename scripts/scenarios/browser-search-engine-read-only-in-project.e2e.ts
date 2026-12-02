@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "Browser's Search engine is read-only while a project is selected",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    await cod3.project("demo");
-    await cod3.open("/settings/browser");
+  async ({ fieldpane, app, browser, screen }) => {
+    await fieldpane.project("demo");
+    await fieldpane.open("/settings/browser");
 
     await screen.getByRole("button", "Project scope: All projects").tap();
     await screen.getByRole("menuitemradio").filter({ hasText: "demo" }).tap();

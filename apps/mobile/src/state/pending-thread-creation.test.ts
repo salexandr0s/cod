@@ -6,8 +6,8 @@ import {
   ProviderInstanceId,
   RunId,
   ThreadId,
-} from "@cod3/contracts";
-import { isThreadWorking } from "@cod3/client-runtime/state/thread-inbox";
+} from "@fieldpane/contracts";
+import { isThreadWorking } from "@fieldpane/client-runtime/state/thread-inbox";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

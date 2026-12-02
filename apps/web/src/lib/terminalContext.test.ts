@@ -1,6 +1,6 @@
-import { ThreadId } from "@cod3/contracts";
+import { ThreadId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
-import { collectComposerContextReferences } from "@cod3/shared/composerContextReferences";
+import { collectComposerContextReferences } from "@fieldpane/shared/composerContextReferences";
 import { terminalContextRecord } from "./composerContextRecords";
 
 import {

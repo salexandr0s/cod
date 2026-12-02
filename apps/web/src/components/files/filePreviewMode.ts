@@ -1,6 +1,6 @@
-import type { AssetResource, ProjectReadFileError, ScopedThreadRef } from "@cod3/contracts";
-import { mediaFileReference } from "@cod3/client-runtime/media-reference";
-import { isHostPath, workspaceRelativeFilePath } from "@cod3/shared/path";
+import type { AssetResource, ProjectReadFileError, ScopedThreadRef } from "@fieldpane/contracts";
+import { mediaFileReference } from "@fieldpane/client-runtime/media-reference";
+import { isHostPath, workspaceRelativeFilePath } from "@fieldpane/shared/path";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

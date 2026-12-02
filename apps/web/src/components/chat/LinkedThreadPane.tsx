@@ -1,5 +1,8 @@
-import { isLinkedThreadWorking, linkedThreadFailure } from "@cod3/client-runtime/linked-thread";
-import type { ScopedThreadRef } from "@cod3/contracts";
+import {
+  isLinkedThreadWorking,
+  linkedThreadFailure,
+} from "@fieldpane/client-runtime/linked-thread";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { EyeIcon, PlugIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";

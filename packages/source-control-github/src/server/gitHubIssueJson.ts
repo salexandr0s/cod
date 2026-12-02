@@ -1,6 +1,6 @@
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@cod3/contracts";
+import { TrimmedNonEmptyString } from "@fieldpane/contracts";
 import type {
   IssueActor,
   IssueComment,
@@ -11,9 +11,9 @@ import type {
   IssueTemplate,
   IssueViewerPermissions,
   PullRequestState,
-} from "@cod3/contracts";
-import { decodeJsonResult } from "@cod3/shared/schemaJson";
-import type { TrackerIssueSummary } from "@cod3/source-control-core/server/IssueTracker";
+} from "@fieldpane/contracts";
+import { decodeJsonResult } from "@fieldpane/shared/schemaJson";
+import type { TrackerIssueSummary } from "@fieldpane/source-control-core/server/IssueTracker";
 
 import type * as Issues from "./issues.graphql.ts";
 import { toReactions } from "./gitHubPullRequestJson.ts";

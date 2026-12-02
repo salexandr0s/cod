@@ -1,4 +1,4 @@
-import { secondTick } from "@cod3/client-runtime/clock";
+import { secondTick } from "@fieldpane/client-runtime/clock";
 import { useSyncExternalStore } from "react";
 
 export function useNowSecond(): number {

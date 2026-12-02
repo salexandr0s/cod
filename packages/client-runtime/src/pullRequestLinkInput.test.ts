@@ -157,13 +157,15 @@ describe("resolveLinkPullRequestInput", () => {
 describe("parsePullRequestReference", () => {
   it("accepts legacy Azure DevOps pull request URLs", () => {
     expect(
-      parsePullRequestReference("https://acme.visualstudio.com/project/_git/cod3/pullrequest/42"),
-    ).toBe("https://acme.visualstudio.com/project/_git/cod3/pullrequest/42");
+      parsePullRequestReference(
+        "https://acme.visualstudio.com/project/_git/fieldpane/pullrequest/42",
+      ),
+    ).toBe("https://acme.visualstudio.com/project/_git/fieldpane/pullrequest/42");
     expect(
       parsePullRequestReference(
-        "https://acme.visualstudio.com/DefaultCollection/project/_git/cod3/pullrequest/42",
+        "https://acme.visualstudio.com/DefaultCollection/project/_git/fieldpane/pullrequest/42",
       ),
-    ).toBe("https://acme.visualstudio.com/DefaultCollection/project/_git/cod3/pullrequest/42");
+    ).toBe("https://acme.visualstudio.com/DefaultCollection/project/_git/fieldpane/pullrequest/42");
   });
 
   it.each([

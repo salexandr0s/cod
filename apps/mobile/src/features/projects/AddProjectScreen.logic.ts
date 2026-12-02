@@ -1,6 +1,6 @@
-import { canCreateProjectInEnvironment } from "@cod3/client-runtime/operations/projects";
-import type { EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
-import { type EnvironmentId, FilesystemBrowseError } from "@cod3/contracts";
+import { canCreateProjectInEnvironment } from "@fieldpane/client-runtime/operations/projects";
+import type { EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
+import { type EnvironmentId, FilesystemBrowseError } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 
 const isFilesystemBrowseError = Schema.is(FilesystemBrowseError);

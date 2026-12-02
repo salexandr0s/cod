@@ -1,18 +1,18 @@
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
-import type { StartThreadTurnInput } from "@cod3/client-runtime/operations";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
+import type { StartThreadTurnInput } from "@fieldpane/client-runtime/operations";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import {
   MessageId,
   ThreadId,
   type ModelSelection,
   type RuntimeMode,
   type ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { msg, useGT } from "gt-react-native";
 import { m } from "../../i18n/messages";
 

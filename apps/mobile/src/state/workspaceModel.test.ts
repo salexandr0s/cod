@@ -1,11 +1,17 @@
-import { EMPTY_SHELL_STATE, type EnvironmentShellSummary } from "@cod3/client-runtime/state/shell";
-import { BearerConnectionProfile, BearerConnectionTarget } from "@cod3/client-runtime/connection";
-import { EnvironmentId } from "@cod3/contracts";
+import {
+  EMPTY_SHELL_STATE,
+  type EnvironmentShellSummary,
+} from "@fieldpane/client-runtime/state/shell";
+import {
+  BearerConnectionProfile,
+  BearerConnectionTarget,
+} from "@fieldpane/client-runtime/connection";
+import { EnvironmentId } from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
 
 import { isEnvironmentShellPending, projectWorkspaceState } from "./workspaceModel";
-import { projectEnvironmentConnectionSummary as projectWorkspaceEnvironment } from "@cod3/client-runtime/state/presentation";
+import { projectEnvironmentConnectionSummary as projectWorkspaceEnvironment } from "@fieldpane/client-runtime/state/presentation";
 import type { EnvironmentPresentation } from "./environments";
 
 const ENVIRONMENT_ID = EnvironmentId.make("environment-1");

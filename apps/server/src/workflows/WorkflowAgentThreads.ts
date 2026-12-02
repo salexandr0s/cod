@@ -7,10 +7,10 @@ import {
   ProviderInstanceId,
   type RunId,
   ThreadId,
-} from "@cod3/contracts";
-import { subagentResultForRun } from "@cod3/provider-core/server/subagentProjection";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@cod3/shared/usageLimits";
+} from "@fieldpane/contracts";
+import { subagentResultForRun } from "@fieldpane/provider-core/server/subagentProjection";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@fieldpane/shared/usageLimits";
 import * as Digest from "effect/crypto/Digest";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

@@ -5,17 +5,17 @@ import {
   type VcsRef,
   type ProjectId,
   type WorktreeSubmodules,
-} from "@cod3/contracts";
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import type { ThreadStructureRuntime } from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/contracts";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import type { ThreadStructureRuntime } from "@fieldpane/client-runtime/state/shell";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
-import { sanitizeNewRefName } from "@cod3/shared/git";
-import { workspaceRelativeFilePath } from "@cod3/shared/path";
-import { toSortableTimestamp } from "@cod3/client-runtime/state/thread-sort";
+import { sanitizeNewRefName } from "@fieldpane/shared/git";
+import { workspaceRelativeFilePath } from "@fieldpane/shared/path";
+import { toSortableTimestamp } from "@fieldpane/client-runtime/state/thread-sort";
 import { m, type MessageResolver } from "../i18n/messages";
 import { deriveCanInterruptRunningThread } from "../session-logic";
-export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@cod3/shared/git";
+export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@fieldpane/shared/git";
 
 const isGitCommandError = Schema.is(GitCommandError);
 

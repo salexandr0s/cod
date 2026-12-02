@@ -1,9 +1,9 @@
 import type { ComponentProps } from "react";
-import type { EnvironmentId, ScopedThreadRef } from "@cod3/contracts";
+import type { EnvironmentId, ScopedThreadRef } from "@fieldpane/contracts";
 
 import ChatMarkdown from "~/components/ChatMarkdown";
-import { resolvePathLinkTarget } from "@cod3/shared/fileLinks";
-import { maskMarkdownFrontmatter } from "@cod3/shared/markdownFrontmatter";
+import { resolvePathLinkTarget } from "@fieldpane/shared/fileLinks";
+import { maskMarkdownFrontmatter } from "@fieldpane/shared/markdownFrontmatter";
 
 export function FileMarkdownPreview(props: {
   readonly cwd: string;

@@ -1,20 +1,20 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 const FILE = "quarterly-figures.md";
 
 test(
   "The file citation tooltip shows the size even after workspace search finds the file",
   WEB,
-  async ({ cod3, app, browser, screen }) => {
-    const project = await cod3.project("demo", { [FILE]: "x".repeat(2048) });
-    const thread = await cod3.thread({
+  async ({ fieldpane, app, browser, screen }) => {
+    const project = await fieldpane.project("demo", { [FILE]: "x".repeat(2048) });
+    const thread = await fieldpane.thread({
       project,
       title: "Review figures",
       messages: [`See :codex-file-citation{path="${FILE}" line_range_start="1"}`],
     });
-    await cod3.open(thread);
+    await fieldpane.open(thread);
 
     await screen.getByRole("textbox").pressSequentially(`@${FILE}`);
     await screen.getByRole("option", FILE, { exact: false }).hover();

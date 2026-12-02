@@ -1,14 +1,15 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import { scopeProjectRef, scopeThreadRef } from "@cod3/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@fieldpane/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentId, ScopedThreadRef } from "@cod3/contracts";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
-import { promptLinkAppPath } from "@cod3/shared/promptLinks";
-import { readPairingAppLink, resolveRemotePairingTarget } from "@cod3/shared/remote";
+} from "@fieldpane/client-runtime/state/runtime";
+import { useStartPetChat } from "../pets/useStartPetChat";
+import type { DesktopPetPrompt, EnvironmentId, ScopedThreadRef } from "@fieldpane/contracts";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
+import { promptLinkAppPath } from "@fieldpane/shared/promptLinks";
+import { readPairingAppLink, resolveRemotePairingTarget } from "@fieldpane/shared/remote";
 import { useRouter } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import { AtomRegistry } from "effect/reactivity";
@@ -98,6 +99,7 @@ export function DesktopWebLinkCoordinator() {
   const httpBaseUrl = useEnvironmentHttpBaseUrl(primaryEnvironment?.environmentId ?? null);
   const queueRef = useRef(Promise.resolve());
   const pairedUrlsRef = useRef(new Set<string>());
+  const startPetChat = useStartPetChat();
   const webLinks = window.desktopBridge?.webLinks;
   // A sync IPC read; the setting only changes across a relaunch.
   const [localEnvironmentDisabled] = useState(isLocalEnvironmentDisabled);
@@ -238,7 +240,18 @@ export function DesktopWebLinkCoordinator() {
     await openInBrowser(url);
   });
 
-  const receiveLink = useEffectEvent((url: string) => {
+  const receiveLink = useEffectEvent((url: string | DesktopPetPrompt) => {
+    if (typeof url !== "string") {
+      queueRef.current = queueRef.current
+        .then(async () => {
+          await projectsSettled();
+          await startPetChat(url.prompt);
+        })
+        .catch(() =>
+          router.navigate({ href: "/new?" + new URLSearchParams({ prompt: url.prompt }) }),
+        );
+      return;
+    }
     // A connected server publishes its config before its project snapshot, so a source control
     // link delivered at launch would miss its project and fall through to the browser. Hold
     // those links until discovery settles; an ordinary link never waits for it.
@@ -253,7 +266,7 @@ export function DesktopWebLinkCoordinator() {
     });
   });
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- subscribes to desktop web link opens over the bridge and marks the renderer ready
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- subscribes to desktop web link opens over the bridge and marks the renderer ready
   useEffect(() => {
     if (!ready || webLinks === undefined) return;
     let subscribed = true;

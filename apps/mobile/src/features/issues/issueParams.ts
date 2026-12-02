@@ -5,7 +5,7 @@ import {
   ProjectId,
   type IssueListEntry,
   type IssueRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 /** Route params that name one issue. Plain strings, so a link can carry them. */
 export type IssueParams = {

@@ -1,8 +1,8 @@
-import { encodeSpeechPcmRequest } from "@cod3/shared/speech";
+import { encodeSpeechPcmRequest } from "@fieldpane/shared/speech";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
-import { CloudSpeechError, SPEECH_STREAM_PATH } from "@cod3/contracts";
+import { CloudSpeechError, SPEECH_STREAM_PATH } from "@fieldpane/contracts";
 import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
@@ -12,7 +12,7 @@ import type {
   SpeechModelUnloadTimeout,
   SpeechTranscriptionOptions,
   SpeechPostProcessingOptions,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
 import type { PreparedConnection } from "../connection/model.ts";

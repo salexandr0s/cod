@@ -1,6 +1,6 @@
-import { presentThreadShell } from "@cod3/client-runtime/state/models";
-import { threadKey } from "@cod3/client-runtime/state/entities";
-import { isThreadWorking as isSidebarThreadWorking } from "@cod3/client-runtime/state/thread-inbox";
+import { presentThreadShell } from "@fieldpane/client-runtime/state/models";
+import { threadKey } from "@fieldpane/client-runtime/state/entities";
+import { isThreadWorking as isSidebarThreadWorking } from "@fieldpane/client-runtime/state/thread-inbox";
 import * as DateTime from "effect/DateTime";
 import { deriveActiveWorkStartedAt } from "../session-logic.ts";
 import { describe, expect, it } from "vite-plus/test";
@@ -41,14 +41,20 @@ import {
   sidebarFolderExpansionKeys,
   withoutRemovedCheckout,
 } from "./Sidebar.logic";
-import { scopeThreadRef, scopedThreadKey } from "@cod3/client-runtime/environment";
+import { scopeThreadRef, scopedThreadKey } from "@fieldpane/client-runtime/environment";
 import {
   sortActiveThreadsByOrderKey,
   sortPinnedThreadsByOrderKey,
-} from "@cod3/client-runtime/state/thread-sort";
+} from "@fieldpane/client-runtime/state/thread-sort";
 import { resolveProjectExpanded } from "../uiStateStore";
-import { threadSearchMatchKey } from "@cod3/client-runtime/state/thread-search";
-import { EnvironmentId, ProjectId, ProviderInstanceId, RunId, ThreadId } from "@cod3/contracts";
+import { threadSearchMatchKey } from "@fieldpane/client-runtime/state/thread-search";
+import {
+  EnvironmentId,
+  ProjectId,
+  ProviderInstanceId,
+  RunId,
+  ThreadId,
+} from "@fieldpane/contracts";
 
 import {
   DEFAULT_INTERACTION_MODE,
@@ -158,7 +164,7 @@ function makeLatestRun(overrides?: {
 }
 
 describe("withoutRemovedCheckout", () => {
-  const worktree = { branch: "cod3/task", worktreePath: "/worktrees/task" };
+  const worktree = { branch: "fieldpane/task", worktreePath: "/worktrees/task" };
   const local = { branch: "main", worktreePath: null };
   const removed = { branch: null, worktreePath: null };
   const tracking = { trackedFolders: [{ path: "/work/wrapper/api" }] };
@@ -1640,8 +1646,10 @@ describe("resolveSidebarRouteReveal", () => {
 describe("sidebarFolderExpansionKeys", () => {
   it("honors a collapse the legacy sidebar saved under a member's cwd", () => {
     const keys = sidebarFolderExpansionKeys({
-      projectKey: "github.com/pingdotgg/cod3",
-      memberProjects: [{ physicalProjectKey: "local:/code/cod3", workspaceRoot: "/code/cod3" }],
+      projectKey: "github.com/pingdotgg/fieldpane",
+      memberProjects: [
+        { physicalProjectKey: "local:/code/fieldpane", workspaceRoot: "/code/fieldpane" },
+      ],
     });
     const cwdKey = keys.at(-1)!;
 
@@ -1654,8 +1662,8 @@ describe("sidebarFolderExpansionKeys", () => {
 describe("groupSidebarThreadsByProject", () => {
   it("puts each thread in its project's folder and drops empty projects unless kept", () => {
     const remoteEnvironmentId = EnvironmentId.make("environment-remote");
-    const cod3 = ProjectId.make("cod3");
-    const cod3Remote = ProjectId.make("cod3-remote");
+    const fieldpane = ProjectId.make("fieldpane");
+    const fieldpaneRemote = ProjectId.make("fieldpane-remote");
     const fleet = ProjectId.make("fleet");
     const thread = (id: string, environmentId: EnvironmentId, projectId: ProjectId) => ({
       id,
@@ -1664,10 +1672,10 @@ describe("groupSidebarThreadsByProject", () => {
     });
     const groups = [
       {
-        projectKey: "cod3",
+        projectKey: "fieldpane",
         memberProjectRefs: [
-          { environmentId: localEnvironmentId, projectId: cod3 },
-          { environmentId: remoteEnvironmentId, projectId: cod3Remote },
+          { environmentId: localEnvironmentId, projectId: fieldpane },
+          { environmentId: remoteEnvironmentId, projectId: fieldpaneRemote },
         ],
       },
       {
@@ -1683,9 +1691,9 @@ describe("groupSidebarThreadsByProject", () => {
     ];
 
     const threads = [
-      thread("a", localEnvironmentId, cod3),
+      thread("a", localEnvironmentId, fieldpane),
       thread("orphan", localEnvironmentId, ProjectId.make("deleted")),
-      thread("b", remoteEnvironmentId, cod3Remote),
+      thread("b", remoteEnvironmentId, fieldpaneRemote),
     ];
     const summarize = (keepEmpty: (group: (typeof groups)[number]) => boolean) =>
       groupSidebarThreadsByProject(groups, threads, keepEmpty).map((folder) => ({
@@ -1694,14 +1702,14 @@ describe("groupSidebarThreadsByProject", () => {
       }));
 
     expect(summarize(() => true)).toEqual([
-      { projectKey: "cod3", threads: ["a", "b"] },
+      { projectKey: "fieldpane", threads: ["a", "b"] },
       { projectKey: "fleet", threads: [] },
       { projectKey: "notes", threads: [] },
     ]);
-    expect(summarize(() => false)).toEqual([{ projectKey: "cod3", threads: ["a", "b"] }]);
+    expect(summarize(() => false)).toEqual([{ projectKey: "fieldpane", threads: ["a", "b"] }]);
     // A pinned project keeps its empty folder while other empty projects drop out.
     expect(summarize((group) => group.projectKey === "fleet")).toEqual([
-      { projectKey: "cod3", threads: ["a", "b"] },
+      { projectKey: "fieldpane", threads: ["a", "b"] },
       { projectKey: "fleet", threads: [] },
     ]);
   });

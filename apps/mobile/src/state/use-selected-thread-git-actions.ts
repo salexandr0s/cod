@@ -1,21 +1,24 @@
 import { useAtomMount } from "@effect/atom-react";
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 
-import { EnvironmentProject, EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import type { AtomCommandResult } from "@cod3/client-runtime/state/runtime";
+import { EnvironmentProject, EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import type { AtomCommandResult } from "@fieldpane/client-runtime/state/runtime";
 import {
   createVcsStatusRevalidationAtomFamily,
   type GitActionRequestInput,
   type VcsActionOperation,
   type VcsRef,
-} from "@cod3/client-runtime/state/vcs";
+} from "@fieldpane/client-runtime/state/vcs";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   EnvironmentAuthorizationError,
   type GitRunStackedActionResult,
-} from "@cod3/contracts";
-import { dedupeRemoteBranchesWithLocalMatches, sanitizeFeatureBranchName } from "@cod3/shared/git";
+} from "@fieldpane/contracts";
+import {
+  dedupeRemoteBranchesWithLocalMatches,
+  sanitizeFeatureBranchName,
+} from "@fieldpane/shared/git";
 import * as Cause from "effect/Cause";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";

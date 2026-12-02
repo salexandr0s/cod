@@ -29,10 +29,10 @@ const config = RelayConfiguration.RelayConfiguration.of({
   apnsDeliveryJobSigningSecret: Redacted.make("job-secret"),
   clerkSecretKey: Redacted.make("clerk-secret"),
   clerkPublishableKey: "pk_test_test",
-  clerkJwtAudience: "cod3-relay",
+  clerkJwtAudience: "fieldpane-relay",
   cloudMintPrivateKey: Redacted.make("cloud-private-key"),
   cloudMintPublicKey: "cloud-public-key",
-  managedEndpointBaseDomain: "cod3.test",
+  managedEndpointBaseDomain: "fieldpane.test",
   managedEndpointNamespace: "dev_julius",
 });
 
@@ -420,7 +420,7 @@ function expectedManagedEndpointHash(environmentId: string, userId: string): str
 }
 
 function expectedManagedHostname(environmentId: string, userId = "user_ABC"): string {
-  return `dev-julius-${expectedManagedEndpointHash(environmentId, userId)}.cod3.test`;
+  return `dev-julius-${expectedManagedEndpointHash(environmentId, userId)}.fieldpane.test`;
 }
 
 function expectedManagedTunnelName(environmentId: string, userId = "user_ABC"): string {
@@ -569,7 +569,7 @@ describe("ManagedEndpointProvider", () => {
       expect(configBody).toMatchObject({
         ingress: [
           {
-            hostname: expect.stringMatching(/^dev-julius-[a-f0-9]{16}\.cod3\.test$/),
+            hostname: expect.stringMatching(/^dev-julius-[a-f0-9]{16}\.fieldpane\.test$/),
           },
           { service: "http_status:404" },
         ],
@@ -1244,7 +1244,7 @@ describe("ManagedEndpointProvider", () => {
 
       configuration.current = {
         ingress: [
-          { hostname: "*.cod3.test", service: "http://127.0.0.1:4711" },
+          { hostname: "*.fieldpane.test", service: "http://127.0.0.1:4711" },
           { hostname: expectedManagedHostname("env_ABC"), service: "http://127.0.0.1:3773" },
           { service: "http_status:404" },
         ],
@@ -1291,7 +1291,7 @@ describe("ManagedEndpointProvider", () => {
           origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
           endpoint: {
             ...provisioned.endpoint,
-            httpBaseUrl: "https://different-host.cod3.test/",
+            httpBaseUrl: "https://different-host.fieldpane.test/",
           },
         }),
       );

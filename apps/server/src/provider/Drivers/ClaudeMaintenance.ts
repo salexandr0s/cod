@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@cod3/contracts";
+import { ProviderDriverKind } from "@fieldpane/contracts";
 import {
   makeCachedProviderMaintenanceResolution,
   makePackageManagedProviderMaintenanceResolver,
@@ -6,9 +6,9 @@ import {
   resolveProviderMaintenanceCapabilitiesEffect,
   type ProviderMaintenanceCapabilities,
   type ProviderMaintenanceResolverServices,
-} from "@cod3/provider-core/server/maintenanceResolver";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { fromLenientJson } from "@cod3/shared/schemaJson";
+} from "@fieldpane/provider-core/server/maintenanceResolver";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { fromLenientJson } from "@fieldpane/shared/schemaJson";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

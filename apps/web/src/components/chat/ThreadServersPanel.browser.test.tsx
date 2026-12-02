@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId, type DiscoveredLocalServer } from "@cod3/contracts";
+import { EnvironmentId, ThreadId, type DiscoveredLocalServer } from "@fieldpane/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 

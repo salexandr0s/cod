@@ -1,1 +1,1 @@
-export * from "@cod3/shared/textDirection";
+export * from "@fieldpane/shared/textDirection";

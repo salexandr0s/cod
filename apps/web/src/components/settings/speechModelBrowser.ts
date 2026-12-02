@@ -1,5 +1,5 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@cod3/contracts";
-import { recommendSpeechModels } from "@cod3/shared/speech";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@fieldpane/contracts";
+import { recommendSpeechModels } from "@fieldpane/shared/speech";
 
 export type SpeechModelSort = "recommended" | "size" | "accuracy" | "speed";
 

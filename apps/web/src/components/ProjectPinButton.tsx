@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@cod3/contracts";
+import type { ResolvedKeybindingsConfig } from "@fieldpane/contracts";
 import { useGT } from "gt-react";
 import { PinIcon, PinOffIcon } from "lucide-react";
 import type { KeyboardEvent } from "react";

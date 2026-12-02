@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
-import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@cod3/contracts";
-import { acceptsTrackSwitchRelease } from "@cod3/shared/cliRelease";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
+import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@fieldpane/contracts";
+import { acceptsTrackSwitchRelease } from "@fieldpane/shared/cliRelease";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

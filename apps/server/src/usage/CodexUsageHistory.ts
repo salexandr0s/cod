@@ -1,6 +1,6 @@
-import { ModelSelection } from "@cod3/contracts";
-import type { UsageSpeed } from "@cod3/provider-core/server/usage";
-import * as NodeSqliteClient from "@cod3/shared/nodeSqliteClient";
+import { ModelSelection } from "@fieldpane/contracts";
+import type { UsageSpeed } from "@fieldpane/provider-core/server/usage";
+import * as NodeSqliteClient from "@fieldpane/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -38,7 +38,7 @@ export class CodexUsageHistory extends Context.Service<
       CodexUsageHistoryReadError
     >;
   }
->()("cod3/usage/CodexUsageHistory") {}
+>()("fieldpane/usage/CodexUsageHistory") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

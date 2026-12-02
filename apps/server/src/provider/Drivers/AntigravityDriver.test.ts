@@ -9,8 +9,8 @@ import {
   ProviderSessionId,
   ThreadId,
   type AntigravitySettings,
-} from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
+} from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -28,12 +28,12 @@ import {
   ANTIGRAVITY_AUTH_STDOUT_PREFIX,
   resolveAntigravityInstanceDirectories,
 } from "../antigravityAuthSupport.ts";
-import * as ProviderEventLoggers from "@cod3/provider-core/server/ProviderEventLoggers";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
 import * as ModelManifest from "../ModelManifest.ts";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
-import { knownProviderFailureMessage } from "@cod3/provider-core/server/failure";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
+import { knownProviderFailureMessage } from "@fieldpane/provider-core/server/failure";
 import { resolveProviderCompatibility } from "../providerCompatibility.ts";
 import { AntigravityDriver } from "./AntigravityDriver.ts";
 import * as ProviderHostLive from "../ProviderHostLive.ts";
@@ -64,7 +64,7 @@ const makeHarness = Effect.fn("makeAntigravityDriverHarness")(function* (
   options: {
     readonly config?: Partial<AntigravitySettings>;
     readonly enabled?: boolean;
-    /** Extra instance variables, such as ones a parent cod3 turn already exported. */
+    /** Extra instance variables, such as ones a parent fieldpane turn already exported. */
     readonly environment?: ReadonlyArray<{ readonly name: string; readonly value: string }>;
   } = {},
 ) {
@@ -74,7 +74,7 @@ const makeHarness = Effect.fn("makeAntigravityDriverHarness")(function* (
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const nodePath = yield* HostProcess.ExecutablePath;
   const baseEnv = yield* HostProcess.Environment;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-antigravity-driver-" });
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-antigravity-driver-" });
   const instanceId = ProviderInstanceId.make(path.basename(root));
   const mockAgentPath = yield* path.fromFileUrl(
     new URL("../../../scripts/acp-mock-agent.ts", import.meta.url),
@@ -110,12 +110,12 @@ const makeHarness = Effect.fn("makeAntigravityDriverHarness")(function* (
         ...(options.newSessionErrorData === undefined
           ? []
           : [
-              `export COD3_ACP_NEW_SESSION_ERROR_DATA=${shellQuote(JSON.stringify(options.newSessionErrorData))}`,
+              `export FIELDPANE_ACP_NEW_SESSION_ERROR_DATA=${shellQuote(JSON.stringify(options.newSessionErrorData))}`,
             ]),
         ...(options.initialMode === undefined
           ? []
-          : [`export COD3_ACP_INITIAL_MODE=${shellQuote(options.initialMode)}`]),
-        `export COD3_ACP_AGENT_VERSION=${shellQuote(options.agentVersion ?? "1.5.12")}`,
+          : [`export FIELDPANE_ACP_INITIAL_MODE=${shellQuote(options.initialMode)}`]),
+        `export FIELDPANE_ACP_AGENT_VERSION=${shellQuote(options.agentVersion ?? "1.5.12")}`,
         `exec ${shellQuote(nodePath)} ${shellQuote(mockAgentPath)} "$@"`,
         "",
       ].join("\n"),
@@ -228,8 +228,8 @@ const makeHarness = Effect.fn("makeAntigravityDriverHarness")(function* (
     config: { ...AntigravityDriver.defaultConfig(), ...options.config },
     environment: [
       { name: "PATH", value: instancePath },
-      { name: "COD3_ACP_ANTIGRAVITY", value: "1" },
-      { name: "COD3_ACP_REQUEST_LOG_PATH", value: requestLog },
+      { name: "FIELDPANE_ACP_ANTIGRAVITY", value: "1" },
+      { name: "FIELDPANE_ACP_REQUEST_LOG_PATH", value: requestLog },
       { name: "GEMINI_API_KEY", value: "must-not-be-used" },
       { name: "google_api_key", value: "must-not-be-used" },
       { name: "GOOGLE_APPLICATION_CREDENTIALS", value: "/must-not-be-used.json" },
@@ -281,7 +281,7 @@ const makeHarness = Effect.fn("makeAntigravityDriverHarness")(function* (
 });
 
 const layerDeps = ServerConfig.layerTest(process.cwd(), {
-  prefix: "cod3-antigravity-driver-config-",
+  prefix: "fieldpane-antigravity-driver-config-",
 }).pipe(
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
   Layer.provideMerge(
@@ -382,7 +382,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
             modelSelection: { instanceId: h.instance.instanceId, model: "gemini-test-low" },
           })
           .pipe(Effect.ignore);
-        const workspace = yield* h.fs.makeTempDirectoryScoped({ prefix: "cod3-ag-chat-" });
+        const workspace = yield* h.fs.makeTempDirectoryScoped({ prefix: "fieldpane-ag-chat-" });
         const threadId = ThreadId.make("thread-antigravity-capabilities");
         const runtimePolicy = ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
           runtimeMode: "approval-required",
@@ -420,7 +420,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
           },
         ]);
 
-        // The agy CLI rejects `yolo` and `auto_edit`; it stays in `default` and cod3 answers its requests.
+        // The agy CLI rejects `yolo` and `auto_edit`; it stays in `default` and Fieldpane answers its requests.
         h.controls.selected = yield* h.makeExecutable("runtime cli", { initialMode: "auto_edit" });
         for (const runtimeMode of ["full-access", "auto-accept-edits"] as const) {
           const requestsBefore = (yield* h.readRequests).length;
@@ -463,16 +463,16 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
   );
 
   it.effect.skipIf(windowsHost)(
-    "gives a thread session its own cod3 thread and MCP fallback environment",
+    "gives a thread session its own Fieldpane thread and MCP fallback environment",
     () =>
       Effect.gen(function* () {
         const h = yield* makeHarness({
           environment: [
-            { name: "COD3_THREAD_ID", value: "thread-antigravity-ambient" },
-            { name: "COD3_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:9/ambient" },
-            { name: "COD3_ACP_MCP_AUTHORIZATION", value: "Bearer ambient-token" },
-            { name: "COD3_ACP_MCP_NODE", value: "/ambient/node" },
-            { name: "COD3_ACP_MCP_ENTRYPOINT", value: "/ambient/entrypoint.mjs" },
+            { name: "FIELDPANE_THREAD_ID", value: "thread-antigravity-ambient" },
+            { name: "FIELDPANE_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:9/ambient" },
+            { name: "FIELDPANE_ACP_MCP_AUTHORIZATION", value: "Bearer ambient-token" },
+            { name: "FIELDPANE_ACP_MCP_NODE", value: "/ambient/node" },
+            { name: "FIELDPANE_ACP_MCP_ENTRYPOINT", value: "/ambient/entrypoint.mjs" },
           ],
         });
         yield* h.refresh();
@@ -492,7 +492,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
         yield* Effect.scoped(
           Effect.gen(function* () {
             const workspace = yield* h.fs.makeTempDirectoryScoped({
-              prefix: "cod3-ag-environment-",
+              prefix: "fieldpane-ag-environment-",
             });
             const runtimePolicy = ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
               runtimeMode: "approval-required",
@@ -519,19 +519,19 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
         );
         expect(agentLaunches).toHaveLength(2);
         expect(agentLaunches[1]?.environment).toMatchObject({
-          COD3_THREAD_ID: threadId,
-          COD3_ACP_MCP_ENDPOINT: endpoint,
-          COD3_ACP_MCP_AUTHORIZATION: "Bearer antigravity-thread-token",
-          COD3_ACP_MCP_NODE: process.execPath,
-          COD3_ACP_MCP_ENTRYPOINT: entrypoint,
+          FIELDPANE_THREAD_ID: threadId,
+          FIELDPANE_ACP_MCP_ENDPOINT: endpoint,
+          FIELDPANE_ACP_MCP_AUTHORIZATION: "Bearer antigravity-thread-token",
+          FIELDPANE_ACP_MCP_NODE: process.execPath,
+          FIELDPANE_ACP_MCP_ENTRYPOINT: entrypoint,
         });
         // Model refresh and sign-in launches are not part of a thread.
         expect(agentLaunches[0]?.environment).toMatchObject({
-          COD3_THREAD_ID: "thread-antigravity-ambient",
-          COD3_ACP_MCP_ENDPOINT: "http://127.0.0.1:9/ambient",
-          COD3_ACP_MCP_AUTHORIZATION: "Bearer ambient-token",
-          COD3_ACP_MCP_NODE: "/ambient/node",
-          COD3_ACP_MCP_ENTRYPOINT: "/ambient/entrypoint.mjs",
+          FIELDPANE_THREAD_ID: "thread-antigravity-ambient",
+          FIELDPANE_ACP_MCP_ENDPOINT: "http://127.0.0.1:9/ambient",
+          FIELDPANE_ACP_MCP_AUTHORIZATION: "Bearer ambient-token",
+          FIELDPANE_ACP_MCP_NODE: "/ambient/node",
+          FIELDPANE_ACP_MCP_ENTRYPOINT: "/ambient/entrypoint.mjs",
         });
         yield* h.assertClosed;
       }),
@@ -549,7 +549,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
         const error = yield* Effect.scoped(
           Effect.gen(function* () {
             const workspace = yield* h.fs.makeTempDirectoryScoped({
-              prefix: "cod3-ag-old-runtime-",
+              prefix: "fieldpane-ag-old-runtime-",
             });
             const runtimePolicy = ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
               runtimeMode: "approval-required",
@@ -565,7 +565,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
             yield* session.ensureThread({ threadId, modelSelection, runtimePolicy });
           }),
         ).pipe(Effect.flip);
-        const message = `Antigravity 1.4.5 does not work with this cod3 release. Update the Antigravity executable at ${old.executablePath} to >=1.5.12 <2, then retry.`;
+        const message = `Antigravity 1.4.5 does not work with this Fieldpane release. Update the Antigravity executable at ${old.executablePath} to >=1.5.12 <2, then retry.`;
         expect(knownProviderFailureMessage(error)).toBe(message);
         expect((yield* h.refresh().pipe(Effect.flip)).detail).toBe(message);
         const methods = (yield* h.readRequests).map((request) => request.method);

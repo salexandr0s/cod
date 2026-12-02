@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import {
   AuthEnvironmentMaintainScope,
   type AuthSessionState,
   sessionGrantsScope,
-} from "@cod3/contracts";
-import { managedUpdatesDenial } from "@cod3/client-runtime/contract-labels";
+} from "@fieldpane/contracts";
+import { managedUpdatesDenial } from "@fieldpane/client-runtime/contract-labels";
 import type { AsyncResult } from "effect/reactivity";
 import { environmentSession } from "~/state/session";
 import type {
@@ -13,17 +13,17 @@ import type {
   EnvironmentId,
   ServerInstallation,
   ServerSelfUpdateCapability,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   serverUpdateFailureText,
   type ServerUpdateStage,
   type ServerUpdateState,
-} from "@cod3/client-runtime/state/server";
+} from "@fieldpane/client-runtime/state/server";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import { CircleArrowUpIcon } from "lucide-react";
 import { type ComponentProps, useRef, useState } from "react";
 import { msg, T, useGT, useMessages } from "gt-react";
@@ -39,7 +39,7 @@ import { useManagedPolicy } from "~/state/managedPolicy";
 import { environmentPresentations } from "~/state/presentation";
 import { ManagedControl } from "./ManagedPolicy";
 import { manualServerUpdateCommand } from "~/versionSkew";
-import { crossesReleaseTrack } from "@cod3/shared/cliRelease";
+import { crossesReleaseTrack } from "@fieldpane/shared/cliRelease";
 import { Button } from "./ui/button";
 import { toastManager } from "./ui/toast";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "./ui/tooltip";
@@ -179,7 +179,9 @@ export function useServerUpdate() {
                   version: result.value.targetVersion,
                 }),
               )
-            : m(msg("Reconnected on cod3@{version}.", { version: result.value.targetVersion })),
+            : m(
+                msg("Reconnected on Fieldpane@{version}.", { version: result.value.targetVersion }),
+              ),
       });
     }
     return { status: "updated" };
@@ -222,7 +224,7 @@ export function ServerUpdatesAction({
         const confirmed =
           (await requestConfirmDialog(
             gt(
-              "Update the cod3 desktop apps on {servers}? They will close and relaunch on those machines.",
+              "Update the Fieldpane desktop apps on {servers}? They will close and relaunch on those machines.",
               { servers: desktopTargets.map((target) => target.serverLabel).join(", ") },
             ),
             { initialFocus: "confirm" },
@@ -325,12 +327,15 @@ export function ServerUpdateAction({
         type: "success",
         title: updatesInstall ? gt("Update command copied") : gt("Relaunch command copied"),
         description: updatesInstall
-          ? gt("Run `{command}` on {serverLabel}, then restart cod3 with your usual options.", {
-              command,
-              serverLabel,
-            })
+          ? gt(
+              "Run `{command}` on {serverLabel}, then restart Fieldpane with your usual options.",
+              {
+                command,
+                serverLabel,
+              },
+            )
           : gt(
-              "Stop cod3 on {serverLabel}, then relaunch with `{command}` using the same subcommand and options. This does not update an installed cod3 command.",
+              "Stop Fieldpane on {serverLabel}, then relaunch with `{command}` using the same subcommand and options. This does not update an installed Fieldpane command.",
               { command, serverLabel },
             ),
       });
@@ -355,7 +360,7 @@ export function ServerUpdateAction({
       const confirmed =
         (await requestConfirmDialog(
           gt(
-            "Update the cod3 desktop app that runs the {serverLabel}? It will close and relaunch on that machine.",
+            "Update the Fieldpane desktop app that runs the {serverLabel}? It will close and relaunch on that machine.",
             { serverLabel },
           ),
           { initialFocus: "confirm" },
@@ -484,7 +489,7 @@ export function OutdatedServerUpdateAction({
       type: "success",
       title: m(msg("{serverLabel} updated", { serverLabel })),
       description: m(
-        msg("Reconnected on cod3@{version}.", { version: result.value.targetVersion }),
+        msg("Reconnected on Fieldpane@{version}.", { version: result.value.targetVersion }),
       ),
     });
   };

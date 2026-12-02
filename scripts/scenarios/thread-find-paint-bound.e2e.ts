@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 // The thread CLI takes at most 120,000 characters per message: 3,000 lines of ten "the".
 const SEEDED_MATCHES = 30_000;
@@ -15,8 +15,8 @@ const findTotal = `(() => {
 })()`;
 
 const paint = `(() => {
-  const inactive = CSS.highlights.get("cod3-thread-find");
-  const active = CSS.highlights.get("cod3-thread-find-active");
+  const inactive = CSS.highlights.get("fieldpane-thread-find");
+  const active = CSS.highlights.get("fieldpane-thread-find-active");
   let onScreen = 0;
   for (const highlight of [inactive, active])
     for (const range of highlight ?? []) {
@@ -33,14 +33,14 @@ const paint = `(() => {
 test(
   "Find paints only matches near the viewport of a message with 30,000 matches",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    const project = await cod3.project("find-paint");
-    const thread = await cod3.thread({
+  async ({ fieldpane, app, screen, browser }) => {
+    const project = await fieldpane.project("find-paint");
+    const thread = await fieldpane.thread({
       project,
       title: "Paint bound proof",
       messages: [LONG_MESSAGE],
     });
-    await cod3.open(thread);
+    await fieldpane.open(thread);
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible({
       timeout: 120_000,
     });

@@ -1,4 +1,4 @@
-import { unquoteGitPatchPath } from "@cod3/shared/gitPatchPath";
+import { unquoteGitPatchPath } from "@fieldpane/shared/gitPatchPath";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

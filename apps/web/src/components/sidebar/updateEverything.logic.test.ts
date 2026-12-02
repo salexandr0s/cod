@@ -1,4 +1,4 @@
-import { EnvironmentId, type ServerSelfUpdateCapability } from "@cod3/contracts";
+import { EnvironmentId, type ServerSelfUpdateCapability } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -124,7 +124,7 @@ describe("collectServerUpdateTargets", () => {
         entry.label,
         entry.reason,
       ]),
-    ).toEqual([["off", "Example Corp manages cod3 updates."]]);
+    ).toEqual([["off", "Example Corp manages fieldpane updates."]]);
     expect(
       collectServerUpdateTargets(
         machines.map((entry) => ({
@@ -200,7 +200,7 @@ describe("collectChannelSwitchTargets", () => {
     ]);
     expect(targets.every((target) => target.targetDatabaseMigration === 69)).toBe(true);
     expect(skipped.map((entry) => [entry.label, entry.reason])).toEqual([
-      ["newer-service", "run `cod3 update --channel stable --allow-downgrade` there"],
+      ["newer-service", "run `fieldpane update --channel stable --allow-downgrade` there"],
       [
         "new-service",
         "its database has changes 0.1.3 does not support yet; stay on Nightly until Stable has them",
@@ -255,7 +255,10 @@ describe("collectChannelSwitchTargets", () => {
         `its database has changes ${NIGHTLY} does not support yet; stay on Stable until Nightly has them`,
       ],
       ["old-desktop", "needs a newer desktop app"],
-      ["no-nightly", "Example Corp manages cod3 updates. Only stable releases can be installed."],
+      [
+        "no-nightly",
+        "Example Corp manages fieldpane updates. Only stable releases can be installed.",
+      ],
     ]);
   });
 });
@@ -404,7 +407,7 @@ describe("runUpdateEverything", () => {
 });
 
 describe("describeUpdateEverything", () => {
-  it("gives each machine one row with its cod3 and provider updates", () => {
+  it("gives each machine one row with its fieldpane and provider updates", () => {
     const id = EnvironmentId.make;
     const { rows } = describeUpdateEverything({
       localVersion: "1.1.0",

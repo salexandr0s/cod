@@ -1,5 +1,5 @@
-import type { ConnectionTarget } from "@cod3/client-runtime/connection";
-import type { EnvironmentId } from "@cod3/contracts";
+import type { ConnectionTarget } from "@fieldpane/client-runtime/connection";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import { Atom } from "effect/reactivity";
 import { isLoopbackHostname } from "../environments/primary/target";
 import { environmentPresentations } from "./presentation";

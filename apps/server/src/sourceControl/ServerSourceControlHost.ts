@@ -1,5 +1,5 @@
-import * as SecretResolver from "@cod3/secret-provider-core/server/SecretResolver";
-import * as SourceControlHost from "@cod3/source-control-core/server/SourceControlHost";
+import * as SecretResolver from "@fieldpane/secret-provider-core/server/SecretResolver";
+import * as SourceControlHost from "@fieldpane/source-control-core/server/SourceControlHost";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

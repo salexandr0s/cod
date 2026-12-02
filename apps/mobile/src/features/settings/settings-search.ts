@@ -1,4 +1,8 @@
-import { foldSearchQuery, rankSearchItems, scoreSearchTerms } from "@cod3/shared/paletteSearch";
+import {
+  foldSearchQuery,
+  rankSearchItems,
+  scoreSearchTerms,
+} from "@fieldpane/shared/paletteSearch";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -29,6 +33,8 @@ const SETTINGS_SEARCH_TERMS = {
     msg("agent activity", { $context: "settings search keyword" }),
   ],
   SettingsAppearance: [
+    msg("Pets"),
+    msg("Draw a pet"),
     msg("theme", { $context: "settings search keyword" }),
     msg("dark mode", { $context: "settings search keyword" }),
     msg("light mode", { $context: "settings search keyword" }),

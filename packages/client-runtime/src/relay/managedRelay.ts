@@ -22,19 +22,19 @@ import {
   RelayMobileRegistrationScope,
   type RelayOkResponse,
   type RelayPublicClientId,
-  type RelayCod3ChatLinkRequestResponse,
-  type RelayCod3ChatLinkResponse,
+  type RelayFieldpaneChatLinkRequestResponse,
+  type RelayFieldpaneChatLinkResponse,
   RelayRegisterDeviceEndpoint,
   RelayAgentActivitySnapshotEndpoint,
   RelayRegisterLiveActivityEndpoint,
   RelayProtectedError,
   type RelayProtectedError as RelayProtectedErrorType,
   RelayUnregisterDeviceEndpoint,
-} from "@cod3/contracts/relay";
-import { encodeOAuthScope, oauthScopeSetEquals } from "@cod3/shared/oauthScope";
-import { decodeRelayJwt } from "@cod3/shared/relayJwt";
-import { withRelayClientTracing } from "@cod3/shared/relayTracing";
-import { normalizeSecureRelayUrl } from "@cod3/shared/relayUrl";
+} from "@fieldpane/contracts/relay";
+import { encodeOAuthScope, oauthScopeSetEquals } from "@fieldpane/shared/oauthScope";
+import { decodeRelayJwt } from "@fieldpane/shared/relayJwt";
+import { withRelayClientTracing } from "@fieldpane/shared/relayTracing";
+import { normalizeSecureRelayUrl } from "@fieldpane/shared/relayUrl";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -343,7 +343,7 @@ export class ManagedRelayDpopSigner extends Context.Service<
       input: ManagedRelayDpopProofInput,
     ) => Effect.Effect<string, ManagedRelayDpopProofCreationError>;
   }
->()("@cod3/client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
+>()("@fieldpane/client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
 
 export const MANAGED_RELAY_REQUEST_TIMEOUT_MS = 10_000;
 
@@ -397,13 +397,13 @@ export class ManagedRelayClient extends Context.Service<
       readonly clerkToken: string;
       readonly environmentId: RelayClientEnvironmentRecord["environmentId"];
     }) => Effect.Effect<RelayOkResponse, ManagedRelayClientError>;
-    readonly getCod3ChatLink: (input: {
+    readonly getFieldpaneChatLink: (input: {
       readonly clerkToken: string;
-    }) => Effect.Effect<RelayCod3ChatLinkResponse, ManagedRelayClientError>;
-    readonly createCod3ChatLinkRequest: (input: {
+    }) => Effect.Effect<RelayFieldpaneChatLinkResponse, ManagedRelayClientError>;
+    readonly createFieldpaneChatLinkRequest: (input: {
       readonly clerkToken: string;
-    }) => Effect.Effect<RelayCod3ChatLinkRequestResponse, ManagedRelayClientError>;
-    readonly unlinkCod3Chat: (input: {
+    }) => Effect.Effect<RelayFieldpaneChatLinkRequestResponse, ManagedRelayClientError>;
+    readonly unlinkFieldpaneChat: (input: {
       readonly clerkToken: string;
     }) => Effect.Effect<RelayOkResponse, ManagedRelayClientError>;
     readonly getEnvironmentStatus: (input: {
@@ -434,7 +434,7 @@ export class ManagedRelayClient extends Context.Service<
     }) => Effect.Effect<RelayAgentActivitySnapshotResponse, ManagedRelayClientError>;
     readonly resetTokenCache: Effect.Effect<void>;
   }
->()("@cod3/client-runtime/relay/managedRelay/ManagedRelayClient") {}
+>()("@fieldpane/client-runtime/relay/managedRelay/ManagedRelayClient") {}
 
 const isRelayProtectedError = Schema.is(RelayProtectedError);
 
@@ -558,9 +558,11 @@ function disabledManagedRelayClient(relayUrl: string): ManagedRelayClient["Servi
     ),
     linkEnvironment: unavailable("clientRuntime.managedRelay.linkEnvironment"),
     unlinkEnvironment: unavailable("clientRuntime.managedRelay.unlinkEnvironment"),
-    getCod3ChatLink: unavailable("clientRuntime.managedRelay.getCod3ChatLink"),
-    createCod3ChatLinkRequest: unavailable("clientRuntime.managedRelay.createCod3ChatLinkRequest"),
-    unlinkCod3Chat: unavailable("clientRuntime.managedRelay.unlinkCod3Chat"),
+    getFieldpaneChatLink: unavailable("clientRuntime.managedRelay.getFieldpaneChatLink"),
+    createFieldpaneChatLinkRequest: unavailable(
+      "clientRuntime.managedRelay.createFieldpaneChatLinkRequest",
+    ),
+    unlinkFieldpaneChat: unavailable("clientRuntime.managedRelay.unlinkFieldpaneChat"),
     getEnvironmentStatus: unavailable("clientRuntime.managedRelay.getEnvironmentStatus"),
     connectEnvironment: unavailable("clientRuntime.managedRelay.connectEnvironment"),
     registerDevice: unavailable("clientRuntime.managedRelay.registerDevice"),
@@ -926,40 +928,40 @@ export const make = Effect.fn("ManagedRelayClient.make")(function* (
       Effect.withSpan("clientRuntime.managedRelay.unlinkEnvironment"),
       withRelayClientTracing,
     ),
-    getCod3ChatLink: Effect.fnUntraced(
+    getFieldpaneChatLink: Effect.fnUntraced(
       function* (input) {
         return yield* client.client
-          .getCod3ChatLink({ headers: bearerHeaders(input.clerkToken) })
+          .getFieldpaneChatLink({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
             Effect.mapError(relayRequestError("read linked T3 Chat account")),
             timeoutRelayRequest("Relay T3 Chat link lookup"),
           );
       },
-      Effect.withSpan("clientRuntime.managedRelay.getCod3ChatLink"),
+      Effect.withSpan("clientRuntime.managedRelay.getFieldpaneChatLink"),
       withRelayClientTracing,
     ),
-    createCod3ChatLinkRequest: Effect.fnUntraced(
+    createFieldpaneChatLinkRequest: Effect.fnUntraced(
       function* (input) {
         return yield* client.client
-          .createCod3ChatLinkRequest({ headers: bearerHeaders(input.clerkToken) })
+          .createFieldpaneChatLinkRequest({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
             Effect.mapError(relayRequestError("start T3 Chat linking")),
             timeoutRelayRequest("Relay T3 Chat link request"),
           );
       },
-      Effect.withSpan("clientRuntime.managedRelay.createCod3ChatLinkRequest"),
+      Effect.withSpan("clientRuntime.managedRelay.createFieldpaneChatLinkRequest"),
       withRelayClientTracing,
     ),
-    unlinkCod3Chat: Effect.fnUntraced(
+    unlinkFieldpaneChat: Effect.fnUntraced(
       function* (input) {
         return yield* client.client
-          .unlinkCod3Chat({ headers: bearerHeaders(input.clerkToken) })
+          .unlinkFieldpaneChat({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
             Effect.mapError(relayRequestError("unlink T3 Chat account")),
             timeoutRelayRequest("Relay T3 Chat unlinking"),
           );
       },
-      Effect.withSpan("clientRuntime.managedRelay.unlinkCod3Chat"),
+      Effect.withSpan("clientRuntime.managedRelay.unlinkFieldpaneChat"),
       withRelayClientTracing,
     ),
     getEnvironmentStatus: Effect.fnUntraced(

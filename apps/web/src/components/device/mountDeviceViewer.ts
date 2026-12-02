@@ -1,4 +1,4 @@
-import { createPhoneInteraction } from "@cod3/client-runtime/device/phone-interaction";
+import { createPhoneInteraction } from "@fieldpane/client-runtime/device/phone-interaction";
 import { observeResize } from "../../lib/observeResize";
 import { bindPhoneTrackpad } from "./phoneTrackpad";
 

@@ -2,8 +2,8 @@ import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2Subagent,
   OrchestrationV2ThreadProjection,
-} from "@cod3/contracts";
-import { isOrchestrationV2TurnItemVisible } from "@cod3/shared/orchestrationV2Timeline";
+} from "@fieldpane/contracts";
+import { isOrchestrationV2TurnItemVisible } from "@fieldpane/shared/orchestrationV2Timeline";
 
 export type ThreadHistoryMeta = {
   readonly historyCursor: string | null;

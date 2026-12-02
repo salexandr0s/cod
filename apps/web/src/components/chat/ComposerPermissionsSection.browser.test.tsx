@@ -1,4 +1,4 @@
-import type { RuntimeMode } from "@cod3/contracts";
+import type { RuntimeMode } from "@fieldpane/contracts";
 import { type ReactNode, useRef, useState } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

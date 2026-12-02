@@ -1,9 +1,9 @@
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { BookmarkIcon, FileIcon, FileTextIcon } from "lucide-react";
 import { memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
-import { assistantCitationsToPlainText } from "@cod3/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@cod3/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@cod3/shared/composerInlineTokens";
+import { assistantCitationsToPlainText } from "@fieldpane/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@fieldpane/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@fieldpane/shared/composerInlineTokens";
 
 import { RelativeTime } from "../RelativeTime";
 import { m, type MessageResolver } from "~/i18n/messages";
@@ -143,7 +143,7 @@ export const ComposerStashMenu = memo(function ComposerStashMenu(props: {
     }
   });
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- subscribes capture-phase pointerdown and keydown listeners for outside close and keyboard navigation
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- subscribes capture-phase pointerdown and keydown listeners for outside close and keyboard navigation
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => closeOnOutsidePointer(event);
     const onKeyDown = (event: KeyboardEvent) => handleKeyDown(event);

@@ -11,9 +11,9 @@ it.effect("decodes a watch saved before passed checks were recorded", () =>
     const [link] = yield* decodeLinks([
       {
         host: "github.com",
-        repository: "pingdotgg/cod3",
+        repository: "pingdotgg/fieldpane",
         number: 42,
-        url: "https://github.com/pingdotgg/cod3/pull/42",
+        url: "https://github.com/pingdotgg/fieldpane/pull/42",
         source: "agent",
         linkedAt: "2026-01-01T00:00:00.000Z",
         snapshot: null,

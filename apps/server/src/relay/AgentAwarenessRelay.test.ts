@@ -14,8 +14,8 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@cod3/contracts";
-import { RelayAgentActivityState } from "@cod3/contracts/relay";
+} from "@fieldpane/contracts";
+import { RelayAgentActivityState } from "@fieldpane/contracts/relay";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

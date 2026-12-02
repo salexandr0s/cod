@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import { GitCommandError } from "@cod3/contracts";
-import * as TestSourceControlHost from "@cod3/source-control-testing/TestSourceControlHost";
+import { GitCommandError } from "@fieldpane/contracts";
+import * as TestSourceControlHost from "@fieldpane/source-control-testing/TestSourceControlHost";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -9,7 +9,7 @@ import * as TanStackSourceApi from "./TanStackSourceApi.ts";
 import * as TanStackSourceSourceControlProvider from "./TanStackSourceSourceControlProvider.ts";
 
 const REMOTE = "https://source.tanstack.com/@acme/web.git";
-const OWNER_KEY = "branch.pr-42.cod3TanstackSourcePull";
+const OWNER_KEY = "branch.pr-42.fieldpaneTanstackSourcePull";
 
 /** Pull request #42 of acme/web, opened from a fork, so it checks out as `pr-42`. */
 const PULL = {
@@ -117,7 +117,7 @@ function checkout(options: {
 
 describe("TanStackSourceSourceControlProvider.checkoutChangeRequest", () => {
   it.effect(
-    "refuses a pr-<n> branch cod3 did not make for this pull request, and leaves it alone",
+    "refuses a pr-<n> branch Fieldpane did not make for this pull request, and leaves it alone",
     () => {
       // An unrelated branch at the pull request's base is an ancestor of its head.
       const { run, git, config } = checkout({ recordedOwner: null, isAncestor: true });

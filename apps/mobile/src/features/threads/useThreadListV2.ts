@@ -1,5 +1,5 @@
-import type { OlderSettledScope } from "@cod3/client-runtime/state/threads";
-import type { EnvironmentId } from "@cod3/contracts";
+import type { OlderSettledScope } from "@fieldpane/client-runtime/state/threads";
+import type { EnvironmentId } from "@fieldpane/contracts";
 import { useMemo, useSyncExternalStore } from "react";
 
 import { keepMarked } from "../../i18n/messages";

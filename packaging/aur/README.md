@@ -1,7 +1,7 @@
 # AUR packaging
 
-This directory maintains the [`cod3-bin`](https://aur.archlinux.org/packages/cod3-bin) and
-[`cod3-nightly-bin`](https://aur.archlinux.org/packages/cod3-nightly-bin) packages. Both
+This directory maintains the [`fieldpane-bin`](https://aur.archlinux.org/packages/fieldpane-bin) and
+[`fieldpane-nightly-bin`](https://aur.archlinux.org/packages/fieldpane-nightly-bin) packages. Both
 repackage the official x86_64 and ARM64 AppImages from GitHub Releases.
 
 ## Publishing

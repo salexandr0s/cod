@@ -1,4 +1,4 @@
-import { PreviewAutomationControlReason } from "@cod3/contracts";
+import { PreviewAutomationControlReason } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

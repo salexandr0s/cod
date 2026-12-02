@@ -1,13 +1,22 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import { PrimaryConnectionTarget } from "@cod3/client-runtime/connection";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import { PrimaryConnectionTarget } from "@fieldpane/client-runtime/connection";
 import * as Option from "effect/Option";
 import type { EnvironmentPresentation } from "../../state/environments";
-import type { ServerProvider } from "@cod3/contracts";
-import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@cod3/client-runtime/environment";
-import { createModelSelection } from "@cod3/shared/model";
-import { DEFAULT_UNIFIED_SETTINGS } from "@cod3/contracts/settings";
-import { EnvironmentId, ProjectId, ProviderDriverKind, ProviderInstanceId } from "@cod3/contracts";
+import type { ServerProvider } from "@fieldpane/contracts";
+import {
+  scopedThreadKey,
+  scopeProjectRef,
+  scopeThreadRef,
+} from "@fieldpane/client-runtime/environment";
+import { createModelSelection } from "@fieldpane/shared/model";
+import { DEFAULT_UNIFIED_SETTINGS } from "@fieldpane/contracts/settings";
+import {
+  EnvironmentId,
+  ProjectId,
+  ProviderDriverKind,
+  ProviderInstanceId,
+} from "@fieldpane/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../test/render";

@@ -1,6 +1,6 @@
-import { PrimaryConnectionTarget } from "@cod3/client-runtime/connection";
-import { EnvironmentId, ProjectId, ServerConfig } from "@cod3/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@cod3/contracts/settings";
+import { PrimaryConnectionTarget } from "@fieldpane/client-runtime/connection";
+import { EnvironmentId, ProjectId, ServerConfig } from "@fieldpane/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@fieldpane/contracts/settings";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { expect, it, vi } from "vite-plus/test";

@@ -4,9 +4,9 @@ import {
   type ProviderOptionDescriptor,
   ProviderDriverKind,
   type RuntimeMode,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type { FxSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@cod3/shared/model";
+import { getModelSelectionStringOptionValue } from "@fieldpane/shared/model";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -16,16 +16,16 @@ import type * as Scope from "effect/Scope";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as AcpSessionRuntime from "@cod3/provider-acp/server/AcpSessionRuntime";
-import { collectSessionConfigOptionValues } from "@cod3/provider-acp/server/runtimeModel";
+import * as AcpSessionRuntime from "@fieldpane/provider-acp/server/AcpSessionRuntime";
+import { collectSessionConfigOptionValues } from "@fieldpane/provider-acp/server/runtimeModel";
 import {
   acpPermissionDisposition,
   type AcpPermissionDisposition,
-} from "@cod3/provider-acp/server/clientPolicy";
-import type * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
+} from "@fieldpane/provider-acp/server/clientPolicy";
+import type * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
 
 export const FX_DRIVER_KIND = ProviderDriverKind.make("fx");
-/** cod3's slug for "Default": the model `fx status` reports, never an fx model id. */
+/** Fieldpane's slug for "Default": the model `fx status` reports, never an fx model id. */
 export const FX_DEFAULT_MODEL_SLUG = "default";
 const FX_PROVIDER_CONFIG_ID = "provider";
 const FX_MODEL_CONFIG_ID = "model";

@@ -4,13 +4,13 @@ import {
   type EnvironmentThreadShell,
   type PendingSubagentRequest,
   presentThreadShell,
-} from "@cod3/client-runtime/state/models";
-import { isShownUnderParent } from "@cod3/client-runtime/state/threads";
+} from "@fieldpane/client-runtime/state/models";
+import { isShownUnderParent } from "@fieldpane/client-runtime/state/threads";
 import type { AnyRouter } from "@tanstack/react-router";
-import { parseThreadKey, threadKey } from "@cod3/client-runtime/state/entities";
-import type { EnvironmentId, OrchestrationV2ThreadShell, ThreadId } from "@cod3/contracts";
-import { monitorHoldsWakeCompletion } from "@cod3/shared/orchestrationV2PendingBackgroundWork";
-import type { ClientSettings } from "@cod3/contracts/settings";
+import { parseThreadKey, threadKey } from "@fieldpane/client-runtime/state/entities";
+import type { EnvironmentId, OrchestrationV2ThreadShell, ThreadId } from "@fieldpane/contracts";
+import { monitorHoldsWakeCompletion } from "@fieldpane/shared/orchestrationV2PendingBackgroundWork";
+import type { ClientSettings } from "@fieldpane/contracts/settings";
 import * as Option from "effect/Option";
 import type { AtomRegistry } from "effect/reactivity";
 import {

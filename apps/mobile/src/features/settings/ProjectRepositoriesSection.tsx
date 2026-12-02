@@ -1,16 +1,19 @@
-import { appendTrackedFolders, suggestedTrackedFolders } from "@cod3/client-runtime/state/projects";
+import {
+  appendTrackedFolders,
+  suggestedTrackedFolders,
+} from "@fieldpane/client-runtime/state/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
+} from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   PROJECT_TRACKED_FOLDERS_MAX,
   type ProjectTrackedFolder,
   type WorkspaceFolderState,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Pressable } from "react-native";
@@ -165,7 +168,7 @@ export function ProjectRepositoriesSection(props: {
                 onPress={() => remove(folder)}
                 className="rounded-full border border-border bg-card px-3 py-1.5 disabled:opacity-40"
               >
-                <Text className="font-cod3-medium text-xs text-danger-foreground">
+                <Text className="font-fieldpane-medium text-xs text-danger-foreground">
                   <T context="verb, removes a folder from the project">Remove</T>
                 </Text>
               </Pressable>

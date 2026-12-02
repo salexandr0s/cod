@@ -14,10 +14,10 @@ export const NativeScrollEdgeEffectsContext = createContext<ScrollEdgeEffects>(u
 function resolveScrollEdgeBleed() {
   try {
     const module = requireOptionalNativeModule<{
-      readonly ViewPrototypes?: { readonly Cod3NativeControls_ScrollEdgeBleed?: unknown };
-    }>("Cod3NativeControls");
-    if (!module?.ViewPrototypes?.Cod3NativeControls_ScrollEdgeBleed) return null;
-    return requireNativeView<ViewProps>("Cod3NativeControls", "ScrollEdgeBleed");
+      readonly ViewPrototypes?: { readonly FieldpaneNativeControls_ScrollEdgeBleed?: unknown };
+    }>("FieldpaneNativeControls");
+    if (!module?.ViewPrototypes?.FieldpaneNativeControls_ScrollEdgeBleed) return null;
+    return requireNativeView<ViewProps>("FieldpaneNativeControls", "ScrollEdgeBleed");
   } catch {
     return null;
   }

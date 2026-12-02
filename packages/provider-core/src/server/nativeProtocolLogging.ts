@@ -1,4 +1,4 @@
-import { errorTag } from "@cod3/shared/observability";
+import { errorTag } from "@fieldpane/shared/observability";
 
 export function structuralProtocolMethod(value: string): string {
   return value.length <= 128 && /^[A-Za-z][A-Za-z0-9._:/-]*$/.test(value) ? value : "unknown";

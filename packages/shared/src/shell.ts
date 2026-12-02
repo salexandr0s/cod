@@ -12,7 +12,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 
-import type { ShellEnvironmentPatch } from "@cod3/contracts";
+import type { ShellEnvironmentPatch } from "@fieldpane/contracts";
 import * as HostProcess from "./HostProcess.ts";
 import * as Context from "effect/Context";
 const SHELL_ENV_NAME_PATTERN = /^[A-Z0-9_]+$/;
@@ -140,7 +140,7 @@ async function resolveSpawnExecutableWithNode(
 }
 
 export const SpawnExecutableResolution = Context.Reference<SpawnExecutableResolver>(
-  "@cod3/shared/shell/SpawnExecutableResolution",
+  "@fieldpane/shared/shell/SpawnExecutableResolution",
   {
     defaultValue: () => resolveSpawnExecutableWithNode,
   },
@@ -224,20 +224,20 @@ export function mergePathEntries(
 }
 
 function envCaptureStart(name: string): string {
-  return `__COD3_ENV_${name}_START__`;
+  return `__FIELDPANE_ENV_${name}_START__`;
 }
 
 function envCaptureEnd(name: string): string {
-  return `__COD3_ENV_${name}_END__`;
+  return `__FIELDPANE_ENV_${name}_END__`;
 }
 
 const DEBUG_TRAP_SHELLS = new Set(["bash", "zsh", "sh", "ksh", "ksh93"]);
-const POSIX_CAPTURE_SYNTAX = { assignment: "__COD3_PRINTENV=$(", orElse: " || " };
+const POSIX_CAPTURE_SYNTAX = { assignment: "__FIELDPANE_PRINTENV=$(", orElse: " || " };
 const PRINTENV_CAPTURE_SYNTAX = new Map(
   [...DEBUG_TRAP_SHELLS, "dash", "ash"].map((shell) => [shell, POSIX_CAPTURE_SYNTAX] as const),
-).set("fish", { assignment: "set -l __COD3_PRINTENV (", orElse: "; or " });
+).set("fish", { assignment: "set -l __FIELDPANE_PRINTENV (", orElse: "; or " });
 // Network PATH entries must be probed inside the shell's deadline, away from the desktop thread.
-const PRINTENV_LOOKUP_COMMAND = `/bin/sh -c 'command -v printenv || { [ -n "$1" ] && PATH="$1" command -v printenv; } || printf %s /usr/bin/printenv' cod3`;
+const PRINTENV_LOOKUP_COMMAND = `/bin/sh -c 'command -v printenv || { [ -n "$1" ] && PATH="$1" command -v printenv; } || printf %s /usr/bin/printenv' fieldpane`;
 
 export function buildEnvironmentCaptureCommand(
   shell: string,
@@ -286,7 +286,7 @@ export function buildEnvironmentCaptureCommand(
       return [
         `printf '%s\\n' '${envCaptureStart(name)}'`,
         supportsFallback
-          ? `printenv ${name}${orElse}"$__COD3_PRINTENV" ${name}${orElse}true`
+          ? `printenv ${name}${orElse}"$__FIELDPANE_PRINTENV" ${name}${orElse}true`
           : `printenv ${name} || true`,
         `printf '%s\\n' '${envCaptureEnd(name)}'`,
       ].join("; ");
@@ -402,14 +402,14 @@ export type WindowsShellEnvironmentReader = (
 ) => Effect.Effect<Partial<Record<string, string>>>;
 
 export const WindowsShellEnvironment = Context.Reference<WindowsShellEnvironmentReader>(
-  "@cod3/shared/shell/WindowsShellEnvironment",
+  "@fieldpane/shared/shell/WindowsShellEnvironment",
   {
     defaultValue: () => readEnvironmentFromWindowsShell,
   },
 );
 
 export const CommandAvailability = Context.Reference<CommandAvailabilityChecker>(
-  "@cod3/shared/shell/CommandAvailability",
+  "@fieldpane/shared/shell/CommandAvailability",
   {
     defaultValue: () => isCommandAvailable,
   },
@@ -593,7 +593,7 @@ interface CommandResolutionCacheEntry {
 }
 
 export const CommandResolutionCache = Context.Reference<Map<string, CommandResolutionCacheEntry>>(
-  "@cod3/shared/shell/CommandResolutionCache",
+  "@fieldpane/shared/shell/CommandResolutionCache",
   {
     defaultValue: () => new Map(),
   },
@@ -673,9 +673,12 @@ export const makePathDirectoryListings = Cache.makeWith(listPathDirectory, {
 });
 
 /** Windows PATH directory listings for the process; each use rechecks the directory's mtime. */
-export const PathDirectoryListings = Context.Reference("@cod3/shared/shell/PathDirectoryListings", {
-  defaultValue: () => Effect.runSync(makePathDirectoryListings),
-});
+export const PathDirectoryListings = Context.Reference(
+  "@fieldpane/shared/shell/PathDirectoryListings",
+  {
+    defaultValue: () => Effect.runSync(makePathDirectoryListings),
+  },
+);
 
 const resolverPathDirectoryListings = new Map<
   string,
@@ -1041,7 +1044,7 @@ function locateXcodeGitWithXcrun(env: NodeJS.ProcessEnv): string | undefined {
 }
 
 export const XcodeGitLocation = Context.Reference<XcodeGitLocator>(
-  "@cod3/shared/shell/XcodeGitLocation",
+  "@fieldpane/shared/shell/XcodeGitLocation",
   { defaultValue: () => locateXcodeGitWithXcrun },
 );
 
@@ -1321,7 +1324,7 @@ interface PathSetupInput {
 
 /**
  * The startup file (`~/...`, or absolute under `configHome`) and line that put `directory` last on
- * PATH for new zsh, bash, or fish terminals, so it never shadows another `cod3`. Undefined on Windows (writing PATH there would flatten the registry's
+ * PATH for new zsh, bash, or fish terminals, so it never shadows another `fieldpane`. Undefined on Windows (writing PATH there would flatten the registry's
  * `%VAR%` entries), for other shells, macOS bash, or unsafe paths.
  */
 export function pathSetup(

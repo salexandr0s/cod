@@ -1,4 +1,4 @@
-import type { ModelTotals } from "@cod3/shared/usageMerge";
+import type { ModelTotals } from "@fieldpane/shared/usageMerge";
 import { describe, expect, it } from "vite-plus/test";
 
 import { cacheHitRate, costPerMillionTokens } from "./usageBreakdown";

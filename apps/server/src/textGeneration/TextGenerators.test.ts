@@ -4,8 +4,8 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type TextGeneratorConfig,
-} from "@cod3/contracts";
-import * as SecretResolver from "@cod3/secret-provider-core/server/SecretResolver";
+} from "@fieldpane/contracts";
+import * as SecretResolver from "@fieldpane/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";

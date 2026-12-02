@@ -1,9 +1,9 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-import { scopeProjectRef } from "@cod3/client-runtime/environment";
+import { scopeProjectRef } from "@fieldpane/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@cod3/client-runtime/state/runtime";
+} from "@fieldpane/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   ProjectId,
@@ -13,20 +13,20 @@ import type {
   PullRequestRef,
   PullRequestSummary,
   ScopedThreadRef,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { msg } from "gt-react";
 import { useRef, useState } from "react";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@cod3/client-runtime/source-control-clients";
-import { resolveProjectSettings } from "@cod3/shared/projectSettings";
+} from "@fieldpane/client-runtime/source-control-clients";
+import { resolveProjectSettings } from "@fieldpane/shared/projectSettings";
 import { useClientSettings, useEnvironmentSettings } from "~/hooks/useSettings";
 import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
-} from "@cod3/client-runtime/state/project-grouping";
+} from "@fieldpane/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "~/sidebarProjectGrouping";
 import { useProjects } from "~/state/entities";
 import { usePrimaryEnvironmentId } from "~/state/environments";

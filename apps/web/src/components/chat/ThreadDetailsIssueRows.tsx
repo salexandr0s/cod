@@ -1,5 +1,5 @@
-import { threadIssueKeyOf, type ScopedThreadRef, type ThreadIssueLink } from "@cod3/contracts";
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
+import { threadIssueKeyOf, type ScopedThreadRef, type ThreadIssueLink } from "@fieldpane/contracts";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
 import { useGT } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 import { useState, type MouseEvent } from "react";

@@ -1,4 +1,4 @@
-import type { VcsRef } from "@cod3/contracts";
+import type { VcsRef } from "@fieldpane/contracts";
 
 /** An empty base is automatic: the project's default branch, else `main` or `master`. */
 export function scheduledTaskWorktreeBaseRef(

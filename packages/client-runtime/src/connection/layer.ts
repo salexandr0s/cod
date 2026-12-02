@@ -1,4 +1,4 @@
-import type { RelayEnvironmentStatusResponse } from "@cod3/contracts/relay";
+import type { RelayEnvironmentStatusResponse } from "@fieldpane/contracts/relay";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";

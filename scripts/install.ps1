@@ -1,30 +1,30 @@
-# Installs the cod3 CLI from a GitHub Release archive on Windows. Needs
+# Installs the Fieldpane CLI from a GitHub Release archive on Windows. Needs
 # only PowerShell 5.1+; no Node, npm, or compiler.
 #
 #   irm https://raw.githubusercontent.com/salexandr0s/cod/main/scripts/install.ps1 | iex
 #
 # Environment:
-#   COD3_CHANNEL           release train to follow: stable, nightly, or preview
+#   FIELDPANE_CHANNEL           release train to follow: stable, nightly, or preview
 #                            (default: stable; preview is a maintainers' test train)
-#   COD3_VERSION           exact version to install (overrides COD3_CHANNEL)
-#   COD3_HOME              cod3 home directory (default: ~\.cod3)
-#   COD3_INSTALL_BIN_DIR   where cod3.exe is linked (default: ~\.local\bin)
-#   COD3_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
+#   FIELDPANE_VERSION           exact version to install (overrides FIELDPANE_CHANNEL)
+#   FIELDPANE_HOME              Fieldpane home directory (default: ~\.fieldpane)
+#   FIELDPANE_INSTALL_BIN_DIR   where fieldpane.exe is linked (default: ~\.local\bin)
+#   FIELDPANE_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
 #
-# The archive is unpacked into $COD3_HOME\runtime\versions\<version>, the
-# same layout `cod3 service install` uses, so the service reuses this download.
+# The archive is unpacked into $FIELDPANE_HOME\runtime\versions\<version>, the
+# same layout `fieldpane service install` uses, so the service reuses this download.
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $repo = "salexandr0s/cod"
-$baseUrl = if ($env:COD3_RELEASE_BASE_URL) { $env:COD3_RELEASE_BASE_URL.TrimEnd("/") } else { "https://github.com/$repo/releases/download" }
-$cod3Home = if ($env:COD3_HOME) { $env:COD3_HOME } else { Join-Path $HOME ".cod3" }
-$binDir = if ($env:COD3_INSTALL_BIN_DIR) { $env:COD3_INSTALL_BIN_DIR } else { Join-Path $HOME ".local\bin" }
+$baseUrl = if ($env:FIELDPANE_RELEASE_BASE_URL) { $env:FIELDPANE_RELEASE_BASE_URL.TrimEnd("/") } else { "https://github.com/$repo/releases/download" }
+$fieldpaneHome = if ($env:FIELDPANE_HOME) { $env:FIELDPANE_HOME } elseif ($env:COD3_HOME) { $env:COD3_HOME } elseif (!(Test-Path (Join-Path $HOME ".fieldpane")) -and (Test-Path (Join-Path $HOME ".cod3"))) { Join-Path $HOME ".cod3" } else { Join-Path $HOME ".fieldpane" }
+$binDir = if ($env:FIELDPANE_INSTALL_BIN_DIR) { $env:FIELDPANE_INSTALL_BIN_DIR } else { Join-Path $HOME ".local\bin" }
 # Absolute, so PATH never gets a folder that changes with the working directory.
 $binDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($binDir)
 
 function Fail([string] $message) {
-  Write-Error "cod3 install: $message"
+  Write-Error "fieldpane install: $message"
   exit 1
 }
 
@@ -120,7 +120,7 @@ function Fetch([string] $uri, [string] $destination, [switch] $progress) {
 if ($interactive) {
   [Console]::Error.WriteLine()
   foreach ($row in @(
-    '        cod3',
+    '        fieldpane',
     '  \   / / /   __',
     '   >-+-+-+---(o >',
     '  /   \ \ \   \/'
@@ -140,41 +140,41 @@ $arch = switch ($rawArch) {
   default { Fail "unsupported architecture $rawArch" }
 }
 
-$channel = if ($env:COD3_CHANNEL) { $env:COD3_CHANNEL } else { "stable" }
-$version = $env:COD3_VERSION
+$channel = if ($env:FIELDPANE_CHANNEL) { $env:FIELDPANE_CHANNEL } else { "stable" }
+$version = $env:FIELDPANE_VERSION
 if (-not $version) {
   $tagPattern = switch ($channel) {
     "stable" { '^v\d+\.\d+\.\d+$' }
     "nightly" { '^v\d+\.\d+\.\d+-nightly\.\d+\.\d+$' }
     "preview" { '^v\d+\.\d+\.\d+-preview\.\d+\.\d+$' }
-    default { Fail "COD3_CHANNEL must be stable, nightly, or preview" }
+    default { Fail "FIELDPANE_CHANNEL must be stable, nightly, or preview" }
   }
   if ($channel -eq "stable") {
     # release.yml marks only plain stable releases latest. This is a github.com
     # page, so it is not cut off by a page of newer nightlies or the API quota.
-    $release = Invoke-Retrying { Invoke-RestMethod -Uri "https://github.com/$repo/releases/latest" -Headers @{ "User-Agent" = "cod3-install"; "Accept" = "application/json" } }
+    $release = Invoke-Retrying { Invoke-RestMethod -Uri "https://github.com/$repo/releases/latest" -Headers @{ "User-Agent" = "fieldpane-install"; "Accept" = "application/json" } }
     $tag = ($release | Where-Object { $_.tag_name -match $tagPattern }).tag_name
   } else {
     $tag = $null
     for ($page = 1; -not $tag -and $page -le 10; $page++) {
-      $releases = Invoke-Retrying { Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=100&page=$page" -Headers @{ "User-Agent" = "cod3-install" } }
+      $releases = Invoke-Retrying { Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=100&page=$page" -Headers @{ "User-Agent" = "fieldpane-install" } }
       $tag = ($releases | Where-Object { -not $_.draft -and $_.tag_name -match $tagPattern } | Select-Object -First 1).tag_name
       if (-not $releases) { break }
     }
   }
-  if (-not $tag) { Fail "could not find a $channel release; set COD3_VERSION" }
+  if (-not $tag) { Fail "could not find a $channel release; set FIELDPANE_VERSION" }
   $version = $tag.Substring(1)
 }
 if ($version -match '-preview\.') {
-  Write-Warning "cod3 $version is a preview build. Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, and are never offered as updates. Set COD3_CHANNEL=stable (the default) for a supported build."
-  if ($channel -ne "preview" -and -not $env:COD3_VERSION) {
+  Write-Warning "fieldpane $version is a preview build. Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, and are never offered as updates. Set FIELDPANE_CHANNEL=stable (the default) for a supported build."
+  if ($channel -ne "preview" -and -not $env:FIELDPANE_VERSION) {
     Fail "refusing a preview build that was not explicitly requested"
   }
 }
 
-$stem = "cod3-$version-win32-$arch"
+$stem = "fieldpane-$version-win32-$arch"
 $archive = "$stem.zip"
-$versionsDir = Join-Path $cod3Home "runtime\versions"
+$versionsDir = Join-Path $fieldpaneHome "runtime\versions"
 $targetDir = Join-Path $versionsDir $version
 $marker = Join-Path $targetDir ".install-complete"
 
@@ -186,14 +186,14 @@ if ((Test-Path $marker) -and ((Get-Content $marker -Raw).Trim() -eq $version)) {
   New-Item -ItemType Directory -Path $staging | Out-Null
   try {
     if ($interactive) { [Console]::Error.Write("`r$esc[2K") }
-    [Console]::Error.WriteLine("  ${muted}Installing$reset cod3 $bold$version$reset`n")
+    [Console]::Error.WriteLine("  ${muted}Installing$reset fieldpane $bold$version$reset`n")
     Step "Downloading..."
     try {
       Fetch "$baseUrl/v$version/SHA256SUMS" (Join-Path $staging "SHA256SUMS")
     } catch {
       $status = $_.Exception.Response.StatusCode.value__
       if ($status -eq 404) {
-        Fail "cod3 $version has no release archive for win32-$arch; releases before the self-contained CLI can only be installed with 'npm install -g cod3@$version'"
+        Fail "fieldpane $version has no release archive for win32-$arch; releases before the self-contained CLI can only be installed with 'npm install -g fieldpane@$version'"
       }
       throw
     }
@@ -207,7 +207,7 @@ if ((Test-Path $marker) -and ((Get-Content $marker -Raw).Trim() -eq $version)) {
     $actual = (Get-FileHash -Algorithm SHA256 (Join-Path $staging $archive)).Hash.ToLowerInvariant()
     if ($actual -ne $expected) { Fail "checksum mismatch for $archive" }
 
-    Step "Extracting cod3..."
+    Step "Extracting fieldpane..."
     # The archive module reads the global preference, not the caller's local scope.
     $savedProgress = $global:ProgressPreference
     try {
@@ -217,7 +217,7 @@ if ((Test-Path $marker) -and ((Get-Content $marker -Raw).Trim() -eq $version)) {
     Get-ChildItem (Join-Path $staging $stem) | Move-Item -Destination $staging
     Remove-Item (Join-Path $staging $stem), (Join-Path $staging $archive), (Join-Path $staging "SHA256SUMS") -Recurse -Force
 
-    & (Join-Path $staging "cod3.exe") --version | Out-Null
+    & (Join-Path $staging "fieldpane.exe") --version | Out-Null
     if ($LASTEXITCODE -ne 0) { Fail "the downloaded executable does not run" }
     Set-Content -Path (Join-Path $staging ".install-complete") -Value $version -NoNewline
 
@@ -229,53 +229,53 @@ if ((Test-Path $marker) -and ((Get-Content $marker -Raw).Trim() -eq $version)) {
   }
 }
 
-Step "Setting up the cod3 command..."
+Step "Setting up the Fieldpane command..."
 New-Item -ItemType Directory -Force -Path $binDir | Out-Null
-$shim = Join-Path $binDir "cod3.cmd"
-# Replace only a shim that runs a version in this home; never the desktop app's or another cod3.
+$shim = Join-Path $binDir "fieldpane.cmd"
+# Replace only a shim that runs a version in this home; never the desktop app's or another fieldpane.
 if (Test-Path -LiteralPath $shim) {
   $existingTarget = ""
   # The shim is UTF-8 without a BOM; Windows PowerShell 5.1 reads files as ANSI by default.
-  # Only a shim exactly as written here counts; a user's wrapper that also runs cod3.exe does not.
+  # Only a shim exactly as written here counts; a user's wrapper that also runs fieldpane.exe does not.
   $existing = [System.IO.File]::ReadAllText($shim, [System.Text.Encoding]::UTF8)
   if ($existing -match '^@echo off\r?\n"([^"]+)" %\*\s*$') { $existingTarget = $Matches[1] }
   # Full paths, so a target like versions\..\other cannot pass as ours.
   $ownedPrefix = [System.IO.Path]::GetFullPath($versionsDir).TrimEnd('\', '/') + [System.IO.Path]::DirectorySeparatorChar
   if ($existingTarget) { $existingTarget = [System.IO.Path]::GetFullPath($existingTarget) }
-  # Exactly <version>\cod3.exe, never another program inside a version.
+  # Exactly <version>\fieldpane.exe, never another program inside a version.
   $owned = $existingTarget.StartsWith($ownedPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and
-    ($existingTarget.Substring($ownedPrefix.Length) -match '^[^\\/]+\\cod3\.exe$')
+    ($existingTarget.Substring($ownedPrefix.Length) -match '^[^\\/]+\\fieldpane\.exe$')
   if (-not $owned) {
-    Fail "another cod3 is already at $shim. Remove it and run this again, or run $(Join-Path $targetDir 'cod3.exe') directly."
+    Fail "another fieldpane is already at $shim. Remove it and run this again, or run $(Join-Path $targetDir 'fieldpane.exe') directly."
   }
 }
 # UTF-8 without a BOM: cmd.exe reads the shim as-is, and ASCII would corrupt
 # non-ASCII characters in the user's home path.
-[System.IO.File]::WriteAllText($shim, "@echo off`r`n`"$(Join-Path $targetDir 'cod3.exe')`" %*", (New-Object System.Text.UTF8Encoding $false))
+[System.IO.File]::WriteAllText($shim, "@echo off`r`n`"$(Join-Path $targetDir 'fieldpane.exe')`" %*", (New-Object System.Text.UTF8Encoding $false))
 # Pruning keeps what this shim points at; a background service cannot see $binDir otherwise.
-$launchers = Join-Path $cod3Home "runtime\launchers"
+$launchers = Join-Path $fieldpaneHome "runtime\launchers"
 $shimPath = (Resolve-Path -LiteralPath $shim).Path
 if (-not ((Test-Path $launchers) -and ((Get-Content $launchers) -contains $shimPath))) {
   [System.IO.File]::AppendAllText($launchers, "$shimPath`r`n", (New-Object System.Text.UTF8Encoding $false))
 }
 if ($interactive) { [Console]::Error.Write("`r$esc[2K") }
-[Console]::Error.WriteLine("  ${green}Installed cod3 $version$reset`n")
+[Console]::Error.WriteLine("  ${green}Installed fieldpane $version$reset`n")
 if ($binDir.Contains(";")) {
   # PATH would split the folder at the `;`, so name the command in full instead.
   Write-Host "  Run ${bold}& '$($shim.Replace("'", "''"))'$reset to get started.`n"
 } else {
   # Either side may end in a separator. Trim only here: a drive root keeps its `\` for Join-Path.
   $added = ($env:PATH -split ";" | ForEach-Object { $_.TrimEnd('\', '/') }) -notcontains $binDir.TrimEnd('\', '/')
-  # `irm | iex` runs in the user's own session, so cod3 works in this window right away.
-  # Last, so it never shadows another cod3.
+  # `irm | iex` runs in the user's own session, so fieldpane works in this window right away.
+  # Last, so it never shadows another fieldpane.
   if ($added) { $env:Path = "$env:Path;$binDir" }
-  # A cod3 earlier on PATH runs instead, so name this one in full.
-  $first = Get-Command cod3 -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+  # A Fieldpane earlier on PATH runs instead, so name this one in full.
+  $first = Get-Command fieldpane -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
   if ($first -and [System.IO.Path]::GetFullPath($first.Source) -ne [System.IO.Path]::GetFullPath($shimPath)) {
-    Write-Host "  Another cod3 at $($first.Source) runs first, so run ${bold}& '$($shim.Replace("'", "''"))'$reset to use this one.`n"
+    Write-Host "  Another fieldpane at $($first.Source) runs first, so run ${bold}& '$($shim.Replace("'", "''"))'$reset to use this one.`n"
   } elseif ($added) {
-    Write-Host "  Run ${bold}cod3$reset to get started. For new windows, add $binDir to your PATH.`n"
+    Write-Host "  Run ${bold}fieldpane$reset to get started. For new windows, add $binDir to your PATH.`n"
   } else {
-    Write-Host "  Run ${bold}cod3$reset to use cod3 here, or ${bold}cod3 up$reset to use it from your other devices.`n"
+    Write-Host "  Run ${bold}fieldpane$reset to use fieldpane here, or ${bold}fieldpane up$reset to use it from your other devices.`n"
   }
 }

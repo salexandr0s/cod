@@ -5,10 +5,13 @@ import * as Scope from "effect/Scope";
 import { HttpClient } from "effect/http";
 import { OtlpExporter, OtlpSerialization, OtlpTracer } from "effect/observability";
 
-import { settleAsyncResult, squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
-import { safeErrorLogAttributes } from "@cod3/client-runtime/errors";
+import {
+  settleAsyncResult,
+  squashAtomCommandFailure,
+} from "@fieldpane/client-runtime/state/runtime";
+import { safeErrorLogAttributes } from "@fieldpane/client-runtime/errors";
 import { resolvePrimaryEnvironmentHttpUrl } from "../environments/primary";
-import { releaseChannelOf, releaseResourceAttributes } from "@cod3/shared/releaseResource";
+import { releaseChannelOf, releaseResourceAttributes } from "@fieldpane/shared/releaseResource";
 import * as ClientTracer from "./clientTracer";
 import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
 import { isElectron } from "../env";
@@ -49,13 +52,13 @@ const RELEASE_CHANNEL =
       ? "preview"
       : releaseChannelOf(APP_VERSION);
 const CLIENT_TRACING_RESOURCE = {
-  serviceName: "cod3-web",
+  serviceName: "fieldpane-web",
   attributes: {
-    "service.namespace": "cod3",
+    "service.namespace": "fieldpane",
     "service.instance.id": ClientTracer.serviceInstanceId,
     ...releaseResourceAttributes(RELEASE_CHANNEL),
-    "service.runtime": "cod3-web",
-    "cod3.client.surface": isElectron ? "desktop" : "web",
+    "service.runtime": "fieldpane-web",
+    "fieldpane.client.surface": isElectron ? "desktop" : "web",
     "service.version": APP_VERSION,
     ...browserResourceAttributes(),
   },

@@ -8,8 +8,11 @@ import {
   type ProjectId,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@cod3/contracts";
-import { deriveThreadTitleSeed, threadTitleTextFromPrompt } from "@cod3/client-runtime/operations";
+} from "@fieldpane/contracts";
+import {
+  deriveThreadTitleSeed,
+  threadTitleTextFromPrompt,
+} from "@fieldpane/client-runtime/operations";
 import { msg } from "gt-react-native";
 
 import { m } from "../i18n/messages";

@@ -4,8 +4,8 @@ import type {
   OrchestrationV2ShellSnapshot,
   OrchestrationV2ShellStreamItem,
   OrchestrationV2ThreadShell,
-} from "@cod3/contracts";
-import { ProjectId, ProviderInstanceId, ThreadId } from "@cod3/contracts";
+} from "@fieldpane/contracts";
+import { ProjectId, ProviderInstanceId, ThreadId } from "@fieldpane/contracts";
 import type * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

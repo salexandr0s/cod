@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@cod3/client-runtime/errors";
+import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import {
   foldSearchQuery,
   PALETTE_SECONDARY_LIMIT,
@@ -9,8 +9,8 @@ import {
   type SearchMatchHint,
   type SearchRange,
   type ThreadSearchSubject,
-} from "@cod3/shared/paletteSearch";
-import { threadSearchSubject } from "@cod3/client-runtime/state/thread-search";
+} from "@fieldpane/shared/paletteSearch";
+import { threadSearchSubject } from "@fieldpane/client-runtime/state/thread-search";
 import type { CommandPaletteLinkedThreads } from "../commandPaletteBus";
 import {
   addProjectRemoteSourceLabel,
@@ -18,7 +18,7 @@ import {
   buildAddProjectRemoteSourceReadiness,
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
-} from "@cod3/client-runtime/operations/projects";
+} from "@fieldpane/client-runtime/operations/projects";
 import {
   type ScopedThreadRef,
   type EnvironmentId,
@@ -29,9 +29,9 @@ import {
   type SourceControlDiscoveryResult,
   type SourceControlRepositoryInfo,
   THREAD_JUMP_KEYBINDING_COMMANDS,
-} from "@cod3/contracts";
-import { filterFilesystemBrowseEntries } from "@cod3/client-runtime/state/filesystem";
-import { isShownUnderParent } from "@cod3/client-runtime/state/threads";
+} from "@fieldpane/contracts";
+import { filterFilesystemBrowseEntries } from "@fieldpane/client-runtime/state/filesystem";
+import { isShownUnderParent } from "@fieldpane/client-runtime/state/threads";
 import { type ReactNode } from "react";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
@@ -700,7 +700,7 @@ export function filterCommandPaletteGroups(
       ];
 }
 
-/** Every option inside a submenu as one row, e.g. "New thread in cod3" or "Change theme: Dracula". */
+/** Every option inside a submenu as one row, e.g. "New thread in Fieldpane" or "Change theme: Dracula". */
 export function buildNestedSearchItems(
   items: ReadonlyArray<CommandPaletteActionItem | CommandPaletteSubmenuItem>,
   query: string,

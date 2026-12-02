@@ -1,4 +1,4 @@
-import { csvPreviewDelimiter, parseDelimitedPreview } from "@cod3/shared/delimitedPreview";
+import { csvPreviewDelimiter, parseDelimitedPreview } from "@fieldpane/shared/delimitedPreview";
 import {
   LARGE_TEXT_MAX_BYTES,
   LARGE_TEXT_MAX_ROWS,

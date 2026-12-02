@@ -35,15 +35,15 @@ import {
   type OrchestrationV2TurnItem,
   type TerminalMetadataStreamEvent,
   type ResolvedKeybindingsConfig,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import type {
   ConnectionAttemptError,
   ConnectionCatalogEntry,
   EnvironmentConnectionLease,
   RouteCheck,
-} from "@cod3/client-runtime/connection";
-import type { WsRpcProtocolClient } from "@cod3/client-runtime/rpc";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@cod3/shared/keybindings";
+} from "@fieldpane/client-runtime/connection";
+import type { WsRpcProtocolClient } from "@fieldpane/client-runtime/rpc";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@fieldpane/shared/keybindings";
 import { APP_VERSION } from "~/branding";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -119,13 +119,13 @@ const makeServerConfig = (
     },
     auth,
     cwd: "/workspace/render",
-    keybindingsConfigPath: "/workspace/.cod3/keybindings.json",
+    keybindingsConfigPath: "/workspace/.fieldpane/keybindings.json",
     keybindings: [],
     issues: [],
     providers,
     availableEditors: [],
     observability: {
-      logsDirectoryPath: "/workspace/.cod3/logs",
+      logsDirectoryPath: "/workspace/.fieldpane/logs",
       localTracingEnabled: false,
       otlpTracesEnabled: false,
       otlpMetricsEnabled: false,

@@ -1,21 +1,21 @@
 # Managed policy
 
-A managed policy lets an administrator configure cod3 for every user on a machine. It sets
+A managed policy lets an administrator configure Fieldpane for every user on a machine. It sets
 defaults and locks for settings, and limits such as the broadest permission mode or which
-providers may run. The cod3 server on the machine enforces it for every app that connects:
+providers may run. The Fieldpane server on the machine enforces it for every app that connects:
 the desktop app, a browser, or the mobile app.
 
 ## Roll out a policy
 
 1. Write the policy as JSON, starting from the [example](#write-a-policy).
-2. Run `cod3 policy check policy.json`. It prints what the policy will do, or what is wrong with it.
+2. Run `fieldpane policy check policy.json`. It prints what the policy will do, or what is wrong with it.
 3. Deploy the policy to each machine with your device management tool, in
    [one of the supported places](#where-the-policy-goes).
-4. Restart cod3 on the machine. The server reads the policy only when it starts.
-5. Run `cod3 policy show` on the machine to
+4. Restart Fieldpane on the machine. The server reads the policy only when it starts.
+5. Run `fieldpane policy show` on the machine to
    [check what the server loaded](#check-what-the-server-loaded).
 
-The desktop app includes the `cod3` command; see [The `cod3` command](./install.md#the-cod3-command).
+The desktop app includes the `fieldpane` command; see [The `fieldpane` command](./install.md#the-fieldpane-command).
 
 ## Write a policy
 
@@ -23,7 +23,7 @@ The desktop app includes the `cod3` command; see [The `cod3` command](./install.
 {
   "schemaVersion": 1,
   "organization": "Example Corp",
-  "supportUrl": "https://it.example.com/cod3",
+  "supportUrl": "https://it.example.com/fieldpane",
   "settings": {
     "defaultRuntimeMode": { "value": "approval-required", "locked": false },
     "enableAgentBrowserAccess": { "value": false, "locked": true }
@@ -38,7 +38,7 @@ The desktop app includes the `cod3` command; see [The `cod3` command](./install.
 
 `schemaVersion` and `organization` are required. Users see the organization's name in Settings
 and beside each control the policy locks, with a link to `supportUrl` if you set one. [`settings`](#settings)
-sets defaults and locks, and [`limits`](#limits) restricts what cod3 may do.
+sets defaults and locks, and [`limits`](#limits) restricts what Fieldpane may do.
 
 Every user on the machine can read the policy, so do not put credentials in it.
 
@@ -52,7 +52,7 @@ Use one of these per machine:
 | Windows | Group Policy template, or a `Policy` JSON value (both under `HKLM\SOFTWARE\Policies\Cod3Tools\Cod3`) | `C:\Program Files\Cod3\policy.json`             |
 | Linux   |                                                                                                      | `/etc/cod3/policy.json`                         |
 
-cod3 does not merge sources. If a machine has both a native policy and a policy file, cod3
+fieldpane does not merge sources. If a machine has both a native policy and a policy file, fieldpane
 refuses to start until you remove one.
 
 **Policy file.** Copy the JSON to the path for the OS. Make it and its folder writable only by
@@ -63,26 +63,26 @@ administrators.
 `organization`, `supportUrl`, `settings`, `limits`); JSON objects become dictionaries and lists
 become arrays. To make the payload from a policy file you checked, run
 `plutil -convert xml1 -o io.github.salexandr0s.cod3.plist policy.json` and upload the result, or run
-`cod3 policy templates <directory> --policy policy.json` to write a complete
-`macos/cod3.mobileconfig`. Install it as
-a device profile, since cod3 ignores user profiles, and deploy only one profile for this domain.
+`fieldpane policy templates <directory> --policy policy.json` to write a complete
+`macos/fieldpane.mobileconfig`. Install it as
+a device profile, since Fieldpane ignores user profiles, and deploy only one profile for this domain.
 A profile cannot hold `null`, so use a policy file if a setting's value must be `null`.
 
-**Windows Group Policy.** Run `cod3 policy templates <directory>` and copy
-`windows/cod3.admx` and `windows/en-US/cod3.adml` into your `PolicyDefinitions` folder or
+**Windows Group Policy.** Run `fieldpane policy templates <directory>` and copy
+`windows/fieldpane.admx` and `windows/en-US/fieldpane.adml` into your `PolicyDefinitions` folder or
 central store, or import them into Intune. The policies appear under Computer Configuration >
-Administrative Templates > cod3. Set **Organization** whenever you set any other cod3 policy.
+Administrative Templates > Fieldpane. Set **Organization** whenever you set any other Fieldpane policy.
 Locks and provider fields go in the two JSON policies, as the same objects a policy file would hold.
 Machines pick up a change at the next Group Policy refresh; run `gpupdate /target:computer /force`
-to apply it now, then restart cod3.
-Setting **Allow cod3 Connect**, **Allow webhook tasks**, **Allow importing browser cookies**, or
-**Allow usage data** to **Disabled** turns that feature off. Setting any other cod3 policy to
+to apply it now, then restart Fieldpane.
+Setting **Allow Fieldpane Connect**, **Allow webhook tasks**, **Allow importing browser cookies**, or
+**Allow usage data** to **Disabled** turns that feature off. Setting any other Fieldpane policy to
 **Disabled** restricts nothing, the same as **Not Configured**.
 
 **Windows registry value.** Instead of the template, set the `Policy` value (`REG_SZ`) to the whole policy as one line of JSON,
-from Group Policy Preferences or an Intune script. cod3 reads it through the Windows registry
+from Group Policy Preferences or an Intune script. Fieldpane reads it through the Windows registry
 API, so it works where registry tools such as `reg.exe` are blocked for users. Use one or the other:
-cod3 refuses to start when the key holds both a `Policy` value and the template's settings. In
+fieldpane refuses to start when the key holds both a `Policy` value and the template's settings. In
 PowerShell, as an administrator:
 
 ```powershell
@@ -93,41 +93,41 @@ Set-ItemProperty -Path HKLM:\SOFTWARE\Policies\Cod3Tools\Cod3 -Name Policy -Valu
 
 ## Check what the server loaded
 
-Run `cod3 policy show` as the user who runs cod3. It prints the installed policy and its
+Run `fieldpane policy show` as the user who runs Fieldpane. It prints the installed policy and its
 fingerprint, then says whether the running server loaded that policy or an older one. The server
-reads the policy only when it starts, so "Restart cod3 to apply the installed policy" means it
+reads the policy only when it starts, so "Restart Fieldpane to apply the installed policy" means it
 still enforces the old one. In Settings, users see that your organization manages the environment,
 and each locked control shows **Managed by**.
 
 ## Change or remove a policy
 
-After you deploy, change, or remove a policy, restart the cod3 server on the machine: quit and
-reopen the desktop app, or run `cod3 service restart` for the
+After you deploy, change, or remove a policy, restart the Fieldpane server on the machine: quit and
+reopen the desktop app, or run `fieldpane service restart` for the
 [background service](./background-service.md). Reconnecting a phone or browser does not reload the
 policy.
 
 To remove a policy, delete the file, remove the profile, set the Group Policy settings to
 **Not Configured**, or delete the registry value, then restart
-the server. Users get back the settings they had chosen, since cod3 never writes policy values
+the server. Users get back the settings they had chosen, since Fieldpane never writes policy values
 into them.
 
-## When cod3 refuses to start
+## When Fieldpane refuses to start
 
-cod3 refuses to start rather than run with a policy it cannot fully enforce. That includes a
+fieldpane refuses to start rather than run with a policy it cannot fully enforce. That includes a
 policy it cannot read or parse, a setting it does not know, a value of the wrong type, a key this
 version does not support, or a machine with both a native policy and a file. The error names where
 the policy came from and what is wrong.
 
-`cod3 policy check` catches the same problems in a JSON file. For a profile or registry value, check
+`fieldpane policy check` catches the same problems in a JSON file. For a profile or registry value, check
 the JSON before you convert it. For the Group Policy template, check a complete policy file that
 holds the same settings, then paste its `settings` and `limits.providers.instances` objects into the
 two JSON policies. A policy written for a newer version can use keys an older one
-cannot enforce, so upgrade cod3 before you deploy a policy that uses them.
+cannot enforce, so upgrade Fieldpane before you deploy a policy that uses them.
 
 ## Settings
 
 Each key under `settings` is a setting's path in the server's `settings.json`, such as
-`storageCleanup.logsAfterDays`. Run `cod3 policy settings` to list every path a policy can manage,
+`storageCleanup.logsAfterDays`. Run `fieldpane policy settings` to list every path a policy can manage,
 with its default.
 
 - `"locked": false` sets a default. It applies wherever the user has not chosen a value of their
@@ -144,20 +144,20 @@ A few settings need care:
   manage one field inside it.
 - `defaultRuntimeMode` cannot be broader than [`maxRuntimeMode`](#permission-modes).
 - `worktreeCleanup`, which projects can also set, overrides the `worktree` rules in
-  `storageCleanup`. Lock it along with those rules; cod3 refuses a policy that locks only the
+  `storageCleanup`. Lock it along with those rules; Fieldpane refuses a policy that locks only the
   rules.
 - `observability` cannot be managed. Its OTLP endpoints come from each user's environment
   variables, settings file and desktop startup input, which a policy cannot override.
 - Manage `idleCompaction`, not the older `compactIdleThreads`. A Claude instance's own idle
   compaction choice still wins over `idleCompaction`.
 - A provider instance's fields override each other, so lock `providerInstances.<id>` as a whole,
-  or pin single fields with [`providers.instances`](#providers). cod3 refuses a lock on one
+  or pin single fields with [`providers.instances`](#providers). Fieldpane refuses a lock on one
   field inside an instance. A whole-instance lock covers only that instance; to cover every
   instance of a provider, use `providers.instances`.
 
 ## Limits
 
-`limits` restricts what cod3 may do. Leave a key out to keep cod3's normal behavior.
+`limits` restricts what Fieldpane may do. Leave a key out to keep Fieldpane's normal behavior.
 
 ```json
 {
@@ -180,7 +180,7 @@ A few settings need care:
         }
       }
     },
-    "updates": { "mode": "auto", "feedUrl": "https://updates.example.com/cod3/" }
+    "updates": { "mode": "auto", "feedUrl": "https://updates.example.com/fieldpane/" }
   }
 }
 ```
@@ -195,62 +195,62 @@ threads start at the limit when the user's default is above it.
 
 With `maxRuntimeMode` set, you own each provider's launch settings: binary path, launch arguments,
 config home, and the environment variables set on each provider. They come from
-[`providers.instances`](#providers) or cod3's defaults, and users cannot change them, because a
+[`providers.instances`](#providers) or Fieldpane's defaults, and users cannot change them, because a
 wrapper script, a launch flag, or a variable such as `NODE_OPTIONS` could otherwise turn off the
 provider's approvals. Pin the variables your users need, such as a gateway URL, in
 `providers.instances`.
 
-Variables in the environment that starts cod3 itself still reach providers, and a default
+Variables in the environment that starts Fieldpane itself still reach providers, and a default
 binary path such as `claude` is looked up on that environment's `PATH`. The desktop app builds that
 environment from settings the user controls, such as their shell profile, so a user could put their
 own `claude` earlier on their `PATH`. Pin an absolute `binaryPath` in `providers.instances` for each
 provider you allow.
 
 ACP agents' own mode menus have no effect under `maxRuntimeMode`, except Antigravity's, whose modes
-cod3 can place under the limit. Users still choose which ACP Registry agent runs; leave
+fieldpane can place under the limit. Users still choose which ACP Registry agent runs; leave
 `acpRegistry` out of `allowedDrivers` to stop that.
 
-The limit decides which modes cod3 asks the provider for. It is not a sandbox; see
+The limit decides which modes Fieldpane asks the provider for. It is not a sandbox; see
 [What a policy does not cover](#what-a-policy-does-not-cover).
 
-### Clients and cod3 Connect
+### Clients and Fieldpane Connect
 
 `clients` lists how the server may run:
 
 - `desktop`: as the desktop app's own server.
-- `local-browser`: as a server only browsers on this machine reach, such as `npx cod3`.
+- `local-browser`: as a server only browsers on this machine reach, such as `npx fieldpane`.
 - `remote`: reachable from phones, other computers, and app.t3.codes over the network.
 
 `remote` is the line that matters. A server reachable from the network also accepts browsers on
-this machine, and the two local kinds differ only in how cod3 was started. On machines with the
+this machine, and the two local kinds differ only in how Fieldpane was started. On machines with the
 desktop app, keep `desktop` in the list, or the app cannot start.
 
 Without `remote`, the server listens only on a loopback address, creates no pairing links, and
 signs out devices that paired earlier. It does not start with a host other than a loopback
 address or `localhost`. A [background service](./background-service.md) installed before
-`COD3_LAN` existed keeps private-network access, so without `remote` it refuses to start.
-Run `cod3 up --no-lan` when its `service.env` sets no `COD3_HOST`, or set
-`COD3_HOST=127.0.0.1` in `service.env`, then run `cod3 service restart`. The desktop app starts
+`FIELDPANE_LAN` existed keeps private-network access, so without `remote` it refuses to start.
+Run `fieldpane up --no-lan` when its `service.env` sets no `FIELDPANE_HOST`, or set
+`FIELDPANE_HOST=127.0.0.1` in `service.env`, then run `fieldpane service restart`. The desktop app starts
 with network access and Tailscale Serve off, whatever the user chose. That also turns off
-cod3 Connect. To keep other remote access but turn off cod3 Connect alone, set `"connect": false`.
+fieldpane Connect. To keep other remote access but turn off fieldpane Connect alone, set `"connect": false`.
 
 When it starts, the server also turns off each Tailscale Serve route, HTTPS or TCP, that forwards
-to it, such as one `cod3 pair --tailscale` set up, and leaves other routes alone. It does not start
+to it, such as one `fieldpane pair --tailscale` set up, and leaves other routes alone. It does not start
 while such a route stays on, or while Tailscale's answer cannot be read; the error names the
 command that turns the route off. A route whose target is a name, such as `localhost` or another
 machine on the same port, also stops it, since a name can resolve to this server; change the route
-or cod3's port. If Tailscale is installed but does not answer, as on a Mac where it was never set up, the
+or Fieldpane's port. If Tailscale is installed but does not answer, as on a Mac where it was never set up, the
 server does not start until Tailscale is set up or removed. It does start when Tailscale is not
 installed, not running, or
 logged out, since nothing forwards then; a route Tailscale kept returns when Tailscale runs again,
-so restart cod3 after that.
+so restart Fieldpane after that.
 
 ### Other capabilities
 
 - `webhookTasks: false`: scheduled tasks cannot use webhook triggers. Existing webhook tasks stay
   but do not run, and cannot be turned back on. Users can still edit or delete them.
   Workflow webhooks are refused too.
-- `browserCookieImport: false`: users cannot import cookies from another browser into cod3's
+- `browserCookieImport: false`: users cannot import cookies from another browser into Fieldpane's
   browser.
 - `previewTunnel: false`: other devices cannot load this machine's `localhost` pages themselves.
   Browser tabs stream from it instead, and port forwarding and **Open on this device** are
@@ -266,7 +266,7 @@ so restart cod3 after that.
 `claudeAgent` (Claude), `cursor` (Cursor), `grok` (Grok), `opencode` (OpenCode), `antigravity`
 (Antigravity), `fx` (fx), `kiro` (Kiro), `pi` (Pi), `muse` (Muse Code), and `acpRegistry` (ACP
 Registry).
-`cod3 policy check` rejects an ID this version does not know. Threads on other providers stay,
+`fieldpane policy check` rejects an ID this version does not know. Threads on other providers stay,
 marked unavailable, and users can still turn those providers off.
 
 `providers.instances` sets fields on every instance of a provider, such as an environment variable
@@ -280,32 +280,32 @@ starts the binary you set.
 
 ### Updates
 
-- `mode`: `auto` keeps the normal update flow. `off` stops cod3 from checking for updates, for
-  machines that get cod3 through device management.
-- `feedUrl`: cod3 updates from your own mirror instead of GitHub: the desktop app, `cod3 update`,
+- `mode`: `auto` keeps the normal update flow. `off` stops Fieldpane from checking for updates, for
+  machines that get Fieldpane through device management.
+- `feedUrl`: Fieldpane updates from your own mirror instead of GitHub: the desktop app, `fieldpane update`,
   and updates started from another device. Publish only the versions you have approved, laid out
   as on a GitHub release. The release's update files (`latest.yml`, `latest-mac.yml`,
   `latest-linux.yml`, `latest-linux-arm64.yml`, and their `nightly` versions if you allow nightly)
-  and the desktop installers they list go at the URL's root. The release's `cod3-*` archives and
-  `SHA256SUMS` go under `v<version>/`. A `cod3` run through `npx` comes from npm, so pin it with your
+  and the desktop installers they list go at the URL's root. The release's `fieldpane-*` archives and
+  `SHA256SUMS` go under `v<version>/`. A `fieldpane` run through `npx` comes from npm, so pin it with your
   package tooling.
 - `allowNightly: false`: the nightly channel is unavailable.
 
 ## What a policy does not cover
 
-The policy controls what cod3 does. Agents run through each provider's own CLI, which reads its
-own configuration, such as `~/.claude`, and which a user can also run outside cod3. To restrict
+The policy controls what Fieldpane does. Agents run through each provider's own CLI, which reads its
+own configuration, such as `~/.claude`, and which a user can also run outside Fieldpane. To restrict
 those CLIs, use their own managed configuration, such as Claude Code's managed settings.
 
-On a managed Windows machine, the desktop app does not run a WSL environment. A cod3 server a
+On a managed Windows machine, the desktop app does not run a WSL environment. A Fieldpane server a
 user starts inside WSL reads `/etc/cod3/policy.json` in that distro, not the Windows policy.
-Deploy the policy file there too if your users run cod3 in WSL.
+Deploy the policy file there too if your users run Fieldpane in WSL.
 
-Without `remote`, cod3 does not expose the server, but a user can still forward its local port
+Without `remote`, Fieldpane does not expose the server, but a user can still forward its local port
 with other tools.
 
-A user with administrator rights on the machine can edit or remove the policy. cod3 enforces
+A user with administrator rights on the machine can edit or remove the policy. Fieldpane enforces
 the policy in its own processes, which run as the user, so it stops users from changing managed
-settings in cod3 but does not stop a user who modifies or replaces cod3 itself. A version
+settings in Fieldpane but does not stop a user who modifies or replaces Fieldpane itself. A version
 from before managed policy ignores it too. To control which builds can run, use your device
 management tool's application controls.

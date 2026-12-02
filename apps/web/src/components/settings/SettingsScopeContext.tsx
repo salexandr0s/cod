@@ -1,5 +1,9 @@
-import { type EnvironmentId, COD3_PROJECT_FILE_NAME, type Cod3ProjectFile } from "@cod3/contracts";
-import { parseCod3ProjectFile } from "@cod3/shared/cod3ProjectFile";
+import {
+  type EnvironmentId,
+  FIELDPANE_PROJECT_FILE_NAME,
+  type FieldpaneProjectFile,
+} from "@fieldpane/contracts";
+import { parseFieldpaneProjectFile } from "@fieldpane/shared/fieldpaneProjectFile";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useMessages } from "gt-react";
@@ -26,20 +30,20 @@ type ProjectFileMember = readonly [
 const memberProjectFilesAtom = Atom.family((membersKey: string) => {
   const members = JSON.parse(membersKey) as ReadonlyArray<ProjectFileMember>;
   return Atom.make((get) => {
-    const files = new Map<string, Cod3ProjectFile | null>();
+    const files = new Map<string, FieldpaneProjectFile | null>();
     for (const [environmentId, workspaceRoot, physicalProjectKey] of members) {
       const result = get(
-        getProjectFileQueryAtom(environmentId, workspaceRoot, COD3_PROJECT_FILE_NAME),
+        getProjectFileQueryAtom(environmentId, workspaceRoot, FIELDPANE_PROJECT_FILE_NAME),
       );
       if (result.waiting) continue;
       const data =
-        get(optimisticFileAtom(environmentId, workspaceRoot, COD3_PROJECT_FILE_NAME))?.data ??
+        get(optimisticFileAtom(environmentId, workspaceRoot, FIELDPANE_PROJECT_FILE_NAME))?.data ??
         AsyncResult.getOrElse(result, () => null);
       files.set(
         physicalProjectKey,
         data === null || data.exists === false || data.truncated
           ? null
-          : parseCod3ProjectFile(data.contents),
+          : parseFieldpaneProjectFile(data.contents),
       );
     }
     return files;

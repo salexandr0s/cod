@@ -1,7 +1,7 @@
 import {
   trimOptionalString as trimmed,
   toIsoUtc,
-} from "@cod3/source-control-core/server/pullRequestUtils";
+} from "@fieldpane/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
@@ -16,11 +16,11 @@ import type {
   PullRequestReviewThread,
   PullRequestReviewerCandidate,
   PullRequestState,
-} from "@cod3/contracts";
-import { TrimmedNonEmptyString } from "@cod3/contracts";
-import { decodeJsonResult } from "@cod3/shared/schemaJson";
+} from "@fieldpane/contracts";
+import { TrimmedNonEmptyString } from "@fieldpane/contracts";
+import { decodeJsonResult } from "@fieldpane/shared/schemaJson";
 
-import { dedupeChecks } from "@cod3/source-control-core/server/pullRequestChecks";
+import { dedupeChecks } from "@fieldpane/source-control-core/server/pullRequestChecks";
 
 /** Unknown enum values must not fail the whole payload. */
 const RawUserSchema = Schema.Struct({

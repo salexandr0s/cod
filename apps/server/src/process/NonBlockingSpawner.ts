@@ -2,8 +2,8 @@
 import * as NodeFS from "node:fs";
 import * as NodeFSP from "node:fs/promises";
 
-import { envTrampoline, supportsEnvChdir } from "@cod3/shared/envTrampoline";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import { envTrampoline, supportsEnvChdir } from "@fieldpane/shared/envTrampoline";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";

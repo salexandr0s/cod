@@ -3,9 +3,9 @@ import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestKey,
   ThreadPullRequestLink,
-} from "@cod3/contracts";
-import { canonicalRepositoryPath } from "@cod3/shared/git";
-import { visibleThreadPullRequests } from "@cod3/shared/threadPullRequests";
+} from "@fieldpane/contracts";
+import { canonicalRepositoryPath } from "@fieldpane/shared/git";
+import { visibleThreadPullRequests } from "@fieldpane/shared/threadPullRequests";
 
 import type { SourceControlDefinitionRegistry } from "./definition.ts";
 

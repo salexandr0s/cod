@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@cod3/contracts";
+import type { ProviderDriverKind } from "@fieldpane/contracts";
 import type * as Schema from "effect/Schema";
 
 export type ProviderSettingsSchema = {

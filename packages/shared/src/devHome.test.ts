@@ -6,7 +6,7 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as Effect from "effect/Effect";
 
-import { resolveGitWorktreePath, resolveWorktreeCod3Home } from "./devHome.ts";
+import { resolveGitWorktreePath, resolveWorktreeFieldpaneHome } from "./devHome.ts";
 
 const makeRepo = (
   kind:
@@ -20,7 +20,7 @@ const makeRepo = (
 ) =>
   Effect.acquireRelease(
     Effect.sync(() => {
-      const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "cod3-devhome-"));
+      const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "fieldpane-devhome-"));
       if (kind === "worktree") {
         NodeFS.writeFileSync(NodePath.join(root, ".git"), "gitdir: /elsewhere/.git/worktrees/x\n");
       } else if (kind === "bare-repo-worktree") {
@@ -71,12 +71,12 @@ describe("resolveGitWorktreePath", () => {
   );
 });
 
-describe("resolveWorktreeCod3Home", () => {
-  it.effect("answers with .cod3 before the dev runner creates it", () =>
+describe("resolveWorktreeFieldpaneHome", () => {
+  it.effect("answers with .fieldpane before the dev runner creates it", () =>
     Effect.gen(function* () {
       const { root, nested } = yield* makeRepo("worktree");
-      const home = yield* resolveWorktreeCod3Home(nested);
-      assert.equal(home, NodePath.join(NodePath.resolve(root), ".cod3"));
+      const home = yield* resolveWorktreeFieldpaneHome(nested);
+      assert.equal(home, NodePath.join(NodePath.resolve(root), ".fieldpane"));
       assert.isFalse(NodeFS.existsSync(home ?? ""));
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );

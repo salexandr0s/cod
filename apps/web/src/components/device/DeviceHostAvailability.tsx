@@ -1,4 +1,4 @@
-import type { DevicePlatformAvailability } from "@cod3/contracts";
+import type { DevicePlatformAvailability } from "@fieldpane/contracts";
 import { useGT } from "gt-react";
 import { Check, Minus } from "lucide-react";
 import { Tooltip, TooltipTrigger, TooltipPopup } from "../ui/tooltip";

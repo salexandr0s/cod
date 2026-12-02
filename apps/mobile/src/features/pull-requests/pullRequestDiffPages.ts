@@ -1,7 +1,7 @@
-import { orderDiffFilesForReview } from "@cod3/client-runtime/diff-file-order";
-import type { ChangeRequestTerminology } from "@cod3/client-runtime/source-control-clients";
+import { orderDiffFilesForReview } from "@fieldpane/client-runtime/diff-file-order";
+import type { ChangeRequestTerminology } from "@fieldpane/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import type { PullRequestDiffResult } from "@cod3/contracts";
+import type { PullRequestDiffResult } from "@fieldpane/contracts";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

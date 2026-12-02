@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { TERMINAL_WRITE_MAX_LENGTH } from "@cod3/contracts";
+import { TERMINAL_WRITE_MAX_LENGTH } from "@fieldpane/contracts";
 import { createTerminalPasteSession } from "./terminalPaste";
 
 function deferred<T>() {

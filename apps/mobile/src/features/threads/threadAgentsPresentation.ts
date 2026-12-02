@@ -1,24 +1,24 @@
-import { resolveLinkedThreadOpen } from "@cod3/client-runtime/linked-thread";
+import { resolveLinkedThreadOpen } from "@fieldpane/client-runtime/linked-thread";
 import {
   formatSubagentDisplayTitle,
   resolveSubagentMetadata,
   subagentCardDetail,
   subagentDetailPreview,
-} from "@cod3/client-runtime/state/subagent-display";
+} from "@fieldpane/client-runtime/state/subagent-display";
 import {
   isActiveSubagentStatus,
   promptTitle,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
-} from "@cod3/client-runtime/state/subagentRuntime";
-import { REASONING_EFFORT_OPTION_IDS } from "@cod3/client-runtime/state/thread-execution";
+} from "@fieldpane/client-runtime/state/subagentRuntime";
+import { REASONING_EFFORT_OPTION_IDS } from "@fieldpane/client-runtime/state/thread-execution";
 import type {
   EnvironmentId,
   OrchestrationV2Subagent,
   ServerProvider,
   ThreadId,
-} from "@cod3/contracts";
-import { resolveSelectableModel } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import { resolveSelectableModel } from "@fieldpane/shared/model";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

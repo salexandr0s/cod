@@ -1,15 +1,21 @@
-import { AcpRegistryDriver, type AcpRegistryDriverEnv } from "@cod3/provider-acp-registry/server";
+import {
+  AcpRegistryDriver,
+  type AcpRegistryDriverEnv,
+} from "@fieldpane/provider-acp-registry/server";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
 import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
-import { CursorDriver, type CursorDriverEnv } from "@cod3/provider-cursor/server";
-import { FxDriver, type FxDriverEnv } from "@cod3/provider-fx/server";
-import { GrokDriver, type GrokDriverEnv } from "@cod3/provider-grok/server";
-import { OpenCodeDriver, type OpenCodeDriverEnv } from "@cod3/provider-opencode/server";
-import { MuseDriver, type MuseDriverEnv } from "@cod3/provider-muse/server";
-import { PiDriver, type PiDriverEnv } from "@cod3/provider-pi/server";
-import type { AnyProviderDriver, ProviderUsageReaderEnv } from "@cod3/provider-core/server/driver";
-import { KiroDriver, type KiroDriverEnv } from "@cod3/provider-kiro/server";
+import { CursorDriver, type CursorDriverEnv } from "@fieldpane/provider-cursor/server";
+import { FxDriver, type FxDriverEnv } from "@fieldpane/provider-fx/server";
+import { GrokDriver, type GrokDriverEnv } from "@fieldpane/provider-grok/server";
+import { OpenCodeDriver, type OpenCodeDriverEnv } from "@fieldpane/provider-opencode/server";
+import { MuseDriver, type MuseDriverEnv } from "@fieldpane/provider-muse/server";
+import { PiDriver, type PiDriverEnv } from "@fieldpane/provider-pi/server";
+import type {
+  AnyProviderDriver,
+  ProviderUsageReaderEnv,
+} from "@fieldpane/provider-core/server/driver";
+import { KiroDriver, type KiroDriverEnv } from "@fieldpane/provider-kiro/server";
 
 export type BuiltInDriversEnv =
   | AcpRegistryDriverEnv

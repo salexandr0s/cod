@@ -5,13 +5,13 @@ import {
   type ServerSettings,
   type SourceControlWritingStyleMode,
   textGeneratorForSelection,
-} from "@cod3/contracts";
-import { DEFAULT_UNIFIED_SETTINGS } from "@cod3/contracts/settings";
-import { createModelSelection, pickModelSelection } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@fieldpane/contracts/settings";
+import { createModelSelection, pickModelSelection } from "@fieldpane/shared/model";
 import {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
-} from "@cod3/shared/serverSettings";
+} from "@fieldpane/shared/serverSettings";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

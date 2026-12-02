@@ -3,7 +3,7 @@ import {
   type PeerLinkSummary,
   type PeerLinkThreadInput,
   WS_METHODS,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

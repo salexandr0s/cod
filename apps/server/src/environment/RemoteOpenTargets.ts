@@ -1,7 +1,7 @@
-import { type RemoteOpenTarget } from "@cod3/contracts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as NetService from "@cod3/shared/Net";
-import { readTailscaleSshEnabled, readTailscaleStatus } from "@cod3/tailscale";
+import { type RemoteOpenTarget } from "@fieldpane/contracts";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as NetService from "@fieldpane/shared/Net";
+import { readTailscaleSshEnabled, readTailscaleStatus } from "@fieldpane/tailscale";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -17,7 +17,7 @@ export class RemoteOpenTargets extends Context.Service<
   {
     readonly resolveTargets: () => Effect.Effect<ReadonlyArray<RemoteOpenTarget>>;
   }
->()("cod3/environment/RemoteOpenTargets") {}
+>()("fieldpane/environment/RemoteOpenTargets") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

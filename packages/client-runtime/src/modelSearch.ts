@@ -1,4 +1,4 @@
-import { normalizeSearchQuery, scoreQueryMatch } from "@cod3/shared/searchRanking";
+import { normalizeSearchQuery, scoreQueryMatch } from "@fieldpane/shared/searchRanking";
 
 export type ModelPickerSearchableModel = {
   driverKind: string;

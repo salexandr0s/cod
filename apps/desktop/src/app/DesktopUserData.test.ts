@@ -13,9 +13,9 @@ it.effect.each(["cod3", "cod3 (Alpha)"])(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-v2-profile-" });
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-v2-profile-" });
       const source = path.join(directory, sourceName);
-      const destination = path.join(directory, "cod3-v2");
+      const destination = path.join(directory, "fieldpane-v2");
       const state = '{"os_crypt":{"encrypted_key":"test-encrypted-key"}}';
       yield* fs.makeDirectory(path.join(directory, "cod3 (Alpha)"), { recursive: true });
       yield* fs.makeDirectory(path.join(source, "IndexedDB"), { recursive: true });
@@ -42,6 +42,43 @@ it.effect.each(["cod3", "cod3 (Alpha)"])(
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );
 
+it.effect("reopens the existing profile on a renamed installation", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const directory = yield* fs.makeTempDirectoryScoped();
+    const previous = path.join(directory, "cod3-v2");
+    yield* fs.makeDirectory(previous);
+    assert.equal(
+      yield* resolveUserDataPath({
+        appDataDirectory: directory,
+        isDevelopment: false,
+        platform: "darwin",
+      }),
+      previous,
+    );
+  }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+);
+
+it.effect("honors an explicit isolated profile even when a previous install exists", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const directory = yield* fs.makeTempDirectoryScoped();
+    yield* fs.makeDirectory(path.join(directory, "cod3-v2"));
+    const profile = path.join(directory, "isolated");
+    assert.equal(
+      yield* resolveUserDataPath({
+        appDataDirectory: directory,
+        userDataPathOverride: profile,
+        isDevelopment: false,
+        platform: "darwin",
+      }),
+      profile,
+    );
+  }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+);
+
 const gpuCacheDirectories = [
   "GPUCache",
   "GrShaderCache",
@@ -58,7 +95,7 @@ it.effect.each([
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const userDataPath = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-v2-gpu-cache-" });
+    const userDataPath = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-v2-gpu-cache-" });
     for (const name of gpuCacheDirectories) {
       yield* fs.makeDirectory(path.join(userDataPath, name), { recursive: true });
       yield* fs.writeFileString(path.join(userDataPath, name, "data_0"), "44.10.0 shaders");
@@ -97,7 +134,7 @@ it.effect("keeps GPU caches built on the first launch of a fresh install", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const appData = yield* fs.makeTempDirectoryScoped({ prefix: "cod3-v2-fresh-" });
+    const appData = yield* fs.makeTempDirectoryScoped({ prefix: "fieldpane-v2-fresh-" });
     const userDataPath = path.join(appData, "cod3-v2");
 
     yield* clearStaleGpuCaches({ userDataPath, electronVersion: "44.10.1" });

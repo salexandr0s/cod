@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@cod3/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@cod3/contracts";
+import { scopeThreadRef } from "@fieldpane/client-runtime/environment";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@fieldpane/contracts";
 import { useState } from "react";
 
 function toThreadRef(

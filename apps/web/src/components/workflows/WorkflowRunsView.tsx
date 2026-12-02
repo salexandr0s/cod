@@ -1,4 +1,4 @@
-import { type EnvironmentId, type WorkflowRunReference } from "@cod3/contracts";
+import { type EnvironmentId, type WorkflowRunReference } from "@fieldpane/contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { WorkflowIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -31,7 +31,7 @@ import {
   type WorkflowListTab,
   type WorkflowRunNode,
   workflowRunInvolves,
-} from "@cod3/client-runtime/workflows";
+} from "@fieldpane/client-runtime/workflows";
 
 const WORKFLOWS_GUIDE_URL = "https://github.com/salexandr0s/cod/blob/main/docs/user/workflows.md";
 const EVERY_WORKFLOW = "";

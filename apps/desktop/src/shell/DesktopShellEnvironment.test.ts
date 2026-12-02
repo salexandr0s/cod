@@ -1,7 +1,7 @@
 // @effect-diagnostics nodeBuiltinImport:off -- The process fixture runs real shell commands with isolated config files.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import * as HostProcess from "@cod3/shared/HostProcess";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -38,7 +38,11 @@ const decodeCache = Schema.decodeUnknownEffect(cacheCodec);
 
 function envOutput(values: Readonly<Record<string, string>>): string {
   return Object.entries(values)
-    .flatMap(([name, value]) => [`__COD3_ENV_${name}_START__`, value, `__COD3_ENV_${name}_END__`])
+    .flatMap(([name, value]) => [
+      `__FIELDPANE_ENV_${name}_START__`,
+      value,
+      `__FIELDPANE_ENV_${name}_END__`,
+    ])
     .join("\n");
 }
 
@@ -181,10 +185,10 @@ function runShellEnvironment(input: {
 
 describe("DesktopShellEnvironment", () => {
   it.effect.each([
-    { platform: "linux" as const, runtime: { APPDIR: "/opt/cod3.AppDir/" }, scrub: true },
-    { platform: "linux" as const, runtime: { APPIMAGE: "/opt/cod3.AppImage" }, scrub: true },
+    { platform: "linux" as const, runtime: { APPDIR: "/opt/fieldpane.AppDir/" }, scrub: true },
+    { platform: "linux" as const, runtime: { APPIMAGE: "/opt/fieldpane.AppImage" }, scrub: true },
     { platform: "linux" as const, runtime: {}, scrub: false },
-    { platform: "darwin" as const, runtime: { APPDIR: "/opt/cod3.AppDir/" }, scrub: false },
+    { platform: "darwin" as const, runtime: { APPDIR: "/opt/fieldpane.AppDir/" }, scrub: false },
   ])(
     "keeps AppImage mounts out of cached and discovered PATH: %j",
     ({ platform, runtime, scrub }) =>
@@ -193,12 +197,13 @@ describe("DesktopShellEnvironment", () => {
         const stateDir = yield* fs.makeTempDirectoryScoped();
         const cachePath = `${stateDir}/shell-environment-cache.json`;
         const inheritedPath =
-          "/tmp/.mount_cod3-Codold123/usr/bin:/launcher/bin:/opt/cod3.AppDir/usr/bin";
-        const cachedPath = "/cached/bin:/tmp/.mount_cod3-Codcache1/usr/bin";
-        const discoveredPath = "/fresh/bin:/tmp/.mount_cod3-Codprobe1/usr/bin";
-        const retainedPath = "/tmp/tools:/tmp/.mount_Other123/usr/bin:/opt/cod3.AppDir-backup/bin";
+          "/tmp/.mount_fieldpane-Codold123/usr/bin:/launcher/bin:/opt/fieldpane.AppDir/usr/bin";
+        const cachedPath = "/cached/bin:/tmp/.mount_fieldpane-Codcache1/usr/bin";
+        const discoveredPath = "/fresh/bin:/tmp/.mount_fieldpane-Codprobe1/usr/bin";
+        const retainedPath =
+          "/tmp/tools:/tmp/.mount_Other123/usr/bin:/opt/fieldpane.AppDir-backup/bin";
         const cleanInherited = scrub
-          ? `/launcher/bin${runtime.APPDIR ? "" : ":/opt/cod3.AppDir/usr/bin"}`
+          ? `/launcher/bin${runtime.APPDIR ? "" : ":/opt/fieldpane.AppDir/usr/bin"}`
           : inheritedPath;
         const cleanCached = scrub ? "/cached/bin" : cachedPath;
         const cleanDiscovered = scrub ? "/fresh/bin" : discoveredPath;
@@ -267,14 +272,17 @@ describe("DesktopShellEnvironment", () => {
     {
       platform: "linux" as const,
       env: {
-        APPDIR: "/tmp/.mount_cod3-Codnew123",
-        PATH: ":/tmp/.mount_cod3-Codold123/bin::/usr/bin:",
+        APPDIR: "/tmp/.mount_fieldpane-Codnew123",
+        PATH: ":/tmp/.mount_fieldpane-Codold123/bin::/usr/bin:",
       },
       expectedPath: "::/usr/bin:",
     },
     {
       platform: "linux" as const,
-      env: { APPDIR: "/tmp/.mount_cod3-Codnew123", PATH: "/tmp/.mount_cod3-Codnew123/bin" },
+      env: {
+        APPDIR: "/tmp/.mount_fieldpane-Codnew123",
+        PATH: "/tmp/.mount_fieldpane-Codnew123/bin",
+      },
       expectedPath: undefined,
     },
   ])(
@@ -353,7 +361,7 @@ describe("DesktopShellEnvironment", () => {
         const source = [
           "const values = { PATH: '/fresh/bin:' + process.env.PATH, __MISE_DIFF: 'fresh-mise', JAVA_HOME: process.env.JAVA_HOME, SSL_CERT_FILE: process.env.SSL_CERT_FILE };",
           "for (const [name, value] of Object.entries(values)) {",
-          "  if (value !== undefined) process.stdout.write('__COD3_ENV_' + name + '_START__\\n' + value + '\\n__COD3_ENV_' + name + '_END__\\n');",
+          "  if (value !== undefined) process.stdout.write('__FIELDPANE_ENV_' + name + '_START__\\n' + value + '\\n__FIELDPANE_ENV_' + name + '_END__\\n');",
           "}",
         ].join("\n");
         let calls = 0;
@@ -463,7 +471,7 @@ describe("DesktopShellEnvironment", () => {
             NODE_EXTRA_CA_CERTS: "/cached/ca.pem",
             SSL_CERT_FILE: "/cached/cert.pem",
             SSL_CERT_DIR: "/cached/certs",
-            COD3_TELEMETRY_ENABLED: "false",
+            FIELDPANE_TELEMETRY_ENABLED: "false",
             SSH_AUTH_SOCK: "/stale.sock",
             NODE_OPTIONS: "--bad",
           },
@@ -504,7 +512,7 @@ describe("DesktopShellEnvironment", () => {
         assert.equal(env.NODE_EXTRA_CA_CERTS, "/launcher/ca.pem");
         assert.equal(env.SSL_CERT_FILE, "");
         assert.equal(env.SSL_CERT_DIR, "/cached/certs");
-        assert.equal(env.COD3_TELEMETRY_ENABLED, "false");
+        assert.equal(env.FIELDPANE_TELEMETRY_ENABLED, "false");
         assert.equal(env.SSH_AUTH_SOCK, "/current.sock");
         assert.isUndefined(env.NODE_OPTIONS);
         assert.equal(yield* fs.readFileString(cachePath), contents);

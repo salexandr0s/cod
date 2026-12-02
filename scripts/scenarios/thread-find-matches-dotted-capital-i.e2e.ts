@@ -1,18 +1,18 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "Find in thread matches İstanbul with istanbul",
   WEB,
-  async ({ cod3, app, screen, browser }) => {
-    const project = await cod3.project("demo");
-    const thread = await cod3.thread({
+  async ({ fieldpane, app, screen, browser }) => {
+    const project = await fieldpane.project("demo");
+    const thread = await fieldpane.thread({
       project,
       title: "Travel notes",
       messages: ["Travel notes for İstanbul"],
     });
-    await cod3.open(thread);
+    await fieldpane.open(thread);
     await screen.getByRole("button", /^Agent Travel notes for İstanbul/).tap();
     await browser
       .locator("[data-user-message-body]")

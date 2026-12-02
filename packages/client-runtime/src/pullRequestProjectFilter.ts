@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@cod3/contracts";
+import type { EnvironmentId, ProjectId } from "@fieldpane/contracts";
 
 interface FilterProject {
   readonly id: ProjectId;

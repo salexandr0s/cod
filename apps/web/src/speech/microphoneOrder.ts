@@ -1,4 +1,4 @@
-import type { ClientSettings, VoiceMicrophoneEntry } from "@cod3/contracts";
+import type { ClientSettings, VoiceMicrophoneEntry } from "@fieldpane/contracts";
 
 import type { BrowserMicrophone } from "./browserMicrophones";
 

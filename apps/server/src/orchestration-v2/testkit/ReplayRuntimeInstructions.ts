@@ -1,6 +1,6 @@
-import type { ProviderDriverKind, ProviderReplayTranscript } from "@cod3/contracts";
+import type { ProviderDriverKind, ProviderReplayTranscript } from "@fieldpane/contracts";
 
-import { buildRuntimeInstructions } from "@cod3/provider-core/server/runtimeInstructions";
+import { buildRuntimeInstructions } from "@fieldpane/provider-core/server/runtimeInstructions";
 
 export function materializeReplayTranscriptRuntimeInstructions(
   transcript: ProviderReplayTranscript,

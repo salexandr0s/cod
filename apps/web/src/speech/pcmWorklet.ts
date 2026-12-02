@@ -81,4 +81,4 @@ class PcmCaptureProcessor extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor("cod3-pcm-capture", PcmCaptureProcessor);
+registerProcessor("fieldpane-pcm-capture", PcmCaptureProcessor);

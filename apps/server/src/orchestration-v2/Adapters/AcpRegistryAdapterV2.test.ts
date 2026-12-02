@@ -12,9 +12,9 @@ import {
   ProviderInstanceId,
   ProviderSessionId,
   ThreadId,
-} from "@cod3/contracts";
-import { pendingBackgroundTurnItems } from "@cod3/shared/orchestrationV2PendingBackgroundWork";
-import { resolveSelfInvocation, selfInvocationArgs } from "@cod3/shared/nodeRuntime";
+} from "@fieldpane/contracts";
+import { pendingBackgroundTurnItems } from "@fieldpane/shared/orchestrationV2PendingBackgroundWork";
+import { resolveSelfInvocation, selfInvocationArgs } from "@fieldpane/shared/nodeRuntime";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as DateTime from "effect/DateTime";
@@ -32,34 +32,37 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import { makeProviderFailure } from "@cod3/provider-core/server/failure";
-import * as McpProviderSessions from "@cod3/provider-core/server/McpProviderSessions";
-import * as TestProviderHost from "@cod3/provider-testing/TestProviderHost";
-import { makeProviderReplayGate, type ProviderReplayGate } from "@cod3/provider-testing/replayGate";
-import type { ProviderContinuationRequest } from "@cod3/provider-core/server/ProviderContinuationRequests";
+import { makeProviderFailure } from "@fieldpane/provider-core/server/failure";
+import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
+import * as TestProviderHost from "@fieldpane/provider-testing/TestProviderHost";
+import {
+  makeProviderReplayGate,
+  type ProviderReplayGate,
+} from "@fieldpane/provider-testing/replayGate";
+import type { ProviderContinuationRequest } from "@fieldpane/provider-core/server/ProviderContinuationRequests";
 import * as ServerSettings from "../../serverSettings.ts";
-import type { AcpRegistryLiveConfiguration } from "@cod3/provider-acp-registry/testing";
-import * as AcpRegistrySupport from "@cod3/provider-acp-registry/server/AcpRegistrySupport";
-import * as AcpRegistryRuntimeCoordinator from "@cod3/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import { ACP_SESSION_MODE_OPTION_ID } from "@cod3/provider-acp/server/sessionConfig";
-import * as AcpSessionRuntime from "@cod3/provider-acp/server/AcpSessionRuntime";
-import { cod3AcpPromptWithInstructions } from "@cod3/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@cod3/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@cod3/provider-core/server/IdAllocator";
+import type { AcpRegistryLiveConfiguration } from "@fieldpane/provider-acp-registry/testing";
+import * as AcpRegistrySupport from "@fieldpane/provider-acp-registry/server/AcpRegistrySupport";
+import * as AcpRegistryRuntimeCoordinator from "@fieldpane/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import { ACP_SESSION_MODE_OPTION_ID } from "@fieldpane/provider-acp/server/sessionConfig";
+import * as AcpSessionRuntime from "@fieldpane/provider-acp/server/AcpSessionRuntime";
+import { fieldpaneAcpPromptWithInstructions } from "@fieldpane/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@fieldpane/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
 import {
   decodeAcpReplayTranscript,
   makeAcpReplayCompletenessAssertion,
   makeAcpReplayRuntime,
   makeTurnInput,
 } from "./AcpAdapterV2.testkit.ts";
-import * as ProviderAdapter from "@cod3/provider-core/server/ProviderAdapter";
-import { AcpRegistryAdapterV2Driver } from "@cod3/provider-acp-registry/server";
+import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
+import { AcpRegistryAdapterV2Driver } from "@fieldpane/provider-acp-registry/server";
 import {
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapterV2,
   acpRegistryPromptFailure,
   acpRegistryProbeResult,
-} from "@cod3/provider-acp-registry/testing";
+} from "@fieldpane/provider-acp-registry/testing";
 
 const decodeAcpRegistryAdapterSettings = Schema.decodeUnknownEffect(
   AcpRegistryAdapterV2Driver.configSchema,
@@ -214,7 +217,9 @@ const openClaudeReplaySession = Effect.fn("openClaudeReplaySession")(function* (
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const childProcessSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-  const replayDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-claude-lifecycle-" });
+  const replayDir = yield* fileSystem.makeTempDirectoryScoped({
+    prefix: "fieldpane-claude-lifecycle-",
+  });
   const scriptPath = yield* path.fromFileUrl(
     new URL("../../../scripts/acp-replay-agent.ts", import.meta.url),
   );
@@ -715,7 +720,7 @@ describe("AcpRegistryAdapterV2", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const replayDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "cod3-acp-registry-stored-picks-",
+        prefix: "fieldpane-acp-registry-stored-picks-",
       });
       const statusPath = path.join(replayDir, "status.json");
       const transcript = yield* decodeAcpReplayTranscript(
@@ -1476,7 +1481,7 @@ describe("AcpRegistryAdapterV2", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("gives HTTP-capable agents cod3's MCP server over HTTP", () =>
+  it.effect("gives HTTP-capable agents Fieldpane's MCP server over HTTP", () =>
     Effect.gen(function* () {
       const selfInvocation = yield* resolveSelfInvocation();
       const mockAgentPath = yield* (yield* Path.Path).fromFileUrl(
@@ -1520,7 +1525,7 @@ describe("AcpRegistryAdapterV2", () => {
                   spawn: {
                     command: process.execPath,
                     args: [mockAgentPath],
-                    env: { COD3_ACP_SESSION_LIFECYCLE: "1", ...agentEnvironment },
+                    env: { FIELDPANE_ACP_SESSION_LIFECYCLE: "1", ...agentEnvironment },
                   },
                 }),
             }),
@@ -1565,7 +1570,7 @@ describe("AcpRegistryAdapterV2", () => {
       const plainHttp = (authorization: string) => [
         {
           type: "http",
-          name: "cod3",
+          name: "fieldpane",
           url: endpoint,
           headers: [{ name: "Authorization", value: authorization }],
         },
@@ -1573,36 +1578,39 @@ describe("AcpRegistryAdapterV2", () => {
       const http = (authorization: string) => [
         {
           type: "http",
-          name: "cod3",
+          name: "fieldpane",
           url: endpoint,
           headers: [
             { name: "Authorization", value: authorization },
-            { name: "cod3-tool-exposure", value: "deferred" },
+            { name: "fieldpane-tool-exposure", value: "deferred" },
           ],
         },
       ];
       const stdio = (authorization: string) => [
         {
-          name: "cod3",
+          name: "fieldpane",
           command: selfInvocation.command,
           args: [...selfInvocationArgs(selfInvocation, ["acp-mcp-bridge"])],
           env: [
             { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-            { name: "COD3_ACP_MCP_ENDPOINT", value: endpoint },
-            { name: "COD3_ACP_MCP_AUTHORIZATION", value: authorization },
+            { name: "FIELDPANE_ACP_MCP_ENDPOINT", value: endpoint },
+            { name: "FIELDPANE_ACP_MCP_AUTHORIZATION", value: authorization },
           ],
         },
       ];
 
       assert.deepEqual(
-        yield* sessionMcpServers({ agentId: "github-copilot-cli" }, { COD3_ACP_MCP_HTTP: "1" }),
+        yield* sessionMcpServers(
+          { agentId: "github-copilot-cli" },
+          { FIELDPANE_ACP_MCP_HTTP: "1" },
+        ),
         { new: http("Bearer opened-token"), load: http("Bearer rotated-token") },
       );
-      const acp = [{ type: "acp", name: "cod3", serverId: "cod3" }];
+      const acp = [{ type: "acp", name: "fieldpane", serverId: "fieldpane" }];
       assert.deepEqual(
         yield* sessionMcpServers(
           { agentId: "github-copilot-cli" },
-          { COD3_ACP_MCP_HTTP: "1", COD3_ACP_MCP_ACP: "1" },
+          { FIELDPANE_ACP_MCP_HTTP: "1", FIELDPANE_ACP_MCP_ACP: "1" },
         ),
         { new: acp, load: acp },
       );
@@ -1611,21 +1619,21 @@ describe("AcpRegistryAdapterV2", () => {
         load: stdio("Bearer rotated-token"),
       });
       assert.deepEqual(
-        yield* sessionMcpServers({ agentId: "gemini" }, { COD3_ACP_MCP_HTTP: "1" }),
+        yield* sessionMcpServers({ agentId: "gemini" }, { FIELDPANE_ACP_MCP_HTTP: "1" }),
         {
           new: stdio("Bearer opened-token"),
           load: stdio("Bearer rotated-token"),
         },
       );
       // Command Code cannot start the stdio bridge on Windows: it spawns MCP commands through
-      // cmd.exe, which splits the unquoted cod3 executable path at the space.
+      // cmd.exe, which splits the unquoted fieldpane executable path at the space.
       const commandCode = {
         source: "local",
         commandPath: "C:\\tools\\cmdc.exe",
         commandArgs: ["acp"],
       };
       // Command Code is not Copilot: no deferred tool-exposure header.
-      assert.deepEqual(yield* sessionMcpServers(commandCode, { COD3_ACP_MCP_HTTP: "1" }), {
+      assert.deepEqual(yield* sessionMcpServers(commandCode, { FIELDPANE_ACP_MCP_HTTP: "1" }), {
         new: plainHttp("Bearer opened-token"),
         load: plainHttp("Bearer rotated-token"),
       });
@@ -1637,7 +1645,7 @@ describe("AcpRegistryAdapterV2", () => {
       assert.deepEqual(
         yield* sessionMcpServers(
           { source: "local", commandPath: "C:\\tools\\node.exe", commandArgs: ["agent.mjs"] },
-          { COD3_ACP_MCP_HTTP: "1" },
+          { FIELDPANE_ACP_MCP_HTTP: "1" },
         ),
         { new: stdio("Bearer opened-token"), load: stdio("Bearer rotated-token") },
       );
@@ -1664,7 +1672,7 @@ describe("AcpRegistryAdapterV2", () => {
       });
       // Several agents can run from one directory at once; the spawn env is how
       // a process the agent starts (an MCP server, a shell tool) finds its own
-      // cod3 thread, the same way Claude and Codex sessions do.
+      // Fieldpane thread, the same way Claude and Codex sessions do.
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const spawnEnvironments: Array<Record<string, unknown> | undefined> = [];
       const capturingSpawner = ChildProcessSpawner.make((command) =>
@@ -1691,7 +1699,7 @@ describe("AcpRegistryAdapterV2", () => {
                   spawn: {
                     command: process.execPath,
                     args: [mockAgentPath],
-                    env: { COD3_ACP_SESSION_LIFECYCLE: "1" },
+                    env: { FIELDPANE_ACP_SESSION_LIFECYCLE: "1" },
                   },
                 }),
             }),
@@ -1714,12 +1722,12 @@ describe("AcpRegistryAdapterV2", () => {
       );
       yield* withCapturedSpawns(runtime.ensureThread({ threadId, modelSelection, runtimePolicy }));
       const agentEnvironment = spawnEnvironments.find(
-        (environment) => environment?.COD3_ACP_SESSION_LIFECYCLE === "1",
+        (environment) => environment?.FIELDPANE_ACP_SESSION_LIFECYCLE === "1",
       );
       assert.isDefined(agentEnvironment, "the agent itself must have been spawned");
-      assert.equal(agentEnvironment?.COD3_THREAD_ID, "thread-acp-registry-thread-env");
-      assert.equal(agentEnvironment?.COD3_ACP_MCP_ENDPOINT, endpoint);
-      assert.equal(agentEnvironment?.COD3_ACP_MCP_AUTHORIZATION, "Bearer thread-env-token");
+      assert.equal(agentEnvironment?.FIELDPANE_THREAD_ID, "thread-acp-registry-thread-env");
+      assert.equal(agentEnvironment?.FIELDPANE_ACP_MCP_ENDPOINT, endpoint);
+      assert.equal(agentEnvironment?.FIELDPANE_ACP_MCP_AUTHORIZATION, "Bearer thread-env-token");
     }).pipe(Effect.provide(layerTest)),
   );
 
@@ -1736,9 +1744,13 @@ describe("AcpRegistryAdapterV2", () => {
             type: "text",
             text:
               ordinal === 1
-                ? cod3AcpPromptWithInstructions({
+                ? fieldpaneAcpPromptWithInstructions({
                     prompt: "test prompt",
-                    state: { interactionMode: "default", hasCod3Mcp: false, hasDeviceTools: false },
+                    state: {
+                      interactionMode: "default",
+                      hasFieldpaneMcp: false,
+                      hasDeviceTools: false,
+                    },
                   })
                 : "test prompt",
           },
@@ -3256,7 +3268,8 @@ describe("AcpRegistryAdapterV2", () => {
               ...update("grandchild", {
                 sessionUpdate: "terminal_update",
                 terminalId: "nested-terminal",
-                command: "/usr/bin/node /srv/cod3/bin.ts acp-mcp-call orchestrator_capabilities {}",
+                command:
+                  "/usr/bin/node /srv/fieldpane/bin.ts acp-mcp-call orchestrator_capabilities {}",
               }),
               label: "nested-output",
             },
@@ -3445,7 +3458,7 @@ describe("AcpRegistryAdapterV2", () => {
               event.turnItem.nativeItemRef?.nativeId ===
                 "agent-1:session:grandchild:tool:terminal-tool" &&
               event.turnItem.threadId === row.subagent.childThreadId &&
-              event.turnItem.toolName === "cod3.orchestrator_capabilities",
+              event.turnItem.toolName === "fieldpane.orchestrator_capabilities",
           ),
           "embedded agent-terminal commands preserve nested MCP identity",
         );
@@ -3832,7 +3845,9 @@ describe("AcpRegistryAdapterV2", () => {
       const childProcessSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const replayDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cod3-copilot-lost-" });
+      const replayDir = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "fieldpane-copilot-lost-",
+      });
       const scriptPath = yield* path.fromFileUrl(
         new URL("../../../scripts/acp-replay-agent.ts", import.meta.url),
       );

@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@fieldpane/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

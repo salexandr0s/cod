@@ -1,14 +1,14 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./cod3.ts";
+import { test, WEB } from "./fieldpane.ts";
 
 test(
   "A fork renamed before its first message keeps that name",
   WEB,
-  async ({ cod3, app, screen }) => {
-    const project = await cod3.project("demo");
-    const thread = await cod3.thread({ project, title: "Earlier work", messages: ["first"] });
-    await cod3.open(thread);
+  async ({ fieldpane, app, screen }) => {
+    const project = await fieldpane.project("demo");
+    const thread = await fieldpane.thread({ project, title: "Earlier work", messages: ["first"] });
+    await fieldpane.open(thread);
 
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();
     await screen.getByRole("button", "Fork from this response").first().tap();

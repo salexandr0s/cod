@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
-import { threadContextRecord } from "@cod3/shared/composerContextReferences";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
+import { threadContextRecord } from "@fieldpane/shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 import { droppedThreadContextRecord } from "./threadContextDrop.logic";
 

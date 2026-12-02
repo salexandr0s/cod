@@ -1,4 +1,4 @@
-import { cloudSpeechLanguages, effectiveSpeechLanguage } from "@cod3/shared/speech";
+import { cloudSpeechLanguages, effectiveSpeechLanguage } from "@fieldpane/shared/speech";
 import {
   requireCloudSpeechKey,
   transcribeCloudPcm,
@@ -10,14 +10,14 @@ import {
   type VoiceInputErrorCode,
   VoiceTranscriptionError,
   type VoiceTranscriptionOptions,
-} from "@cod3/client-runtime/voice-input";
-import type { PreparedConnection } from "@cod3/client-runtime/connection";
+} from "@fieldpane/client-runtime/voice-input";
+import type { PreparedConnection } from "@fieldpane/client-runtime/connection";
 import type {
   SpeechTranscriptionOptions,
   SpeechStreamText,
   EnvironmentSpeechStatus,
-} from "@cod3/contracts";
-import type { CloudSpeechModelId, CloudSpeechProvider } from "@cod3/contracts";
+} from "@fieldpane/contracts";
+import type { CloudSpeechModelId, CloudSpeechProvider } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 
 import { readAppleSpeechLocales, resolveAppleSpeechLocale } from "./appleSpeech";

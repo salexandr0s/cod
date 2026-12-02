@@ -1,5 +1,8 @@
 import { RegistryContext } from "@effect/atom-react";
-import type { DeleteProjectInput, UpdateProjectInput } from "@cod3/client-runtime/state/projects";
+import type {
+  DeleteProjectInput,
+  UpdateProjectInput,
+} from "@fieldpane/client-runtime/state/projects";
 import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
@@ -9,9 +12,9 @@ import {
   ProviderInstanceId,
   type AuthEnvironmentScope,
   type AuthSessionState,
-} from "@cod3/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@cod3/contracts/settings";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@cod3/shared/keybindings";
+} from "@fieldpane/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@fieldpane/contracts/settings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@fieldpane/shared/keybindings";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -52,7 +55,7 @@ const state = vi.hoisted(() => ({
 }));
 
 // Session grants come from the server; each test drives them through these atoms.
-vi.mock(import("@cod3/client-runtime/state/session"), async (original) => {
+vi.mock(import("@fieldpane/client-runtime/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -129,7 +132,7 @@ vi.mock(import("../files/projectFilesQueryState"), async (original) => ({
   getProjectFileQueryAtom: () => missingProjectFile,
 }));
 
-import { scopeProjectRef } from "@cod3/client-runtime/environment";
+import { scopeProjectRef } from "@fieldpane/client-runtime/environment";
 import { DraftId, useComposerDraftStore } from "../../composerDraftStore";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { assetEnvironment } from "../../state/assets";
@@ -517,7 +520,7 @@ describe("project identity reset", () => {
     ...project,
     isScratch: true,
     title: "Notes",
-    workspaceRoot: "/cod3/scratch",
+    workspaceRoot: "/fieldpane/scratch",
     projectIcon: { kind: "emoji", emoji: "📝" },
   });
 

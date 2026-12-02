@@ -1,4 +1,4 @@
-import type { EnvironmentIssueEntry } from "@cod3/client-runtime/issue-list";
+import type { EnvironmentIssueEntry } from "@fieldpane/client-runtime/issue-list";
 import { MessageSquareIcon } from "lucide-react";
 import { memo } from "react";
 

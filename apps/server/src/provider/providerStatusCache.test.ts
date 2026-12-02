@@ -4,8 +4,8 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@cod3/contracts";
-import { createModelCapabilities } from "@cod3/shared/model";
+} from "@fieldpane/contracts";
+import { createModelCapabilities } from "@fieldpane/shared/model";
 import { assert, it } from "@effect/vitest";
 
 import { hydrateCachedProvider, isCachedProviderCorrelated } from "./providerStatusCache.ts";
@@ -133,7 +133,7 @@ it.layer(NodeServices.layer)("providerStatusCache", (it) => {
       version: null,
       status: "disabled",
       auth: { status: "unknown" },
-      message: "Codex is disabled in cod3 settings.",
+      message: "Codex is disabled in Fieldpane settings.",
     });
 
     assert.deepStrictEqual(

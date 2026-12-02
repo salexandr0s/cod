@@ -7,7 +7,7 @@ import {
   RunId,
   type OrchestrationV2Run,
   type OrchestrationV2Subagent,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 
 import {

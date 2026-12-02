@@ -1,23 +1,23 @@
 # Outside agents
 
-Agents that cod3 did not start can work with an environment through its MCP
+Agents that Fieldpane did not start can work with an environment through its MCP
 server. They can read projects and threads, start and message threads, and
 check which providers and models are available. This covers Claude Code or
 Codex in your own terminal, ChatGPT, and bots that support MCP. Each agent signs
 in once, and you choose what it may do.
 
-## Add cod3 to an assistant app
+## Add Fieldpane to an assistant app
 
-Open the command palette (`Cmd/Ctrl+K`) and choose **Use cod3 in another
+Open the command palette (`Cmd/Ctrl+K`) and choose **Use Fieldpane in another
 app (MCP)**, or use the button in **Settings → Sharing & access**. Pick the
 app and follow the step for that app. Assistants like
-Poke and Claude run in the cloud, so the wizard first asks you to sign in to cod3
+Poke and Claude run in the cloud, so the wizard first asks you to sign in to Fieldpane
 Connect and turn it on for the environment. To reach your other machines through
 the same connection, turn on **Linked environments** in Labs and
 [link them](./remote-access.md#link-another-environment).
 
 When the app opens the sign-in page, choose what it may do and approve with your
-cod3 Connect account. On an older environment, the wizard asks for the level and
+fieldpane Connect account. On an older environment, the wizard asks for the level and
 gives you a code to paste instead. A code works once, for 5 minutes, and
 approves only that level.
 
@@ -35,11 +35,11 @@ example:
 https://<environment-address>/mcp
 ```
 
-When cod3 Connect serves the environment, the copied URL is its cod3 Connect
+When Fieldpane Connect serves the environment, the copied URL is its Fieldpane Connect
 address, which agents can reach from anywhere. Otherwise it uses the route this
 device is connected over, so an agent on the same device can reach it.
 
-- **An agent on your own computers** can use `localhost` on the host, cod3
+- **An agent on your own computers** can use `localhost` on the host, Fieldpane
   Connect, or any `https` address, such as
   [Tailscale HTTPS](./remote-access.md#tailscale-https). Signing in sends the
   agent's credentials to the environment, and agents only do that over `https`
@@ -47,14 +47,14 @@ device is connected over, so an agent on the same device can reach it.
   `http://100.x.y.z:3773`, lets an agent find the environment but not finish
   signing in.
 - **A hosted agent**, such as ChatGPT or a bot running in the cloud, must reach
-  the environment from the internet. Use the cod3 Connect address. A Tailscale
+  the environment from the internet. Use the Fieldpane Connect address. A Tailscale
   address only works from your own tailnet.
 
 ## Approve a sign-in
 
 The first time an agent connects, it opens a sign-in page. When the agent
-reaches the environment through cod3 Connect, the page opens on the cod3 web
-app: sign in with the cod3 Connect account the environment is linked to and
+reaches the environment through Fieldpane Connect, the page opens on the Fieldpane web
+app: sign in with the Fieldpane Connect account the environment is linked to and
 approve there, without a code. Otherwise the page opens on the environment.
 Either page names the agent and where its access goes:
 
@@ -64,12 +64,12 @@ Either page names the agent and where its access goes:
   Anyone who runs that service gets the access.
 
 Only approve a sign-in you just started. On the environment's own page, enter a
-code from **Use cod3 in another app (MCP)**, **Settings → Sharing & access**,
-or `cod3 auth pairing create` on the host. A browser already signed in to the
+code from **Use Fieldpane in another app (MCP)**, **Settings → Sharing & access**,
+or `fieldpane auth pairing create` on the host. A browser already signed in to the
 environment with permission to manage access can approve without a code. On the
 web app, **Use a sign-in code instead** opens the environment's own page.
 
-A code from **Use cod3 in another app (MCP)** already carries the level you
+A code from **Use Fieldpane in another app (MCP)** already carries the level you
 picked there. With another code, choose what the agent may do here: **Auto** is
 selected by default, or the closest lower mode allowed by your organization’s
 policy. Approving without a code starts at **Read only**:
@@ -82,48 +82,48 @@ policy. Approving without a code starts at **Read only**:
 
 ## What outside agents can call
 
-Some tools only work for an agent running inside a cod3 thread, because they act
+Some tools only work for an agent running inside a Fieldpane thread, because they act
 as that thread: subagents, secret requests, rendered HTML, the browser preview,
 devices, and worktree handoff. They still appear in an outside agent's tool
 list, but calling one returns an error saying it needs an agent running inside
-cod3.
+Fieldpane.
 
-- To hand off work, start a thread with `cod3_thread_launch`, then follow it with
-  `cod3_thread_wait` or `cod3_thread_read`, instead of `create_threads` or
+- To hand off work, start a thread with `fieldpane_thread_launch`, then follow it with
+  `fieldpane_thread_wait` or `fieldpane_thread_read`, instead of `create_threads` or
   `delegate_task`.
 - Tools that default to the caller's own project or thread need an explicit
   `projectId` or `threadId`.
-- To list threads across projects, call `cod3_thread_list` with
-  `allProjects: true`, or use `cod3_thread_search`.
+- To list threads across projects, call `fieldpane_thread_list` with
+  `allProjects: true`, or use `fieldpane_thread_search`.
 
 ## Claude Code
 
 ```sh
-claude mcp add --transport http cod3 https://<environment-address>/mcp
-claude mcp login cod3
+claude mcp add --transport http Fieldpane https://<environment-address>/mcp
+claude mcp login Fieldpane
 ```
 
 `claude mcp login` opens the sign-in page in your browser. On a machine
 without a browser, add `--no-browser`, open the printed URL elsewhere, and
-paste the final URL back when asked. `claude mcp list` shows `cod3` as connected
+paste the final URL back when asked. `claude mcp list` shows `fieldpane` as connected
 once you approve.
 
 ## Codex
 
 ```sh
-codex mcp add cod3 --url https://<environment-address>/mcp
-codex mcp login cod3
+codex mcp add fieldpane --url https://<environment-address>/mcp
+codex mcp login Fieldpane
 ```
 
 `codex mcp login --no-browser` prints the sign-in URL instead of opening it.
-`codex mcp list` shows `cod3` with OAuth once you approve.
+`codex mcp list` shows `fieldpane` with OAuth once you approve.
 
 ## ChatGPT
 
 Add the environment as a custom MCP app in ChatGPT's apps settings:
 
 1. Create a new app or plugin with a custom MCP server.
-2. Set the server URL to `https://<environment-address>/mcp`, using the cod3
+2. Set the server URL to `https://<environment-address>/mcp`, using the Fieldpane
    Connect address.
 3. Choose **OAuth** for authentication. ChatGPT discovers the rest; you do not
    need a client ID or secret.
@@ -148,20 +148,20 @@ away longer, or reconnects after a restart, is told some may be missing and
 should reread what it cares about. Webhooks go only to public `https` addresses,
 a subscription lasts at most an hour before the bot must renew it, and signing
 the bot out ends its subscriptions. To test with a receiver on your own machine
-or network, start the environment with `COD3_MCP_WEBHOOK_ALLOWED_HOSTS` set to
+or network, start the environment with `FIELDPANE_MCP_WEBHOOK_ALLOWED_HOSTS` set to
 its host names, for example `localhost,127.0.0.1`; those hosts may also use
 plain `http`.
 
 ## Scripts on the host
 
-On the machine that runs the environment, `cod3 thread` uses the same tools
+On the machine that runs the environment, `fieldpane thread` uses the same tools
 without a sign-in:
 
 ```sh
-id=$(cod3 thread start . "Find why the tests are slow")
-cod3 thread send "$id" "Now fix it" --wait
-cod3 thread show "$id"
-cod3 thread list
+id=$(Fieldpane thread start . "Find why the tests are slow")
+Fieldpane thread send "$id" "Now fix it" --wait
+Fieldpane thread show "$id"
+fieldpane thread list
 ```
 
 `.` means the project that contains the current folder, or a git worktree of

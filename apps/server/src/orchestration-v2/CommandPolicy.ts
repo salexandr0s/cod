@@ -9,9 +9,9 @@ import {
   OrchestrationV2ThreadProjection,
   ProviderInstanceId,
   ThreadId,
-} from "@cod3/contracts";
-import { isSlashCommand } from "@cod3/shared/composerTrigger";
-import { latestExecutedRun } from "@cod3/shared/orchestrationV2ThreadError";
+} from "@fieldpane/contracts";
+import { isSlashCommand } from "@fieldpane/shared/composerTrigger";
+import { latestExecutedRun } from "@fieldpane/shared/orchestrationV2ThreadError";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -74,7 +74,7 @@ export function isProviderSignOutPrompt(message: {
 export function isNativeMaintenanceCommand(message: {
   readonly text: string;
   readonly attachments: ReadonlyArray<ChatAttachment>;
-  readonly context?: import("@cod3/contracts").OrchestrationMessageContext | undefined;
+  readonly context?: import("@fieldpane/contracts").OrchestrationMessageContext | undefined;
 }): boolean {
   return (
     message.attachments.length === 0 &&
@@ -289,7 +289,7 @@ export interface CommandPolicyV2Shape {
 }
 
 export class CommandPolicyV2 extends Context.Service<CommandPolicyV2, CommandPolicyV2Shape>()(
-  "cod3/orchestration-v2/CommandPolicy/CommandPolicyV2",
+  "fieldpane/orchestration-v2/CommandPolicy/CommandPolicyV2",
 ) {}
 
 function unsupported(

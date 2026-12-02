@@ -7,8 +7,8 @@ import { useMemo, useState } from "react";
 import { Platform } from "react-native";
 import { useGT, useMessages } from "gt-react-native";
 
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
-import { pickableProjectGroups } from "@cod3/client-runtime/state/project-grouping";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
+import { pickableProjectGroups } from "@fieldpane/client-runtime/state/project-grouping";
 
 import { useProjects } from "../../state/entities";
 import { steadyNavigationThreadShellsAtom } from "../../state/threads";
@@ -164,7 +164,7 @@ export function HomeRouteScreen() {
     <AndroidHomeFabLayout onStartNewTask={startNewTask}>
       <>
         <WorkspaceListHeader
-          accessibilityLabel={gt("cod3, Threads")}
+          accessibilityLabel={gt("Fieldpane, Threads")}
           onOpenEnvironments={() => openSettings(navigation, "SettingsEnvironments")}
           search={{
             value: searchQuery,

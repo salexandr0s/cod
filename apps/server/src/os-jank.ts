@@ -1,4 +1,5 @@
-import * as HostProcess from "@cod3/shared/HostProcess";
+import { defaultInstallHome } from "@fieldpane/shared/installHome";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
 import {
   buildEnvironmentCaptureCommand,
   extractEnvironmentValues,
@@ -10,7 +11,7 @@ import {
   resolveWindowsEnvironment,
   setWindowsPath,
   WindowsShellEnvironment,
-} from "@cod3/shared/shell";
+} from "@fieldpane/shared/shell";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -32,7 +33,12 @@ function logPathHydrationWarning(message: string, error?: unknown): void {
 // __MISE_DIFF is mise's record of the PATH entries it added. It must travel
 // with the shell's PATH, or `mise x` can rebuild PATH behind a same-named
 // wrapper (`exec mise x claude -- claude`) that then re-runs itself forever.
-const LOGIN_SHELL_ENV_NAMES = ["PATH", "__MISE_DIFF", "JAVA_HOME", "COD3_FEATURE_FLAGS"] as const;
+const LOGIN_SHELL_ENV_NAMES = [
+  "PATH",
+  "__MISE_DIFF",
+  "JAVA_HOME",
+  "FIELDPANE_FEATURE_FLAGS",
+] as const;
 const LOGIN_SHELL_TIMEOUT = Duration.seconds(5);
 const SLOW_LOGIN_SHELL_TIMEOUT_MS = 20_000;
 
@@ -65,8 +71,8 @@ function applyLoginShellEnvironment(
     env.JAVA_HOME = shellEnvironment.JAVA_HOME;
   }
   // A headless server (systemd, launchd) reads no profile, yet flags belong where users export them.
-  if (env.COD3_FEATURE_FLAGS === undefined && shellEnvironment.COD3_FEATURE_FLAGS) {
-    env.COD3_FEATURE_FLAGS = shellEnvironment.COD3_FEATURE_FLAGS;
+  if (env.FIELDPANE_FEATURE_FLAGS === undefined && shellEnvironment.FIELDPANE_FEATURE_FLAGS) {
+    env.FIELDPANE_FEATURE_FLAGS = shellEnvironment.FIELDPANE_FEATURE_FLAGS;
   }
 }
 
@@ -252,7 +258,7 @@ export const expandHomePath = Effect.fn(function* (input: string) {
 export const resolveBaseDir = Effect.fn(function* (raw: string | undefined) {
   const { join, resolve } = yield* Path.Path;
   if (!raw || raw.trim().length === 0) {
-    return join(yield* HostProcess.HomeDirectory, ".cod3");
+    return defaultInstallHome(yield* HostProcess.HomeDirectory, join);
   }
   return resolve(yield* expandHomePath(raw.trim()));
 });

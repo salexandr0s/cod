@@ -9,7 +9,7 @@ import {
   ProviderSetupError,
   type RuntimeMode,
   type ServerProviderUsageLimits,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -26,8 +26,8 @@ import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as ProviderHostLive from "./ProviderHostLive.ts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
-import type * as AcpSessionRuntime from "@cod3/provider-acp/server/AcpSessionRuntime";
-import type { ServerProvider } from "@cod3/contracts";
+import type * as AcpSessionRuntime from "@fieldpane/provider-acp/server/AcpSessionRuntime";
+import type { ServerProvider } from "@fieldpane/contracts";
 import {
   buildAntigravityModelsFromSession,
   makeAntigravityProvider,
@@ -124,9 +124,9 @@ const makeLayerTest = (runBackgroundWork: boolean) =>
     Layer.provideMerge(ServerSettings.layerTest()),
     Layer.provideMerge(ServerSecretStore.layer),
     Layer.provide(
-      ServerConfig.layerTest(process.cwd(), { prefix: "cod3-antigravity-provider-test-" }).pipe(
-        Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
-      ),
+      ServerConfig.layerTest(process.cwd(), {
+        prefix: "fieldpane-antigravity-provider-test-",
+      }).pipe(Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
     ),
   );
 const layerTest = makeLayerTest(false);

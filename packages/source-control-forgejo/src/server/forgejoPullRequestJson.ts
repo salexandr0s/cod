@@ -1,4 +1,4 @@
-import { toIsoUtc } from "@cod3/source-control-core/server/pullRequestUtils";
+import { toIsoUtc } from "@fieldpane/source-control-core/server/pullRequestUtils";
 import * as Schema from "effect/Schema";
 import type {
   PullRequestActor,
@@ -9,9 +9,9 @@ import type {
   PullRequestReaction,
   PullRequestReactionContent,
   PullRequestReviewThread,
-} from "@cod3/contracts";
-import type { ProviderChangeRequest } from "@cod3/source-control-core/server/PullRequestProvider";
-import { dedupeChecks } from "@cod3/source-control-core/server/pullRequestChecks";
+} from "@fieldpane/contracts";
+import type { ProviderChangeRequest } from "@fieldpane/source-control-core/server/PullRequestProvider";
+import { dedupeChecks } from "@fieldpane/source-control-core/server/pullRequestChecks";
 import { forgejoHeadBranch } from "./forgejoPullRequests.ts";
 
 export const ForgejoUser = Schema.Struct({

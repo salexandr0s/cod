@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@cod3/contracts";
+import type { DesktopBridge } from "@fieldpane/contracts";
 
 const SNAP_SHOT_FOCUS_EVENT = "cod3:focus-composer";
 

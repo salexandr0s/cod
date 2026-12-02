@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@cod3/client-runtime/errors";
+import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import {
   cancelEnvironmentSpeechModelDownload,
@@ -10,9 +10,9 @@ import {
   selectEnvironmentSpeechModel,
   updateEnvironmentSpeechAcceleration,
   updateEnvironmentSpeechModelUnloadTimeout,
-} from "@cod3/client-runtime/voice-input";
-import type { PreparedConnection } from "@cod3/client-runtime/connection";
-import { openRouterIcon } from "@cod3/client-runtime/provider-clients";
+} from "@fieldpane/client-runtime/voice-input";
+import type { PreparedConnection } from "@fieldpane/client-runtime/connection";
+import { openRouterIcon } from "@fieldpane/client-runtime/provider-clients";
 import {
   AuthFilesystemReadScope,
   AuthSettingsWriteScope,
@@ -29,14 +29,14 @@ import {
   type SpeechCustomWords,
   type SpeechModelUnloadTimeout,
   type VoiceShortcutMode,
-} from "@cod3/contracts";
-import { createModelSelection, pickModelSelection } from "@cod3/shared/model";
-import { resolveSpeechPostProcessingModelSelection } from "@cod3/shared/serverSettings";
+} from "@fieldpane/contracts";
+import { createModelSelection, pickModelSelection } from "@fieldpane/shared/model";
+import { resolveSpeechPostProcessingModelSelection } from "@fieldpane/shared/serverSettings";
 import {
   cloudSpeechLanguages,
   recommendSpeechModels,
   type SpeechRecommendationRole,
-} from "@cod3/shared/speech";
+} from "@fieldpane/shared/speech";
 import {
   ArrowDownUpIcon,
   AudioLinesIcon,
@@ -727,7 +727,7 @@ function useVoiceModels(prepared: PreparedConnection | null) {
       }
     },
   );
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- loads the environment's model catalog when its connection becomes available
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- loads the environment's model catalog when its connection becomes available
   useEffect(() => {
     epoch.current += 1;
     if (prepared) void refresh(prepared, "foreground");
@@ -738,7 +738,7 @@ function useVoiceModels(prepared: PreparedConnection | null) {
   const downloading =
     requestedDownload !== null ||
     models.some((model) => model.state === "downloading" || model.state === "verifying");
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- polls progress while a local request or the environment reports an active download
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- polls progress while a local request or the environment reports an active download
   useEffect(() => {
     if (!prepared || !downloading) return;
     let cancelled = false;
@@ -1201,7 +1201,7 @@ function TranscriptionTest(props: {
   const draft = transcript ?? "";
   const [showTranscript, setShowTranscript] = useState(false);
   const draftRef = useRef(draft);
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- publishes the committed draft to the asynchronous transcription controller
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- publishes the committed draft to the asynchronous transcription controller
   useEffect(() => {
     draftRef.current = draft;
   }, [draft]);
@@ -1355,7 +1355,7 @@ export function VoiceSettingsPanel() {
       setMicrophones([]);
     }
   });
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- subscribes to microphone device changes while settings are open
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- subscribes to microphone device changes while settings are open
   useEffect(() => {
     queueMicrotask(() => void refreshMicrophones());
     const mediaDevices = navigator.mediaDevices;

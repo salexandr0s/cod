@@ -7,7 +7,7 @@ import {
   type UsageSourceFingerprint,
   type UsageSummary,
   type UsageTokenTotals,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 
 export interface EnvironmentUsage {
   readonly environmentId: EnvironmentId;

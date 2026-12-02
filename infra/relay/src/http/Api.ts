@@ -20,8 +20,8 @@ import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as HttpTraceContext from "effect/http/HttpTraceContext";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import * as HttpApiError from "effect/http-api/HttpApiError";
-import { encodeOAuthScope } from "@cod3/shared/oauthScope";
-import * as HttpObservability from "@cod3/shared/httpObservability";
+import { encodeOAuthScope } from "@fieldpane/shared/oauthScope";
+import * as HttpObservability from "@fieldpane/shared/httpObservability";
 
 import {
   RelayApi,
@@ -52,12 +52,12 @@ import {
   RelayManagedEndpointRecoveryProofPayload,
   type RelayDpopAccessTokenScope,
   RelayInternalError,
-} from "@cod3/contracts/relay";
+} from "@fieldpane/contracts/relay";
 import {
   normalizeRelayIssuer,
   RELAY_MANAGED_TUNNEL_RECOVERY_TYP,
   verifyRelayJwt,
-} from "@cod3/shared/relayJwt";
+} from "@fieldpane/shared/relayJwt";
 
 import * as DeliveryAttempts from "../agentActivity/DeliveryAttempts.ts";
 import * as AgentActivityRows from "../agentActivity/AgentActivityRows.ts";
@@ -78,7 +78,7 @@ import * as ManagedTunnelLimits from "../environments/ManagedTunnelLimits.ts";
 import * as ManagedEndpointAllocations from "../environments/ManagedEndpointAllocations.ts";
 import * as EnvironmentPublishSignatures from "../environments/EnvironmentPublishSignatures.ts";
 import * as MobileRegistrations from "../agentActivity/MobileRegistrations.ts";
-import * as Cod3ChatAccounts from "../cod3chat/Cod3ChatAccounts.ts";
+import * as FieldpaneChatAccounts from "../fieldpanechat/FieldpaneChatAccounts.ts";
 import { withSpanAttributes } from "../observability.ts";
 import { isRelayHookPath, redactRelayHookUrl } from "../hooks/HookForwarder.ts";
 import * as RelayDb from "../db.ts";
@@ -98,7 +98,7 @@ const appendRelayCredentialResponseHeaders = HttpEffect.appendPreResponseHandler
     ),
 );
 
-// cod3 hosts never retry sooner than Retry-After, so during a Cloudflare
+// fieldpane hosts never retry sooner than Retry-After, so during a Cloudflare
 // rate limit they wait out the pause instead of retrying into it.
 const appendCloudflareRetryAfter = (error: unknown) => {
   const retryAfterMillis = ManagedEndpointProvider.cloudflareRetryAfterMillis(error);
@@ -813,7 +813,7 @@ export const layerClientApi = HttpApiBuilder.group(
     const links = yield* EnvironmentLinks.EnvironmentLinks;
     const managedEndpointProvider = yield* ManagedEndpointProvider.ManagedEndpointProvider;
     const devices = yield* Devices.Devices;
-    const cod3Chat = yield* Cod3ChatAccounts.Cod3ChatAccounts;
+    const fieldpaneChat = yield* FieldpaneChatAccounts.FieldpaneChatAccounts;
     const tunnelLimits = yield* ManagedTunnelLimits.ManagedTunnelLimits;
     return handlers
       .handle(
@@ -987,12 +987,12 @@ export const layerClientApi = HttpApiBuilder.group(
         }, mapRelayCommonApiErrors("not_authorized")),
       )
       .handle(
-        "getCod3ChatLink",
-        Effect.fn("relay.api.client.getCod3ChatLink")(function* () {
+        "getFieldpaneChatLink",
+        Effect.fn("relay.api.client.getFieldpaneChatLink")(function* () {
           yield* appendRelayCredentialResponseHeaders;
           const { userId } = yield* RelayClientPrincipal;
-          const link = cod3Chat.available
-            ? yield* cod3Chat
+          const link = fieldpaneChat.available
+            ? yield* fieldpaneChat
                 .getLink({ userId })
                 .pipe(Effect.catch(() => relayInternalErrorResponse("upstream_unavailable")))
             : null;
@@ -1000,19 +1000,19 @@ export const layerClientApi = HttpApiBuilder.group(
             .getOverride({ userId })
             .pipe(Effect.catch(() => relayInternalErrorResponse("internal_error")));
           return {
-            available: cod3Chat.available,
+            available: fieldpaneChat.available,
             link,
             ...(maxTunnelsOverride === null ? {} : { maxTunnelsOverride }),
           };
         }, mapRelayCommonApiErrors("not_authorized")),
       )
       .handle(
-        "createCod3ChatLinkRequest",
-        Effect.fn("relay.api.client.createCod3ChatLinkRequest")(function* () {
+        "createFieldpaneChatLinkRequest",
+        Effect.fn("relay.api.client.createFieldpaneChatLinkRequest")(function* () {
           const { userId } = yield* RelayClientPrincipal;
-          const url = yield* cod3Chat.createLinkUrl({ userId }).pipe(
+          const url = yield* fieldpaneChat.createLinkUrl({ userId }).pipe(
             Effect.catchTags({
-              Cod3ChatNotConfigured: () => relayInternalErrorResponse("internal_error"),
+              FieldpaneChatNotConfigured: () => relayInternalErrorResponse("internal_error"),
               ClerkUserLookupFailed: () => relayInternalErrorResponse("upstream_unavailable"),
             }),
           );
@@ -1020,10 +1020,10 @@ export const layerClientApi = HttpApiBuilder.group(
         }, mapRelayCommonApiErrors("not_authorized")),
       )
       .handle(
-        "unlinkCod3Chat",
-        Effect.fn("relay.api.client.unlinkCod3Chat")(function* () {
+        "unlinkFieldpaneChat",
+        Effect.fn("relay.api.client.unlinkFieldpaneChat")(function* () {
           const { userId } = yield* RelayClientPrincipal;
-          yield* cod3Chat
+          yield* fieldpaneChat
             .unlink({ userId })
             .pipe(Effect.catch(() => relayInternalErrorResponse("upstream_unavailable")));
           return { ok: true };

@@ -1,11 +1,11 @@
-import type { EnvironmentThreadShell } from "@cod3/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@fieldpane/client-runtime/state/shell";
 import {
   EnvironmentId,
   ProjectId,
   ProviderInstanceId,
   ThreadId,
   type ServerConfig,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { Atom, AtomRegistry } from "effect/reactivity";
 

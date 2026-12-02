@@ -1,11 +1,11 @@
-import { BearerConnectionTarget } from "@cod3/client-runtime/connection";
-import { VoiceInputController } from "@cod3/client-runtime/voice-input";
+import { BearerConnectionTarget } from "@fieldpane/client-runtime/connection";
+import { VoiceInputController } from "@fieldpane/client-runtime/voice-input";
 import {
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
   EnvironmentId,
   type EnvironmentSpeechStatus,
-} from "@cod3/contracts";
-import { decodeSpeechPcmRequest } from "@cod3/shared/speech";
+} from "@fieldpane/contracts";
+import { decodeSpeechPcmRequest } from "@fieldpane/shared/speech";
 import { expect, it, vi } from "vite-plus/test";
 
 import { stubGlobal } from "../../test/render";
@@ -19,7 +19,7 @@ import {
 vi.mock("../connection/runtime", async () => {
   const [{ Atom }, { layerRemoteHttpClient }] = await Promise.all([
     import("effect/reactivity"),
-    import("@cod3/client-runtime/rpc"),
+    import("@fieldpane/client-runtime/rpc"),
   ]);
   return {
     connectionAtomRuntime: Atom.runtime(

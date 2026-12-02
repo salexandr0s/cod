@@ -1,6 +1,6 @@
-import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@cod3/contracts";
+import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@fieldpane/contracts";
 import type * as Stream from "effect/Stream";
-import type { ManagedServerProvider } from "@cod3/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@fieldpane/provider-core/server/snapshot";
 
 export type ProviderSnapshotSource = {
   readonly instanceId: ProviderInstanceId;

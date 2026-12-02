@@ -6,7 +6,7 @@ import {
   OrchestrationV2AppThreadJson,
   OrchestrationV2ProviderSessionJson,
   StorageCleanupReportEntry,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -19,11 +19,11 @@ import type {
   WorktreeCleanupRules,
   StorageCleanupReport,
   ThreadId,
-} from "@cod3/contracts";
-import { writeFileStringAtomically } from "@cod3/shared/atomicWrite";
-import { resolveWorktreeCleanup } from "@cod3/shared/projectSettings";
-import { resolveWorktreeCod3Home } from "@cod3/shared/devHome";
-import { makeDrainableWorker } from "@cod3/shared/DrainableWorker";
+} from "@fieldpane/contracts";
+import { writeFileStringAtomically } from "@fieldpane/shared/atomicWrite";
+import { resolveWorktreeCleanup } from "@fieldpane/shared/projectSettings";
+import { resolveWorktreeFieldpaneHome } from "@fieldpane/shared/devHome";
+import { makeDrainableWorker } from "@fieldpane/shared/DrainableWorker";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Layer from "effect/Layer";
@@ -63,9 +63,9 @@ import { isNonRepositoryGitStderr } from "./vcs/GitVcsDriverCore.ts";
 import { isLinkedWorktree, removeLinkedWorktree } from "./vcs/worktreeRemoval.ts";
 import * as TaskFolders from "./workspace/TaskFolders.ts";
 import { withWorkspaceLease } from "./workspace/workspaceLease.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as NodeSqliteClient from "@cod3/shared/nodeSqliteClient";
-import { isNetworkPath } from "@cod3/shared/path";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as NodeSqliteClient from "@fieldpane/shared/nodeSqliteClient";
+import { isNetworkPath } from "@fieldpane/shared/path";
 
 const decodeCleanupThread = Schema.decodeUnknownEffect(
   Schema.fromJsonString(OrchestrationV2AppThreadJson),
@@ -322,7 +322,7 @@ export class StorageCleanup extends Context.Service<
     readonly reports: Stream.Stream<StorageCleanupReport | null>;
     readonly drain: Effect.Effect<void>;
   }
->()("cod3/storageCleanup") {}
+>()("fieldpane/storageCleanup") {}
 
 const make = Effect.gen(function* () {
   const config = yield* ServerConfig.ServerConfig;
@@ -1016,7 +1016,7 @@ const make = Effect.gen(function* () {
             "--max-count=1",
             "HEAD",
             // Checkpoint refs hold workspace snapshots, not commits a user could lose.
-            "--exclude=refs/cod3/*",
+            "--exclude=refs/fieldpane/*",
             "--all",
             "--reflog",
             "--not",
@@ -1212,7 +1212,7 @@ const make = Effect.gen(function* () {
     // A git worktree's dev home is seeded from real data, so its threads and any
     // copied settings can point at the developer's real worktrees.
     const isWorktreeDevHome =
-      (yield* resolveWorktreeCod3Home(config.baseDir)) === path.resolve(config.baseDir);
+      (yield* resolveWorktreeFieldpaneHome(config.baseDir)) === path.resolve(config.baseDir);
     for (const directory of isWorktreeDevHome
       ? [config.worktreesDir]
       : managedWorktreesDirectories(
@@ -1915,7 +1915,7 @@ const make = Effect.gen(function* () {
     removed: { files: number; bytes: number },
   ) {
     if (days === null || !(yield* fs.exists(root))) return removed;
-    // A symlinked parent (a linked cod3 home) is fine; a symlinked folder is not.
+    // A symlinked parent (a linked Fieldpane home) is fine; a symlinked folder is not.
     const realRoot = yield* fs.realPath(root);
     const realParent = yield* fs.realPath(path.dirname(root));
     if (realRoot !== path.join(realParent, path.basename(root))) return removed;
@@ -1983,8 +1983,8 @@ const make = Effect.gen(function* () {
     const targets = new Map<string, Set<string>>();
     for (const row of rows) {
       // Derive ownership from tombstones, never from absence in this database:
-      // another cod3 home can own refs in the same Git repository.
-      const prefixes = [`refs/cod3/checkpoints/${Base64Url.encode(row.threadId)}/turn/`];
+      // another Fieldpane home can own refs in the same Git repository.
+      const prefixes = [`refs/fieldpane/checkpoints/${Base64Url.encode(row.threadId)}/turn/`];
       if (row.scopeId !== null) {
         prefixes.push(
           (yield* checkpointRefForScopeOrdinal({
@@ -2031,8 +2031,8 @@ const make = Effect.gen(function* () {
           args: [
             "for-each-ref",
             "--format=%(refname)",
-            "refs/cod3/checkpoints/",
-            "refs/cod3/orchestration-v2/checkpoints/",
+            "refs/fieldpane/checkpoints/",
+            "refs/fieldpane/orchestration-v2/checkpoints/",
           ],
           maxOutputBytes: 16 * 1024 * 1024,
         });

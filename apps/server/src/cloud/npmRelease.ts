@@ -2,9 +2,9 @@ import {
   ServerNpmReleaseError,
   ServerNpmReleaseInput,
   type ServerNpmRelease,
-} from "@cod3/contracts";
-import { npmReleaseDatabaseMigration } from "@cod3/shared/cliRelease";
-import { resolveCommandPath } from "@cod3/shared/shell";
+} from "@fieldpane/contracts";
+import { npmReleaseDatabaseMigration } from "@fieldpane/shared/cliRelease";
+import { resolveCommandPath } from "@fieldpane/shared/shell";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -18,8 +18,8 @@ import { FetchHttpClient, HttpClient } from "effect/http";
 import * as ProcessRunner from "../processRunner.ts";
 
 const Version = Schema.String.check(Schema.isPattern(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/));
-const Manifest = Schema.Struct({ version: Version, cod3: Schema.optionalKey(Schema.Unknown) });
-// npm prints a bare version string when the release has no `cod3` field.
+const Manifest = Schema.Struct({ version: Version, fieldpane: Schema.optionalKey(Schema.Unknown) });
+// npm prints a bare version string when the release has no `fieldpane` field.
 const decodeManifest = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.Union([Manifest, Schema.Tuple([Manifest]), Version])),
 );
@@ -35,7 +35,7 @@ export class NpmRelease extends Context.Service<
       input: ServerNpmReleaseInput,
     ) => Effect.Effect<ServerNpmRelease | null, ServerNpmReleaseError>;
   }
->()("cod3/cloud/npmRelease") {}
+>()("fieldpane/cloud/npmRelease") {}
 
 function toRelease(spec: string, json: string) {
   const decoded = Option.getOrUndefined(decodeManifest(json));
@@ -63,7 +63,7 @@ export const make = Effect.fn("NpmRelease.make")(function* () {
       reason: "npm is not installed and the public npm registry could not be reached.",
     });
     const json = yield* Effect.gen(function* () {
-      const response = yield* http.get(`https://registry.npmjs.org/cod3/${spec}`);
+      const response = yield* http.get(`https://registry.npmjs.org/fieldpane/${spec}`);
       if (response.status === 404) return Option.none<string>();
       if (response.status < 200 || response.status >= 300) return yield* unreachable;
       return Option.some(yield* response.text);
@@ -87,7 +87,7 @@ export const make = Effect.fn("NpmRelease.make")(function* () {
           runner.run({
             command: npmPath,
             // Named fields keep the output small; the full package document grows with every release.
-            args: ["view", "--global", "--json", `cod3@${spec}`, "version", "cod3"],
+            args: ["view", "--global", "--json", `fieldpane@${spec}`, "version", "fieldpane"],
             timeout: Duration.seconds(15),
             maxOutputBytes: 256 * 1024,
           }),

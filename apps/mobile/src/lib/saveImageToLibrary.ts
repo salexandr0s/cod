@@ -15,9 +15,9 @@ export function canSaveImageToLibrary(mimeType: string): boolean {
   );
 }
 
-/** Adds a local image file to Photos on iOS or Pictures/cod3 on Android. */
+/** Adds a local image file to Photos on iOS or Pictures/fieldpane on Android. */
 export function saveImageToLibrary(uri: string, mimeType: string, name: string): Promise<void> {
   return requireNativeModule<{
     saveImageToLibrary(uri: string, mimeType: string, name: string): Promise<void>;
-  }>("Cod3NativeControls").saveImageToLibrary(uri, baseMimeType(mimeType), name);
+  }>("FieldpaneNativeControls").saveImageToLibrary(uri, baseMimeType(mimeType), name);
 }

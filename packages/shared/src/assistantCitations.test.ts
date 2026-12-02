@@ -8,7 +8,7 @@ import {
   MessageId,
   ThreadId,
   type AssistantCitation,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   assistantCitationLabel,
   assistantCitationsToPlainText,

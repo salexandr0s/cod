@@ -1,4 +1,4 @@
-import type { IssueDetail, IssueEvent } from "@cod3/contracts";
+import type { IssueDetail, IssueEvent } from "@fieldpane/contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

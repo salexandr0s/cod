@@ -1,4 +1,4 @@
-import { RelayAuthInvalidError } from "@cod3/contracts/relay";
+import { RelayAuthInvalidError } from "@fieldpane/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 
 import {

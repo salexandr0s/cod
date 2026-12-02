@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPhase } from "@cod3/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@fieldpane/client-runtime/connection";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

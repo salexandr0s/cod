@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@cod3/contracts";
-import { buildProjectGroups } from "@cod3/client-runtime/state/project-grouping";
+import type { EnvironmentId } from "@fieldpane/contracts";
+import { buildProjectGroups } from "@fieldpane/client-runtime/state/project-grouping";
 import { useLocale, useMessages } from "gt-react-native";
 import {
   createContext,

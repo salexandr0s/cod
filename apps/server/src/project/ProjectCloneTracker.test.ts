@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import {
   OrchestrationDispatchCommandError,
@@ -6,7 +6,7 @@ import {
   projectCloneProgressSummary,
   type SourceControlCloneProtocol,
   SourceControlRepositoryError,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -22,10 +22,10 @@ import { parseGitCloneProgressLine } from "./gitCloneProgress.ts";
 const projectId = ProjectId.make("project-1");
 const startInput = {
   projectId,
-  title: "cod3",
+  title: "Fieldpane",
   createdAt: "2026-01-01T00:00:00.000Z",
-  remoteUrl: "git@github.com:octocat/cod3.git",
-  destinationPath: "/workspace/cod3",
+  remoteUrl: "git@github.com:octocat/fieldpane.git",
+  destinationPath: "/workspace/fieldpane",
 };
 
 function makeHarness(options?: {
@@ -90,8 +90,8 @@ describe("ProjectCloneTracker", () => {
       yield* Effect.yieldNow;
 
       const result = yield* tracker.start(startInput, harness.hooks);
-      expect(result.cwd).toBe("/workspace/cod3");
-      expect(harness.created).toEqual([{ projectId, workspaceRoot: "/workspace/cod3" }]);
+      expect(result.cwd).toBe("/workspace/fieldpane");
+      expect(harness.created).toEqual([{ projectId, workspaceRoot: "/workspace/fieldpane" }]);
 
       yield* Effect.yieldNow;
       const running = yield* tracker.get(projectId);
@@ -176,7 +176,7 @@ describe("ProjectCloneTracker", () => {
       expect(failed).toMatchObject({ phase: "failed", error: "fatal: repository not found" });
 
       expect(yield* tracker.retry(projectId)).toBe(true);
-      expect(harness.discarded).toEqual(["/workspace/cod3"]);
+      expect(harness.discarded).toEqual(["/workspace/fieldpane"]);
       yield* Effect.yieldNow;
       expect((yield* tracker.get(projectId))?.phase).toBe("done");
       expect(protocols).toEqual(["ssh", "ssh"]);
@@ -211,7 +211,7 @@ describe("ProjectCloneTracker", () => {
 
       expect(yield* tracker.cancel(projectId)).toBe(true);
       expect((yield* tracker.get(projectId))?.phase).toBe("cancelled");
-      expect(harness.discarded).toEqual(["/workspace/cod3"]);
+      expect(harness.discarded).toEqual(["/workspace/fieldpane"]);
       expect(yield* tracker.cancel(projectId)).toBe(false);
       expect(yield* tracker.retry(projectId)).toBe(true);
     }).pipe(Effect.provide(harness.layer));
@@ -250,8 +250,8 @@ describe("ProjectCloneTracker", () => {
           prepareClone: (input) =>
             Effect.succeed({
               destinationPath: input.destinationPath,
-              remoteUrl: "https://github.com/octocat/cod3.git",
-              cloneUrl: "https://user:s3cret@github.com/octocat/cod3.git",
+              remoteUrl: "https://github.com/octocat/fieldpane.git",
+              cloneUrl: "https://user:s3cret@github.com/octocat/fieldpane.git",
               repository: null,
             }),
           cloneRepository: (input) =>
@@ -267,8 +267,8 @@ describe("ProjectCloneTracker", () => {
       const tracker = yield* ProjectCloneTracker.ProjectCloneTracker;
       const result = yield* tracker.start(startInput, harness.hooks);
       yield* Effect.yieldNow;
-      expect(result.remoteUrl).toBe("https://github.com/octocat/cod3.git");
-      expect(cloneUrls).toEqual(["https://user:s3cret@github.com/octocat/cod3.git"]);
+      expect(result.remoteUrl).toBe("https://github.com/octocat/fieldpane.git");
+      expect(cloneUrls).toEqual(["https://user:s3cret@github.com/octocat/fieldpane.git"]);
     }).pipe(Effect.provide(layer));
   });
 
@@ -280,7 +280,7 @@ describe("ProjectCloneTracker", () => {
       yield* Effect.yieldNow;
       yield* tracker.discard(projectId);
       expect(yield* tracker.get(projectId)).toBeNull();
-      expect(harness.discarded).toEqual(["/workspace/cod3"]);
+      expect(harness.discarded).toEqual(["/workspace/fieldpane"]);
     }).pipe(Effect.provide(harness.layer));
   });
 
@@ -323,7 +323,7 @@ describe("ProjectCloneTracker", () => {
       yield* Effect.yieldNow;
       expect(yield* tracker.get(owner)).toMatchObject({
         projectId: owner,
-        destinationPath: "/workspace/cod3",
+        destinationPath: "/workspace/fieldpane",
         phase: "done",
       });
       expect(harness.cloned).toEqual([owner]);
@@ -450,7 +450,7 @@ describe("parseGitCloneProgressLine", () => {
       percent: null,
       detail: null,
     });
-    expect(parseGitCloneProgressLine("Cloning into 'cod3'...")).toBeNull();
+    expect(parseGitCloneProgressLine("Cloning into 'fieldpane'...")).toBeNull();
     expect(parseGitCloneProgressLine("fatal: repository not found")).toBeNull();
   });
 });

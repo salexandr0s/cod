@@ -287,12 +287,12 @@ function runAgent(): void {
             promptCapabilities: { image: false, audio: false, embeddedContext: true },
           },
           authMethods: [],
-          agentInfo: { name: "cod3-dev-replay", version: "1" },
+          agentInfo: { name: "fieldpane-dev-replay", version: "1" },
         };
       case "session/new":
       case "session/load": {
-        // cod3 starts one agent process per thread, so ids must be unique across processes.
-        // Loading after a restart keeps the thread usable; cod3 already holds its history.
+        // fieldpane starts one agent process per thread, so ids must be unique across processes.
+        // Loading after a restart keeps the thread usable; fieldpane already holds its history.
         const sessionId =
           message.method === "session/load" ? String(params.sessionId) : NodeCrypto.randomUUID();
         const cwd = typeof params.cwd === "string" ? params.cwd : process.cwd();

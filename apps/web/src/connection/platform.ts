@@ -3,7 +3,7 @@ import {
   ClientCapabilities,
   PlatformConnectionSource,
   Persistence,
-} from "@cod3/client-runtime/platform";
+} from "@fieldpane/client-runtime/platform";
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
@@ -19,11 +19,14 @@ import {
   PrimaryConnectionTarget,
   sshTargetKey,
   Wakeups,
-} from "@cod3/client-runtime/connection";
-import { bootstrapRemoteBearerSession } from "@cod3/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@cod3/client-runtime/environment";
-import { managedRelayAccountChanges, managedRelaySessionAtom } from "@cod3/client-runtime/relay";
-import { EnvironmentRpcRequestObserver } from "@cod3/client-runtime/rpc";
+} from "@fieldpane/client-runtime/connection";
+import { bootstrapRemoteBearerSession } from "@fieldpane/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@fieldpane/client-runtime/environment";
+import {
+  managedRelayAccountChanges,
+  managedRelaySessionAtom,
+} from "@fieldpane/client-runtime/relay";
+import { EnvironmentRpcRequestObserver } from "@fieldpane/client-runtime/rpc";
 import {
   AuthStandardClientScopes,
   type DesktopBridge,
@@ -32,7 +35,7 @@ import {
   type DesktopSshEnvironmentTarget,
   type EnvironmentId,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -275,7 +278,7 @@ export const provisionDesktopSshEnvironment = Effect.fn(
         reason: "configuration",
         detail: m(
           msg(
-            "{label} runs cod3 {serverVersion}, but this desktop is {appVersion}, and that server could not accept its pairing. Restart the cod3 server on {label} so it runs {appVersion}, then retry.",
+            "{label} runs Fieldpane {serverVersion}, but this desktop is {appVersion}, and that server could not accept its pairing. Restart the Fieldpane server on {label} so it runs {appVersion}, then retry.",
             {
               label: descriptor.label,
               serverVersion: descriptor.serverVersion,
@@ -377,7 +380,7 @@ const layerCapabilities = Layer.effectContext(
         if (session === null) {
           return yield* new ConnectionBlockedError({
             reason: "authentication",
-            detail: m(msg("Sign in to cod3 Connect to connect this environment.")),
+            detail: m(msg("Sign in to Fieldpane Connect to connect this environment.")),
           });
         }
         const token = yield* session.readClerkToken().pipe(
@@ -392,7 +395,7 @@ const layerCapabilities = Layer.effectContext(
         if (token === null) {
           return yield* new ConnectionBlockedError({
             reason: "authentication",
-            detail: m(msg("The cod3 Connect session is unavailable.")),
+            detail: m(msg("The Fieldpane Connect session is unavailable.")),
           });
         }
         return token;

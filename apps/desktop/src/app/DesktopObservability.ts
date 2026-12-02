@@ -1,19 +1,19 @@
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@cod3/contracts";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@fieldpane/contracts";
 import {
   makeLocalFileTracer,
   makeTraceSink,
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
   type SignalExport,
-} from "@cod3/shared/observability";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as SharedObservability from "@cod3/shared/observability";
-import * as OtelEnvironment from "@cod3/shared/otelEnvironment";
-import { releaseChannelOf, releaseResourceAttributes } from "@cod3/shared/releaseResource";
+} from "@fieldpane/shared/observability";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as SharedObservability from "@fieldpane/shared/observability";
+import * as OtelEnvironment from "@fieldpane/shared/otelEnvironment";
+import { releaseChannelOf, releaseResourceAttributes } from "@fieldpane/shared/releaseResource";
 import {
   parsePersistedServerObservabilitySettings,
   type PersistedServerObservabilitySettings,
-} from "@cod3/shared/serverSettings";
+} from "@fieldpane/shared/serverSettings";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -64,7 +64,7 @@ export class DesktopBackendOutputLogFactory extends Context.Service<
   {
     readonly forInstance: (id: string) => Effect.Effect<DesktopBackendOutputLogShape>;
   }
->()("@cod3/desktop/app/DesktopObservability/DesktopBackendOutputLogFactory") {}
+>()("@fieldpane/desktop/app/DesktopObservability/DesktopBackendOutputLogFactory") {}
 
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder();
@@ -608,12 +608,12 @@ const layerTelemetry = Layer.unwrap(
       ? environment.appVersion
       : desktopPackageJson.version;
     const resource = {
-      serviceName: "cod3-desktop",
+      serviceName: "fieldpane-desktop",
       serviceVersion,
       attributes: {
-        "service.namespace": "cod3",
+        "service.namespace": "fieldpane",
         "service.runtime": "desktop",
-        "cod3.desktop.mode": environment.isDevelopment ? "development" : "packaged",
+        "fieldpane.desktop.mode": environment.isDevelopment ? "development" : "packaged",
         "service.instance.id": processServiceInstanceId(endpoints.resourceAttributes),
         ...releaseResourceAttributes(
           environment.isDevelopment ? "dev" : releaseChannelOf(serviceVersion),

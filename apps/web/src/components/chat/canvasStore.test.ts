@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@cod3/contracts";
+import { EnvironmentId, ThreadId } from "@fieldpane/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
   createChatCanvasStore,

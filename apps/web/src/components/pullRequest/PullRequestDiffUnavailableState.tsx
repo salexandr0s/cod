@@ -1,4 +1,4 @@
-import type { SourceControlProviderKind } from "@cod3/contracts";
+import type { SourceControlProviderKind } from "@fieldpane/contracts";
 import { T, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon, TriangleAlertIcon } from "lucide-react";
 

@@ -7,9 +7,9 @@ import {
   issueFilterScopes,
   issueTrackerKey,
   type HeldIssuePage,
-} from "@cod3/client-runtime/issue-list";
-import { issueTrackerDetailText } from "@cod3/client-runtime/state/issue-trackers";
-import { issueEntryKey } from "@cod3/client-runtime/state/issues";
+} from "@fieldpane/client-runtime/issue-list";
+import { issueTrackerDetailText } from "@fieldpane/client-runtime/state/issue-trackers";
+import { issueEntryKey } from "@fieldpane/client-runtime/state/issues";
 import type {
   EnvironmentId,
   IssueInvolvement,
@@ -19,7 +19,7 @@ import type {
   IssueTrackerKind,
   IssueTrackerSummary,
   ProjectId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import {
   ArrowDownUpIcon,
@@ -94,7 +94,7 @@ import {
   type RightPanelSurface,
 } from "~/rightPanelStore";
 import { useAtomCommand } from "~/state/use-atom-command";
-import { squashAtomCommandFailure } from "@cod3/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@fieldpane/client-runtime/state/runtime";
 import { useProjects } from "~/state/entities";
 import { useEnvironments, useIssuesSupported } from "~/state/environments";
 import { issueEnvironment, useIssueList } from "~/state/issues";
@@ -433,7 +433,7 @@ export function IssuesPage() {
   };
 
   // A link into the page names an issue before any row was pressed.
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- opens the URL-linked issue in the right panel store
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- opens the URL-linked issue in the right panel store
   useEffect(() => {
     if (
       rightPanelRef === null ||
@@ -493,7 +493,7 @@ export function IssuesPage() {
     if (!event.repeat) toggleRightPanel();
   });
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- subscribes to the document right panel shortcut
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- subscribes to the document right panel shortcut
   useEffect(() => {
     document.addEventListener("keydown", onRightPanelKeyDown);
     return () => document.removeEventListener("keydown", onRightPanelKeyDown);
@@ -507,7 +507,7 @@ export function IssuesPage() {
   const listBody: ReactNode = !issuesSupported ? (
     <PullRequestsUnavailableState
       title={gt("Issues unavailable")}
-      error={gt("Update this environment's cod3 server to browse issues.")}
+      error={gt("Update this environment's Fieldpane server to browse issues.")}
     />
   ) : noneAnswered && list.isPending ? (
     <PullRequestListGhost />

@@ -19,7 +19,7 @@ describe("ExecutionEnvironmentDescriptor", () => {
     for (const installation of [
       { kind: "npx" },
       { kind: "npm-global", prefix: "/opt/node" },
-      { kind: "cod3-launcher", launcher: "/opt/bin/cod3", baseDir: "/data/cod3" },
+      { kind: "cod3-launcher", launcher: "/opt/bin/fieldpane", baseDir: "/data/fieldpane" },
     ]) {
       expect(
         decodeDescriptor({
@@ -28,7 +28,11 @@ describe("ExecutionEnvironmentDescriptor", () => {
         }).capabilities.serverInstallation,
       ).toEqual(installation);
     }
-    const spaced = { kind: "cod3-launcher", launcher: "/opt/bin/cod3 ", baseDir: " /data/cod3 " };
+    const spaced = {
+      kind: "cod3-launcher",
+      launcher: "/opt/bin/fieldpane ",
+      baseDir: " /data/fieldpane ",
+    };
     expect(
       decodeDescriptor({
         ...descriptor,
@@ -38,7 +42,7 @@ describe("ExecutionEnvironmentDescriptor", () => {
     for (const installation of [
       { kind: "future-manager" },
       { kind: "npm-global" },
-      { kind: "cod3-launcher", launcher: "cod3" },
+      { kind: "cod3-launcher", launcher: "fieldpane" },
     ]) {
       expect(
         decodeDescriptor({

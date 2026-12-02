@@ -1,5 +1,5 @@
-import * as HostProcess from "@cod3/shared/HostProcess";
-import * as SharedObservability from "@cod3/shared/observability";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import * as SharedObservability from "@fieldpane/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

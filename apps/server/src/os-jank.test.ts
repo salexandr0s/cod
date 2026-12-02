@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it as effectIt } from "@effect/vitest";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { CommandAvailability, WindowsShellEnvironment } from "@cod3/shared/shell";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { CommandAvailability, WindowsShellEnvironment } from "@fieldpane/shared/shell";
 import * as Effect from "effect/Effect";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Observe the existing synchronous shell probe without launching the user's login shell.
 import * as NodeChildProcess from "node:child_process";
@@ -45,7 +45,9 @@ effectIt.effect("hydrates PATH when the desktop handoff is absent", () =>
     Effect.sync(() =>
       vi
         .spyOn(NodeChildProcess, "execFileSync")
-        .mockReturnValue("__COD3_ENV_PATH_START__\n/opt/tools/bin\n__COD3_ENV_PATH_END__\n"),
+        .mockReturnValue(
+          "__FIELDPANE_ENV_PATH_START__\n/opt/tools/bin\n__FIELDPANE_ENV_PATH_END__\n",
+        ),
     ),
     (probe) =>
       Effect.gen(function* () {
@@ -73,7 +75,7 @@ effectIt.effect("waits longer for a login shell that times out at startup", () =
       vi.spyOn(NodeChildProcess, "execFileSync").mockImplementation((file, _args, options) => {
         // This profile takes 8 seconds while the machine is under load.
         if ((options?.timeout ?? 0) < 8_000) throw timedOut(String(file));
-        return "__COD3_ENV_PATH_START__\n/opt/tools/bin\n__COD3_ENV_PATH_END__\n";
+        return "__FIELDPANE_ENV_PATH_START__\n/opt/tools/bin\n__FIELDPANE_ENV_PATH_END__\n";
       }),
     ),
     () =>
@@ -124,12 +126,12 @@ effectIt.effect("keeps mise's PATH record with the login shell PATH", () =>
         .spyOn(NodeChildProcess, "execFileSync")
         .mockReturnValue(
           [
-            "__COD3_ENV_PATH_START__",
+            "__FIELDPANE_ENV_PATH_START__",
             "/home/me/.local/bin:/mise/installs/claude/latest:/mise/shims",
-            "__COD3_ENV_PATH_END__",
-            "__COD3_ENV___MISE_DIFF_START__",
+            "__FIELDPANE_ENV_PATH_END__",
+            "__FIELDPANE_ENV___MISE_DIFF_START__",
             "mise-diff",
-            "__COD3_ENV___MISE_DIFF_END__",
+            "__FIELDPANE_ENV___MISE_DIFF_END__",
           ].join("\n"),
         ),
     ),
@@ -158,15 +160,15 @@ effectIt.effect(
           .spyOn(NodeChildProcess, "execFileSync")
           .mockReturnValue(
             [
-              "__COD3_ENV_PATH_START__",
+              "__FIELDPANE_ENV_PATH_START__",
               "/opt/homebrew/bin",
-              "__COD3_ENV_PATH_END__",
-              "__COD3_ENV_JAVA_HOME_START__",
+              "__FIELDPANE_ENV_PATH_END__",
+              "__FIELDPANE_ENV_JAVA_HOME_START__",
               "/opt/homebrew/opt/openjdk@17",
-              "__COD3_ENV_JAVA_HOME_END__",
-              "__COD3_ENV_COD3_FEATURE_FLAGS_START__",
+              "__FIELDPANE_ENV_JAVA_HOME_END__",
+              "__FIELDPANE_ENV_FIELDPANE_FEATURE_FLAGS_START__",
               "tanstack_source",
-              "__COD3_ENV_COD3_FEATURE_FLAGS_END__",
+              "__FIELDPANE_ENV_FIELDPANE_FEATURE_FLAGS_END__",
             ].join("\n"),
           ),
       ),
@@ -177,7 +179,7 @@ effectIt.effect(
             SHELL: "/bin/zsh",
             PATH: "/usr/bin",
             JAVA_HOME: "/custom/jdk",
-            COD3_FEATURE_FLAGS: "",
+            FIELDPANE_FEATURE_FLAGS: "",
           };
 
           for (const env of [missing, explicit]) {
@@ -190,8 +192,8 @@ effectIt.effect(
 
           assert.equal(missing.JAVA_HOME, "/opt/homebrew/opt/openjdk@17");
           assert.equal(explicit.JAVA_HOME, "/custom/jdk");
-          assert.equal(missing.COD3_FEATURE_FLAGS, "tanstack_source");
-          assert.equal(explicit.COD3_FEATURE_FLAGS, "");
+          assert.equal(missing.FIELDPANE_FEATURE_FLAGS, "tanstack_source");
+          assert.equal(explicit.FIELDPANE_FEATURE_FLAGS, "");
         }),
       (probe) => Effect.sync(() => probe.mockRestore()),
     ),

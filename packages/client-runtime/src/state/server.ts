@@ -22,7 +22,7 @@ import {
   shouldRecommendDatabaseCompaction,
   type UsageSummary,
   WS_METHODS,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
@@ -128,7 +128,7 @@ export class ServerUpdateResumeTimeoutError extends Schema.TaggedError<ServerUpd
   get i18nMessage(): MarkedText {
     return [
       msg(
-        "Could not confirm that the server resumed on cod3@{version}. Reconnect to check the update outcome.",
+        "Could not confirm that the server resumed on Fieldpane@{version}. Reconnect to check the update outcome.",
         { version: this.targetVersion },
       ),
     ];
@@ -147,7 +147,7 @@ export class ServerUpdateProgressIncompleteError extends Schema.TaggedError<Serv
 
   get i18nMessage(): MarkedText {
     return [
-      msg("The cod3@{version} update ended before the server accepted the restart.", {
+      msg("The Fieldpane@{version} update ended before the server accepted the restart.", {
         version: this.targetVersion,
       }),
     ];
@@ -182,11 +182,11 @@ export class ServerUpdateTerminalError extends Schema.TaggedError<ServerUpdateTe
     const version = this.targetVersion;
     switch (this.status) {
       case "committed":
-        return [msg("The cod3@{version} update committed.", { version })];
+        return [msg("The Fieldpane@{version} update committed.", { version })];
       case "rolled-back":
-        return [msg("The cod3@{version} update rolled-back.", { version })];
+        return [msg("The Fieldpane@{version} update rolled-back.", { version })];
       case "failed":
-        return [msg("The cod3@{version} update failed.", { version })];
+        return [msg("The Fieldpane@{version} update failed.", { version })];
     }
   }
 }
@@ -1711,6 +1711,25 @@ export function createServerEnvironmentAtoms<R, E>(
       staleTimeMs: 5_000,
       refreshIntervalMs: 5_000,
       idleTtlMs: 0,
+    }),
+    skillCatalogSearch: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:skill-catalog:search",
+      tag: WS_METHODS.skillCatalogSearch,
+      staleTimeMs: 60_000,
+    }),
+    skillCatalogPreview: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:skill-catalog:preview",
+      tag: WS_METHODS.skillCatalogPreview,
+      staleTimeMs: 60_000,
+    }),
+    skillCatalogInstalled: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:skill-catalog:installed",
+      tag: WS_METHODS.skillCatalogInstalled,
+      staleTimeMs: 0,
+    }),
+    skillCatalogChange: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:skill-catalog:change",
+      tag: WS_METHODS.skillCatalogChange,
     }),
     searchAcpRegistry: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:server:acp-registry:search",

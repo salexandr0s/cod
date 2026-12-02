@@ -1,4 +1,4 @@
-import { ComposerContextRecord, ForwardCompatibleArray } from "@cod3/contracts";
+import { ComposerContextRecord, ForwardCompatibleArray } from "@fieldpane/contracts";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
 

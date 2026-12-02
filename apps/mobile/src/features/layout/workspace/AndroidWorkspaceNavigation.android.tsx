@@ -69,7 +69,7 @@ const TAB_TITLES = {
   settings: msg("Settings"),
 };
 
-const NativeNavigation = requireNativeView<NativeNavigationProps>("Cod3WorkspaceNavigation");
+const NativeNavigation = requireNativeView<NativeNavigationProps>("FieldpaneWorkspaceNavigation");
 
 function nativeColor(value: string) {
   const color = processColor(value);

@@ -8,9 +8,9 @@ import {
   WsRpcGroup,
   type OrchestrationProjectShell,
   type OrchestrationV2ThreadShell,
-} from "@cod3/contracts";
-import type { RelayAgentActivityState } from "@cod3/contracts/relay";
-import { projectThreadAwarenessV2 } from "@cod3/shared/agentAwareness";
+} from "@fieldpane/contracts";
+import type { RelayAgentActivityState } from "@fieldpane/contracts/relay";
+import { projectThreadAwarenessV2 } from "@fieldpane/shared/agentAwareness";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as Clock from "effect/Clock";
@@ -202,7 +202,7 @@ const main = Effect.gen(function* () {
             packageName: device.packageName,
             alert: alert !== null,
             data: fitFcmData({
-              cod3_kind: "agent_activity",
+              fieldpane_kind: "agent_activity",
               device_id: device.deviceId,
               user_id: device.userId,
               updated_at: String(now),

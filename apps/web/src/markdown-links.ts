@@ -1,12 +1,12 @@
-import { isLocalEditorFileUrl } from "@cod3/contracts";
-import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@cod3/shared/path";
+import { isLocalEditorFileUrl } from "@fieldpane/contracts";
+import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@fieldpane/shared/path";
 import {
   inlineCodeFilePathCandidate,
   isRelativeFilePath,
   normalizeMarkdownLinkDestination,
   resolveMarkdownFileLink,
-} from "@cod3/shared/markdownLinks";
-import { parseFileUrlHref, splitFilePathPosition } from "@cod3/shared/fileLinks";
+} from "@fieldpane/shared/markdownLinks";
+import { parseFileUrlHref, splitFilePathPosition } from "@fieldpane/shared/fileLinks";
 
 import { formatWorkspaceRelativePath } from "./filePathDisplay";
 import { isTerminalLinkActivation } from "./terminal-links";

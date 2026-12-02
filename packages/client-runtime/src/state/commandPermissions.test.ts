@@ -24,7 +24,7 @@ import {
   WS_METHODS,
   type AuthSessionState,
   type PeerLinkSummary,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

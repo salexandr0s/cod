@@ -1,11 +1,11 @@
-import type { AssetResource, OrchestrationV2TurnItem } from "@cod3/contracts";
-import { commandItemOutput } from "@cod3/shared/commandOutput";
-import { MCP_APP_OUTPUT_KEY } from "@cod3/shared/mcpApp";
+import type { AssetResource, OrchestrationV2TurnItem } from "@fieldpane/contracts";
+import { commandItemOutput } from "@fieldpane/shared/commandOutput";
+import { MCP_APP_OUTPUT_KEY } from "@fieldpane/shared/mcpApp";
 import {
   mcpToolResultOutput,
   toolOutputImageBlocks,
   toolOutputImages,
-} from "@cod3/shared/toolOutput";
+} from "@fieldpane/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 
 const MAX_TEXT_BLOCK_DEPTH = 4;

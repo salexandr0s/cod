@@ -8,17 +8,17 @@ import {
   ProviderInstanceId,
   type ServerProvider,
   type ServerSettings,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import {
   type CustomModelDefinition,
   createModelSelection,
   normalizeCustomModelSlug,
   readCustomModelEntries,
   resolveSelectableModel,
-} from "@cod3/shared/model";
+} from "@fieldpane/shared/model";
 import { getComposerProviderState } from "./components/chat/composerProviderState";
-import { type ClientSettings, UnifiedSettings } from "@cod3/contracts/settings";
-import { resolveModelPreferences } from "@cod3/shared/serverSettings";
+import { type ClientSettings, UnifiedSettings } from "@fieldpane/contracts/settings";
+import { resolveModelPreferences } from "@fieldpane/shared/serverSettings";
 import * as Arr from "effect/Array";
 import * as Equal from "effect/Equal";
 import * as Result from "effect/Result";
@@ -38,7 +38,7 @@ import {
   resolveProjectDefaultProviderModelSelection,
 } from "./providerInstances";
 import { sortModelsForProviderInstance } from "./modelOrdering";
-import { resolveModelShortName } from "@cod3/client-runtime/provider-clients";
+import { resolveModelShortName } from "@fieldpane/client-runtime/provider-clients";
 
 export const MAX_CUSTOM_MODEL_LENGTH = 256;
 const DEFAULT_TEXT_GENERATION_INSTANCE_ID = ProviderInstanceId.make("codex");

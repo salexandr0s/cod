@@ -1,9 +1,9 @@
-import { collectComposerModelMentions } from "@cod3/client-runtime/composer-model-mentions";
-import type { EnvironmentId, ScopedThreadRef, ServerProviderSkill } from "@cod3/contracts";
-import { formatProviderSkillDisplayName } from "@cod3/shared/inlineSkills";
+import { collectComposerModelMentions } from "@fieldpane/client-runtime/composer-model-mentions";
+import type { EnvironmentId, ScopedThreadRef, ServerProviderSkill } from "@fieldpane/contracts";
+import { formatProviderSkillDisplayName } from "@fieldpane/shared/inlineSkills";
 import { T, useGT } from "gt-react";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
-import { matchInlineSkills } from "@cod3/shared/inlineSkills";
+import { matchInlineSkills } from "@fieldpane/shared/inlineSkills";
 
 import { useRightPanelStore } from "~/rightPanelStore";
 import { SKILL_CHIP_ICON_SVG } from "../composerInlineChip";

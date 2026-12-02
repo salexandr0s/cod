@@ -346,9 +346,9 @@ export const DesktopCliCommandStateSchema = Schema.Struct({
   installedPath: Schema.NullOr(Schema.String),
   onPath: Schema.Boolean,
   shadowedBy: Schema.optionalKey(Schema.String),
-  /** For an installed `cod3` that is off PATH: the shell startup file that adds it, and whether it has. */
+  /** For an installed `fieldpane` that is off PATH: the shell startup file that adds it, and whether it has. */
   pathSetup: Schema.optionalKey(Schema.Struct({ file: Schema.String, added: Schema.Boolean })),
-  /** The app's bundled `cod3` launcher, which runs without Node or a PATH entry. */
+  /** The app's bundled `fieldpane` launcher, which runs without Node or a PATH entry. */
   launcherPath: Schema.NullOr(Schema.String),
 });
 export type DesktopCliCommandState = typeof DesktopCliCommandStateSchema.Type;
@@ -1104,6 +1104,8 @@ export const DesktopAppleSpeechTranscribeInputSchema = Schema.Struct({
 export const SystemSettingsPaneSchema = Schema.Literals(["full-disk-access"]);
 export type SystemSettingsPane = typeof SystemSettingsPaneSchema.Type;
 
+export type DesktopPetPrompt = { readonly kind: "petPrompt"; readonly prompt: string };
+
 export interface DesktopBridge {
   getAppBranding: () => DesktopAppBranding | null;
   /** `null` until the desktop host has read the login shell's environment; ask again later. */
@@ -1134,9 +1136,11 @@ export interface DesktopBridge {
   getLocalEnvironmentBootstraps: () => readonly DesktopEnvironmentBootstrap[];
   getLocalEnvironmentEnabled: () => boolean;
   setLocalEnvironmentEnabled: (enabled: boolean) => Promise<void>;
-  /** The environment ID recorded in this app's cod3 home, such as its own machine's background service. */
+  /** The environment ID recorded in this app's Fieldpane home, such as its own machine's background service. */
   getHostEnvironmentId?: () => Promise<string | null>;
   getLocalEnvironmentBearerToken: () => Promise<string>;
+  setPetThreads?: (threads: import("./settings.ts").PetThreads | null) => Promise<void>;
+  setPetActivity?: (activity: import("./settings.ts").PetActivity) => Promise<void>;
   getClientSettings: () => Promise<ClientSettings | null>;
   setClientSettings: (settings: ClientSettings) => Promise<void>;
   getConnectionCatalog: () => Promise<string | null>;
@@ -1233,7 +1237,7 @@ export interface DesktopBridge {
   };
   webLinks: {
     setReady: (ready: boolean) => Promise<void>;
-    onOpen: (listener: (url: string) => void) => () => void;
+    onOpen: (listener: (url: string | DesktopPetPrompt) => void) => () => void;
   };
   appActivation: {
     setReady: (ready: boolean) => Promise<void>;
@@ -1250,7 +1254,8 @@ export interface DesktopBridge {
 }
 
 /** Renderer callback invoked by Electron with a fresh user gesture before display-media capture. */
-export const DESKTOP_PREVIEW_RECORDING_CAPTURE_TRIGGER = "__cod3DesktopPreviewRecordingCapture";
+export const DESKTOP_PREVIEW_RECORDING_CAPTURE_TRIGGER =
+  "__fieldpaneDesktopPreviewRecordingCapture";
 
 /**
  * Dictation for the annotation editor drawn inside a preview guest. The guest only shows

@@ -2,13 +2,13 @@
 // `{name}` placeholders are filled at render time and must survive translation.
 export const en = {
   layout: {
-    defaultTitle: "cod3",
-    defaultDescription: "cod3. The open-source control plane for coding agents.",
+    defaultTitle: "Fieldpane",
+    defaultDescription: "Fieldpane. The open-source control plane for coding agents.",
     socialImageAlt:
-      "cod3: the open-source control plane for coding agents, with Claude Code, Codex, Cursor, OpenCode, Grok and Antigravity.",
-    homeLabel: "cod3 home",
+      "Fieldpane: the open-source control plane for coding agents, with Claude Code, Codex, Cursor, OpenCode, Grok and Antigravity.",
+    homeLabel: "Fieldpane home",
     download: "Download",
-    starsLabel: "Star cod3 on GitHub, {stars} stars",
+    starsLabel: "Star Fieldpane on GitHub, {stars} stars",
     githubStars: "{stars} GitHub stars",
     language: "Language",
     mitLicensed: "MIT licensed",
@@ -19,8 +19,8 @@ export const en = {
     security: "Security",
   },
   home: {
-    title: "cod3 | The open-source control plane for coding agents",
-    description: "cod3. The open-source control plane for coding agents.",
+    title: "Fieldpane | The open-source control plane for coding agents",
+    description: "Fieldpane. The open-source control plane for coding agents.",
     heroTitle: ["The open-source", "control plane", "for coding agents."],
     heroSub:
       "Orchestrate Claude Code, Codex, Antigravity, OpenCode, Cursor, and Grok from one surface. Bring your own subscription. Fork the whole thing.",
@@ -31,14 +31,14 @@ export const en = {
     downloadForAndroid: "Download for Android",
     sourceLink: "Steal our code (legally)",
     alsoOnPhone: "Also on your phone:",
-    screenshotAlt: "cod3 running Claude, Codex, Muse, and Gemini subagents in one thread",
+    screenshotAlt: "Fieldpane running Claude, Codex, Muse, and Gemini subagents in one thread",
     endorsementsTitle: "What developers said about the original T3 Code",
     endorsementsSub: "Some of them even tweeted about it.",
     endorsementsLabel: "Developer endorsements",
     readPost: "Read {handle}'s post on X",
     harnessTitle: "Bring your own sub",
     harnessBody:
-      "cod3 doesn't resell tokens. Plug in Claude Code, Codex, Antigravity, OpenCode, Cursor, or Grok with the credentials you already have. We orchestrate them, you keep your plan.",
+      "Fieldpane doesn't resell tokens. Plug in Claude Code, Codex, Antigravity, OpenCode, Cursor, or Grok with the credentials you already have. We orchestrate them, you keep your plan.",
     googleSignIn: "Google sign-in",
     harnessPoints: [
       "No keys resold. No quota caps.",
@@ -46,7 +46,7 @@ export const en = {
       "More harnesses shipping weekly.",
     ],
     gitVisualLabel:
-      "Illustration of the cod3 Git workflow: review a diff, commit and push changes, and open a pull request.",
+      "Illustration of the Fieldpane Git workflow: review a diff, commit and push changes, and open a pull request.",
     prReady: "Ready",
     prCommits: "3 commits",
     viewDiff: "View diff",
@@ -72,15 +72,15 @@ export const en = {
     browseSource: "Browse source",
     ctaTitle: "Your agents deserve better than a terminal.",
     ctaSub:
-      "cod3 is free, open source and fast. Install it, plug in the harness you already pay for, and let your agents get to work.",
+      "Fieldpane is free, open source and fast. Install it, plug in the harness you already pay for, and let your agents get to work.",
     otherPlatforms: "Other platforms",
   },
   download: {
-    title: "Download cod3 for macOS, Windows, and Linux | cod3",
+    title: "Download Fieldpane for macOS, Windows, and Linux | Fieldpane",
     description:
-      "Download the official cod3 desktop app for macOS, Windows, or Linux, or get the iOS and Android apps.",
+      "Download the official Fieldpane desktop app for macOS, Windows, or Linux, or get the iOS and Android apps.",
     breadcrumb: "Download",
-    heading: "Download cod3",
+    heading: "Download Fieldpane",
     channelLabel: "Release channel",
     stable: "Stable",
     nightly: "Nightly",

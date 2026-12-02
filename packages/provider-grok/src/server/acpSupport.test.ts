@@ -6,11 +6,11 @@ import * as EffectAcpErrors from "effect-acp/errors";
 import { applyGrokAcpModelSelection, grokAcpSpawnArgs } from "./acpSupport.ts";
 
 describe("grokAcpSpawnArgs", () => {
-  it("inherits the Grok CLI config when no cod3 runtime mode is set", () => {
+  it("inherits the Grok CLI config when no fieldpane runtime mode is set", () => {
     expect(grokAcpSpawnArgs()).toEqual(["agent", "stdio"]);
   });
 
-  it("forces Grok to ask when cod3 is Supervised", () => {
+  it("forces Grok to ask when Fieldpane is Supervised", () => {
     expect(grokAcpSpawnArgs("approval-required")).toEqual([
       "--permission-mode",
       "default",

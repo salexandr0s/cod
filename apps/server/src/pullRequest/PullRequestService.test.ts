@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@cod3/contracts";
+import { SourceControlProviderKind } from "@fieldpane/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as KeyValueStore from "effect/persistence/KeyValueStore";
@@ -17,26 +17,26 @@ import type {
   ProjectId,
   PullRequestReviewCapabilities,
   PullRequestReviewerCapabilities,
-} from "@cod3/contracts";
-import { DEFAULT_SERVER_SETTINGS } from "@cod3/contracts/settings";
-import type { ServerSettings } from "@cod3/contracts";
+} from "@fieldpane/contracts";
+import { DEFAULT_SERVER_SETTINGS } from "@fieldpane/contracts/settings";
+import type { ServerSettings } from "@fieldpane/contracts";
 import * as ServerSettingsService from "../serverSettings.ts";
-import { PullRequestOperationError } from "@cod3/contracts";
+import { PullRequestOperationError } from "@fieldpane/contracts";
 
 import * as ProjectService from "../project/ProjectService.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as PullRequestFilesViewed from "../persistence/PullRequestFilesViewed.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
-import type { SourceControlProvider } from "@cod3/source-control-core/server/SourceControlProvider";
-import { isSshRemoteUrl } from "@cod3/shared/sourceControl";
-import * as SourceControlRateLimit from "@cod3/source-control-core/server/SourceControlRateLimit";
-import { fakePullRequestProvider } from "@cod3/source-control-testing/fakeSourceControlDriver";
+import type { SourceControlProvider } from "@fieldpane/source-control-core/server/SourceControlProvider";
+import { isSshRemoteUrl } from "@fieldpane/shared/sourceControl";
+import * as SourceControlRateLimit from "@fieldpane/source-control-core/server/SourceControlRateLimit";
+import { fakePullRequestProvider } from "@fieldpane/source-control-testing/fakeSourceControlDriver";
 import {
   PullRequestProviderError,
   type ProviderChangeRequest,
   type PullRequestProviderApi,
-} from "@cod3/source-control-core/server/PullRequestProvider";
+} from "@fieldpane/source-control-core/server/PullRequestProvider";
 import * as PullRequestProviderRegistry from "./PullRequestProviderRegistry.ts";
 import * as PullRequestService from "./PullRequestService.ts";
 import * as PullRequestReadCache from "./PullRequestReadCache.ts";
@@ -423,7 +423,7 @@ it.effect("lists GitHub Enterprise PRs for a stored unknown repository after hos
       result.entries.map(({ host, number }) => [host, number]),
       [["code.example.test", 42]],
     );
-    // Agents get the forge tools only where the host is one cod3 reads.
+    // Agents get the forge tools only where the host is one fieldpane reads.
     assert.isTrue(yield* service.servesProject("p1" as ProjectId));
     assert.isFalse(yield* service.servesProject("p2" as ProjectId));
     // ...and those tools build PR URLs through the same refined forge.
@@ -518,7 +518,12 @@ it.effect("reads nothing from a host with no implementation, but reports it", ()
     const listed: string[] = [];
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
         project({ id: "p2", title: "notes", workspaceRoot: "/b" }),
         project({
           id: "p3",
@@ -544,7 +549,7 @@ it.effect("reads nothing from a host with no implementation, but reports it", ()
 
     const result = yield* service.list({ state: "open" });
 
-    assert.deepStrictEqual(listed, ["pingdotgg/cod3"]);
+    assert.deepStrictEqual(listed, ["pingdotgg/fieldpane"]);
     assert.strictEqual(result.entries[0]?.provider, "github");
     assert.deepStrictEqual(
       result.providers.map((summary) => ({
@@ -610,7 +615,12 @@ it.effect("says where each repository carries on, and from nothing it has run ou
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
         project({ id: "p2", title: "web", workspaceRoot: "/b", repository: "acme/web" }),
       ],
       providers: [
@@ -618,7 +628,7 @@ it.effect("says where each repository carries on, and from nothing it has run ou
           listChangeRequests: ({ repository }) =>
             Effect.succeed({
               items: [changeRequest(1, "2026-07-02T00:00:00Z")],
-              truncated: repository === "pingdotgg/cod3",
+              truncated: repository === "pingdotgg/fieldpane",
               continues: true,
             }),
         }),
@@ -628,7 +638,7 @@ it.effect("says where each repository carries on, and from nothing it has run ou
     const result = yield* service.list({ state: "open" });
 
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com pingdotgg/cod3": "2026-07-02T00:00:00Z|1|1",
+      "github.com pingdotgg/fieldpane": "2026-07-02T00:00:00Z|1|1",
     });
   }),
 );
@@ -731,7 +741,12 @@ it.effect("keeps a row already sent at the boundary instant from arriving twice"
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
       ],
       providers: [
         fakePullRequestProvider(SourceControlProviderKind.make("github"), {
@@ -751,7 +766,7 @@ it.effect("keeps a row already sent at the boundary instant from arriving twice"
 
     const result = yield* service.list({
       state: "open",
-      cursors: { "github.com pingdotgg/cod3": "2026-07-02T00:00:00Z|1|7" },
+      cursors: { "github.com pingdotgg/fieldpane": "2026-07-02T00:00:00Z|1|7" },
     });
 
     assert.deepStrictEqual(
@@ -759,7 +774,7 @@ it.effect("keeps a row already sent at the boundary instant from arriving twice"
       [8, 9],
     );
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com pingdotgg/cod3": "2026-07-01T00:00:00Z|3|9",
+      "github.com pingdotgg/fieldpane": "2026-07-01T00:00:00Z|3|9",
     });
   }),
 );
@@ -768,7 +783,12 @@ it.effect("keeps the earlier exclusions when a slice ends on the instant it bega
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
       ],
       providers: [
         fakePullRequestProvider(SourceControlProviderKind.make("github"), {
@@ -787,7 +807,7 @@ it.effect("keeps the earlier exclusions when a slice ends on the instant it bega
 
     const result = yield* service.list({
       state: "open",
-      cursors: { "github.com pingdotgg/cod3": "2026-07-02T00:00:00Z|1|6" },
+      cursors: { "github.com pingdotgg/fieldpane": "2026-07-02T00:00:00Z|1|6" },
     });
 
     assert.deepStrictEqual(
@@ -795,7 +815,7 @@ it.effect("keeps the earlier exclusions when a slice ends on the instant it bega
       [7, 8],
     );
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com pingdotgg/cod3": "2026-07-02T00:00:00Z|3|6,7,8",
+      "github.com pingdotgg/fieldpane": "2026-07-02T00:00:00Z|3|6,7,8",
     });
   }),
 );
@@ -804,7 +824,12 @@ it.effect("calls a transient viewer failure a failed operation, not a signed-out
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
       ],
       providers: [
         fakePullRequestProvider(SourceControlProviderKind.make("github"), {
@@ -831,7 +856,12 @@ it.effect("reports an unusable host over a merely failing one", () =>
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
         project({
           id: "p2",
           title: "on gitlab",
@@ -922,9 +952,9 @@ it.effect("retains an unavailable host's summary when it is the only queried hos
         projects: [
           project({
             id: "p1",
-            title: "cod3",
+            title: "Fieldpane",
             workspaceRoot: "/a",
-            repository: "pingdotgg/cod3",
+            repository: "pingdotgg/fieldpane",
           }),
         ],
         providers: [
@@ -1087,12 +1117,17 @@ it.effect("reads a repository once when several worktrees share it", () =>
     let calls = 0;
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
         project({
           id: "p2",
-          title: "cod3 worktree",
+          title: "fieldpane worktree",
           workspaceRoot: "/b",
-          repository: "PingDotGG/Cod3",
+          repository: "PingDotGG/Fieldpane",
         }),
       ],
       providers: [
@@ -1121,7 +1156,12 @@ it.effect("keeps healthy repositories when one of them cannot be read", () =>
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
         project({ id: "p2", title: "broken", workspaceRoot: "/b", repository: "pingdotgg/broken" }),
       ],
       providers: [
@@ -1153,12 +1193,17 @@ it.effect("offers each label once across repositories, despite one that cannot b
     const reads: Array<string> = [];
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
         project({
           id: "p5",
-          title: "cod3 worktree",
+          title: "fieldpane worktree",
           workspaceRoot: "/e",
-          repository: "pingdotgg/cod3",
+          repository: "pingdotgg/fieldpane",
         }),
         project({
           id: "p2",
@@ -1183,7 +1228,7 @@ it.effect("offers each label once across repositories, despite one that cannot b
               ? Effect.fail(requestFailed)
               : Effect.succeed({
                   items:
-                    input.repository === "pingdotgg/cod3"
+                    input.repository === "pingdotgg/fieldpane"
                       ? [
                           { name: "size:XL", color: "d93f0b" },
                           { name: "bug", color: "d73a4a" },
@@ -1204,7 +1249,10 @@ it.effect("offers each label once across repositories, despite one that cannot b
       result.labels.map((label) => label.name),
       ["bug", "size:XL"],
     );
-    assert.strictEqual(reads.filter((repository) => repository === "pingdotgg/cod3").length, 1);
+    assert.strictEqual(
+      reads.filter((repository) => repository === "pingdotgg/fieldpane").length,
+      1,
+    );
     assert.strictEqual(result.truncated, false);
   }),
 );
@@ -1214,7 +1262,12 @@ it.effect("puts the author a query names exactly ahead of those it only begins",
     const queries: Array<string | undefined> = [];
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
       ],
       providers: [
         fakePullRequestProvider(SourceControlProviderKind.make("github"), {
@@ -1225,7 +1278,7 @@ it.effect("puts the author a query names exactly ahead of those it only begins",
                 { login: "theo-browne", name: null, avatarUrl: null },
                 { login: "octocat", name: "Theo", avatarUrl: null },
                 { login: "julius", name: "Julius", avatarUrl: null },
-                { login: "cod3dotgg", name: "theo", avatarUrl: null },
+                { login: "fieldpanedotgg", name: "theo", avatarUrl: null },
               ],
               truncated: true,
             });
@@ -1239,7 +1292,7 @@ it.effect("puts the author a query names exactly ahead of those it only begins",
     assert.deepStrictEqual(queries, ["theo"]);
     assert.deepStrictEqual(
       result.authors.map((author) => author.login),
-      ["octocat", "cod3dotgg", "theo-browne"],
+      ["octocat", "fieldpanedotgg", "theo-browne"],
     );
     assert.strictEqual(result.truncated, true);
   }),
@@ -1249,8 +1302,18 @@ it.effect("ranks references by number, keeping the host's recent-first order", (
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
-        project({ id: "p2", title: "tree", workspaceRoot: "/b", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
+        project({
+          id: "p2",
+          title: "tree",
+          workspaceRoot: "/b",
+          repository: "pingdotgg/fieldpane",
+        }),
       ],
       providers: [
         fakePullRequestProvider(SourceControlProviderKind.make("github"), {
@@ -2102,7 +2165,12 @@ it.effect("refuses a repository that does not belong to the requested project", 
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
       ],
       providers: [fakePullRequestProvider(SourceControlProviderKind.make("github"))],
     });
@@ -2569,7 +2637,7 @@ it.effect.each([
       expect(error).toMatchObject({
         _tag: "PullRequestUnavailableError",
         reason: "repository-without-project",
-        message: `${repository} is not a project in cod3. Add it as a project to read its change requests.`,
+        message: `${repository} is not a project in Fieldpane. Add it as a project to read its change requests.`,
       });
     }
   }),
@@ -3137,7 +3205,12 @@ it.effect("reads a host's repositories in one search, and files the rows back un
     const separately: string[] = [];
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
         project({ id: "p2", title: "web", workspaceRoot: "/b", repository: "acme/web" }),
         project({
           id: "p3",
@@ -3158,7 +3231,7 @@ it.effect("reads a host's repositories in one search, and files the rows back un
             return Effect.succeed({
               items: [
                 batchedChangeRequest(1, "acme/web", "2026-07-03T00:00:00Z"),
-                batchedChangeRequest(2, "pingdotgg/cod3", "2026-07-02T00:00:00Z"),
+                batchedChangeRequest(2, "pingdotgg/fieldpane", "2026-07-02T00:00:00Z"),
               ],
               truncated: false,
             });
@@ -3179,7 +3252,7 @@ it.effect("reads a host's repositories in one search, and files the rows back un
 
     const result = yield* service.list({ state: "open" });
 
-    assert.deepStrictEqual(asked, [["pingdotgg/cod3", "acme/web"]]);
+    assert.deepStrictEqual(asked, [["pingdotgg/fieldpane", "acme/web"]]);
     assert.deepStrictEqual(separately, ["group/project"]);
     assert.deepStrictEqual(
       result.entries.map((entry) => [entry.projectId, entry.number]),
@@ -3195,7 +3268,12 @@ it.effect("carries every repository of a slice on from the oldest row in it", ()
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "cod3", workspaceRoot: "/a", repository: "pingdotgg/cod3" }),
+        project({
+          id: "p1",
+          title: "Fieldpane",
+          workspaceRoot: "/a",
+          repository: "pingdotgg/fieldpane",
+        }),
         project({ id: "p2", title: "web", workspaceRoot: "/b", repository: "acme/web" }),
         project({ id: "p3", title: "docs", workspaceRoot: "/c", repository: "acme/docs" }),
       ],
@@ -3205,7 +3283,7 @@ it.effect("carries every repository of a slice on from the oldest row in it", ()
             Effect.succeed({
               items: [
                 batchedChangeRequest(1, "acme/web", "2026-07-03T00:00:00Z"),
-                batchedChangeRequest(2, "pingdotgg/cod3", "2026-07-02T00:00:00Z"),
+                batchedChangeRequest(2, "pingdotgg/fieldpane", "2026-07-02T00:00:00Z"),
                 batchedChangeRequest(3, "acme/web", "2026-07-02T00:00:00Z"),
               ],
               truncated: true,
@@ -3219,7 +3297,7 @@ it.effect("carries every repository of a slice on from the oldest row in it", ()
 
     assert.isTrue(result.truncated);
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com pingdotgg/cod3": "2026-07-02T00:00:00Z|1|2",
+      "github.com pingdotgg/fieldpane": "2026-07-02T00:00:00Z|1|2",
       "github.com acme/web": "2026-07-02T00:00:00Z|2|3",
     });
   }),
@@ -5248,9 +5326,9 @@ it.effect(
         projects: [
           project({
             id: "p1",
-            title: "cod3",
+            title: "Fieldpane",
             workspaceRoot: "/a",
-            repository: "pingdotgg/cod3",
+            repository: "pingdotgg/fieldpane",
           }),
         ],
         providers: [
@@ -5293,7 +5371,7 @@ it.effect(
           }),
         ],
       });
-      const ref = { projectId: "p1" as ProjectId, repository: "pingdotgg/cod3", number: 1 };
+      const ref = { projectId: "p1" as ProjectId, repository: "pingdotgg/fieldpane", number: 1 };
 
       yield* service.diff(ref);
       yield* service.diff({ ...ref, cursor: "2" });

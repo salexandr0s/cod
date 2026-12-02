@@ -8,10 +8,10 @@ import {
   isPrivateNetworkHost,
   isSharedAddressSpaceHost,
   isWildcardHost,
-} from "@cod3/shared/hostClassification";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { QrCode } from "@cod3/shared/qrCode";
-import { buildPairingAppLink } from "@cod3/shared/remote";
+} from "@fieldpane/shared/hostClassification";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { QrCode } from "@fieldpane/shared/qrCode";
+import { buildPairingAppLink } from "@fieldpane/shared/remote";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import { HttpServer } from "effect/http";
@@ -242,7 +242,7 @@ export const renderTerminalQrCode = (value: string, margin = 2): string => {
 
 export const formatHeadlessServeOutput = (accessInfo: HeadlessServeAccessInfo): string =>
   [
-    "cod3 server is ready.",
+    "fieldpane server is ready.",
     `Connection string: ${accessInfo.connectionString}`,
     `Token: ${accessInfo.token}`,
     `Pairing URL: ${accessInfo.pairingUrl}`,

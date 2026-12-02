@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@cod3/contracts";
-import { isAtomCommandInterrupted } from "@cod3/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@fieldpane/contracts";
+import { isAtomCommandInterrupted } from "@fieldpane/client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 
 import { resolveBrowserDefaults } from "~/browser/browserDefaults";

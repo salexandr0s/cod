@@ -19,8 +19,8 @@ import * as KnownWorkspaces from "./KnownWorkspaces.ts";
 import * as WorkspaceEntries from "./WorkspaceEntries.ts";
 import * as WorkspaceFileSystem from "./WorkspaceFileSystem.ts";
 import * as WorkspacePaths from "./WorkspacePaths.ts";
-import * as HostProcess from "@cod3/shared/HostProcess";
-import { symlinksSupported } from "@cod3/shared/testing/symlinks";
+import * as HostProcess from "@fieldpane/shared/HostProcess";
+import { symlinksSupported } from "@fieldpane/shared/testing/symlinks";
 import { vi } from "vite-plus/test";
 
 vi.mock("node:fs/promises", async (importOriginal) => {
@@ -49,7 +49,7 @@ const whitespaceFilePaths =
     ? [" report.txt"]
     : [" report.txt", "report.txt ", "\treport.txt\t", " "];
 
-const UNKNOWN_WORKSPACE_PREFIX = "cod3-unknown-workspace-";
+const UNKNOWN_WORKSPACE_PREFIX = "fieldpane-unknown-workspace-";
 const layerKnownWorkspacesTest = Layer.mock(KnownWorkspaces.KnownWorkspaces)({
   assertContains: (cwd) =>
     cwd.includes(UNKNOWN_WORKSPACE_PREFIX)
@@ -70,7 +70,7 @@ const layerTest = Layer.empty.pipe(
   Layer.provideMerge(VcsDriverRegistry.layer.pipe(Layer.provide(VcsProcess.layer))),
   Layer.provideMerge(
     ServerConfig.ServerConfig.layerTest(process.cwd(), {
-      prefix: "cod3-workspace-files-test-",
+      prefix: "fieldpane-workspace-files-test-",
     }),
   ),
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
@@ -79,7 +79,7 @@ const layerTest = Layer.empty.pipe(
 const makeTempDir = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   return yield* fileSystem.makeTempDirectoryScoped({
-    prefix: "cod3-workspace-files-",
+    prefix: "fieldpane-workspace-files-",
   });
 });
 
@@ -266,11 +266,11 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (i
 
         const result = yield* workspaceFileSystem.readFile({
           cwd,
-          relativePath: "cod3.json",
+          relativePath: "fieldpane.json",
           allowMissing: true,
         });
         expect(result).toEqual({
-          relativePath: "cod3.json",
+          relativePath: "fieldpane.json",
           contents: "",
           byteLength: 0,
           truncated: false,
@@ -278,7 +278,7 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (i
         });
 
         const error = yield* workspaceFileSystem
-          .readFile({ cwd, relativePath: "cod3.json" })
+          .readFile({ cwd, relativePath: "fieldpane.json" })
           .pipe(Effect.flip);
         expect(error).toMatchObject({ operation: "realpath-workspace-root" });
       }),
@@ -560,7 +560,7 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (i
           const missingChildError = yield* workspaceFileSystem
             .readFile(
               Object.assign(
-                { cwd, relativePath: "linked-dir/missing/cod3.json" },
+                { cwd, relativePath: "linked-dir/missing/fieldpane.json" },
                 { allowMissing: true },
               ),
             )

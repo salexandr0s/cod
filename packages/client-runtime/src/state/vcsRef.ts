@@ -1,4 +1,4 @@
-import type { EnvironmentId, VcsRef as ContractVcsRef } from "@cod3/contracts";
+import type { EnvironmentId, VcsRef as ContractVcsRef } from "@fieldpane/contracts";
 
 export interface VcsRefTarget {
   readonly environmentId: EnvironmentId | null;

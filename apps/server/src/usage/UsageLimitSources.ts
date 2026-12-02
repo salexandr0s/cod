@@ -9,9 +9,9 @@ import {
   settingsSecretLiteral,
   type UsageLimitSourceId,
   type UsageLimitSourceSnapshot,
-} from "@cod3/contracts";
-import { resolveServerBackgroundActivitySettings } from "@cod3/shared/backgroundActivitySettings";
-import { antigravityWindowLimitsModel, hubRoutes } from "@cod3/shared/usageLimits";
+} from "@fieldpane/contracts";
+import { resolveServerBackgroundActivitySettings } from "@fieldpane/shared/backgroundActivitySettings";
+import { antigravityWindowLimitsModel, hubRoutes } from "@fieldpane/shared/usageLimits";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -24,7 +24,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
-import * as SecretResolver from "@cod3/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@fieldpane/secret-provider-core/server/SecretResolver";
 import * as SecretResolverLayer from "../secrets/SecretResolver.ts";
 import { resolveSettingsSecrets } from "../secrets/settingsSecretValue.ts";
 import * as Settings from "../serverSettings.ts";
@@ -41,7 +41,7 @@ export class UsageLimitSources extends Context.Service<
       input: UsageLimitSourceConsumeResetCreditInput,
     ) => Effect.Effect<ProviderConsumeResetCreditResult, UsageLimitSourceError>;
   }
->()("cod3/usage/UsageLimitSources") {}
+>()("fieldpane/usage/UsageLimitSources") {}
 
 function sourceLabel(id: string, config: UsageLimitSourceConfig): string {
   if (config.label) return config.label;
@@ -286,7 +286,7 @@ export class UsageLimitResetFallback extends Context.Reference<{
     endpoint: string,
     model: string | null,
   ) => Effect.Effect<string | null>;
-}>("cod3/usage/UsageLimitResetFallback", {
+}>("fieldpane/usage/UsageLimitResetFallback", {
   defaultValue: () => ({ resetAt: () => Effect.succeed(null) }),
 }) {}
 

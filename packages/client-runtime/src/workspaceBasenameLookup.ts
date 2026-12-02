@@ -1,5 +1,9 @@
-import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@cod3/contracts";
-import { isAbsolutePath, isWindowsAbsolutePath, resolveWorkspaceFilePath } from "@cod3/shared/path";
+import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@fieldpane/contracts";
+import {
+  isAbsolutePath,
+  isWindowsAbsolutePath,
+  resolveWorkspaceFilePath,
+} from "@fieldpane/shared/path";
 
 export const WORKSPACE_BASENAME_LOOKUP_LIMIT = 25;
 

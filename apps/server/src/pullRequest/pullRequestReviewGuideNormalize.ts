@@ -1,6 +1,9 @@
-import type { PullRequestReviewGuideExcerpt, PullRequestReviewGuideStop } from "@cod3/contracts";
-import type { ReviewGuideGenerationResult } from "@cod3/provider-core/server/textGeneration";
-import { unquoteGitPatchPath } from "@cod3/shared/gitPatchPath";
+import type {
+  PullRequestReviewGuideExcerpt,
+  PullRequestReviewGuideStop,
+} from "@fieldpane/contracts";
+import type { ReviewGuideGenerationResult } from "@fieldpane/provider-core/server/textGeneration";
+import { unquoteGitPatchPath } from "@fieldpane/shared/gitPatchPath";
 
 const MAX_EXCERPT_LINES = 25;
 

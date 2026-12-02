@@ -1,7 +1,7 @@
-import type { ThreadStructureVisibleTurnItem } from "@cod3/client-runtime/state/shell";
-import { turnItemDetailRevision } from "@cod3/client-runtime/work-log/item-detail";
-import { scopedThreadKey } from "@cod3/client-runtime/environment";
-import type { RunId, ScopedThreadRef, ThreadId, TurnItemId } from "@cod3/contracts";
+import type { ThreadStructureVisibleTurnItem } from "@fieldpane/client-runtime/state/shell";
+import { turnItemDetailRevision } from "@fieldpane/client-runtime/work-log/item-detail";
+import { scopedThreadKey } from "@fieldpane/client-runtime/environment";
+import type { RunId, ScopedThreadRef, ThreadId, TurnItemId } from "@fieldpane/contracts";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 

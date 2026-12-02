@@ -9,14 +9,14 @@ import {
   type RuntimeMode,
   type ServerProvider,
   ThreadId,
-} from "@cod3/contracts";
+} from "@fieldpane/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 
-import type { ProviderInstance } from "@cod3/provider-core/server/driver";
-import { acpPermissionDisposition } from "@cod3/provider-acp/server/clientPolicy";
+import type { ProviderInstance } from "@fieldpane/provider-core/server/driver";
+import { acpPermissionDisposition } from "@fieldpane/provider-acp/server/clientPolicy";
 import * as ServerSettings from "../serverSettings.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as ProjectStore from "./ProjectStore.ts";

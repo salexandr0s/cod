@@ -34,7 +34,7 @@ import {
   WrenchIcon,
   XIcon,
 } from "lucide-react";
-import { resolveEventKeys } from "@cod3/shared/keybindings";
+import { resolveEventKeys } from "@fieldpane/shared/keybindings";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 
@@ -78,14 +78,14 @@ const SnapShotIcon = createLucideIcon("snap-shot", [
   ["circle", { cx: "12", cy: "12", r: "1.5", key: "lens" }],
 ]);
 
-const Cod3ConnectSidebarSignIn = lazy(() =>
-  import("../clerk/Cod3ConnectSidebarSignIn").then((module) => ({
-    default: module.Cod3ConnectSidebarSignIn,
+const FieldpaneConnectSidebarSignIn = lazy(() =>
+  import("../clerk/FieldpaneConnectSidebarSignIn").then((module) => ({
+    default: module.FieldpaneConnectSidebarSignIn,
   })),
 );
-const Cod3ConnectSidebarAvatar = lazy(() =>
-  import("../clerk/Cod3ConnectSidebarSignIn").then((module) => ({
-    default: module.Cod3ConnectSidebarAvatar,
+const FieldpaneConnectSidebarAvatar = lazy(() =>
+  import("../clerk/FieldpaneConnectSidebarSignIn").then((module) => ({
+    default: module.FieldpaneConnectSidebarAvatar,
   })),
 );
 
@@ -164,7 +164,7 @@ export function SettingsSidebarNav({
     setActiveResultIndex(maxResultIndex);
   }
 
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- window keydown listener for the find and slash search shortcuts
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- window keydown listener for the find and slash search shortcuts
   useEffect(() => {
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.defaultPrevented || event.isComposing) return;
@@ -425,10 +425,10 @@ export function SettingsSidebarNav({
       </SidebarContent>
       <SidebarFooter>
         <Suspense fallback={null}>
-          <Cod3ConnectSidebarSignIn />
+          <FieldpaneConnectSidebarSignIn />
         </Suspense>
         <Suspense fallback={null}>
-          <Cod3ConnectSidebarAvatar />
+          <FieldpaneConnectSidebarAvatar />
         </Suspense>
       </SidebarFooter>
     </nav>

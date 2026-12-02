@@ -70,7 +70,7 @@ export class TanStackSourceApi extends Context.Service<
       input: TanStackSourceApiRequest,
     ) => Effect.Effect<TanStackSourceApiResponse, TanStackSourceApiError>;
   }
->()("@cod3/source-control-tanstack-source/server/TanStackSourceApi") {}
+>()("@fieldpane/source-control-tanstack-source/server/TanStackSourceApi") {}
 
 const decodeProblem = Schema.decodeUnknownOption(
   Schema.fromJsonString(
@@ -187,7 +187,7 @@ export const make = Effect.gen(function* () {
         HttpClientRequest.bearerToken(Redacted.value(credential.token)),
         HttpClientRequest.setHeaders({
           accept: input.accept ?? "application/json",
-          "user-agent": "cod3",
+          "user-agent": "fieldpane",
         }),
       );
       return Effect.gen(function* () {

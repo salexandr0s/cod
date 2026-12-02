@@ -6,8 +6,8 @@ import {
   type VoiceInputControllerDependencies,
   type VoiceInputErrorCode,
   type VoiceInputState,
-} from "@cod3/client-runtime/voice-input";
-import type { PreparedConnection } from "@cod3/client-runtime/connection";
+} from "@fieldpane/client-runtime/voice-input";
+import type { PreparedConnection } from "@fieldpane/client-runtime/connection";
 import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
@@ -18,9 +18,9 @@ import type {
   SpeechPostProcessingOptions,
   SpeechStreamText,
   SpeechTranscriptionOptions,
-} from "@cod3/contracts";
-import { DEFAULT_CLIENT_SETTINGS, EnvironmentInternalError } from "@cod3/contracts";
-import { resolveSpeechVocabulary } from "@cod3/shared/speech";
+} from "@fieldpane/contracts";
+import { DEFAULT_CLIENT_SETTINGS, EnvironmentInternalError } from "@fieldpane/contracts";
+import { resolveSpeechVocabulary } from "@fieldpane/shared/speech";
 import * as Schema from "effect/Schema";
 import { useEffect, useSyncExternalStore } from "react";
 
@@ -427,7 +427,7 @@ export function useRetainedVoiceInputSession(input: {
   const { grantId, cloudProvider, cloudModel } = input;
   const prepared = input.onDevice ? null : input.prepared;
   const ready = (input.onDevice === true || prepared !== null) && grantId !== null;
-  // oxlint-disable-next-line cod3/no-unreasoned-state-sync -- retains the shared recording session for this destination while mounted
+  // oxlint-disable-next-line fieldpane/no-unreasoned-state-sync -- retains the shared recording session for this destination while mounted
   useEffect(() => {
     if (!ready || !grantId || typeof navigator === "undefined") return;
     return retainVoiceInputSession({ prepared, grantId, cloudProvider, cloudModel });

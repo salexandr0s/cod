@@ -9,7 +9,7 @@ import * as GitHubRest from "./GitHubRest.ts";
 describe("starred", () => {
   it.effect("checks and stars only a valid repository, true only on 204", () => {
     const paths: Array<string> = [];
-    const starred = new Set(["user/starred/pingdotgg/cod3"]);
+    const starred = new Set(["user/starred/pingdotgg/fieldpane"]);
     const api = Layer.mock(GitHubRest.GitHubRest)({
       rest: (input) => {
         paths.push(`${input.method ?? "GET"} ${input.path}`);
@@ -32,18 +32,18 @@ describe("starred", () => {
     return Effect.gen(function* () {
       const isStarred = yield* makeIsRepositoryStarred;
       const star = yield* makeStarRepository;
-      assert.isTrue(yield* isStarred("github.com", "pingdotgg/cod3"));
+      assert.isTrue(yield* isStarred("github.com", "pingdotgg/fieldpane"));
       assert.isFalse(yield* isStarred("github.com", "pingdotgg/uploadthing"));
-      assert.isFalse(yield* isStarred("github.com", "pingdotgg/cod3/../../user"));
+      assert.isFalse(yield* isStarred("github.com", "pingdotgg/fieldpane/../../user"));
       assert.isFalse(yield* isStarred("github.com", "../repos"));
-      assert.isTrue(yield* star("github.com", "pingdotgg/cod3"));
+      assert.isTrue(yield* star("github.com", "pingdotgg/fieldpane"));
       assert.isFalse(yield* star("github.com", "pingdotgg/uploadthing"));
-      assert.isFalse(yield* star("github.com", "pingdotgg/cod3/../../user"));
+      assert.isFalse(yield* star("github.com", "pingdotgg/fieldpane/../../user"));
       assert.isFalse(yield* star("github.com", "../repos"));
       assert.deepStrictEqual(paths, [
-        "GET user/starred/pingdotgg/cod3",
+        "GET user/starred/pingdotgg/fieldpane",
         "GET user/starred/pingdotgg/uploadthing",
-        "PUT user/starred/pingdotgg/cod3",
+        "PUT user/starred/pingdotgg/fieldpane",
         "PUT user/starred/pingdotgg/uploadthing",
       ]);
     }).pipe(Effect.provide(api));

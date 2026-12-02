@@ -1,13 +1,13 @@
-import { resolvePullRequestDetailChecks } from "@cod3/client-runtime/pull-request-checks";
-import { sourceControlClients } from "@cod3/client-runtime/source-control-clients";
+import { resolvePullRequestDetailChecks } from "@fieldpane/client-runtime/pull-request-checks";
+import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../pullRequest/changeRequestTerm";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { PullRequestChangeBreakdownRows } from "../pullRequest/PullRequestChangeBreakdownStat";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { selectEnvironmentQueryData } from "@cod3/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@cod3/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId, PullRequestRef } from "@cod3/contracts";
+import { selectEnvironmentQueryData } from "@fieldpane/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@fieldpane/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId, PullRequestRef } from "@fieldpane/contracts";
 import {
   ArrowUpRightIcon,
   EyeIcon,
