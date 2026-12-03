@@ -141,7 +141,6 @@ import { useHandleNewThread } from "../hooks/useHandleNewThread";
 import { useOrderWhileOpen } from "../hooks/useOrderWhileOpen";
 import { useProjectPin } from "../hooks/useProjectGroupUpdate";
 import { useSidebarProjectGroups } from "../hooks/useSidebarProjectGroups";
-import { openDiscoverProjects } from "./DiscoverProjectsDialog";
 import { isCommandPaletteOpen, openCommandPalette } from "../commandPaletteBus";
 import { registerSettleAndAdvance } from "../settleAndAdvance";
 import { resolveThreadActionProjectRef, startNewThreadFromContext } from "../lib/chatThreadActions";
@@ -269,7 +268,7 @@ import {
 } from "./ui/combobox";
 import { SidebarThreadContent } from "./sidebar/SidebarThreadContent";
 import { SidebarGroup, useSidebar } from "./ui/sidebar";
-import { SidebarChromeFooter, SidebarChromeHeader } from "./sidebar/SidebarChrome";
+import { SidebarChromeHeader } from "./sidebar/SidebarChrome";
 import { SidebarThreadHeader } from "./sidebar/SidebarThreadHeader";
 import { TooltipProvider } from "./ui/tooltip";
 import {
@@ -1090,7 +1089,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const toggleThreadSelection = useThreadSelectionStore((s) => s.toggleThread);
   const rangeSelectTo = useThreadSelectionStore((s) => s.rangeSelectTo);
   const acknowledgeWoke = useAcknowledgeThreadWoke();
-  // A Settings or Usage modal keeps the thread behind it current.
+  // The Settings modal keeps the thread behind it current.
   const routeTarget = useShownThreadRouteTarget().shownTarget;
   const routeDraftThread = useComposerDraftStore((store) =>
     routeTarget?.kind === "draft" ? store.getDraftSession(routeTarget.draftId) : null,
@@ -3361,7 +3360,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       openAddProjectCommandPalette();
                     } else if (item.value === DISCOVER_PROJECTS_SCOPE_ITEM_VALUE) {
                       dispatchProjectScopeMenu({ type: "open-changed", open: false });
-                      openDiscoverProjects();
+                      if (isMobile) setOpenMobile(false);
+                      void router.navigate({ to: "/discover-projects" });
                     } else if (item.value === "all") {
                       setProjectScopeKeys([]);
                     } else if (
@@ -4127,7 +4127,6 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           ) : null}
         </SidebarGroup>
       </SidebarThreadContent>
-      <SidebarChromeFooter />
     </SidebarFolderDrop>
   );
 }

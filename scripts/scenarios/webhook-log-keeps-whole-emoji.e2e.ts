@@ -56,6 +56,16 @@ test(
     await fieldpane.project("webhook-log");
     await runPromise(deliverStraddlingEmoji(app.baseUrl ?? ""));
 
+    await fieldpane.open("/scheduled-tasks");
+    await screen.getByRole("button", "Actions for Webhook log").tap();
+    await screen.getByRole("menuitem", "Deliveries").tap();
+    const history = screen.getByRole("main", "Deliveries · Webhook log");
+    await history.getByRole("button", /POST/).tap();
+    await expect(history.getByText(/^<webhook-data-/)).toBeVisible();
+    await expect(screen.getByRole("dialog")).toHaveCount(0);
+    await history.getByRole("button", "Done").tap();
+    await expect(screen.getByRole("main", "Scheduled tasks")).toBeVisible();
+
     await fieldpane.open("/settings/scheduled-tasks");
     await screen.getByRole("button", "Actions for Webhook log").tap();
     await screen.getByRole("menuitem", "Deliveries").tap();

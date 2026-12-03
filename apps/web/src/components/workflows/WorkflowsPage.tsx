@@ -133,19 +133,18 @@ export function WorkflowsPage() {
     select({ ...env, run: runId, ...toggleWorkflowPaneTab(pane, tab) });
 
   return (
-    <SidebarInset className="h-dvh min-h-0 overflow-hidden overscroll-y-none">
+    <SidebarInset className="@container/workflows h-dvh min-h-0 overflow-hidden overscroll-y-none">
       <div className="flex min-h-0 min-w-0 flex-1">
-        {/* Below md there is room for one thing, and an open pane is that thing. */}
         <div
           className={cn(
             "min-h-0 min-w-0 flex-1 flex-col bg-background",
-            paneOpen ? "hidden md:flex" : "flex",
+            paneOpen ? "hidden @3xl/workflows:flex" : "flex",
           )}
         >
           <WorkspacePageHeader
             electron={isElectron}
             reserveNativeControls={!paneOpen}
-            className="border-b"
+            className="@container/workflow-header border-b"
           >
             <WorkspaceBreadcrumb ariaLabel={gt("Workflows breadcrumb")} className="flex-1">
               <WorkspaceBreadcrumbItem current={!editing}>
@@ -214,6 +213,7 @@ export function WorkflowsPage() {
               >
                 <SelectTrigger
                   size="sm"
+                  className="min-w-0 max-w-1/3"
                   aria-label={gt("Environment", { $context: "a Fieldpane server to pick" })}
                 >
                   <SelectValue>
@@ -242,7 +242,9 @@ export function WorkflowsPage() {
             {environmentId === null || editing ? null : (
               <Button size="sm" variant="outline" onClick={() => openDefinitions(null)}>
                 <FileCode2Icon />
-                <T context="workflow definition files">Definitions</T>
+                <span className="sr-only @md/workflow-header:not-sr-only">
+                  <T context="workflow definition files">Definitions</T>
+                </span>
               </Button>
             )}
           </WorkspacePageHeader>
@@ -294,7 +296,6 @@ export function WorkflowsPage() {
               onOpenDefinitions={() => openDefinitions(null)}
               environmentId={environmentId}
               selectedRunId={search.run ?? null}
-              paneOpen={paneOpen}
               shownTab={shownTab}
               onSelect={(runId) => select({ ...env, ...(runId === null ? {} : { run: runId }) })}
               onOpenThread={(runId, thread) =>
@@ -312,7 +313,7 @@ export function WorkflowsPage() {
         {environmentId === null || !paneOpen ? null : (
           <aside
             aria-label={gt("Beside the run")}
-            className="min-h-0 w-full shrink-0 bg-background md:w-1/2 md:max-w-2xl md:border-s"
+            className="min-h-0 w-full shrink-0 bg-background @3xl/workflows:w-1/2 @3xl/workflows:max-w-2xl @3xl/workflows:border-s"
           >
             <WorkflowPane
               environmentId={environmentId}

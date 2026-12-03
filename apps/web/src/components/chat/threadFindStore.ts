@@ -150,7 +150,7 @@ export function closeThreadFind(): void {
 
 /**
  * Find belongs to the thread it was opened in: a route showing anything else
- * closes it. Settings and Usage draw over the thread, so they keep it.
+ * closes it. Settings draws over the thread, so it keeps the search open.
  */
 export function retainThreadFindForRoute(route: {
   readonly modalPage: boolean;

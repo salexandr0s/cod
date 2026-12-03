@@ -423,6 +423,17 @@ export function CommandPalette(props: {
           run: () => runCommand(command),
         })),
       );
+      if (
+        serverConfigs.get(activeThreadRef.environmentId)?.environment.capabilities.threadReviewer
+      ) {
+        actions.push({
+          key: "threadReviewer",
+          kind: "action",
+          title: gt("Review findings"),
+          searchTerms: ["review", "reviewer", "findings"],
+          run: () => navigation.navigate("ThreadReviewer", activeThreadRef),
+        });
+      }
       if (canShareWithGuest) {
         actions.push({
           key: "shareWithGuest",
@@ -510,6 +521,7 @@ export function CommandPalette(props: {
     environments.length,
     canTriage,
     canShareWithGuest,
+    serverConfigs,
     navigation,
     projects,
     runCommand,

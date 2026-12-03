@@ -64,6 +64,7 @@ import { PullRequestCompactFilterMenu } from "../pullRequest/PullRequestCompactF
 import { PullRequestsUnavailableState } from "~/components/pullRequest/PullRequestsUnavailableState";
 import { RightPanelTabs } from "~/components/RightPanelTabs";
 import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "~/components/WorkspaceBreadcrumb";
+import { WorkspaceListHeading } from "~/components/WorkspaceListHeading";
 import { WorkspacePageContainer } from "~/components/WorkspacePageContainer";
 import { WorkspacePageHeader } from "~/components/WorkspacePageHeader";
 import { PanelLayoutControls } from "~/components/chat/PanelLayoutControls";
@@ -566,19 +567,17 @@ export function IssuesPage() {
         const showScope = new Set(group.rows.map((row) => row.scope.toLowerCase())).size > 1;
         return (
           <section key={issueTrackerKey(group.tracker)} className="flex flex-col gap-1">
-            <h2 className="flex items-center gap-1.5 px-3 text-xs font-medium text-muted-foreground">
-              <presentation.Icon aria-hidden className="size-3.5" />
-              {presentation.providerName}
-              {presentation.providerName.toLowerCase() !== group.tracker.host ? (
-                <span className="font-normal">· {group.tracker.host}</span>
-              ) : null}
-              <span className="font-normal">
-                ·{" "}
-                {gt("{count, plural, one {{count} project} other {{count} projects}}", {
-                  count: group.tracker.projectCount,
-                })}
-              </span>
-            </h2>
+            <WorkspaceListHeading
+              icon={presentation.Icon}
+              label={
+                presentation.providerName.toLowerCase() === group.tracker.host
+                  ? presentation.providerName
+                  : `${presentation.providerName} · ${group.tracker.host}`
+              }
+              count={gt("{count, plural, one {{count} project} other {{count} projects}}", {
+                count: group.tracker.projectCount,
+              })}
+            />
             {!group.tracker.configured ? (
               <p className="px-3 text-sm text-muted-foreground">
                 {group.tracker.detail === null

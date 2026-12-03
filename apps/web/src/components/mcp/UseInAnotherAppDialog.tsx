@@ -1,3 +1,6 @@
+import { WorkspacePageContainer } from "../WorkspacePageContainer";
+import { WorkspaceToolPage } from "../WorkspaceToolPage";
+import { useNavigateToMainApp } from "../sidebar/mainAppLocation";
 import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { useAuth } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
@@ -77,36 +80,66 @@ export function openUseInAnotherApp(environmentId: EnvironmentId | null): void {
 
 const close = () => appAtomRegistry.set(requestAtom, null);
 
-/** Hosted once at the root, so Cmd-K and Settings can open it from anywhere. */
 export function UseInAnotherAppDialogHost() {
   const request = useAtomValue(requestAtom);
   return request === null ? null : <UseInAnotherAppDialog requested={request.environmentId} />;
 }
 
-function UseInAnotherAppDialog({ requested }: { readonly requested: EnvironmentId | null }) {
+export function UseInAnotherAppPage({ requested }: { readonly requested: EnvironmentId | null }) {
+  const closePage = useNavigateToMainApp();
+  return <UseInAnotherAppDialog requested={requested} workspace onDone={closePage} />;
+}
+
+function UseInAnotherAppDialog({
+  requested,
+  workspace = false,
+  onDone = close,
+}: {
+  readonly requested: EnvironmentId | null;
+  workspace?: boolean;
+  onDone?: () => void;
+}) {
   const { environment, label } = useAccessEnvironment(requested);
   const gt = useGT();
   const title = `${gt("Use Fieldpane in another app (MCP)")} · ${label ?? "fieldpane"}`;
+  const content =
+    environment !== null && hasCloudPublicConfig() ? (
+      <Wizard
+        key={environment.environmentId}
+        environment={environment}
+        title={workspace ? undefined : title}
+        onDone={onDone}
+      />
+    ) : (
+      <>
+        {!workspace && <WizardHeader title={title} />}
+        <WizardPanel surface={workspace ? "workspace" : "dialog"}>
+          <GateMessage
+            title={
+              environment === null
+                ? gt("Connect to an environment first.")
+                : gt("Fieldpane Connect is not available in this build.")
+            }
+          />
+        </WizardPanel>
+      </>
+    );
+  if (workspace)
+    return (
+      <WorkspaceToolPage title={title} onClose={onDone}>
+        <div className="scrollbar-gutter-both min-h-0 flex-1 overflow-y-auto">
+          <WorkspacePageContainer className="gap-0 px-0 sm:px-0">{content}</WorkspacePageContainer>
+        </div>
+      </WorkspaceToolPage>
+    );
   return (
-    <Dialog open onOpenChange={(open) => (open ? undefined : close())}>
-      <WizardPopup>
-        {environment !== null && hasCloudPublicConfig() ? (
-          <Wizard key={environment.environmentId} environment={environment} title={title} />
-        ) : (
-          <>
-            <WizardHeader title={title} />
-            <WizardPanel>
-              <GateMessage
-                title={
-                  environment === null
-                    ? gt("Connect to an environment first.")
-                    : gt("Fieldpane Connect is not available in this build.")
-                }
-              />
-            </WizardPanel>
-          </>
-        )}
-      </WizardPopup>
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) onDone();
+      }}
+    >
+      <WizardPopup>{content}</WizardPopup>
     </Dialog>
   );
 }
@@ -123,9 +156,11 @@ type Choice = McpApp | "other";
 function Wizard({
   environment,
   title,
+  onDone,
 }: {
   readonly environment: EnvironmentPresentation;
-  readonly title: string;
+  readonly title: string | undefined;
+  readonly onDone: () => void;
 }) {
   const gt = useGT();
   const m = useMessages();
@@ -146,19 +181,22 @@ function Wizard({
     choice === null || choice === "other"
       ? gt("What can the app do?")
       : gt("What can {app} do?", { app: choice.name });
+  const stepNavigation = open ? (
+    <WizardSteps
+      steps={steps.map((label) => m(label))}
+      currentStep={shownStep}
+      isStepDisabled={(index) => index > shownStep}
+      onStepChange={(index) => setStep(hostedApproval && index === 1 ? 2 : (index as Step))}
+    />
+  ) : null;
   return (
     <>
-      <WizardHeader title={title}>
-        {open ? (
-          <WizardSteps
-            steps={steps.map((label) => m(label))}
-            currentStep={shownStep}
-            isStepDisabled={(index) => index > shownStep}
-            onStepChange={(index) => setStep(hostedApproval && index === 1 ? 2 : (index as Step))}
-          />
-        ) : null}
-      </WizardHeader>
-      <WizardPanel>
+      {title ? (
+        <WizardHeader title={title}>{stepNavigation}</WizardHeader>
+      ) : (
+        stepNavigation && <div className="px-6 pb-3">{stepNavigation}</div>
+      )}
+      <WizardPanel surface={title ? "dialog" : "workspace"}>
         {gate.gate.kind !== "open" ? (
           <GateScreen environment={environment} gate={gate} />
         ) : step === 0 ? (
@@ -205,7 +243,7 @@ function Wizard({
             </Button>
           ) : null}
           {step === 2 ? (
-            <Button onClick={close}>
+            <Button onClick={onDone}>
               <T>Done</T>
             </Button>
           ) : (

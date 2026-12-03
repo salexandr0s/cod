@@ -162,12 +162,15 @@ function cursorUsageWindowRank(id: string): number {
 export function providersWithLimits(
   providers: readonly ServerProvider[],
 ): readonly ServerProvider[] {
-  return providers.filter(
-    (provider) =>
-      provider.enabled &&
-      provider.installed &&
-      isProviderAvailable(provider) &&
-      provider.usageLimits !== undefined,
+  return providers.filter(reportsUsageLimits);
+}
+
+function reportsUsageLimits(provider: ServerProvider) {
+  return (
+    provider.enabled &&
+    provider.installed &&
+    isProviderAvailable(provider) &&
+    provider.usageLimits !== undefined
   );
 }
 
@@ -339,7 +342,10 @@ export function collectHttpQuotaSources(presentations: Parameters<typeof collect
   );
 }
 
-export function collectLimitAccounts(presentations: LimitPresentations): readonly LimitAccount[] {
+export function collectLimitAccounts(
+  presentations: LimitPresentations,
+  { includeUnreported = false } = {},
+): readonly LimitAccount[] {
   const accounts = new Map<string, LimitAccount>();
   const creditSources = new Map<string, LimitAccount>();
   const hubRedeems = new Map<string, LimitAccount>();
@@ -375,7 +381,12 @@ export function collectLimitAccounts(presentations: LimitPresentations): readonl
       accounts.set(key, next);
       return;
     }
-    const fresher = Date.parse(next.limits.checkedAt) > Date.parse(previous.limits.checkedAt);
+    const previousUsable = limitsNotice(previous.limits) === null;
+    const nextUsable = limitsNotice(next.limits) === null;
+    const preferNext =
+      previousUsable === nextUsable
+        ? Date.parse(next.limits.checkedAt) > Date.parse(previous.limits.checkedAt)
+        : nextUsable;
     const environments = [
       ...previous.environments,
       ...next.environments.filter(
@@ -383,7 +394,7 @@ export function collectLimitAccounts(presentations: LimitPresentations): readonl
           !previous.environments.some((seen) => seen.environmentId === candidate.environmentId),
       ),
     ];
-    const winner = fresher ? next : previous;
+    const winner = preferNext ? next : previous;
     const creditSource = creditSources.get(key);
     // A hub e-mail names the account better than the driver's default instance name.
     const hubEmail = [previous, next].some(
@@ -415,8 +426,13 @@ export function collectLimitAccounts(presentations: LimitPresentations): readonl
   const resolveKey = limitAccountKeyResolver(presentations);
   for (const [environmentId, presentation] of presentations) {
     const label = presentation.entry.target.label;
-    for (const provider of providersWithLimits(presentation.serverConfig?.providers ?? [])) {
-      if (!provider.usageLimits || limitsNotice(provider.usageLimits) !== null) continue;
+    for (const provider of presentation.serverConfig?.providers ?? []) {
+      const limits = provider.usageLimits;
+      const report = reportsUsageLimits(provider) ? limits : undefined;
+      const knownAccount =
+        provider.auth.status === "authenticated" || report?.unavailable?.reason === "probeFailed";
+      if (!(includeUnreported && knownAccount) && (!report || limitsNotice(report) !== null))
+        continue;
       merge(nativeRowKey(resolveKey, environmentId, provider), {
         key: `${environmentId}:${provider.instanceId}`,
         driver: provider.driver,
@@ -427,7 +443,7 @@ export function collectLimitAccounts(presentations: LimitPresentations): readonl
         environments: [{ environmentId, label }],
         sourceLabel: null,
         redeem: { environmentId, input: { instanceId: provider.instanceId } },
-        limits: provider.usageLimits,
+        limits: limits ?? { checkedAt: provider.checkedAt, windows: [] },
       });
     }
   }
@@ -438,7 +454,7 @@ export function collectLimitAccounts(presentations: LimitPresentations): readonl
         ? `${presentation.entry.target.label} · ${source.label}`
         : source.label;
       for (const account of source.accounts) {
-        if (limitsNotice(account.usageLimits) !== null) continue;
+        if (!includeUnreported && limitsNotice(account.usageLimits) !== null) continue;
         const resolved = resolveKey(account);
         // A resolved account already has an identity; its public key must stay distinct from others'.
         const hub = resolved ? `${environmentId}:${source.id}` : hubIdentity(environmentId, source);

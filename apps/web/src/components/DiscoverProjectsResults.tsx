@@ -9,7 +9,6 @@ import { T, useGT } from "gt-react";
 import {
   BookMarkedIcon,
   CheckIcon,
-  ChevronRightIcon,
   CircleAlertIcon,
   CircleCheckIcon,
   FolderOpenIcon,
@@ -29,6 +28,7 @@ import { formatEnvironmentQueryError, useEnvironmentQuery } from "../state/query
 import { useAtomCommand } from "../state/use-atom-command";
 import { Alert, AlertDescription } from "./ui/alert";
 import { Button } from "./ui/button";
+import { WorkspaceListHeading } from "./WorkspaceListHeading";
 import { Checkbox } from "./ui/checkbox";
 import { DialogFooter, DialogPanel } from "./ui/dialog";
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "./ui/empty";
@@ -158,7 +158,7 @@ export function DiscoverProjectsResults({
   return (
     <>
       <div className="grid min-w-0 gap-3 px-6 pb-3">
-        <div className="flex min-w-0 items-center gap-3 rounded-lg border bg-muted/30 p-3">
+        <div className="flex min-w-0 items-center gap-3 px-1 py-1">
           <FolderOpenIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
           <div className="min-w-0 flex-1">
             <p
@@ -275,7 +275,6 @@ export function DiscoverProjectsResults({
                   groups[kind].length > 0 && (
                     <RepositoryGroup
                       key={kind}
-                      kind={kind}
                       title={titles[kind]}
                       count={groups[kind].length}
                       collapsible={kind === "added" && available > 0 && !filter}
@@ -366,14 +365,12 @@ export function DiscoverProjectsResults({
 }
 
 function RepositoryGroup({
-  kind,
   title,
   count,
   collapsible,
   action,
   children,
 }: {
-  kind: Group;
   title: string;
   count: number;
   collapsible: boolean;
@@ -383,46 +380,26 @@ function RepositoryGroup({
   const [expanded, setExpanded] = useState(false);
   const listId = useId();
   const headingId = useId();
-  const heading = (
-    <>
-      {title}
-      <span className="rounded-md bg-muted px-1.5 font-mono text-xs font-normal tabular-nums text-muted-foreground">
-        {count}
-      </span>
-    </>
-  );
   return (
-    <section aria-labelledby={headingId} className="space-y-1">
-      <div className="flex min-h-7 items-center justify-between gap-2">
-        <h3 id={headingId} className="min-w-0 text-sm font-semibold">
-          {collapsible ? (
-            <button
-              type="button"
-              className="flex items-center gap-2 rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-              aria-expanded={expanded}
-              aria-controls={listId}
-              onClick={() => setExpanded(!expanded)}
-            >
-              <ChevronRightIcon className={cn("size-3.5", expanded && "rotate-90")} />
-              {heading}
-            </button>
-          ) : (
-            <span className="flex items-center gap-2">{heading}</span>
-          )}
-        </h3>
-        {action}
+    <section aria-labelledby={headingId} className="space-y-0.5">
+      <WorkspaceListHeading
+        id={headingId}
+        label={title}
+        count={count}
+        action={action}
+        disclosure={
+          collapsible
+            ? {
+                expanded,
+                controls: listId,
+                toggle: () => setExpanded(!expanded),
+              }
+            : undefined
+        }
+      />
+      <div id={listId} hidden={collapsible && !expanded} className="space-y-0.5">
+        {(!collapsible || expanded) && children}
       </div>
-      {(!collapsible || expanded) && (
-        <div
-          id={listId}
-          className={cn(
-            "divide-y overflow-hidden rounded-lg border",
-            kind === "added" ? "bg-muted/15" : "bg-background/60",
-          )}
-        >
-          {children}
-        </div>
-      )}
     </section>
   );
 }
@@ -455,7 +432,7 @@ function RepositoryRow({
         )}
       />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-medium">{repo.name}</span>
+        <span className="block truncate text-sm">{repo.name}</span>
         {nested && (
           <span className="block break-all font-mono text-xs text-muted-foreground">
             {repo.relativePath}
@@ -477,9 +454,9 @@ function RepositoryRow({
       ) : (
         <label
           className={cn(
-            "flex min-h-11 items-center gap-3 px-3 py-2 has-focus-visible:ring-2 has-focus-visible:ring-inset has-focus-visible:ring-ring",
-            disabled ? "cursor-default" : "cursor-pointer hover:bg-muted/60",
-            checked && "bg-primary/6",
+            "flex min-h-11 items-center gap-3 rounded-md px-3 py-2 has-focus-visible:ring-2 has-focus-visible:ring-inset has-focus-visible:ring-ring",
+            disabled ? "cursor-default" : "cursor-pointer hover:bg-accent/50",
+            checked && "bg-accent",
           )}
         >
           {content}

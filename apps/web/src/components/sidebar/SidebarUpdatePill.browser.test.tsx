@@ -5,6 +5,8 @@ import { page, userEvent } from "vite-plus/test/browser";
 import "~/index.css";
 import { act, render } from "../../../test/render";
 import { SidebarUpdatePill } from "./SidebarUpdatePill";
+import { SidebarProvider } from "../ui/sidebar";
+import { SidebarThreadContent } from "./SidebarThreadContent";
 import type { UpdateEverythingRow } from "./updateEverything.logic";
 
 const mocks = vi.hoisted(() => {
@@ -126,6 +128,24 @@ describe("SidebarUpdatePill release notes", () => {
 });
 
 describe("SidebarUpdatePill update everything", () => {
+  it("keeps the update action above Usage and Settings in the fixed rail", async () => {
+    setup(null, { hasUpdates: true });
+    await using screen = await render(
+      <SidebarProvider>
+        <SidebarThreadContent groupedByProject={false} homeActive={false} onHome={() => {}} />
+      </SidebarProvider>,
+    );
+    const rail = screen.container.querySelector('[data-slot="sidebar-icon-rail"]')!;
+    const buttons = [...rail.querySelectorAll("button")].slice(-3);
+    expect(buttons.map((button) => button.getAttribute("aria-label"))).toEqual([
+      "Update everything",
+      "Usage",
+      "Settings",
+    ]);
+    await userEvent.click(screen.getByRole("button", { name: "Update everything" }));
+    await expect.element(page.getByRole("button", { name: "Cancel" })).toBeVisible();
+  });
+
   it("does not refocus the update button after a pointer cancel", async () => {
     setup(null, { hasUpdates: true });
     await using screen = await render(<SidebarUpdatePill />);

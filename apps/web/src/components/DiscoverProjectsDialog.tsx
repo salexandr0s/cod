@@ -50,6 +50,10 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "./ui/input-group";
 import { Label } from "./ui/label";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "./ui/select";
 
+import { WorkspaceListHeading } from "./WorkspaceListHeading";
+import { WorkspaceToolPage } from "./WorkspaceToolPage";
+import { useNavigateToMainApp } from "./sidebar/mainAppLocation";
+
 const useDiscovery = create(() => ({ open: false }));
 export const openDiscoverProjects = () => useDiscovery.setState({ open: true });
 const close = () => useDiscovery.setState({ open: false });
@@ -58,7 +62,18 @@ export function DiscoverProjectsDialogHost() {
   return useDiscovery((s) => s.open) ? <DiscoverProjectsDialog /> : null;
 }
 
-function DiscoverProjectsDialog() {
+export function DiscoverProjectsPage() {
+  const closePage = useNavigateToMainApp();
+  return <DiscoverProjectsDialog workspace onClose={closePage} />;
+}
+
+function DiscoverProjectsDialog({
+  workspace = false,
+  onClose = close,
+}: {
+  workspace?: boolean;
+  onClose?: () => void;
+}) {
   const gt = useGT();
   const { environments } = useEnvironments();
   const primary = usePrimaryEnvironmentId();
@@ -82,11 +97,80 @@ function DiscoverProjectsDialog() {
       kind: resolveEnvironmentMachineKind(env.serverConfig),
     };
   });
+  const machinePicker =
+    items.length === 1 && target ? (
+      <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+        <EnvironmentMachineIcon kind={items[0]!.kind} className="size-3.5" />
+        <span className="truncate">{target.label}</span>
+      </div>
+    ) : (
+      items.length > 0 && (
+        <Select
+          items={items}
+          value={target?.environmentId ?? null}
+          disabled={busy}
+          onValueChange={(id) => {
+            if (id) setMachine(id);
+          }}
+        >
+          <SelectTrigger
+            variant={workspace ? "default" : "ghost"}
+            size={workspace ? "sm" : "xs"}
+            className={workspace ? "w-fit max-w-full" : "-ms-2 max-w-full"}
+            aria-label={gt("Machine")}
+          >
+            <EnvironmentMachineIcon
+              kind={resolveEnvironmentMachineKind(target?.serverConfig ?? null)}
+            />
+            <SelectValue placeholder={gt("Choose a connected machine.")} />
+          </SelectTrigger>
+          <SelectPopup>
+            {items.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                <span className="flex min-w-0 items-center gap-2">
+                  <EnvironmentMachineIcon kind={item.kind} className="size-4 shrink-0" />
+                  <span className="truncate">{item.label}</span>
+                </span>
+              </SelectItem>
+            ))}
+          </SelectPopup>
+        </Select>
+      )
+    );
+  const content = target ? (
+    <DiscoveryFolder
+      key={target.environmentId}
+      target={target}
+      busy={busy}
+      setBusy={setBusy}
+      onClose={onClose}
+    />
+  ) : (
+    <DialogPanel>
+      <Alert variant="info" role="status">
+        <CircleAlertIcon />
+        <AlertDescription>
+          {connected.length
+            ? gt("Choose a connected machine.")
+            : gt("Connect a machine to browse its folders.")}
+        </AlertDescription>
+      </Alert>
+    </DialogPanel>
+  );
+  if (workspace)
+    return (
+      <WorkspaceToolPage title={gt("Discover projects")} onClose={onClose} closeDisabled={busy}>
+        <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col pt-6 pb-safe">
+          <div className="shrink-0 px-6 pb-3">{machinePicker}</div>
+          {content}
+        </div>
+      </WorkspaceToolPage>
+    );
   return (
     <Dialog
       open
       onOpenChange={(open) => {
-        if (!open && !busy) close();
+        if (!open && !busy) onClose();
       }}
     >
       <DialogPopup
@@ -114,67 +198,11 @@ function DiscoverProjectsDialog() {
               <DialogDescription className="sr-only">
                 <T>Find Git repositories in a folder on a connected machine.</T>
               </DialogDescription>
-              {items.length === 1 && target ? (
-                <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <EnvironmentMachineIcon kind={items[0]!.kind} className="size-3.5" />
-                  <span className="truncate">{target.label}</span>
-                </div>
-              ) : (
-                items.length > 0 && (
-                  <Select
-                    items={items}
-                    value={target?.environmentId ?? null}
-                    disabled={busy}
-                    onValueChange={(id) => {
-                      if (id) setMachine(id);
-                    }}
-                  >
-                    <SelectTrigger
-                      variant="ghost"
-                      size="xs"
-                      className="-ms-2 max-w-full"
-                      aria-label={gt("Machine")}
-                    >
-                      <EnvironmentMachineIcon
-                        kind={resolveEnvironmentMachineKind(target?.serverConfig ?? null)}
-                      />
-                      <SelectValue placeholder={gt("Choose a connected machine.")} />
-                    </SelectTrigger>
-                    <SelectPopup>
-                      {items.map((item) => (
-                        <SelectItem key={item.value} value={item.value}>
-                          <span className="flex min-w-0 items-center gap-2">
-                            <EnvironmentMachineIcon kind={item.kind} className="size-4 shrink-0" />
-                            <span className="truncate">{item.label}</span>
-                          </span>
-                        </SelectItem>
-                      ))}
-                    </SelectPopup>
-                  </Select>
-                )
-              )}
+              {machinePicker}
             </div>
           </div>
         </DialogHeader>
-        {target ? (
-          <DiscoveryFolder
-            key={target.environmentId}
-            target={target}
-            busy={busy}
-            setBusy={setBusy}
-          />
-        ) : (
-          <DialogPanel>
-            <Alert variant="info" role="status">
-              <CircleAlertIcon />
-              <AlertDescription>
-                {connected.length
-                  ? gt("Choose a connected machine.")
-                  : gt("Connect a machine to browse its folders.")}
-              </AlertDescription>
-            </Alert>
-          </DialogPanel>
-        )}
+        {content}
       </DialogPopup>
     </Dialog>
   );
@@ -184,10 +212,12 @@ function DiscoveryFolder({
   target,
   busy,
   setBusy,
+  onClose,
 }: {
   target: EnvironmentPresentation;
   busy: boolean;
   setBusy: (busy: boolean) => void;
+  onClose: () => void;
 }) {
   const gt = useGT();
   const inputId = useId();
@@ -244,7 +274,7 @@ function DiscoveryFolder({
           focusOnReturn.current = true;
           setScanRoot(null);
         }}
-        onClose={close}
+        onClose={onClose}
       />
     );
   const parent = browsePath.canBrowseUp ? browsePath.parentPath : null;
@@ -318,7 +348,7 @@ function DiscoveryFolder({
         ) : null}
       </DialogPanel>
       <DialogFooter className="flex-row justify-between sm:justify-between">
-        <Button type="button" variant="ghost" onClick={close}>
+        <Button type="button" variant="ghost" onClick={onClose}>
           <T>Cancel</T>
         </Button>
         <Button type="submit" disabled={!folder.trim()}>
@@ -342,15 +372,17 @@ function FolderList({
   const gt = useGT();
   const [limit, setLimit] = useState(30);
   return (
-    <div className="overflow-hidden rounded-lg border bg-background/60">
-      <div className="border-b bg-muted/35 px-3 py-2 text-xs font-medium text-muted-foreground">
-        <span className="block truncate">{gt("Folders in {directory}", { directory })}</span>
-      </div>
+    <div className="space-y-0.5">
+      <WorkspaceListHeading
+        icon={FolderIcon}
+        label={gt("Folders in {directory}", { directory })}
+        count={entries.length}
+      />
       {entries.slice(0, limit).map((entry) => (
         <button
           type="button"
           key={entry.fullPath}
-          className="group flex min-h-10 w-full items-center gap-3 border-b px-3 py-2 text-start text-sm outline-none last:border-b-0 hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          className="group flex min-h-10 w-full items-center gap-3 rounded-md px-3 py-2 text-start text-sm outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
           onClick={() => onChoose(entry.name)}
         >
           <FolderIcon className="size-4 shrink-0 text-muted-foreground" />

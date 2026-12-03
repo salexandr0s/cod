@@ -392,6 +392,7 @@ export interface ProjectionRecordFilter {
   readonly delegatedTaskMessagesOnly?: true;
   readonly turnItemRunId?: RunId;
   readonly messageIds?: ReadonlyArray<MessageId>;
+  readonly checkpointRunId?: RunId;
   readonly messageRunIds?: ReadonlyArray<RunId>;
   readonly turnItemRunIds?: ReadonlyArray<RunId | null>;
   readonly turnItemNodeIds?: ReadonlyArray<NodeId>;
@@ -593,6 +594,10 @@ export interface ProjectionStoreV2Shape {
     readonly threadId: ThreadId;
     readonly itemId: TurnItemId;
   }) => Effect.Effect<OrchestrationV2TurnItem | null, ProjectionStoreV2Error>;
+  readonly getReviewActivity: (
+    threadId: ThreadId,
+    runId: RunId,
+  ) => Effect.Effect<ReadonlyArray<OrchestrationV2TurnItem>, ProjectionStoreV2Error>;
   readonly getMessagesById: (
     threadId: ThreadId,
     messageIds: ReadonlyArray<MessageId>,
@@ -825,6 +830,9 @@ export interface ProjectionStoreV2Shape {
       readonly scopeId: CheckpointScopeId;
     },
   ) => Effect.Effect<ProjectionCheckpointRollbackContext, ProjectionStoreV2Error>;
+  readonly getFirstUserText: (
+    threadId: ThreadId,
+  ) => Effect.Effect<string | undefined, ProjectionStoreV2Error>;
   readonly getRunMessage: (
     threadId: ThreadId,
     runId: RunId,
@@ -4653,6 +4661,7 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, SqlClient.SqlClient> =
             SELECT payload_json
             FROM orchestration_v2_projection_checkpoints
             WHERE thread_id = ${threadId}
+              ${filter?.checkpointRunId === undefined ? sql`` : sql`AND run_id = ${filter.checkpointRunId}`}
             ORDER BY scope_id ASC, ordinal_within_scope ASC
           `
               : sql<PayloadRow>`
@@ -6649,6 +6658,15 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, SqlClient.SqlClient> =
         )
         .pipe(Effect.mapError(controlReadError(threadId)));
 
+    const getFirstUserText: ProjectionStoreV2Shape["getFirstUserText"] = (threadId) =>
+      sql<{ text: string }>`
+        SELECT json_extract(payload_json, '$.text') AS text FROM orchestration_v2_projection_messages
+        WHERE thread_id = ${threadId} AND role = 'user' ORDER BY created_at, message_id LIMIT 1
+      `.pipe(
+        Effect.map((rows) => rows[0]?.text),
+        Effect.mapError(controlReadError(threadId)),
+      );
+
     const getRunMessage: ProjectionStoreV2Shape["getRunMessage"] = (threadId, runId) =>
       sql
         .withTransaction(
@@ -6875,6 +6893,22 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, SqlClient.SqlClient> =
         Effect.map((rows) => (rows[0]?.ordinal ?? 0) + 1),
         Effect.mapError(controlReadError(threadId)),
       );
+
+    const getReviewActivity: ProjectionStoreV2Shape["getReviewActivity"] = (threadId, runId) => {
+      const latest = (type: "file_change" | "command_execution", limit: number) => sql`
+        SELECT rowid AS item_id FROM orchestration_v2_projection_turn_items
+        WHERE run_id = ${runId} AND thread_id = ${threadId} AND type = ${type}
+          AND status IN ('completed', 'failed')
+        ORDER BY ordinal DESC, turn_item_id DESC LIMIT ${limit}`;
+      return sql<PayloadRow>`
+        WITH files AS (${latest("file_change", 14)}), commands AS (${latest("command_execution", 3)})
+        SELECT payload_json FROM orchestration_v2_projection_turn_items
+        WHERE rowid IN (SELECT item_id FROM files UNION ALL SELECT item_id FROM commands)
+        ORDER BY ordinal, turn_item_id`.pipe(
+        Effect.mapError(controlReadError(threadId)),
+        Effect.flatMap(decodeRows(decodeTurnItemPayload, threadId)),
+      );
+    };
 
     const getTurnItem: ProjectionStoreV2Shape["getTurnItem"] = ({ threadId, itemId }) =>
       sql<{ payload_json: string }>`SELECT payload_json
@@ -10069,6 +10103,7 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, SqlClient.SqlClient> =
       getCheckpointContext: readOnReader(getCheckpointContext),
       getCheckpointCaptureContext: readOnReader(getCheckpointCaptureContext),
       getCheckpointRollbackContext: readOnReader(getCheckpointRollbackContext),
+      getFirstUserText: readOnReader(getFirstUserText),
       getRunMessage: readOnReader(getRunMessage),
       getDelegatedChildControls: readOnReader(getDelegatedChildControls),
       getRun: readOnReader(getRun),
@@ -10088,6 +10123,7 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, SqlClient.SqlClient> =
       hasPendingDelegatedCompletion: readOnReader(hasPendingDelegatedCompletion),
       getNextTurnItemOrdinal: readOnReader(getNextTurnItemOrdinal),
       getTurnItem: readOnReader(getTurnItem),
+      getReviewActivity: readOnReader(getReviewActivity),
       getMessagesById: readOnReader(getMessagesById),
       getThreadRecords: (threadId, fields, filter) =>
         getThreadRecords(threadId, fields, filter).pipe(NodeSqliteClient.readOnly),

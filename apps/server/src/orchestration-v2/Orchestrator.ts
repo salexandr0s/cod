@@ -1,3 +1,4 @@
+import { changeReviewer, applyReviewerPass } from "./threadReviewer.ts";
 import type {
   OrchestrationV2ThreadLinkMetadata,
   GuestShareId,
@@ -5229,6 +5230,16 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
           };
         }
         case "thread.metadata.update": {
+          if (command.reviewerPass) {
+            if (thread.archivedAt || thread.deletedAt) return thread;
+            const reviewer = applyReviewerPass(
+              thread.reviewer,
+              command.reviewerPass,
+              command.commandId,
+              DateTime.formatIso(now),
+            );
+            return reviewer === thread.reviewer ? thread : { ...thread, reviewer };
+          }
           const previousRecovery =
             thread.limitRecovery?.runId === command.limitRecovery?.runId &&
             thread.limitRecovery?.resetAt === command.limitRecovery?.resetAt
@@ -5248,6 +5259,9 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
                   };
           return {
             ...thread,
+            ...(command.reviewer
+              ? { reviewer: changeReviewer(thread.reviewer, command.reviewer, command.commandId) }
+              : {}),
             ...(command.title === undefined ? {} : { title: command.title, titleRenamed: true }),
             ...(command.limitRecovery === undefined ? {} : { limitRecovery }),
             ...(command.limitRecovery !== undefined &&

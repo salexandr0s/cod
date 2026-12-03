@@ -106,7 +106,7 @@ export function LibrarySkillTrigger({
     <DialogTrigger
       payload={{ item, preferredAssistant }}
       aria-label={compact ? gt("Use {skill} in a new thread", { skill: item.title }) : undefined}
-      render={<Button size="sm" variant={compact ? "outline" : "default"} />}
+      render={<Button size="sm" variant={compact ? "ghost-muted" : "default"} />}
     >
       {!compact && <SquarePenIcon />}
       {compact ? gt("Use", { $context: "verb, launch a skill" }) : gt("Use in new thread")}

@@ -222,6 +222,7 @@ import { useThreadTurnSubagents } from "./ThreadAgentsSheet";
 import { ComposerQueuedEditBanner } from "./ComposerQueuedEdit";
 import { useThreadQueuedCount } from "./ThreadQueueControl";
 import { ThreadGuestShareBar } from "./ThreadGuestShareBar";
+import { ThreadReviewerButton } from "./ThreadReviewerSheet";
 import { ThreadSideChatsRow } from "./ThreadSideChatsRow";
 import type { ThreadContentPresentation } from "./threadContentPresentation";
 import { resolveThreadFeedSubmissionAnchor } from "./thread-feed-scroll-position";
@@ -1764,6 +1765,14 @@ function ThreadDetailBody(
                       threadRef={props.selectedThreadDetailRef}
                       canOperateThread={props.canOperateThread}
                     />
+                    {!props.draftMode &&
+                      props.selectedThreadDetailRef &&
+                      props.serverConfig?.environment.capabilities.threadReviewer && (
+                        <ThreadReviewerButton
+                          target={props.selectedThreadDetailRef}
+                          canOperate={props.canOperateThread}
+                        />
+                      )}
                     {props.draftMode ? null : (
                       <ThreadSideChatsRow
                         environmentId={props.environmentId}

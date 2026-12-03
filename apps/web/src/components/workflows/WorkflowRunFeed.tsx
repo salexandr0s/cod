@@ -445,7 +445,7 @@ export function WorkflowRunFeed({
           <Button
             size="sm"
             variant="ghost"
-            className="-ms-2.5 md:hidden"
+            className="-ms-2.5 @3xl/runs:hidden"
             onClick={() => onSelect(null)}
             aria-label={gt("Back to the list of runs")}
           >

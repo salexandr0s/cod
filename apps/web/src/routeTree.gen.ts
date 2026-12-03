@@ -21,10 +21,13 @@ import { Route as ProjectsProjectKeyRouteImport } from './routes/projects.$proje
 import { Route as ChatWorkflowsRouteImport } from './routes/_chat.workflows'
 import { Route as ChatUsageRouteImport } from './routes/_chat.usage'
 import { Route as ChatSettingsRouteImport } from './routes/_chat.settings'
+import { Route as ChatScheduledTasksRouteImport } from './routes/_chat.scheduled-tasks'
 import { Route as ChatPullRequestsRouteImport } from './routes/_chat.pull-requests'
 import { Route as ChatPluginsRouteImport } from './routes/_chat.plugins'
 import { Route as ChatNewRouteImport } from './routes/_chat.new'
 import { Route as ChatIssuesRouteImport } from './routes/_chat.issues'
+import { Route as ChatDiscoverProjectsRouteImport } from './routes/_chat.discover-projects'
+import { Route as ChatConnectAppRouteImport } from './routes/_chat.connect-app'
 import { Route as ChatAiConfigRouteImport } from './routes/_chat.ai-config'
 import { Route as ThreadsEnvironmentIdThreadIdRouteImport } from './routes/threads.$environmentId.$threadId'
 import { Route as ChatSettingsWorktreesRouteImport } from './routes/_chat.settings.worktrees'
@@ -118,6 +121,11 @@ const ChatSettingsRoute = ChatSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => ChatRoute,
 } as any)
+const ChatScheduledTasksRoute = ChatScheduledTasksRouteImport.update({
+  id: '/scheduled-tasks',
+  path: '/scheduled-tasks',
+  getParentRoute: () => ChatRoute,
+} as any)
 const ChatPullRequestsRoute = ChatPullRequestsRouteImport.update({
   id: '/pull-requests',
   path: '/pull-requests',
@@ -136,6 +144,16 @@ const ChatNewRoute = ChatNewRouteImport.update({
 const ChatIssuesRoute = ChatIssuesRouteImport.update({
   id: '/issues',
   path: '/issues',
+  getParentRoute: () => ChatRoute,
+} as any)
+const ChatDiscoverProjectsRoute = ChatDiscoverProjectsRouteImport.update({
+  id: '/discover-projects',
+  path: '/discover-projects',
+  getParentRoute: () => ChatRoute,
+} as any)
+const ChatConnectAppRoute = ChatConnectAppRouteImport.update({
+  id: '/connect-app',
+  path: '/connect-app',
   getParentRoute: () => ChatRoute,
 } as any)
 const ChatAiConfigRoute = ChatAiConfigRouteImport.update({
@@ -322,10 +340,13 @@ export interface FileRoutesByFullPath {
   '/pair': typeof PairRoute
   '/welcome': typeof WelcomeRoute
   '/ai-config': typeof ChatAiConfigRoute
+  '/connect-app': typeof ChatConnectAppRoute
+  '/discover-projects': typeof ChatDiscoverProjectsRoute
   '/issues': typeof ChatIssuesRoute
   '/new': typeof ChatNewRoute
   '/plugins': typeof ChatPluginsRoute
   '/pull-requests': typeof ChatPullRequestsRoute
+  '/scheduled-tasks': typeof ChatScheduledTasksRoute
   '/settings': typeof ChatSettingsRouteWithChildren
   '/usage': typeof ChatUsageRoute
   '/workflows': typeof ChatWorkflowsRoute
@@ -371,10 +392,13 @@ export interface FileRoutesByTo {
   '/pair': typeof PairRoute
   '/welcome': typeof WelcomeRoute
   '/ai-config': typeof ChatAiConfigRoute
+  '/connect-app': typeof ChatConnectAppRoute
+  '/discover-projects': typeof ChatDiscoverProjectsRoute
   '/issues': typeof ChatIssuesRoute
   '/new': typeof ChatNewRoute
   '/plugins': typeof ChatPluginsRoute
   '/pull-requests': typeof ChatPullRequestsRoute
+  '/scheduled-tasks': typeof ChatScheduledTasksRoute
   '/settings': typeof ChatSettingsRouteWithChildren
   '/usage': typeof ChatUsageRoute
   '/workflows': typeof ChatWorkflowsRoute
@@ -423,10 +447,13 @@ export interface FileRoutesById {
   '/pair': typeof PairRoute
   '/welcome': typeof WelcomeRoute
   '/_chat/ai-config': typeof ChatAiConfigRoute
+  '/_chat/connect-app': typeof ChatConnectAppRoute
+  '/_chat/discover-projects': typeof ChatDiscoverProjectsRoute
   '/_chat/issues': typeof ChatIssuesRoute
   '/_chat/new': typeof ChatNewRoute
   '/_chat/plugins': typeof ChatPluginsRoute
   '/_chat/pull-requests': typeof ChatPullRequestsRoute
+  '/_chat/scheduled-tasks': typeof ChatScheduledTasksRoute
   '/_chat/settings': typeof ChatSettingsRouteWithChildren
   '/_chat/usage': typeof ChatUsageRoute
   '/_chat/workflows': typeof ChatWorkflowsRoute
@@ -476,10 +503,13 @@ export interface FileRouteTypes {
     | '/pair'
     | '/welcome'
     | '/ai-config'
+    | '/connect-app'
+    | '/discover-projects'
     | '/issues'
     | '/new'
     | '/plugins'
     | '/pull-requests'
+    | '/scheduled-tasks'
     | '/settings'
     | '/usage'
     | '/workflows'
@@ -525,10 +555,13 @@ export interface FileRouteTypes {
     | '/pair'
     | '/welcome'
     | '/ai-config'
+    | '/connect-app'
+    | '/discover-projects'
     | '/issues'
     | '/new'
     | '/plugins'
     | '/pull-requests'
+    | '/scheduled-tasks'
     | '/settings'
     | '/usage'
     | '/workflows'
@@ -576,10 +609,13 @@ export interface FileRouteTypes {
     | '/pair'
     | '/welcome'
     | '/_chat/ai-config'
+    | '/_chat/connect-app'
+    | '/_chat/discover-projects'
     | '/_chat/issues'
     | '/_chat/new'
     | '/_chat/plugins'
     | '/_chat/pull-requests'
+    | '/_chat/scheduled-tasks'
     | '/_chat/settings'
     | '/_chat/usage'
     | '/_chat/workflows'
@@ -717,6 +753,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatSettingsRouteImport
       parentRoute: typeof ChatRoute
     }
+    '/_chat/scheduled-tasks': {
+      id: '/_chat/scheduled-tasks'
+      path: '/scheduled-tasks'
+      fullPath: '/scheduled-tasks'
+      preLoaderRoute: typeof ChatScheduledTasksRouteImport
+      parentRoute: typeof ChatRoute
+    }
     '/_chat/pull-requests': {
       id: '/_chat/pull-requests'
       path: '/pull-requests'
@@ -743,6 +786,20 @@ declare module '@tanstack/react-router' {
       path: '/issues'
       fullPath: '/issues'
       preLoaderRoute: typeof ChatIssuesRouteImport
+      parentRoute: typeof ChatRoute
+    }
+    '/_chat/discover-projects': {
+      id: '/_chat/discover-projects'
+      path: '/discover-projects'
+      fullPath: '/discover-projects'
+      preLoaderRoute: typeof ChatDiscoverProjectsRouteImport
+      parentRoute: typeof ChatRoute
+    }
+    '/_chat/connect-app': {
+      id: '/_chat/connect-app'
+      path: '/connect-app'
+      fullPath: '/connect-app'
+      preLoaderRoute: typeof ChatConnectAppRouteImport
       parentRoute: typeof ChatRoute
     }
     '/_chat/ai-config': {
@@ -1047,10 +1104,13 @@ const ChatSettingsRouteWithChildren = ChatSettingsRoute._addFileChildren(
 
 interface ChatRouteChildren {
   ChatAiConfigRoute: typeof ChatAiConfigRoute
+  ChatConnectAppRoute: typeof ChatConnectAppRoute
+  ChatDiscoverProjectsRoute: typeof ChatDiscoverProjectsRoute
   ChatIssuesRoute: typeof ChatIssuesRoute
   ChatNewRoute: typeof ChatNewRoute
   ChatPluginsRoute: typeof ChatPluginsRoute
   ChatPullRequestsRoute: typeof ChatPullRequestsRoute
+  ChatScheduledTasksRoute: typeof ChatScheduledTasksRoute
   ChatSettingsRoute: typeof ChatSettingsRouteWithChildren
   ChatUsageRoute: typeof ChatUsageRoute
   ChatWorkflowsRoute: typeof ChatWorkflowsRoute
@@ -1062,10 +1122,13 @@ interface ChatRouteChildren {
 
 const ChatRouteChildren: ChatRouteChildren = {
   ChatAiConfigRoute: ChatAiConfigRoute,
+  ChatConnectAppRoute: ChatConnectAppRoute,
+  ChatDiscoverProjectsRoute: ChatDiscoverProjectsRoute,
   ChatIssuesRoute: ChatIssuesRoute,
   ChatNewRoute: ChatNewRoute,
   ChatPluginsRoute: ChatPluginsRoute,
   ChatPullRequestsRoute: ChatPullRequestsRoute,
+  ChatScheduledTasksRoute: ChatScheduledTasksRoute,
   ChatSettingsRoute: ChatSettingsRouteWithChildren,
   ChatUsageRoute: ChatUsageRoute,
   ChatWorkflowsRoute: ChatWorkflowsRoute,

@@ -951,6 +951,13 @@ export const SETTINGS_SEARCH_ITEMS = [
     desktopOnly: true,
   },
   {
+    id: "default-reviewer",
+    title: msg("Default reviewer"),
+    to: "/settings/threads",
+    scope: "project-defaults",
+    searchTerms: [msg("Review findings")],
+  },
+  {
     id: "text-generation-model",
     title: msg("Text generation model"),
     to: "/settings/threads",

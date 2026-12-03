@@ -62,9 +62,18 @@ function commandId(input: {
 function metadataCommand(input: {
   readonly commandId: CommandId;
   readonly threadId: ThreadId;
-  readonly update: ThreadMetadataMcpUpdateInput;
+  readonly update: ThreadMetadataMcpUpdateInput & {
+    action: Exclude<ThreadMetadataMcpAction, "read_reviewer">;
+  };
 }): Extract<OrchestrationV2Command, { readonly type: "thread.metadata.update" }> {
   switch (input.update.action) {
+    case "reviewer":
+      return {
+        type: "thread.metadata.update",
+        commandId: input.commandId,
+        threadId: input.threadId,
+        reviewer: input.update.reviewer,
+      };
     case "rename":
       return {
         type: "thread.metadata.update",
@@ -88,7 +97,7 @@ function resultFromThread(input: {
   readonly sequence: number;
   readonly thread: Pick<
     OrchestrationV2AppThread,
-    "id" | "title" | "titleRegeneration" | "linkedPullRequest" | "updatedAt"
+    "id" | "title" | "reviewer" | "titleRegeneration" | "linkedPullRequest" | "updatedAt"
   >;
 }): ThreadMetadataMcpUpdateResult {
   return {
@@ -96,6 +105,9 @@ function resultFromThread(input: {
     action: input.action,
     commandId: input.commandId,
     sequence: input.sequence,
+    ...((input.action === "reviewer" || input.action === "read_reviewer") && input.thread.reviewer
+      ? { reviewer: input.thread.reviewer }
+      : {}),
     title: input.thread.title,
     titleRegeneration:
       input.thread.titleRegeneration === undefined || input.thread.titleRegeneration === null
@@ -157,12 +169,23 @@ const make = Effect.gen(function* () {
       action: input.action,
       requestKey,
     });
+    if (input.action === "read_reviewer") {
+      const { thread } = yield* threadManagement
+        .getThreadRecords(threadId, [])
+        .pipe(Effect.mapError((error) => failure("orchestration_error", errorMessage(error))));
+      return resultFromThread({
+        action: input.action,
+        commandId: updateCommandId,
+        sequence: 0,
+        thread,
+      });
+    }
     const dispatched = yield* threadManagement
       .dispatch(
         metadataCommand({
           commandId: updateCommandId,
           threadId,
-          update: input,
+          update: { ...input, action: input.action },
         }),
       )
       .pipe(
@@ -180,9 +203,10 @@ const make = Effect.gen(function* () {
     const thread =
       metadataEvent?.event.type === "thread.metadata-updated"
         ? metadataEvent.event.payload
-        : yield* threadManagement
-            .getThreadShell(threadId)
-            .pipe(Effect.mapError((error) => failure("orchestration_error", errorMessage(error))));
+        : yield* threadManagement.getThreadRecords(threadId, []).pipe(
+            Effect.map((records) => records.thread),
+            Effect.mapError((error) => failure("orchestration_error", errorMessage(error))),
+          );
     if (thread === null) {
       return yield* failure(
         "orchestration_error",

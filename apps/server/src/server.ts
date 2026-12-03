@@ -1,3 +1,4 @@
+import * as ThreadReviewerWorker from "./orchestration-v2/ThreadReviewerWorker.ts";
 import * as ProviderEventLoggers from "@fieldpane/provider-core/server/ProviderEventLoggers";
 import type { RelayManagedEndpointRuntimeConfig } from "@fieldpane/contracts/relay";
 import * as Random from "effect/Random";
@@ -735,6 +736,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
   HeldHooksWaker.layer,
   layerThreadSettlementWorker,
   layerIdleCompactionWorker,
+  ThreadReviewerWorker.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
   StorageCleanup.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
   DatabaseStorage.layer.pipe(
     Layer.provide(ProjectionMaintenance.layer),

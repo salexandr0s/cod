@@ -1,3 +1,4 @@
+import { reviewerModelOptions } from "@fieldpane/client-runtime/thread-reviewer";
 import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
@@ -10,6 +11,7 @@ import { useRef, useState } from "react";
 import {
   type DesktopUpdateChannel,
   IDLE_COMPACTION_MODES,
+  reviewerModelLabel,
   type IdleCompactionMode,
   globalIdleCompaction,
   ProviderDriverKind,
@@ -1935,7 +1937,7 @@ export function ThreadsSettingsPanel() {
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
   const navigate = useNavigate();
-  const { environment, connectedEnvironments, target, scope } = useSettingsScope();
+  const { environment, connectedEnvironments, target, targets, scope } = useSettingsScope();
   const isProjectScope = scope.kind === "project" || scope.kind === "checkout";
   const environmentId = environment?.environmentId ?? null;
   const hasServerTargets = connectedEnvironments.length > 0;
@@ -1945,6 +1947,13 @@ export function ThreadsSettingsPanel() {
     (environment?.serverConfig
       ? providersByEnvironment.get(environment.environmentId)
       : undefined) ?? EMPTY_SERVER_PROVIDERS;
+  const reviewOptions = reviewerModelOptions(
+    targets.map(({ environmentId, settings, projectId }) => ({
+      providers: providersByEnvironment.get(environmentId) ?? EMPTY_SERVER_PROVIDERS,
+      settings,
+      projectId,
+    })),
+  );
   const supportsAutoSettlementScope = connectedEnvironments.every(
     (target) => target.serverConfig?.environment.capabilities.threadAutoSettlementScope === true,
   );
@@ -1989,6 +1998,7 @@ export function ThreadsSettingsPanel() {
     true,
   );
   const mixedAddProjectBaseDirectory = useScopedSettingsMixed(["addProjectBaseDirectory"]);
+  const mixedReviewer = useScopedSettingsMixed(["reviewerModelSelection"]);
   const mixedTextGenerationModel = useScopedSettingsMixed(["textGenerationModelSelection"]);
 
   return (
@@ -2204,6 +2214,61 @@ export function ThreadsSettingsPanel() {
       ) : null}
 
       <SettingsSection id="text-generation" title={gt("Text generation")}>
+        {hasServerTargets &&
+          connectedEnvironments.every(
+            ({ serverConfig }) => serverConfig?.environment.capabilities.threadReviewer,
+          ) && (
+            <SettingsRow
+              serverScoped
+              settingKeys={["reviewerModelSelection"]}
+              mixed={mixedReviewer}
+              {...setting("default-reviewer")}
+              description={gt(
+                "Automatic pairs Codex with Claude when available and falls back to the coding model.",
+              )}
+              control={
+                <Select
+                  value={
+                    mixedReviewer
+                      ? null
+                      : settings.reviewerModelSelection
+                        ? JSON.stringify([
+                            settings.reviewerModelSelection.instanceId,
+                            settings.reviewerModelSelection.model,
+                          ])
+                        : "auto"
+                  }
+                  disabled={!hasServerTargets}
+                  onValueChange={(value) => {
+                    if (value === "auto") {
+                      updateSettings({ reviewerModelSelection: null });
+                      return;
+                    }
+                    const option = reviewOptions.find((option) => option.key === value);
+                    if (option) updateSettings({ reviewerModelSelection: option.selection });
+                  }}
+                >
+                  <SelectTrigger size="sm" aria-label={gt("Default reviewer")}>
+                    <SelectValue>
+                      {mixedReviewer
+                        ? gt("Mixed")
+                        : settings.reviewerModelSelection
+                          ? reviewerModelLabel(settings.reviewerModelSelection, serverProviders)
+                          : gt("Automatic")}
+                    </SelectValue>
+                  </SelectTrigger>
+                  <SelectPopup align="end">
+                    <SelectItem value="auto">{gt("Automatic")}</SelectItem>
+                    {reviewOptions.map((option) => (
+                      <SelectItem key={option.key} value={option.key}>
+                        {option.providerName} · {option.name}
+                      </SelectItem>
+                    ))}
+                  </SelectPopup>
+                </Select>
+              }
+            />
+          )}
         <SettingsRow
           serverScoped
           settingKeys={["textGenerationModelSelection"]}

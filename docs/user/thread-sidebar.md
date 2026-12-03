@@ -5,10 +5,12 @@ need a separate branch and working directory. Threads in the same checkout share
 branch, so Fieldpane refuses a branch switch there while one of them is working.
 
 On desktop and web, **Home** opens the new-chat composer for the current project.
-If you’re already writing a draft, Home puts the cursor back in it. The left rail also
-opens **Scheduled tasks**, **Usage**, and **AI configuration**. On wide windows,
-these tools and the bottom-left **Settings** button stay visible when you collapse
+If you’re already writing a draft, Home puts the cursor back in it. The left rail keeps navigation at the top and **Settings** at the bottom.
+**Usage** sits just above Settings, with the update control above Usage when available.
+Hover or keyboard-focus an icon to see its label. On wide windows, the rail stays visible when you collapse
 the sidebar. Select **Projects** or **Activity** to reopen its list.
+
+Open **Scheduled tasks** from the rail to manage automations in the main window. Task links in chats open the matching editor there. You can also manage tasks inside the Settings popup through **Settings → Scheduled tasks**.
 
 Drag the sidebar’s right edge to resize it, or focus the edge and use the Left and Right arrow keys.
 Home and End choose the minimum and maximum widths. Double-click the edge to restore the default.
@@ -389,6 +391,14 @@ Other thread links open in the main view as before.
 
 On mobile these threads open in the inspector on layouts that have one, where
 Maximize fills the screen, and full screen everywhere else.
+
+## Review a chat as it works
+
+Choose **Start reviewer** in a chat to ask a second model to follow the work. The reviewer reads the request, reported edits, command results, and available checkpoint diffs. The coding agent can read its findings during a turn and receives open findings when its next turn starts.
+
+Open **Review findings** to see the list. Select a finding for its explanation and evidence. Choose **Draft fix request** to add it to the chat composer alongside anything you’ve already written. Edit the request and send it when you’re ready. You can also mark the finding fixed, dismiss it, or reopen it. The panel shows when the reviewer last completed a check. If a check fails, **Retry review** checks the same turn again. **Stop reviewer** ends background reviews and keeps the list available. A chat keeps up to 40 findings. When the list fills, a new finding can replace the oldest closed one.
+
+In **Settings → Threads → Default reviewer**, choose a model or leave **Automatic** selected. Automatic pairs Codex with Claude when the other provider is available. If the preferred reviewer is unavailable, Fieldpane tries the coding model. Each pass uses the selected provider’s account.
 
 ## Side chats
 

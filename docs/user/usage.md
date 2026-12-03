@@ -1,8 +1,11 @@
 # Usage and limits
 
-Open **Usage** from the sidebar or the command palette, or press `mod+u` on web and
-desktop when the terminal is not focused. Customize `usage.open` in
-**Settings → Keybindings**.
+On web and desktop, click **Usage** in the sidebar for a quick look at each account’s
+limits. Multiple Codex or Claude accounts each have their own entry.
+Click the analytics icon in the summary’s upper-right corner to open the full Usage page,
+or double-click **Usage** in the sidebar. The command palette and `mod+u` also open the
+page directly. The shortcut works when the terminal is unfocused and can be customized
+under **Settings → Keybindings**.
 
 On mobile, choose **Usage** in the workspace navigation.
 

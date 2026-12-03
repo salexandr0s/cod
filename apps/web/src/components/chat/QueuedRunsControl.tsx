@@ -608,8 +608,12 @@ function QueuedMessage(props: {
                 tone="muted"
                 render={
                   <Link
-                    to="/settings/scheduled-tasks"
-                    search={{ environmentId: props.environmentId, taskId: scheduledTaskId }}
+                    to="/scheduled-tasks"
+                    search={{
+                      machine: props.environmentId,
+                      environmentId: props.environmentId,
+                      taskId: scheduledTaskId,
+                    }}
                   />
                 }
               >

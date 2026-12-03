@@ -1042,7 +1042,7 @@ export const layer: Layer.Layer<
       });
       let effectiveHandoffs = handoffs;
       let resumeFellBack = false;
-      const messageText = withMessageSenderNote(
+      const originalMessageText = withMessageSenderNote(
         providerMessage,
         projectComposerContextForProvider({
           text: providerMessage.text,
@@ -1055,6 +1055,25 @@ export const layer: Layer.Layer<
         session.driver === "claudeAgent" ||
         session.providerSession.capabilities.turns.supportsNativeGoals === true;
       const goalCommand = goalDriver && parseGoalCommand(providerMessage) !== null;
+      const reviewer = projection.thread.reviewer;
+      const findings = reviewer?.findings.filter((f) => f.status === "open") ?? [];
+      const messageText =
+        (reviewer?.enabled || findings.length > 0) &&
+        !slashCommand &&
+        !goalCommand &&
+        !isProviderCommand(providerMessage)
+          ? [
+              originalMessageText,
+              reviewer?.enabled
+                ? "A read-only reviewer is following this chat. Before finishing, use fieldpane_thread_update with action read_reviewer to check for open findings."
+                : "This chat has open review findings. Use fieldpane_thread_update with action read_reviewer for their evidence.",
+              "Verify findings against the current work. Use action reviewer to mark a finding fixed or dismissed with a reason.",
+              ...findings
+                .slice(0, 8)
+                .map((f) => `[${f.id}] ${f.title} (${f.location})\n${f.explanation}`),
+            ].join("\n\n")
+          : originalMessageText;
+
       // Part of the user text, so every way a turn starts carries it, after the user's own words.
       const userText =
         run.outputSchema === undefined || goalCommand || isProviderCommand(providerMessage)

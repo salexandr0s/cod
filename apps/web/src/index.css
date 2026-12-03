@@ -220,7 +220,6 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(fieldpan
       var(--chat-composer-attached-seam, rgb(0 0 0 / 18%)) var(--chat-composer-attachment-overlap),
       transparent calc(var(--chat-composer-attachment-overlap) + 10px)
     );
-  --color-catalog-cover: #0c1630;
   --color-zinc-25: oklch(99.2% 0 0);
   --animate-skeleton: skeleton 2.4s infinite;
   /* Duty-cycled indicator animations: long holds with stepped ramps, so the

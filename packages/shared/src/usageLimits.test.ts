@@ -240,6 +240,54 @@ describe("pools", () => {
   };
   const laptop = { entry: { target: { label: "Laptop" } } };
 
+  it("lists each signed-in account and keeps a usable report when another source has no limits", () => {
+    const personal = provider({
+      auth: { status: "authenticated", email: "personal@example.com" },
+      usageLimits: { checkedAt, windows: [window], resetCredits: { availableCount: 0 } },
+    });
+    const work = provider({
+      instanceId: ProviderInstanceId.make("codex-work"),
+      auth: { status: "authenticated", email: "work@example.com" },
+    });
+    const studio = provider({
+      instanceId: ProviderInstanceId.make("claude"),
+      driver: claude,
+      usageLimits: { checkedAt, windows: [{ ...window, usedPercent: 80 }] },
+    });
+    const duplicate = provider({
+      ...personal,
+      usageLimits: undefined,
+      checkedAt: "2026-09-04T11:00:00.000Z",
+    });
+    const unreadable = provider({
+      instanceId: ProviderInstanceId.make("claude-travel"),
+      driver: claude,
+      auth: { status: "unknown" },
+      usageLimits: { checkedAt, windows: [], unavailable: { reason: "probeFailed" } },
+    });
+    const presentations = new Map([
+      [
+        EnvironmentId.make("laptop"),
+        { ...laptop, serverConfig: { providers: [personal, work, studio, unreadable] } },
+      ],
+      [
+        EnvironmentId.make("desktop"),
+        { entry: { target: { label: "Desktop" } }, serverConfig: { providers: [duplicate] } },
+      ],
+    ]);
+
+    expect(collectLimitAccounts(presentations, { includeUnreported: true })).toMatchObject([
+      { key: "laptop:codex", limits: personal.usageLimits },
+      { key: "laptop:codex-work", limits: { windows: [] } },
+      { key: "laptop:claude", limits: studio.usageLimits },
+      { key: "laptop:claude-travel", limits: unreadable.usageLimits },
+    ]);
+    expect(collectLimitAccounts(presentations).map((account) => account.key)).toEqual([
+      "laptop:codex",
+      "laptop:claude",
+    ]);
+  });
+
   it("merges one account reported natively on two environments and by a hub into one entry", () => {
     const native = provider({
       driver: claude,

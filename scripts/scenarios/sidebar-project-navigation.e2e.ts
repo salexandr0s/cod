@@ -92,18 +92,107 @@ test(
     await expect(activityView).toHaveAttribute("aria-pressed", "true");
     const toggleSidebar = screen.getByRole("button", "Toggle main sidebar");
     const settings = screen.getByRole("button", "Settings", { exact: true });
+    const usage = screen.getByRole("button", "Usage", { exact: true });
     await toggleSidebar.tap();
     await expect(picker).toBeHidden();
     await expect(home).toBeVisible();
     await expect(activityView).toBeVisible();
     await expect(projectsView).toBeVisible();
+    await browser.emulateMedia({ colorScheme: "dark" });
+    await projectsView.hover();
+    await expect(screen.getByText("Projects view", { exact: true })).toBeVisible();
     await app.screenshot("collapsed-navigation");
-    await screen.getByRole("button", "Scheduled tasks", { exact: true }).tap();
-    await expect(screen.getByRole("button", "New task")).toBeVisible();
+    const scheduledTasks = screen.getByRole("button", "Scheduled tasks", { exact: true });
+    await scheduledTasks.tap();
+    await expect(scheduledTasks).toHaveAttribute("aria-current", "page");
+    await expect(screen.getByRole("main", "Scheduled tasks")).toBeVisible();
+    await expect(screen.getByRole("dialog")).toHaveCount(0);
+    await screen.getByRole("button", "New task").tap();
+    const editor = screen.getByRole("main", "New task");
+    await editor.getByRole("textbox", "Name").fill("Weekly review");
+    await expect(screen.getByRole("dialog")).toHaveCount(0);
+    await app.screenshot("scheduled-task-editor");
+    await editor.getByRole("textbox", "Prompt").fill("Summarize this week's work.");
+    await editor.getByRole("switch", "Enabled").tap();
+    await editor.getByRole("button", "Create task").tap();
+    await screen.getByRole("button", "Actions for Weekly review").tap();
+    await screen.getByRole("menuitem", "Edit").tap();
+    const savedEditor = screen.getByRole("main", "Edit task");
+    await expect(savedEditor.getByRole("textbox", "Name")).toHaveValue("Weekly review");
+    await savedEditor.getByRole("button", "Cancel").tap();
+    await expect(screen.getByRole("main", "Scheduled tasks")).toBeVisible();
+    await app.screenshot("scheduled-tasks-workspace");
+    await browser.setViewport({ width: 390, height: 740 });
+    await expect(screen.getByRole("button", "Actions for Weekly review")).toBeVisible();
+    await expect
+      .poll(() =>
+        browser.evaluate(() => {
+          const row = document.querySelector("main article");
+          return !!row && row.scrollWidth <= row.clientWidth;
+        }),
+      )
+      .toBe(true);
+    await app.screenshot("scheduled-tasks-narrow");
+    await browser.setViewport({ width: 1280, height: 800 });
+    await screen.getByRole("button", "Weekly review", { exact: true }).press("Enter");
+    await expect(savedEditor.getByRole("textbox", "Name")).toHaveValue("Weekly review");
     await browser.keyboard.press("Escape");
-    await screen.getByRole("button", "Usage", { exact: true }).tap();
-    await expect(screen.getByRole("dialog", "Usage")).toBeVisible();
+    const openFromPalette = async (label: string) => {
+      await browser.keyboard.press("ControlOrMeta+k");
+      await screen.getByPlaceholder("Search commands, projects, and threads...").fill(label);
+      await screen.getByText(label, { exact: true }).tap();
+    };
+    await openFromPalette("Use Fieldpane in another app (MCP)");
+    const connectApp = screen.getByRole("main", /Use Fieldpane in another app/);
+    await expect(connectApp).toBeVisible();
+    await expect(screen.getByRole("dialog")).toHaveCount(0);
+    await connectApp.getByRole("button", "Close").tap();
+    await openFromPalette("Scheduled tasks");
+    await settings.tap();
+    const settingsPopup = screen.getByRole("dialog", "Settings");
+    await settingsPopup.getByRole("button", "Scheduled tasks").tap();
+    await settingsPopup.getByRole("button", "New task").tap();
+    await expect(screen.getByRole("dialog", "New task")).toBeVisible();
     await browser.keyboard.press("Escape");
+    await expect(settingsPopup).toBeVisible();
+    await browser.keyboard.press("Escape");
+    await expect(screen.getByRole("main", "Scheduled tasks")).toBeVisible();
+    const usageSummary = screen.getByRole("dialog", "Usage limits");
+    const usageHeading = screen.getByRole("heading", "Usage", { exact: true });
+    await usage.press("Enter");
+    await expect(usageSummary.getByRole("button", "Open usage")).toBeFocused();
+    await browser.keyboard.press("Escape");
+    await expect(usageSummary).toHaveCount(0);
+    await usage.tap();
+    await expect(usageSummary).toBeVisible();
+    await expect(usageHeading).toHaveCount(0);
+    await expect
+      .poll(() =>
+        browser.evaluate(() => {
+          const popup = document.querySelector('[data-slot="popover-popup"]');
+          return (
+            popup &&
+            !popup.hasAttribute("data-starting-style") &&
+            getComputedStyle(popup).opacity === "1"
+          );
+        }),
+      )
+      .toBe(true);
+    await app.screenshot("usage-sidebar-summary");
+    await usageSummary.getByRole("button", "Open usage").press("Enter");
+    await expect(usageHeading).toBeVisible();
+    await expect(usage).toHaveAttribute("aria-current", "page");
+    await expect(screen.getByRole("dialog")).toHaveCount(0);
+    await toggleSidebar.tap();
+    await expect(picker).toBeVisible();
+    await app.screenshot("usage-workspace");
+    await screen.getByRole("button", "Back", { exact: true }).tap();
+    await expect(usageHeading).toHaveCount(0);
+    await toggleSidebar.tap();
+    await expect(picker).toBeHidden();
+    await usage.dblclick();
+    await expect(usageHeading).toBeVisible();
+    await expect(usageSummary).toHaveCount(0);
     for (const label of ["Pull requests", "Issues"]) {
       const tool = screen.getByRole("button", label, { exact: true }).first();
       await tool.tap();
@@ -144,8 +233,10 @@ test(
     await expect(
       screen.getByLabel("Boring sidebar (group by project)", { exact: true }),
     ).toBeChecked();
-    await screen.getByLabel("Workflows", { exact: true }).tap();
-    await fieldpane.open(current);
+    const workflowSetting = screen.getByLabel("Workflows", { exact: true });
+    await workflowSetting.tap();
+    await expect(workflowSetting).toBeChecked();
+    await browser.keyboard.press("Escape");
     await workflows.tap();
     await expect(workflows).toHaveAttribute("aria-current", "page");
     await fieldpane.open(current);
@@ -169,6 +260,13 @@ test(
     await screen.getByRole("option", /Design system/).tap();
     await screen.getByRole("combobox", "Projects: Design system").waitFor();
     await app.screenshot("narrow-project-filter");
+    await usage.tap();
+    await expect(usageSummary).toBeVisible();
+    await usageSummary.getByRole("button", "Open usage").tap();
+    await expect(usageHeading).toBeVisible();
+    await expect(picker).toBeHidden();
+    await toggleSidebar.tap();
+
     await searchButton.tap();
     await expect(search).toBeFocused();
     await search.fill("palette");

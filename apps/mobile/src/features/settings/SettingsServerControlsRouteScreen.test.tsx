@@ -40,6 +40,26 @@ vi.mock("@effect/atom-react", () => ({
   useAtomValue: () => AsyncResult.success({}),
   useAtomSet: () => () => {},
 }));
+vi.mock("../../state/entities", () => ({
+  useServerConfigs: () =>
+    new Map([
+      [
+        "local",
+        {
+          providers: [
+            {
+              instanceId: "claudeAgent",
+              driver: "claudeAgent",
+              displayName: "Claude",
+              enabled: true,
+              installed: true,
+              models: [{ slug: "review-model", name: "Review model" }],
+            },
+          ],
+        },
+      ],
+    ]),
+}));
 vi.mock("../../state/preferences", () => ({
   mobilePreferencesAtom: {},
   saveMobilePreferences: {},
@@ -96,7 +116,21 @@ vi.mock("./components/SettingsEnvironmentFilterHeader", () => ({
 }));
 vi.mock("./components/DatabaseStorageNotice", () => ({ DatabaseStorageNotice: () => null }));
 vi.mock("./components/SettingsSection", () => ({ SettingsSection: Children }));
-vi.mock("../../components/ui/ListChoiceRow", () => ({ ListChoiceRow: () => null }));
+vi.mock("../../components/ui/ListChoiceRow", () => ({
+  ListChoiceRow: ({
+    label,
+    disabled,
+    onPress,
+  }: {
+    label: string;
+    disabled?: boolean;
+    onPress?: () => void;
+  }) => (
+    <button disabled={disabled} onClick={onPress}>
+      {label}
+    </button>
+  ),
+}));
 vi.mock("./components/SettingsSwitchRow", () => ({
   SettingsSwitchRow: ({
     label,
@@ -159,7 +193,11 @@ function environment(environmentId: string, label: string) {
         sidebarAutoSettleOnMerge: false,
       },
       environment: {
-        capabilities: { projectSettingsOverrides: true, threadAutoSettlement: true },
+        capabilities: {
+          projectSettingsOverrides: true,
+          threadAutoSettlement: true,
+          threadReviewer: false,
+        },
       },
     },
   };
@@ -185,6 +223,36 @@ afterEach(() => {
 });
 
 describe("SettingsServerControlsRouteScreen", () => {
+  const button = (label: string) =>
+    [...container.querySelectorAll("button")].find((item) => item.textContent === label)!;
+
+  it("saves the default reviewer selected for a connected environment", async () => {
+    mocks.targets[0]!.serverConfig.environment.capabilities.threadReviewer = true;
+    act(() => root.render(<SettingsThreadsRouteScreen />));
+    act(() => button("Automatic").click());
+    await act(async () => button("Review model").click());
+    expect(mocks.updateSettings).toHaveBeenCalledWith({
+      environmentId: "local",
+      input: {
+        patch: { reviewerModelSelection: { instanceId: "claudeAgent", model: "review-model" } },
+      },
+    });
+  });
+
+  it("offers only reviewers that every selected environment can run", () => {
+    const remote = environment("remote", "Remote");
+    mocks.targets.push(remote);
+    for (const target of mocks.targets)
+      target.serverConfig.environment.capabilities.threadReviewer = true;
+    act(() => root.render(<SettingsThreadsRouteScreen />));
+    act(() => button("Automatic").click());
+    expect(
+      [...container.querySelectorAll("button")].some(
+        (option) => option.textContent === "Review model",
+      ),
+    ).toBe(false);
+  });
+
   it("sends a draft saved during a pending write once that write settles", async () => {
     const pending = Promise.withResolvers<AsyncResult.Success<void>>();
     mocks.updateSettings.mockReturnValueOnce(pending.promise);

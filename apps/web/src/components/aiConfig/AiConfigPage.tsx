@@ -3,14 +3,13 @@ import { T, useGT, useMessages } from "gt-react";
 import {
   BookOpenIcon,
   BoxesIcon,
-  ChevronRightIcon,
+  Plug2Icon,
   CompassIcon,
   SearchIcon,
   XIcon,
   FileSlidersIcon,
   FolderGit2Icon,
   LibraryBigIcon,
-  RefreshCwIcon,
   SquareSlashIcon,
   UsersIcon,
   WorkflowIcon,
@@ -24,6 +23,7 @@ import { cn } from "~/lib/utils";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { usePrimaryEnvironmentId } from "~/state/environments";
 import type { Project } from "~/types";
+import { WorkspaceIconButton } from "../WorkspaceIconButton";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";
 import { WorkspacePageContainer } from "../WorkspacePageContainer";
 import { Button } from "../ui/button";
@@ -31,7 +31,8 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "..
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { SidebarInset } from "../ui/sidebar";
-import { Toggle, ToggleGroup } from "../ui/toggle-group";
+import { RefreshIcon } from "../ui/refresh-icon";
+import { WorkspaceListHeading } from "../WorkspaceListHeading";
 import { useProjectEntriesQuery, useProjectFileQuery } from "../files/projectFilesQueryState";
 import {
   assistantName,
@@ -57,6 +58,8 @@ const sectionIcons = {
   guides: BookOpenIcon,
   external: ExternalLinkIcon,
 };
+
+const assistantIcons = { claude: ClaudeAI, codex: OpenAI };
 
 export function AiConfigPage() {
   const gt = useGT();
@@ -95,7 +98,8 @@ export function AiConfigPage() {
           <SelectTrigger
             aria-label={search.discover ? gt("Destination project") : gt("Configuration project")}
             variant={search.file && !search.discover ? "ghost" : "default"}
-            size="sm"
+            size={search.discover || search.file ? "sm" : "default"}
+            className="min-w-0 max-w-full"
           >
             <FolderGit2Icon />
             <SelectValue placeholder={gt("Choose project")} />
@@ -121,13 +125,15 @@ export function AiConfigPage() {
     ) : null;
   return (
     <SidebarInset className="h-dvh min-h-0 overflow-hidden">
-      <WorkspacePageHeader electron={isElectron} className="border-b">
-        <BookOpenIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-        <h1 className="min-w-0 flex-1 truncate text-sm font-medium">{gt("AI configuration")}</h1>
+      <WorkspacePageHeader electron={isElectron} className="@container/titlebar">
+        <h1 className="min-w-0 flex-1 truncate text-sm font-medium">
+          {search.discover ? gt("Discover skills") : gt("Configuration library")}
+        </h1>
         <Button
           size="sm"
-          variant="outline"
+          variant="ghost"
           className="[-webkit-app-region:no-drag]"
+          title={search.discover ? gt("Configuration library") : gt("Discover skills")}
           render={
             <Link
               to="/ai-config"
@@ -139,7 +145,9 @@ export function AiConfigPage() {
           }
         >
           {search.discover ? <LibraryBigIcon /> : <CompassIcon />}
-          {search.discover ? gt("Configuration library") : gt("Discover skills")}
+          <span className="sr-only @xs/titlebar:not-sr-only">
+            {search.discover ? gt("Configuration library") : gt("Discover skills")}
+          </span>
         </Button>
       </WorkspacePageHeader>
       {search.discover && catalogEnvironment ? (
@@ -320,66 +328,54 @@ function ConfigLibrary({
     searchInput.current?.focus();
   };
   const currentLabel = active === "all" ? gt("Search results") : labels[active];
+  const HeadingIcon = active === "all" ? SearchIcon : sectionIcons[active];
+  const AssistantIcon = assistant ? assistantIcons[assistant] : Plug2Icon;
+  const assistantOptions = [
+    { value: "all", label: gt("All"), Icon: Plug2Icon },
+    ...assistants.map((value) => ({
+      value,
+      label: assistantName[value],
+      Icon: assistantIcons[value],
+    })),
+  ];
+  const refreshing = list.isPending || (hasManifest && manifest.isPending);
   return (
     <div className="@container/library flex min-h-0 flex-1 flex-col">
-      <WorkspacePageContainer
-        width="expanded"
-        className="min-h-0 flex-1 gap-4 px-4 pt-4 pb-3 @[42rem]/library:gap-5 @[42rem]/library:pt-7 @[42rem]/library:pb-5"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary @[42rem]/library:size-12">
-              <LibraryBigIcon aria-hidden className="size-5 @[42rem]/library:size-6" />
-            </span>
-            <h2 className="text-2xl leading-tight font-semibold tracking-tight @[42rem]/library:text-3xl">
-              {gt("Configuration library")}
-            </h2>
-          </div>
-          <div className="flex min-w-0 max-w-full items-center gap-1">
-            <div className="min-w-0 max-w-64">{projectPicker}</div>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={gt("Refresh")}
-              title={gt("Refresh")}
-              onClick={refresh}
-            >
-              <RefreshCwIcon />
-            </Button>
-          </div>
-        </div>
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border bg-card">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b bg-muted/25 p-3 @[42rem]/library:gap-3 @[42rem]/library:px-4">
-            <div className="col-span-full min-w-0 @[42rem]/library:col-span-1">
-              <InputGroup>
-                <InputGroupAddon>
-                  <SearchIcon aria-hidden />
-                </InputGroupAddon>
-                <InputGroupInput
-                  ref={searchInput}
-                  type="search"
-                  aria-label={gt("Search library")}
-                  placeholder={gt("Search library")}
-                  value={query}
-                  onChange={(event) => changeQuery(event.target.value)}
-                  className="[&::-webkit-search-cancel-button]:hidden"
-                />
-                {query && (
-                  <InputGroupAddon align="inline-end">
-                    <Button
-                      variant="ghost"
-                      size="icon-xs"
-                      aria-label={gt("Clear search")}
-                      title={gt("Clear search")}
-                      onClick={clearSearch}
-                    >
-                      <XIcon />
-                    </Button>
+      <div className="scrollbar-gutter-both shrink-0 overflow-hidden">
+        <WorkspacePageContainer width="expanded" className="pb-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex min-w-0 basis-full items-center gap-2 @2xl/library:basis-0 @2xl/library:flex-1">
+              <div className="min-w-0 flex-1">
+                <InputGroup>
+                  <InputGroupAddon>
+                    <SearchIcon aria-hidden />
                   </InputGroupAddon>
-                )}
-              </InputGroup>
+                  <InputGroupInput
+                    ref={searchInput}
+                    type="search"
+                    aria-label={gt("Search library")}
+                    placeholder={gt("Search library")}
+                    value={query}
+                    onChange={(event) => changeQuery(event.target.value)}
+                    className="[&::-webkit-search-cancel-button]:hidden"
+                  />
+                  {query && (
+                    <InputGroupAddon align="inline-end">
+                      <WorkspaceIconButton
+                        variant="ghost"
+                        size="icon-xs"
+                        label={gt("Clear search")}
+                        onClick={clearSearch}
+                      >
+                        <XIcon />
+                      </WorkspaceIconButton>
+                    </InputGroupAddon>
+                  )}
+                </InputGroup>
+              </div>
+              <div className="min-w-0 max-w-[45%] @2xl/library:max-w-56">{projectPicker}</div>
             </div>
-            <div className="min-w-0 @[42rem]/library:hidden">
+            <div className="min-w-0 max-w-full">
               <Select
                 items={options}
                 value={active}
@@ -387,264 +383,221 @@ function ConfigLibrary({
                   if (value) chooseSection(value);
                 }}
               >
-                <SelectTrigger
-                  aria-label={gt("Library sections")}
-                  size="sm"
-                  variant="ghost"
-                  className="max-w-full"
-                >
+                <SelectTrigger aria-label={gt("Library sections")} className="min-w-0 max-w-full">
+                  <HeadingIcon aria-hidden />
                   <SelectValue />
-                  <span
-                    aria-live="polite"
-                    aria-atomic="true"
-                    className="shrink-0 font-mono text-xs text-muted-foreground"
-                  >
-                    {count}
-                  </span>
                 </SelectTrigger>
-                <SelectPopup>
-                  {options.map(({ value, label, count: n }) => (
+                <SelectPopup alignItemWithTrigger={false}>
+                  {options.map(({ value, label, count: n, Icon }) => (
                     <SelectItem key={value} value={value}>
-                      {label} <span className="text-muted-foreground">{n}</span>
+                      <span className="flex items-center gap-2">
+                        <Icon aria-hidden />
+                        {label}
+                        <span className="ms-auto ps-3 text-xs tabular-nums text-muted-foreground">
+                          {n}
+                        </span>
+                      </span>
                     </SelectItem>
                   ))}
                 </SelectPopup>
               </Select>
             </div>
-            <ToggleGroup
-              aria-label={gt("Assistant")}
-              value={[assistant ?? "all"]}
-              onValueChange={(values) => {
-                const value = values[0];
-                if (value) {
+            <div className="min-w-0">
+              <Select
+                items={assistantOptions}
+                value={assistant ?? "all"}
+                onValueChange={(value) => {
+                  if (!value) return;
                   resetScroll();
                   setAssistant(assistants.find((a) => a === value) ?? null);
-                }
-              }}
-            >
-              <Toggle value="all">{gt("All")}</Toggle>
-              <Toggle value="claude">
-                <ClaudeAI className="size-3.5" />
-                <span className="sr-only @[22rem]/library:not-sr-only">Claude</span>
-              </Toggle>
-              <Toggle value="codex">
-                <OpenAI className="size-3.5" />
-                <span className="sr-only @[22rem]/library:not-sr-only">Codex</span>
-              </Toggle>
-            </ToggleGroup>
-          </div>
-          <div className="flex min-h-0 flex-1 flex-col @[42rem]/library:flex-row">
-            <nav
-              aria-label={gt("Library sections")}
-              className="hidden w-48 shrink-0 overflow-y-auto border-e bg-muted/25 p-2.5 @[42rem]/library:block"
-            >
-              <div className="px-2.5 pt-2 pb-3 text-xs font-medium text-muted-foreground">
-                {gt("Library sections")}
-              </div>
-              {options.map(({ value, label, count: n, Icon }) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-current={value === active ? "page" : undefined}
-                  onClick={() => chooseSection(value)}
-                  className={cn(
-                    "mb-0.5 flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm outline-none hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-                    value === active
-                      ? "bg-primary/10 font-semibold text-primary"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  <Icon aria-hidden className="size-4 shrink-0" />
-                  {label}
-                  <span className="ms-auto font-mono text-xs tabular-nums">{n}</span>
-                </button>
-              ))}
-            </nav>
-            <section className="flex min-h-0 min-w-0 flex-1 flex-col">
-              <div className="hidden min-h-12 items-center gap-2 border-b px-5 py-2 @[42rem]/library:flex">
-                <h3 className="text-base font-semibold">{currentLabel}</h3>
-                <span
-                  aria-live="polite"
-                  aria-atomic="true"
-                  className="rounded bg-muted px-1.5 font-mono text-xs leading-5 tabular-nums text-muted-foreground"
-                >
-                  {count}
-                </span>
-              </div>
-              {(manifest.error || catalog.invalidManifest || list.data.truncated) && (
-                <p
-                  role="status"
-                  className="border-b bg-warning-surface px-4 py-2 text-sm text-warning-foreground"
-                >
-                  {manifest.error ??
-                    (catalog.invalidManifest
-                      ? gt("The skill manifest could not be read. Showing indexed files.")
-                      : gt("The project index is incomplete."))}
-                </p>
-              )}
-              <div
-                ref={mountResults}
-                onScroll={(event) => {
-                  libraryScroll.current = event.currentTarget.scrollTop;
                 }}
-                className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
               >
-                {count === 0 && (
-                  <Empty size="compact">
-                    <EmptyMedia variant="icon">
-                      <SearchIcon />
-                    </EmptyMedia>
-                    <EmptyTitle>
-                      {searching || assistant
-                        ? gt("No matching entries.")
-                        : gt("This section is empty.")}
-                    </EmptyTitle>
-                    {!searching && !assistant && active === "skills" && (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        render={<Link to="/ai-config" search={{ project: key, discover: true }} />}
-                      >
-                        <CompassIcon />
-                        {gt("Discover skills")}
-                      </Button>
-                    )}
-                    {assistant && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          resetScroll();
-                          setAssistant(null);
-                        }}
-                      >
-                        {gt("Show all assistants")}
-                      </Button>
-                    )}
-                    {query && (
-                      <Button variant="outline" size="sm" onClick={clearSearch}>
-                        {gt("Clear search")}
-                      </Button>
-                    )}
-                  </Empty>
-                )}
-                {visible.map((item) => {
-                  const title =
-                    item.section === "configuration" || item.section === "guides"
-                      ? item.title.split("/").at(-1)
-                      : item.title;
-                  const providers = assistants.filter(
-                    (a) =>
-                      (!assistant || a === assistant) &&
-                      item.editions.some((e) => e.assistant === a),
-                  );
-                  const Icon = sectionIcons[item.section];
-                  return (
-                    <div
-                      key={item.section + "/" + item.title}
-                      className="flex items-center gap-3 border-b border-border/65 px-3 last:border-b-0 focus-within:bg-accent/35 hover:bg-accent/35 @[42rem]/library:px-5"
-                    >
-                      <Link
-                        to="/ai-config"
-                        search={{ project: key, file: item.first.path }}
-                        data-file={item.first.path}
-                        onClick={(event) => {
-                          if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey)
-                            returnToFile.current = item.first.path;
-                        }}
-                        className="group flex min-w-0 flex-1 items-center gap-3 rounded-sm py-3 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring @[42rem]/library:py-3.5"
-                      >
-                        {active === "all" && (
-                          <span className="hidden size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-secondary-label @[46rem]/library:flex">
-                            <Icon aria-hidden className="size-4" />
-                          </span>
-                        )}
-                        <span
-                          className={cn(
-                            "min-w-0 flex-1",
-                            providers.length > 0 &&
-                              "@[58rem]/library:grid @[58rem]/library:grid-cols-[minmax(0,1fr)_7.5rem] @[58rem]/library:items-center @[58rem]/library:gap-4",
-                          )}
-                        >
-                          <span className="block min-w-0">
-                            <span className="block text-sm leading-5 font-semibold wrap-anywhere group-hover:underline group-hover:underline-offset-2">
-                              {title}
-                            </span>
-                            <span
-                              className={cn(
-                                "mt-0.5 line-clamp-2 break-words text-muted-foreground",
-                                item.first.description
-                                  ? "text-sm leading-5"
-                                  : "font-mono text-xs leading-5",
-                              )}
-                            >
-                              {item.first.description || item.first.path}
-                            </span>
-                            {active === "all" && (
-                              <span className="mt-1 block text-xs text-muted-foreground">
-                                {labels[item.section]}
-                              </span>
-                            )}
-                          </span>
-                          {providers.length > 0 && (
-                            <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground @[58rem]/library:mt-0">
-                              {providers.map((a) => (
-                                <span key={a} className="inline-flex items-center gap-1">
-                                  {a === "claude" ? (
-                                    <ClaudeAI className="size-3" />
-                                  ) : (
-                                    <OpenAI className="size-3" />
-                                  )}
-                                  {assistantName[a]}
-                                </span>
-                              ))}
-                            </span>
-                          )}
-                        </span>
-                        {item.section !== "skills" && (
-                          <ChevronRightIcon
-                            aria-hidden
-                            className="size-4 shrink-0 text-muted-foreground"
-                          />
-                        )}
-                      </Link>
-                      {item.section === "skills" && (
-                        <LibrarySkillTrigger
-                          compact
-                          item={item}
-                          preferredAssistant={
-                            assistant ?? (providers.length === 1 ? (providers[0] ?? null) : null)
-                          }
-                        />
-                      )}
-                    </div>
-                  );
-                })}
-                {visibleExternal.map((entry) => (
-                  <article
-                    key={entry.id}
-                    className="border-b border-border/65 px-4 py-3 last:border-b-0 @[42rem]/library:px-5"
-                  >
-                    <h4 className="text-sm font-semibold">{entry.id}</h4>
-                    <p className="my-1 text-sm leading-5 text-muted-foreground">{entry.reason}</p>
-                    {/^https?:\/\//iu.test(entry.source) && (
-                      <a
-                        className="inline-flex items-center gap-1 text-xs underline"
-                        target="_blank"
-                        rel="noreferrer"
-                        href={entry.source}
-                      >
-                        {entry.source_label}
-                        <ExternalLinkIcon aria-hidden className="size-3" />
-                      </a>
-                    )}
-                  </article>
-                ))}
-              </div>
-            </section>
+                <SelectTrigger aria-label={gt("Assistant")} className="min-w-0">
+                  <AssistantIcon aria-hidden />
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectPopup alignItemWithTrigger={false}>
+                  {assistantOptions.map(({ value, label, Icon }) => (
+                    <SelectItem key={value} value={value}>
+                      <span className="flex items-center gap-2">
+                        <Icon aria-hidden />
+                        {label}
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectPopup>
+              </Select>
+            </div>
+            <WorkspaceIconButton
+              size="icon"
+              variant="outline"
+              label={gt("Refresh")}
+              disabled={refreshing}
+              onClick={refresh}
+            >
+              <RefreshIcon size="md" refreshing={refreshing} />
+            </WorkspaceIconButton>
           </div>
-        </div>
-      </WorkspacePageContainer>
+        </WorkspacePageContainer>
+      </div>
+      <div
+        ref={mountResults}
+        className="scrollbar-gutter-both min-h-0 flex-1 overflow-y-auto overscroll-contain"
+      >
+        <WorkspacePageContainer width="expanded" className="pt-4">
+          <section className="space-y-0.5">
+            <WorkspaceListHeading
+              icon={HeadingIcon}
+              label={currentLabel}
+              count={count}
+              announceCount
+            />
+            {(manifest.error || catalog.invalidManifest || list.data.truncated) && (
+              <p
+                role="status"
+                className="rounded-lg border border-warning/30 bg-warning-surface px-3 py-2 text-sm text-warning-foreground"
+              >
+                {manifest.error ??
+                  (catalog.invalidManifest
+                    ? gt("The skill manifest could not be read. Showing indexed files.")
+                    : gt("The project index is incomplete."))}
+              </p>
+            )}
+            {count === 0 && (
+              <Empty size="compact">
+                <EmptyMedia variant="icon">
+                  <SearchIcon />
+                </EmptyMedia>
+                <EmptyTitle>
+                  {searching || assistant
+                    ? gt("No matching entries.")
+                    : gt("This section is empty.")}
+                </EmptyTitle>
+                {!searching && !assistant && active === "skills" && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    render={<Link to="/ai-config" search={{ project: key, discover: true }} />}
+                  >
+                    <CompassIcon />
+                    {gt("Discover skills")}
+                  </Button>
+                )}
+                {assistant && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      resetScroll();
+                      setAssistant(null);
+                    }}
+                  >
+                    {gt("Show all assistants")}
+                  </Button>
+                )}
+                {query && (
+                  <Button variant="outline" size="sm" onClick={clearSearch}>
+                    {gt("Clear search")}
+                  </Button>
+                )}
+              </Empty>
+            )}
+            {visible.map((item) => {
+              const title =
+                item.section === "configuration" || item.section === "guides"
+                  ? item.title.split("/").at(-1)
+                  : item.title;
+              const providers = assistants.filter(
+                (a) =>
+                  (!assistant || a === assistant) && item.editions.some((e) => e.assistant === a),
+              );
+              const Icon = sectionIcons[item.section];
+              return (
+                <div
+                  key={item.section + "/" + item.title}
+                  className="flex items-center gap-2 rounded-md px-3 focus-within:bg-accent/50 hover:bg-accent/50"
+                >
+                  <Link
+                    to="/ai-config"
+                    search={{ project: key, file: item.first.path }}
+                    data-file={item.first.path}
+                    onClick={(event) => {
+                      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                        libraryScroll.current = results.current?.scrollTop ?? 0;
+                        returnToFile.current = item.first.path;
+                      }
+                    }}
+                    className="flex min-w-0 flex-1 items-start gap-2 rounded-md py-2.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  >
+                    <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-icon-muted" />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex min-w-0 items-baseline gap-2">
+                        <span className="truncate text-sm">{title}</span>
+                        {active === "all" && (
+                          <span className="shrink-0 text-xs text-muted-foreground">
+                            {labels[item.section]}
+                          </span>
+                        )}
+                      </span>
+                      <span
+                        className={cn(
+                          "line-clamp-2 wrap-anywhere text-xs leading-4 text-muted-foreground @xl/library:line-clamp-1",
+                          !item.first.description && "font-mono",
+                        )}
+                      >
+                        {item.first.description || item.first.path}
+                      </span>
+                    </span>
+                    {providers.length > 0 && (
+                      <span className="flex shrink-0 items-center gap-2 self-center text-xs text-muted-foreground">
+                        {providers.map((a) => {
+                          const ProviderIcon = assistantIcons[a];
+                          return (
+                            <span key={a} className="inline-flex items-center gap-1">
+                              <ProviderIcon aria-hidden className="size-3" />
+                              <span className="sr-only @2xl/library:not-sr-only">
+                                {assistantName[a]}
+                              </span>
+                            </span>
+                          );
+                        })}
+                      </span>
+                    )}
+                  </Link>
+                  {item.section === "skills" && (
+                    <LibrarySkillTrigger
+                      compact
+                      item={item}
+                      preferredAssistant={
+                        assistant ?? (providers.length === 1 ? (providers[0] ?? null) : null)
+                      }
+                    />
+                  )}
+                </div>
+              );
+            })}
+            {visibleExternal.map((entry) => (
+              <article key={entry.id} className="flex items-start gap-2 px-3 py-2.5">
+                <ExternalLinkIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-icon-muted" />
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-sm">{entry.id}</h3>
+                  <p className="text-xs leading-4 text-muted-foreground">{entry.reason}</p>
+                </div>
+                {/^https?:\/\//iu.test(entry.source) && (
+                  <a
+                    className="max-w-[35%] self-center truncate text-xs text-secondary-label hover:underline"
+                    target="_blank"
+                    rel="noreferrer"
+                    href={entry.source}
+                  >
+                    {entry.source_label}
+                  </a>
+                )}
+              </article>
+            ))}
+          </section>
+        </WorkspacePageContainer>
+      </div>
     </div>
   );
 }

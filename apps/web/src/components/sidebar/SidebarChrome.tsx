@@ -1,9 +1,9 @@
-import { ArrowLeftIcon, ChevronLeftIcon, ChevronRightIcon, SettingsIcon } from "lucide-react";
+import { ArrowLeftIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import type { EnvironmentMachineKind } from "@fieldpane/contracts";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
-import { useLocation, useNavigate } from "@tanstack/react-router";
+import { useLocation } from "@tanstack/react-router";
 
 import { useAtomValue } from "@effect/atom-react";
 import { useEnvironmentIdentificationMode } from "../../hooks/useSettings";
@@ -35,7 +35,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { isSidebarUtilityPage, useNavigateToMainApp } from "./mainAppLocation";
 import { SidebarThreadUndoNotice } from "./SidebarThreadUndoNotice";
 import { SidebarProviderUpdatePill } from "./SidebarProviderUpdatePill";
-import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "./SidebarUpdatePill";
+import { SidebarUpdateArchitectureWarning } from "./SidebarUpdatePill";
 import { observeResize } from "~/lib/observeResize";
 
 export const SidebarChromeHeader = memo(function SidebarChromeHeader({
@@ -188,41 +188,18 @@ function HistoryNavigationButton({
 }
 
 const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
-  const navigate = useNavigate();
   const navigateToMainApp = useNavigateToMainApp();
-  const gt = useGT();
   const { isMobile, setOpenMobile } = useSidebar();
   const isOnUtilityPage = useLocation({
     select: (location) => isSidebarUtilityPage(location.pathname),
   });
-  const closeMobileSidebar = () => {
-    if (isMobile) {
-      setOpenMobile(false);
-    }
-  };
-  const handleSettingsClick = () => {
-    closeMobileSidebar();
-    void navigate({ to: "/settings" });
-  };
-
   const handleBackClick = () => {
-    closeMobileSidebar();
+    if (isMobile) setOpenMobile(false);
     void navigateToMainApp();
   };
 
   return (
-    <SidebarMenu className="flex-row flex-wrap items-center group-data-[collapsible=icon]:[&>li~li]:hidden">
-      <SidebarMenuItem className="@container/utility min-w-9 flex-1 has-[~[data-sidebar-undo]]:flex-none group-data-[collapsible=icon]:min-w-8 group-data-[collapsible=icon]:flex-none">
-        <Tooltip>
-          <TooltipTrigger
-            render={<SidebarMenuButton aria-label={gt("Settings")} onClick={handleSettingsClick} />}
-          >
-            <SettingsIcon aria-hidden />
-            <span className="hidden @[7rem]/utility:inline">{gt("Settings")}</span>
-          </TooltipTrigger>
-          <TooltipPopup side="top">{gt("Settings")}</TooltipPopup>
-        </Tooltip>
-      </SidebarMenuItem>
+    <SidebarMenu className="flex-row flex-wrap items-center empty:hidden">
       {isOnUtilityPage ? (
         <SidebarMenuItem className="min-w-0 flex-1">
           <SidebarMenuButton onClick={handleBackClick}>
@@ -234,19 +211,16 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
         </SidebarMenuItem>
       ) : null}
       <SidebarThreadUndoNotice />
-      <SidebarUpdatePill />
     </SidebarMenu>
   );
 });
 
 export const SidebarChromeFooter = memo(function SidebarChromeFooter() {
   return (
-    <div className="border-t border-sidebar-border/70">
+    <div className="shrink-0 border-t border-sidebar-border/70 has-[ul:only-child:empty]:hidden">
       <SidebarFooter>
-        <div className="contents group-data-[collapsible=icon]:hidden">
-          <SidebarProviderUpdatePill />
-          <SidebarUpdateArchitectureWarning />
-        </div>
+        <SidebarProviderUpdatePill />
+        <SidebarUpdateArchitectureWarning />
         <SidebarUtilityMenu />
       </SidebarFooter>
     </div>

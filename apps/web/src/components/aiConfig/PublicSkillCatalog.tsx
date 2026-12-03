@@ -35,8 +35,9 @@ import ChatMarkdown from "../ChatMarkdown";
 import { Button } from "../ui/button";
 import { InputGroup, InputGroupInput, InputGroupAddon } from "../ui/input-group";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
-import catalogArt from "./catalog-index.webp";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
+import { WorkspaceListHeading } from "../WorkspaceListHeading";
+import { Empty, EmptyMedia, EmptyTitle } from "../ui/empty";
 import { WorkspacePageContainer } from "../WorkspacePageContainer";
 
 const catalogMarkdown = { inert: true };
@@ -239,60 +240,38 @@ export function PublicSkillCatalog({
 
   return (
     <div ref={browser} className="@container min-h-0 flex-1 overflow-auto">
-      <WorkspacePageContainer width="expanded" className="gap-5">
-        <div hidden={!!selected} className="space-y-5">
-          <div className="relative isolate overflow-hidden rounded-2xl bg-catalog-cover text-white">
-            <img
-              alt=""
-              src={catalogArt}
-              width={800}
-              height={533}
-              className="pointer-events-none absolute top-0 right-1 -z-10 h-[58%] w-1/4 object-contain object-center mask-l-from-65% @md:right-0 @md:h-full @md:w-[42%]"
-            />
-            <div className="max-w-xl px-5 py-6 @md:w-[67%] @lg:px-8 @lg:py-8">
-              <a
-                href="https://skills.sh"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-sm font-mono text-xs text-white/80 hover:text-white"
-              >
-                skills.sh <ArrowUpRightIcon className="size-3" aria-hidden />
-              </a>
-              <h2 className="mt-2 mb-5 text-3xl leading-none font-semibold tracking-tight @lg:text-4xl">
-                {gt("Discover skills")}
-              </h2>
-              <form
-                className="flex items-center gap-2"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  search(text);
-                }}
-              >
-                <div className="min-w-0 flex-1 rounded-lg bg-background text-foreground">
-                  <InputGroup>
-                    <InputGroupAddon>
-                      <SearchIcon aria-hidden />
-                    </InputGroupAddon>
-                    <InputGroupInput
-                      type="search"
-                      aria-label={gt("Search skills.sh")}
-                      placeholder={gt("Search skills.sh")}
-                      maxLength={100}
-                      value={text}
-                      onChange={(event) => {
-                        setText(event.target.value);
-                        if (!event.target.value.trim() && directory) setQuery(firstCatalogQuery);
-                      }}
-                    />
-                  </InputGroup>
-                </div>
-                <Button type="submit" variant="outline" disabled={text.trim().length < 2}>
-                  {gt("Search")}
-                </Button>
-              </form>
+      <WorkspacePageContainer width="expanded" className="gap-4">
+        <div hidden={!!selected} className="space-y-4">
+          <form
+            className="flex items-center gap-2"
+            onSubmit={(event) => {
+              event.preventDefault();
+              search(text);
+            }}
+          >
+            <div className="min-w-0 flex-1">
+              <InputGroup>
+                <InputGroupAddon>
+                  <SearchIcon aria-hidden />
+                </InputGroupAddon>
+                <InputGroupInput
+                  type="search"
+                  aria-label={gt("Search skills.sh")}
+                  placeholder={gt("Search skills.sh")}
+                  maxLength={100}
+                  value={text}
+                  onChange={(event) => {
+                    setText(event.target.value);
+                    if (!event.target.value.trim() && directory) setQuery(firstCatalogQuery);
+                  }}
+                />
+              </InputGroup>
             </div>
-          </div>
-          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-b pb-4">
+            <Button type="submit" variant="outline" disabled={text.trim().length < 2}>
+              {gt("Search")}
+            </Button>
+          </form>
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
             <ToggleGroup
               aria-label={gt("Skills")}
               value={[view]}
@@ -316,46 +295,44 @@ export function PublicSkillCatalog({
             <div className="flex min-w-0 max-w-full flex-wrap items-end gap-3">{controls}</div>
           </div>
           <section>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              {directory && (
-                <div
-                  className="flex flex-wrap items-center gap-1.5"
-                  role="group"
-                  aria-label={gt("Browse by topic")}
-                >
-                  {catalogTopics.map((item) => (
-                    <Button
-                      key={item.query}
-                      size="sm"
-                      variant={topic === item ? "default" : "outline"}
-                      aria-pressed={topic === item}
-                      onClick={() => {
-                        setText("");
-                        search(item.query);
-                      }}
-                    >
-                      {messages(item.label)}
-                    </Button>
-                  ))}
-                </div>
-              )}
-              <h3
-                className={directory && topic ? "sr-only" : "text-lg font-semibold tracking-tight"}
+            {directory && (
+              <div
+                className="mb-3 flex flex-wrap items-center gap-1.5"
+                role="group"
+                aria-label={gt("Browse by topic")}
               >
-                {directory
-                  ? topic
-                    ? messages(topic.label)
-                    : gt("Search results")
-                  : gt("Installed skills")}
-              </h3>
-              {rows && (
-                <span role="status" className="tabular-nums text-xs text-muted-foreground">
-                  {gt("{count, plural, one {{count} skill} other {{count} skills}}", {
-                    count: rows.length,
-                  })}
-                </span>
-              )}
-            </div>
+                {catalogTopics.map((item) => (
+                  <Button
+                    key={item.query}
+                    size="sm"
+                    variant={topic === item ? "default" : "outline"}
+                    aria-pressed={topic === item}
+                    onClick={() => {
+                      setText("");
+                      search(item.query);
+                    }}
+                  >
+                    {messages(item.label)}
+                  </Button>
+                ))}
+              </div>
+            )}
+            {rows && (
+              <WorkspaceListHeading
+                icon={directory ? LayersIcon : ArchiveIcon}
+                label={
+                  directory
+                    ? topic
+                      ? messages(topic.label)
+                      : gt("Search results")
+                    : gt("Installed skills")
+                }
+                count={gt("{count, plural, one {{count} skill} other {{count} skills}}", {
+                  count: rows.length,
+                })}
+                announceCount
+              />
+            )}
             {directory && results.error ? (
               problem(results.error, results.refresh)
             ) : !directory && installed.error ? (
@@ -377,7 +354,7 @@ export function PublicSkillCatalog({
                 )}
               </CatalogEmpty>
             ) : (
-              <ul className="grid min-w-0 grid-cols-1 gap-2.5 @xl:grid-cols-2">
+              <ul className="min-w-0 space-y-0.5">
                 {rows.map((item) => {
                   const present = installed.data?.some(
                     (key) => key.source === item.source && key.skillId === item.skillId,
@@ -386,15 +363,13 @@ export function PublicSkillCatalog({
                     <li key={item.source + "/" + item.skillId} className="min-w-0">
                       <button
                         type="button"
-                        className="group flex h-full w-full items-center gap-3 rounded-xl border bg-card p-3.5 text-start transition-colors hover:border-primary/35 hover:bg-accent/30 focus-visible:ring-2 focus-visible:ring-inset @lg:p-4"
+                        className="group flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-start outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                         onClick={(event) => open(item, event.currentTarget)}
                       >
                         <PublisherMark source={item.source} />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold">
-                            {catalogItemTitle(item)}
-                          </span>
-                          <span className="mt-0.5 block truncate font-mono text-xs text-muted-foreground">
+                          <span className="block truncate text-sm">{catalogItemTitle(item)}</span>
+                          <span className="block truncate font-mono text-xs text-muted-foreground">
                             {item.source}
                           </span>
                         </span>
@@ -621,12 +596,12 @@ function PublisherMark({ source, large = false }: { source: string; large?: bool
 }
 function CatalogEmpty({ text, children }: { text: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed bg-muted/20 px-4 py-8 text-center">
-      <ArchiveIcon aria-hidden className="size-6 text-muted-foreground" />
-      <p role="status" className="text-sm text-muted-foreground">
-        {text}
-      </p>
+    <Empty size="compact" role="status">
+      <EmptyMedia variant="icon">
+        <ArchiveIcon />
+      </EmptyMedia>
+      <EmptyTitle>{text}</EmptyTitle>
       {children}
-    </div>
+    </Empty>
   );
 }

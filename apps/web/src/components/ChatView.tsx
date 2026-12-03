@@ -316,6 +316,7 @@ import { NativeChildWorkDialog } from "./chat/NativeChildWorkDialog";
 import { ProviderSubagentBar } from "./chat/ProviderSubagentBar";
 import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
 import { resolveScrollToEndClearance } from "./composerFooterLayout";
+import { ReviewerControl } from "./chat/ReviewerControl";
 import { ChatHeader } from "./chat/ChatHeader";
 import { useSideChat } from "./chat/useSideChat";
 import { sideThreadComposer, sideThreadKindOf } from "@fieldpane/client-runtime/side-thread";
@@ -1980,6 +1981,20 @@ export default function ChatView(props: ChatViewProps) {
     () => (embedded ? undefined : subscribeSnapShotComposerFocus(focusComposerStable)),
     [embedded, focusComposerStable],
   );
+  const draftReviewFix = useStableCallback((request: string) => {
+    const composer = composerRef.current;
+    const prefix = composer?.getSendContext().prompt.length ? "\n\n" : "";
+    if (!composer?.insertTextAtEnd(prefix + request)) {
+      toastManager.add({
+        type: "error",
+        title: gt("Unable to add to chat"),
+        description: gt("The composer is busy; try again once it is ready."),
+      });
+      return false;
+    }
+    scheduleComposerFocusStable();
+    return true;
+  });
   const insertArtifactTemplate = (template: CodexArtifactTemplate) => {
     const composer = composerRef.current;
     if (!composer) return;
@@ -3558,6 +3573,22 @@ export default function ChatView(props: ChatViewProps) {
             {!rightPanelControlsAtRoot && !rightPanelControlsInPanel ? panelLayoutControls : null}
             {inlineRightPanelOwnsTitleBar ? threadPanelHeaderControl : null}
             <ChatHeader
+              reviewerControl={
+                isServerThread && serverConfig?.environment.capabilities.threadReviewer ? (
+                  <ReviewerControl
+                    key={activeThread.id}
+                    environmentId={activeThread.environmentId}
+                    threadId={activeThread.id}
+                    providers={
+                      providersByEnvironment.get(activeThread.environmentId) ?? EMPTY_PROVIDERS
+                    }
+                    onDraftFix={draftReviewFix}
+                    timestampFormat={timestampFormat}
+                    reviewer={serverProjection?.thread.reviewer}
+                    canOperate={canOperateThread}
+                  />
+                ) : null
+              }
               activeThreadEnvironmentId={activeThread.environmentId}
               activeThreadId={activeThread.id}
               isServerThread={isServerThread}

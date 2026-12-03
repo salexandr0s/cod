@@ -78,6 +78,8 @@ test(
       };
 
       await discover();
+      await expect(screen.getByRole("main", "Discover projects")).toBeVisible();
+      await expect(screen.getByRole("dialog")).toHaveCount(0);
       const folderPath = screen.getByLabel("Folder path");
       await folderPath.fill(parent + "/");
       await screen.getByRole("button", "services", { exact: true }).tap();
@@ -122,14 +124,14 @@ test(
       await expect
         .poll(() =>
           browser.evaluate(() => {
-            const dialog = document.querySelector('[role="dialog"]');
-            const footer = dialog
+            const page = document.querySelector("main");
+            const footer = page
               ?.querySelector('[data-slot="dialog-footer"]')
               ?.getBoundingClientRect();
             return (
-              !!dialog &&
+              !!page &&
               !!footer &&
-              dialog.scrollWidth <= dialog.clientWidth + 1 &&
+              page.scrollWidth <= page.clientWidth + 1 &&
               footer.bottom <= window.innerHeight + 1
             );
           }),

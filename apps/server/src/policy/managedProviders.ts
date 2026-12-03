@@ -417,6 +417,9 @@ export function makeManagedProviders(
       reviewGuideModelSelection: allowedSelection(settings, settings.reviewGuideModelSelection)
         ? settings.reviewGuideModelSelection
         : null,
+      reviewerModelSelection: allowedSelection(settings, settings.reviewerModelSelection)
+        ? settings.reviewerModelSelection
+        : null,
     };
     cache.set(settings, result);
     return result;

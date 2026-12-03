@@ -28,7 +28,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "../ui/menu";
-import { useOptionalSettingsScope } from "./SettingsScopeContext";
+import { useOptionalSettingsScope, useSettingsScope } from "./SettingsScopeContext";
 import { resolveSettingsScope, type SettingsScopeSearch } from "./settingsScope";
 import {
   ALL_CHECKOUTS_VALUE,
@@ -66,6 +66,28 @@ interface SettingsScopeMenuProps {
   readonly environments: readonly EnvironmentPresentation[];
   readonly singleEnvironment: boolean;
   readonly onChange: (next: SettingsScopeSearch) => void;
+}
+
+export function ScheduledTaskScopePickers() {
+  const scope = useSettingsScope();
+  const { environments } = useEnvironments();
+  const props = {
+    value: scope.search,
+    groups: scope.groups,
+    environments,
+    singleEnvironment: false,
+    onChange: scope.selectScope,
+  };
+  const group = scope.groups.find((entry) => entry.projectKey === props.value.project);
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <ProjectScopeMenu {...props} />
+      <EnvironmentScopeMenu {...props} />
+      {group && settingsScopeCheckoutChoices(group, props.value).length > 0 && (
+        <CheckoutScopeMenu {...props} />
+      )}
+    </div>
+  );
 }
 
 export function SettingsScopeSentence() {

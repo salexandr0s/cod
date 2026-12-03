@@ -124,7 +124,7 @@ describe("collectServerUpdateTargets", () => {
         entry.label,
         entry.reason,
       ]),
-    ).toEqual([["off", "Example Corp manages fieldpane updates."]]);
+    ).toEqual([["off", "Example Corp manages Fieldpane updates."]]);
     expect(
       collectServerUpdateTargets(
         machines.map((entry) => ({
@@ -257,7 +257,7 @@ describe("collectChannelSwitchTargets", () => {
       ["old-desktop", "needs a newer desktop app"],
       [
         "no-nightly",
-        "Example Corp manages fieldpane updates. Only stable releases can be installed.",
+        "Example Corp manages Fieldpane updates. Only stable releases can be installed.",
       ],
     ]);
   });

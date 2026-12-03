@@ -1,9 +1,11 @@
+import { reviewerModelOptions } from "@fieldpane/client-runtime/thread-reviewer";
 import { T, useGT, msg, useMessages } from "gt-react-native";
 import { Button } from "../../components/ui/Button";
 import {
   type AgentFeedbackMode,
   AuthSettingsWriteScope,
   isManagedSettingPath,
+  reviewerModelLabel,
   type ServerSettingsPatch,
 } from "@fieldpane/contracts";
 import { useEnvironmentsWithScope } from "../../state/session";
@@ -11,13 +13,14 @@ import { AutoSettleDaysField } from "./components/AutoSettleDaysField";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
-import type { ComponentProps } from "react";
+import { useState, type ComponentProps } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DEFAULT_SERVER_SETTINGS } from "@fieldpane/contracts";
 import { supportsSharedSettingsSync } from "@fieldpane/client-runtime/state/shared-settings";
 import { AppText as Text } from "../../components/ui/AppText";
+import { useServerConfigs } from "../../state/entities";
 import { useEnvironments } from "../../state/environments";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
 import { serverEnvironment } from "../../state/server";
@@ -82,6 +85,8 @@ export function AutoSettleSettingsRows(props: {
   readonly pending: boolean;
 }) {
   const gt = useGT();
+  const configs = useServerConfigs();
+  const [choosingReviewer, setChoosingReviewer] = useState(false);
   const { selectedTargets, projectGroups, selectedProjectKey } = useSettingsEnvironmentFilter();
   const selectedProject = projectGroups.find((group) => group.key === selectedProjectKey);
   const writableEnvironments = useEnvironmentsWithScope(selectedTargets, AuthSettingsWriteScope);
@@ -132,9 +137,73 @@ export function AutoSettleSettingsRows(props: {
   const disabledFor = (...keys: string[]) =>
     disabled || managedSettingReason(displayTargets, keys) !== undefined;
   const afterDays = referenceSettings.sidebarAutoSettleAfterDays;
+  const reviewer = referenceSettings.reviewerModelSelection;
+  const sameReviewer = displayTargets.every(
+    ({ settings }) =>
+      settings.reviewerModelSelection?.instanceId === reviewer?.instanceId &&
+      settings.reviewerModelSelection?.model === reviewer?.model,
+  );
+  const providers = configs.get(reference.environment.environmentId)?.providers ?? [];
 
   return (
     <View className="gap-6">
+      {displayTargets.every(
+        (t) => t.environment.serverConfig.environment.capabilities.threadReviewer,
+      ) && (
+        <SettingsSection title={gt("Default reviewer")}>
+          <Button
+            tone="text"
+            label={
+              !sameReviewer
+                ? gt("Mixed")
+                : reviewer
+                  ? reviewerModelLabel(reviewer, providers)
+                  : gt("Automatic")
+            }
+            disabled={disabledFor("reviewerModelSelection")}
+            onPress={() => setChoosingReviewer(!choosingReviewer)}
+          />
+          {choosingReviewer && (
+            <>
+              <SettingsChoiceRow
+                label={gt("Automatic")}
+                description={gt(
+                  "Automatic pairs Codex with Claude when available and falls back to the coding model.",
+                )}
+                selected={sameReviewer && !reviewer}
+                disabled={disabledFor("reviewerModelSelection")}
+                onPress={() => {
+                  props.write({ reviewerModelSelection: null });
+                  setChoosingReviewer(false);
+                }}
+              />
+              {reviewerModelOptions(
+                displayTargets.map((t) => ({
+                  providers: configs.get(t.environment.environmentId)?.providers ?? [],
+                  settings: t.settings,
+                  projectId: t.projectId,
+                })),
+              ).map((option) => (
+                <SettingsChoiceRow
+                  key={option.key}
+                  label={option.name}
+                  description={option.providerName}
+                  selected={
+                    sameReviewer &&
+                    reviewer?.instanceId === option.selection.instanceId &&
+                    reviewer?.model === option.selection.model
+                  }
+                  disabled={disabledFor("reviewerModelSelection")}
+                  onPress={() => {
+                    props.write({ reviewerModelSelection: option.selection });
+                    setChoosingReviewer(false);
+                  }}
+                />
+              ))}
+            </>
+          )}
+        </SettingsSection>
+      )}
       {!projectSelected ? (
         <SettingsSection title={gt("Usage limits")}>
           <SettingsSwitchRow

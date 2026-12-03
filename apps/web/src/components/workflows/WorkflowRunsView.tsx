@@ -75,7 +75,6 @@ export function WorkflowsEmpty({
 export function WorkflowRunsView({
   environmentId,
   selectedRunId,
-  paneOpen,
   shownTab,
   onSelect,
   onOpenThread,
@@ -84,8 +83,6 @@ export function WorkflowRunsView({
 }: {
   readonly environmentId: EnvironmentId;
   readonly selectedRunId: string | null;
-  /** Something is open beside the run, so the list makes room below `xl`. */
-  readonly paneOpen: boolean;
   /** What shows beside the run, so what opened it can say so. */
   readonly shownTab: WorkflowPaneTab | null;
   readonly onSelect: (runId: string | null) => void;
@@ -224,16 +221,14 @@ export function WorkflowRunsView({
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       {problemAlert}
-      <div className="flex min-h-0 min-w-0 flex-1">
-        {/* Below md there is room for one of the two: the list, or the run picked from it. */}
+      <div className="@container/runs flex min-h-0 min-w-0 flex-1">
         <div
           className={cn(
-            "min-h-0 w-full shrink-0 flex-col md:w-72 md:border-e",
-            selectedRunId === null ? "flex" : "hidden",
-            paneOpen ? "xl:flex" : "md:flex",
+            "min-h-0 w-full shrink-0 flex-col @3xl/runs:w-72 @3xl/runs:border-e",
+            selectedRunId === null ? "flex" : "hidden @3xl/runs:flex",
           )}
         >
-          <div className="space-y-2 p-2 pb-1">
+          <div className="space-y-2 px-3 pt-3 pb-2">
             <ToggleGroup
               aria-label={gt("Which runs")}
               className="w-full *:flex-1"
@@ -286,7 +281,7 @@ export function WorkflowRunsView({
             )}
           </div>
           <ScrollArea className="min-h-0 flex-1">
-            <nav aria-label={gt("Workflow runs")} className="p-2 pt-1">
+            <nav aria-label={gt("Workflow runs")} className="px-2 pt-1 pb-3">
               {listed.length === 0 ? (
                 <p className="px-2 py-6 text-center text-xs text-muted-foreground">
                   {section?.neverRan ? gt("Has not run yet.") : m(NOTHING[tab])}
@@ -318,7 +313,7 @@ export function WorkflowRunsView({
         <ScrollArea
           className={cn(
             "@container/feed min-h-0 min-w-0 flex-1",
-            selectedRunId === null ? "hidden md:block" : "block",
+            selectedRunId === null ? "hidden @3xl/runs:block" : "block",
           )}
         >
           {shown === null ? (
@@ -361,17 +356,19 @@ function WorkflowRunListItem({
         type="button"
         aria-current={current ? "true" : undefined}
         className={cn(
-          "flex w-full cursor-pointer flex-col gap-0.5 rounded-lg px-2 py-1.5 text-left focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:outline-none focus-visible:ring-inset",
+          "flex w-full cursor-pointer flex-col gap-0.5 rounded-md px-3 py-2 text-start focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:outline-none focus-visible:ring-inset",
           current ? "bg-accent" : "hover:bg-accent/50",
         )}
         onClick={() => onSelect(run.runId)}
       >
-        <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-          <WorkflowChip name={run.workflow} />
-          <span className="min-w-0 flex-1 truncate">{run.workflow}</span>
+        <span className="flex min-w-0 items-center gap-1.5">
+          <span className="min-w-0 flex-1 truncate text-sm text-foreground">{run.title}</span>
           <WorkflowStateWord node={node} />
         </span>
-        <span className="truncate text-sm text-foreground">{run.title}</span>
+        <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+          <WorkflowChip name={run.workflow} />
+          <span className="truncate">{run.workflow}</span>
+        </span>
         <span className="flex min-w-0 gap-1.5 text-xs text-muted-foreground">
           <span className="min-w-0 flex-1 truncate">{workflowRunNow(node, m)}</span>
           <span className="shrink-0">

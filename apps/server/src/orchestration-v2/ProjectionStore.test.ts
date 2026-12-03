@@ -1708,6 +1708,54 @@ it.effect("shells flag a latest run triggered by a provider background wake", ()
   }).pipe(Effect.provide(layerTest)),
 );
 
+it.effect(
+  "a long command tail retains the edited file and only the latest finished commands for review",
+  () =>
+    Effect.gen(function* () {
+      const store = yield* ProjectionStore.ProjectionStoreV2;
+      const threadId = yield* addRolledBackRecoveryCandidate("review-activity");
+      const { turnItems, runs } = yield* store.getThreadProjection(threadId);
+      const command = turnItems.find((item) => item.type === "command_execution")!;
+      const runId = runs[0]!.id;
+      const at = yield* DateTime.now;
+      for (let ordinal = 2; ordinal <= 20; ordinal++) {
+        const row = {
+          ...command,
+          ordinal,
+          id: TurnItemId.make(`review-activity:${ordinal}`),
+          status: "completed" as const,
+          completedAt: at,
+        };
+        yield* store.apply({
+          id: EventId.make(`review-activity:${ordinal}`),
+          threadId,
+          type: "turn-item.updated",
+          occurredAt: at,
+          payload:
+            ordinal === 2
+              ? { ...row, type: "file_change", fileName: "math.js" }
+              : ordinal === 20
+                ? { ...row, status: "running", completedAt: null }
+                : row,
+        });
+      }
+      const evidence = yield* store.getReviewActivity(threadId, runId);
+      assert.deepEqual(
+        evidence.map((item) => [item.type, item.ordinal]),
+        [
+          ["file_change", 2],
+          ["command_execution", 17],
+          ["command_execution", 18],
+          ["command_execution", 19],
+        ],
+      );
+      assert.deepEqual(
+        yield* store.getReviewActivity(ThreadId.make("different-thread"), runId),
+        [],
+      );
+    }).pipe(Effect.provide(layerTest)),
+);
+
 it.effect("SQL queue readiness skips held runs without bypassing active work", () =>
   Effect.gen(function* () {
     const store = yield* ProjectionStore.ProjectionStoreV2;

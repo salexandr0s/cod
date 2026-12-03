@@ -178,7 +178,6 @@ const page = (
   <WorkflowRunsView
     environmentId={environmentId}
     selectedRunId={selectedRunId}
-    paneOpen={shownTab !== null}
     shownTab={shownTab}
     onSelect={on.select ?? vi.fn()}
     onOpenThread={on.thread ?? vi.fn()}
@@ -188,6 +187,20 @@ const page = (
 );
 
 describe("WorkflowRunsView", () => {
+  it("shows a way back when the run occupies a narrow pane in a wide window", async () => {
+    setup({ runs: [run({ runId: "ship", title: "Ship release" })], questions: [] }, {});
+    const select = vi.fn();
+    await using _desktop = await desktop();
+    await using screen = await render(<div className="w-96">{page("ship", { select })}</div>);
+
+    await expect.element(screen.getByRole("article", { name: "Ship release" })).toBeVisible();
+    await expect
+      .element(screen.getByRole("navigation", { name: "Workflow runs" }))
+      .not.toBeInTheDocument();
+    await screen.getByRole("button", { name: "Back to the list of runs" }).click();
+    expect(select).toHaveBeenCalledWith(null);
+  });
+
   it("opens on the question that waits, and answers it with the reason given", async () => {
     setup(
       {

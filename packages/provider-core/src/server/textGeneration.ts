@@ -118,6 +118,16 @@ export interface TranscriptionPostProcessingResult {
 }
 
 export interface ProviderTextGeneration {
+  /** A tool-free pass over supplied evidence, in an isolated working folder. */
+  readonly generateThreadReview?: (input: {
+    cwd: string;
+    context: string;
+    modelSelection: ModelSelection;
+  }) => Effect.Effect<
+    typeof import("@fieldpane/contracts").ThreadReviewOutput.Type,
+    TextGenerationError
+  >;
+
   readonly generateTranscriptionPostProcessing: (
     input: TranscriptionPostProcessingInput,
   ) => Effect.Effect<TranscriptionPostProcessingResult, TextGenerationError>;

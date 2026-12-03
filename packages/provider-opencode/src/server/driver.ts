@@ -230,6 +230,11 @@ function selectOpenCodeRuntimeTextGeneration(
         v1: v1.generateThreadTitle(input),
         v2: v2.generateThreadTitle(input),
       }),
+    generateThreadReview: (input) =>
+      byOpenCodeRuntime(resolve, {
+        v1: v1.generateThreadReview!(input),
+        v2: v2.generateThreadReview!(input),
+      }),
     generateReviewGuide: (input) =>
       byOpenCodeRuntime(resolve, {
         v1: v1.generateReviewGuide(input),

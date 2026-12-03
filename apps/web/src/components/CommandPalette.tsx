@@ -1,3 +1,4 @@
+import { isAppModalPage } from "./sidebar/mainAppLocation";
 import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { decodeMsg, msg, T, useGT, useMessages, Var } from "gt-react";
 import { openDiscoverProjects } from "./DiscoverProjectsDialog";
@@ -78,6 +79,7 @@ import {
   MessageSquareIcon,
   PaletteIcon,
   RotateCcwIcon,
+  CalendarClockIcon,
   SettingsIcon,
   MonitorIcon,
   PinIcon,
@@ -276,6 +278,7 @@ import { Checkbox } from "./ui/checkbox";
 import { ProjectFilePicker } from "./files/ProjectFilePicker";
 import { openLinkPullRequestDialog } from "./pullRequest/LinkPullRequestDialog";
 import { canShareWithGuestAtom } from "./chat/guestShareAvailability";
+import { showReviewerDialog } from "./chat/reviewerDialogState";
 import { openGuestShareDialog } from "./chat/guestShareDialogState";
 import { openUseInAnotherApp } from "./mcp/UseInAnotherAppDialog";
 import { ProjectContentSearchDialog } from "./search/ProjectContentSearchDialog";
@@ -1543,6 +1546,17 @@ function OpenCommandPaletteDialog(props: {
     });
   }
 
+  if (activeThread && activeThreadServerConfig?.environment.capabilities.threadReviewer) {
+    const target = scopeThreadRef(activeThread.environmentId, activeThread.id);
+    actionItems.push({
+      kind: "action",
+      value: "action:chat-reviewer",
+      searchTerms: ["review", "reviewer", "findings"],
+      title: gt("Review findings"),
+      icon: <MessageSquareIcon className={ITEM_ICON_CLASS} />,
+      run: async () => showReviewerDialog(target),
+    });
+  }
   if (activeThread !== null && canShareActiveThreadWithGuest) {
     const threadRef = scopeThreadRef(activeThread.environmentId, activeThread.id);
     actionItems.push({
@@ -1669,7 +1683,10 @@ function OpenCommandPaletteDialog(props: {
     searchTerms: ["discover", "scan", "repositories", "worktree", "folder"],
     title: gt("Discover projects"),
     icon: <FolderSearchIcon className={ITEM_ICON_CLASS} />,
-    run: async () => openDiscoverProjects(),
+    run: async () => {
+      if (isAppModalPage(pathname)) openDiscoverProjects();
+      else await navigate({ to: "/discover-projects" });
+    },
   });
 
   if (wslAddProjectEnvironmentOption) {
@@ -1756,12 +1773,11 @@ function OpenCommandPaletteDialog(props: {
     title: gt("Use Fieldpane in another app (MCP)"),
     icon: <PlugIcon className={ITEM_ICON_CLASS} />,
     run: async () => {
-      openUseInAnotherApp(
+      const environmentId =
         currentProjectEnvironmentId ??
-          (paletteRouteTarget?.kind === "server"
-            ? paletteRouteTarget.threadRef.environmentId
-            : null),
-      );
+        (paletteRouteTarget?.kind === "server" ? paletteRouteTarget.threadRef.environmentId : null);
+      if (isAppModalPage(pathname)) openUseInAnotherApp(environmentId);
+      else await navigate({ to: "/connect-app", search: environmentId ? { environmentId } : {} });
     },
   });
 
@@ -1799,6 +1815,19 @@ function OpenCommandPaletteDialog(props: {
       await navigate({ to: "/ai-config" });
     },
   });
+
+  if (!isAppModalPage(pathname)) {
+    actionItems.push({
+      kind: "action",
+      value: "action:scheduled-tasks",
+      title: gt("Scheduled tasks"),
+      searchTerms: ["schedule", "tasks", "automations"],
+      icon: <CalendarClockIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        await navigate({ to: "/scheduled-tasks" });
+      },
+    });
+  }
 
   actionItems.push({
     kind: "action",
@@ -1900,30 +1929,32 @@ function OpenCommandPaletteDialog(props: {
   // word starts and typo tolerance as threads.
   const settingsSearchItems: CommandPaletteActionItem[] = settingsForThisPlatform(
     availableSettingsSearchItems,
-  ).map((item) => ({
-    kind: "action",
-    value: `setting:${item.id}`,
-    // Matches the English and the displayed language, like the settings search.
-    searchTerms: [
-      item.title,
-      SETTINGS_SECTION_LABELS[item.to],
-      ...(item.searchTerms ?? []),
-    ].flatMap((term) => [messages(term), decodeMsg(term)]),
-    title: messages(item.title),
-    description: gt("Settings · {section}", {
-      section: messages(SETTINGS_SECTION_LABELS[item.to]),
-    }),
-    ...(item.secondary ? { secondary: true } : {}),
-    icon: <SettingsIcon className={ITEM_ICON_CLASS} />,
-    run: async () => {
-      await navigate({
-        to: item.to,
-        hash: item.targetId ?? item.id,
-        replace: pathname === item.to,
-        hashScrollIntoView: false,
-      });
-    },
-  }));
+  )
+    .filter((item) => item.id !== "scheduled-tasks" || isAppModalPage(pathname))
+    .map((item) => ({
+      kind: "action",
+      value: `setting:${item.id}`,
+      // Matches the English and the displayed language, like the settings search.
+      searchTerms: [
+        item.title,
+        SETTINGS_SECTION_LABELS[item.to],
+        ...(item.searchTerms ?? []),
+      ].flatMap((term) => [messages(term), decodeMsg(term)]),
+      title: messages(item.title),
+      description: gt("Settings · {section}", {
+        section: messages(SETTINGS_SECTION_LABELS[item.to]),
+      }),
+      ...(item.secondary ? { secondary: true } : {}),
+      icon: <SettingsIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        await navigate({
+          to: item.to,
+          hash: item.targetId ?? item.id,
+          replace: pathname === item.to,
+          hashScrollIntoView: false,
+        });
+      },
+    }));
   const sourceSelectionViewValue =
     addProjectEnvironmentId === null ? null : `sources:${addProjectEnvironmentId}`;
   const activeGroups =

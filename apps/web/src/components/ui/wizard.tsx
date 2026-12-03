@@ -145,17 +145,21 @@ export function WizardSteps({
 export function WizardPanel({
   children,
   holdHeight = false,
+  surface = "dialog",
   className,
 }: {
   readonly children: ReactNode;
   readonly holdHeight?: boolean;
+  readonly surface?: "dialog" | "workspace";
   readonly className?: string;
 }) {
   return (
     <div
       data-slot="dialog-panel"
       className={cn(
-        "min-w-0 space-y-4 bg-background/80 px-6 py-5 ring-1 ring-black/5 dark:bg-white/2 dark:ring-white/5",
+        "min-w-0 space-y-4 px-6 py-5",
+        surface === "dialog" &&
+          "bg-background/80 ring-1 ring-black/5 dark:bg-white/2 dark:ring-white/5",
         className,
       )}
     >

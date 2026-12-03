@@ -28,23 +28,23 @@ describe("AppRouteModal", () => {
   });
 
   it("returns focus to the opener when Esc closes it", async () => {
-    const opener = <button type="button">Open usage</button>;
+    const opener = <button type="button">Open settings</button>;
     await using screen = await render(opener, { router: "/" });
-    const openerButton = screen.getByRole("button", { name: "Open usage" });
+    const openerButton = screen.getByRole("button", { name: "Open settings" });
     (openerButton.element() as HTMLElement).focus();
 
     await screen.rerender(
       <>
         {opener}
-        <AppRouteModal label="Usage">
-          <p>Usage</p>
+        <AppRouteModal label="Settings">
+          <p>Settings</p>
         </AppRouteModal>
       </>,
     );
-    await expect.element(page.getByRole("dialog", { name: "Usage" })).toHaveFocus();
+    await expect.element(page.getByRole("dialog", { name: "Settings" })).toHaveFocus();
     await userEvent.keyboard("{Escape}");
 
-    await expect.element(page.getByRole("dialog", { name: "Usage" })).not.toBeInTheDocument();
+    await expect.element(page.getByRole("dialog", { name: "Settings" })).not.toBeInTheDocument();
     await expect.element(openerButton).toHaveFocus();
   });
 

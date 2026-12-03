@@ -122,9 +122,9 @@ function TooltipPositioner(props: TooltipPrimitive.Positioner.Props) {
 function TooltipPopup({
   className,
   align = "center",
-  sideOffset = 4,
-  side = "top",
   variant = "default",
+  side = variant === "rail" ? "right" : "top",
+  sideOffset = 4,
   anchor,
   children,
   ...props
@@ -132,7 +132,7 @@ function TooltipPopup({
   align?: TooltipPrimitive.Positioner.Props["align"];
   side?: TooltipPrimitive.Positioner.Props["side"];
   sideOffset?: TooltipPrimitive.Positioner.Props["sideOffset"];
-  variant?: "default" | "glass" | "code";
+  variant?: "default" | "glass" | "code" | "rail";
   anchor?: TooltipPrimitive.Positioner.Props["anchor"];
 }) {
   return (
@@ -147,12 +147,17 @@ function TooltipPopup({
             variant === "code"
               ? "max-w-120 wrap-anywhere text-left font-mono text-[11px] leading-relaxed"
               : "max-w-80 wrap-anywhere whitespace-normal leading-snug",
+            variant === "rail" &&
+              "rounded-2xl border-sidebar-border text-sm shadow-sm before:hidden dark:bg-[color-mix(in_srgb,var(--popover)_92%,var(--popover-foreground))]",
             className,
           )}
           data-slot="tooltip-popup"
           {...props}
         >
-          <div className="min-w-0 px-2 py-1" data-slot="tooltip-viewport">
+          <div
+            className={variant === "rail" ? "min-w-0 px-3 py-1" : "min-w-0 px-2 py-1"}
+            data-slot="tooltip-viewport"
+          >
             {children}
           </div>
         </TooltipPrimitive.Popup>

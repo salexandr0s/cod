@@ -79,6 +79,10 @@
       "types": "./src/diffFileOrder.ts",
       "default": "./src/diffFileOrder.ts"
     },
+    "./thread-reviewer": {
+      "types": "./src/threadReviewer.ts",
+      "default": "./src/threadReviewer.ts"
+    },
     "./handoff": {
       "types": "./src/handoff.ts",
       "default": "./src/handoff.ts"

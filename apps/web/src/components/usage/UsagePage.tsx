@@ -9,7 +9,13 @@ import {
   type UsageProviderKind,
   type UsageSummaryInput,
 } from "@fieldpane/contracts";
-import { CircleAlertIcon, ChevronDownIcon, InfoIcon, SlidersHorizontalIcon } from "lucide-react";
+import {
+  CircleAlertIcon,
+  ChevronDownIcon,
+  InfoIcon,
+  SlidersHorizontalIcon,
+  XIcon,
+} from "lucide-react";
 import { T, useGT, useLocale, useMessages, Var } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { settlePromise } from "@fieldpane/client-runtime/state/runtime";
@@ -57,7 +63,7 @@ import {
   formatUsageContractMismatch,
   usageSourceMessages,
 } from "@fieldpane/shared/usageFormatCopy";
-import { Button, InlineButton } from "../ui/button";
+import { InlineButton } from "../ui/button";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import {
   Menu,
@@ -69,7 +75,11 @@ import {
 } from "../ui/menu";
 import { ScrollArea } from "../ui/scroll-area";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
-import { AppRouteModal, AppRouteModalClose } from "../AppRouteModal";
+import { SidebarInset } from "../ui/sidebar";
+import { WorkspaceIconButton } from "../WorkspaceIconButton";
+import { WorkspacePageHeader } from "../WorkspacePageHeader";
+import { useNavigateToMainApp } from "../sidebar/mainAppLocation";
+import { isElectron } from "../../env";
 import { Skeleton } from "../ui/skeleton";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
@@ -178,6 +188,7 @@ function UsageModelDialogHost({
 }
 
 export function UsagePage() {
+  const closeUsage = useNavigateToMainApp();
   const [preferences, setPreferences] = useState(readUsagePagePreferences);
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
   const hour12 = usePrimarySettings((settings) => resolveHour12(settings.timestampFormat));
@@ -373,7 +384,7 @@ export function UsagePage() {
   const windowOptionLabel = WINDOW_OPTIONS.find((option) => option.days === windowDays)?.label;
   const metricOptionLabel = METRIC_OPTIONS.find((option) => option.value === metric)?.label;
   const topbarContent = (
-    <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-2 @4xl/usage-header:flex">
+    <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-2 @max-lg/usage-page:grid-cols-1 @max-lg/usage-page:gap-y-1 @4xl/usage-header:flex">
       <WorkspaceBreadcrumb ariaLabel={gt("Usage breadcrumb")} className="min-w-0">
         <WorkspaceBreadcrumbItem>
           <h1>
@@ -443,16 +454,14 @@ export function UsagePage() {
             </Toggle>
           ))}
         </ToggleGroup>
-        <Button
+        <WorkspaceIconButton
           onClick={refreshWindow}
-          aria-label={showingLimits ? gt("Refresh limits") : gt("Refresh usage")}
+          label={showingLimits ? gt("Refresh limits") : gt("Refresh usage")}
           aria-busy={isRefreshing}
           disabled={isRefreshing || (!showingLimits && !canReadDiagnostics)}
-          size="icon-sm"
-          variant="ghost"
         >
           <RefreshIcon size="sm" refreshing={isRefreshing} />
-        </Button>
+        </WorkspaceIconButton>
       </div>
       <div className="ms-auto flex shrink-0 items-center justify-end gap-1 @4xl/usage-header:hidden">
         {showingLimits ? null : (
@@ -500,80 +509,84 @@ export function UsagePage() {
             ))}
           </SelectPopup>
         </Select>
-        <Button
+        <WorkspaceIconButton
           onClick={refreshWindow}
-          aria-label={showingLimits ? gt("Refresh limits") : gt("Refresh usage")}
+          label={showingLimits ? gt("Refresh limits") : gt("Refresh usage")}
           aria-busy={isRefreshing}
           disabled={isRefreshing || (!showingLimits && !canReadDiagnostics)}
-          size="icon-sm"
-          variant="ghost"
         >
           <RefreshIcon size="sm" refreshing={isRefreshing} />
-        </Button>
+        </WorkspaceIconButton>
       </div>
     </div>
   );
 
   return (
-    <AppRouteModal label={gt("Usage")}>
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <header className="@container/usage-header flex min-h-12 shrink-0 items-center gap-1 border-b ps-5 pe-2">
-          {topbarContent}
-          <AppRouteModalClose />
-        </header>
-
-        <ScrollArea className="min-h-0 flex-1" observeContent>
-          <WorkspacePageContainer width="wide">
-            {selectedEnvironments.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                {environments.length === 0
-                  ? showingLimits
-                    ? gt("Connect an environment to see limits.")
-                    : gt("Connect an environment to see usage.")
-                  : showingLimits
-                    ? gt("Select an environment to see limits.")
-                    : gt("Select an environment to see usage.")}
-              </p>
-            ) : showingLimits ? (
-              <UsageLimitsSection
-                selectedEnvironmentIds={selectedEnvironmentIds}
-                hiddenProviders={hiddenProviders}
-                now={limitsNow}
-              />
-            ) : shown === null ? (
-              <UsageSkeleton />
-            ) : !canReadDiagnostics ? (
-              <div className="space-y-2 py-12 text-center text-sm text-muted-foreground">
-                {selectedEnvironments.map((environment) => (
-                  <p key={environment.environmentId}>
-                    {selectedEnvironments.length > 1
-                      ? gt("{environment}: {error}", {
-                          environment: environment.label,
-                          error: environment.error,
-                        })
-                      : environment.error}
-                  </p>
-                ))}
-              </div>
-            ) : (
-              <UsageOverview
-                merged={merged}
-                shownWindow={shownWindow}
-                hour12={hour12}
-                days={days}
-                hours={hours}
-                showingKept={showingKept}
-                metric={metric === "tokens" ? "tokens" : "cost"}
-                selectedEnvironments={selectedEnvironments}
-                hiddenProviders={hiddenProviders}
-                refreshingUsage={refreshingUsage}
-                showChatGptSharing={showChatGptSharing}
-                onSelectModel={selectUsageModel}
-              />
-            )}
-          </WorkspacePageContainer>
-        </ScrollArea>
-      </div>
+    <SidebarInset className="@container/usage-page h-dvh min-h-0 overflow-hidden">
+      <WorkspacePageHeader
+        electron={isElectron}
+        className="@container/usage-header gap-1 border-b @max-lg/usage-page:h-auto! @max-lg/usage-page:max-h-none!"
+      >
+        {topbarContent}
+        <WorkspaceIconButton
+          label={gt("Close")}
+          className="@max-lg/usage-page:mt-2 @max-lg/usage-page:self-start"
+          onClick={closeUsage}
+        >
+          <XIcon aria-hidden />
+        </WorkspaceIconButton>
+      </WorkspacePageHeader>
+      <ScrollArea className="min-h-0 flex-1" observeContent>
+        <WorkspacePageContainer width="wide">
+          {selectedEnvironments.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              {environments.length === 0
+                ? showingLimits
+                  ? gt("Connect an environment to see limits.")
+                  : gt("Connect an environment to see usage.")
+                : showingLimits
+                  ? gt("Select an environment to see limits.")
+                  : gt("Select an environment to see usage.")}
+            </p>
+          ) : showingLimits ? (
+            <UsageLimitsSection
+              selectedEnvironmentIds={selectedEnvironmentIds}
+              hiddenProviders={hiddenProviders}
+              now={limitsNow}
+            />
+          ) : shown === null ? (
+            <UsageSkeleton />
+          ) : !canReadDiagnostics ? (
+            <div className="space-y-2 py-12 text-center text-sm text-muted-foreground">
+              {selectedEnvironments.map((environment) => (
+                <p key={environment.environmentId}>
+                  {selectedEnvironments.length > 1
+                    ? gt("{environment}: {error}", {
+                        environment: environment.label,
+                        error: environment.error,
+                      })
+                    : environment.error}
+                </p>
+              ))}
+            </div>
+          ) : (
+            <UsageOverview
+              merged={merged}
+              shownWindow={shownWindow}
+              hour12={hour12}
+              days={days}
+              hours={hours}
+              showingKept={showingKept}
+              metric={metric === "tokens" ? "tokens" : "cost"}
+              selectedEnvironments={selectedEnvironments}
+              hiddenProviders={hiddenProviders}
+              refreshingUsage={refreshingUsage}
+              showChatGptSharing={showChatGptSharing}
+              onSelectModel={selectUsageModel}
+            />
+          )}
+        </WorkspacePageContainer>
+      </ScrollArea>
       {showingLimits ? null : (
         <UsageModelDialogHost
           models={merged.models}
@@ -600,7 +613,7 @@ export function UsagePage() {
           }}
         />
       ) : null}
-    </AppRouteModal>
+    </SidebarInset>
   );
 }
 
