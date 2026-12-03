@@ -66,6 +66,9 @@ it.live.each(["linked", "plain"] as const)(
       yield* kind === "linked" ? fs.symlink(first, entry) : fs.makeDirectory(entry);
       const firstIdentity = yield* fs.stat(first);
       const secondIdentity = yield* fs.stat(second);
+      // Parent watches stay quiet while this test measures retries from the periodic probe.
+      silent.root = base;
+      if (kind === "linked") silent.links.set(entry, first);
       let identity = firstIdentity;
       const events = yield* Queue.unbounded<"probe" | "refresh">();
 

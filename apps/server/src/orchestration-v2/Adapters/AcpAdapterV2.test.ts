@@ -5453,7 +5453,7 @@ describe("AcpAdapterV2", () => {
       assert.deepEqual(webItem("grok-web-search", "completed"), {
         title: "Web search: fieldpane code",
         patterns: ["fieldpane code"],
-        results: [{ url: "https://t3.codes" }, { url: "https://github.com/pingdotgg/fieldpane" }],
+        results: [{ url: "https://t3.codes" }, { url: "https://github.com/salexandr0s/cod" }],
       });
       assert.deepEqual(webItem("antigravity-web-search", "completed"), {
         title: "Web search: top story on Hacker News today",

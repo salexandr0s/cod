@@ -445,7 +445,7 @@ describe("pullRequestProjectChoices", () => {
     environmentId,
     title: "Fieldpane",
     workspaceRoot: `/work/${id}`,
-    repositoryIdentity: { canonicalKey: "github.com/pingdotgg/fieldpane" },
+    repositoryIdentity: { canonicalKey: "github.com/salexandr0s/cod" },
   });
   const projects = [project("main", laptop), project("worktree", laptop), project("main", desktop)];
   const choices = (
@@ -464,8 +464,8 @@ describe("pullRequestProjectChoices", () => {
 
   it("lists each repository once per environment that serves pull requests", () => {
     expect(choices(() => true)).toEqual([
-      { id: "main", environmentId: desktop, title: "fieldpane · desktop" },
-      { id: "main", environmentId: laptop, title: "fieldpane · laptop" },
+      { id: "main", environmentId: desktop, title: "Fieldpane · desktop" },
+      { id: "main", environmentId: laptop, title: "Fieldpane · laptop" },
     ]);
     expect(choices((environmentId) => environmentId === desktop)).toEqual([
       { id: "main", environmentId: desktop, title: "Fieldpane" },
@@ -475,8 +475,8 @@ describe("pullRequestProjectChoices", () => {
   it("keeps the saved scope when its environment stops serving or has not loaded", () => {
     const scope = { projectId: "worktree", projectEnvironmentId: laptop };
     expect(choices((environmentId) => environmentId === desktop, scope)).toEqual([
-      { id: "main", environmentId: desktop, title: "fieldpane · desktop" },
-      { id: "worktree", environmentId: laptop, title: "fieldpane · laptop" },
+      { id: "main", environmentId: desktop, title: "Fieldpane · desktop" },
+      { id: "worktree", environmentId: laptop, title: "Fieldpane · laptop" },
     ]);
     expect(choices(() => false, scope)).toEqual([
       { id: "worktree", environmentId: laptop, title: "Fieldpane" },

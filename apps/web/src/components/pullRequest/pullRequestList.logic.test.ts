@@ -59,9 +59,9 @@ function entry(
     host: "github.com",
     projectId: "project-1",
     projectTitle: "fieldpane",
-    repository: "pingdotgg/fieldpane",
+    repository: "salexandr0s/cod",
     title: "Add the pull requests page",
-    url: `https://github.com/pingdotgg/fieldpane/pull/${overrides.number}`,
+    url: `https://github.com/salexandr0s/cod/pull/${overrides.number}`,
     author: { login: "octocat", name: null, avatarUrl: null },
     headBranch: `feat/branch-${overrides.number}`,
     baseBranch: "main",
@@ -106,7 +106,7 @@ describe("visible pull request line-count targets", () => {
     );
     expect([...keys]).toEqual([secondKey]);
     expect(pullRequestStatsBatches(entriesByKey, keys)[0]?.input.refs).toEqual([
-      { projectId: "project-1", repository: "pingdotgg/fieldpane", number: 2 },
+      { projectId: "project-1", repository: "salexandr0s/cod", number: 2 },
     ]);
   });
 
@@ -122,7 +122,7 @@ describe("visible pull request line-count targets", () => {
       withDiffStat(
         own,
         mergePullRequestDiffStats(stats, [
-          { ...stat, repository: "PingDotGG/Fieldpane", additions: 7 },
+          { ...stat, repository: "Salexandr0s/Cod", additions: 7 },
         ]),
       ),
     ).toMatchObject({ additions: 7, deletions: 2 });
@@ -765,7 +765,7 @@ describe("pull request list overrides", () => {
   const entry = (number: number, state: "open" | "closed" | "merged") =>
     ({
       host: "github.com",
-      repository: "pingdotgg/fieldpane",
+      repository: "salexandr0s/cod",
       number,
       state,
       isDraft: false,

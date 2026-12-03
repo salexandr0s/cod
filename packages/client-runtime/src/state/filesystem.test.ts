@@ -214,9 +214,9 @@ describe("browse entry filtering", () => {
   });
 
   it("matches substrings and subsequences, best match first", () => {
-    expect(names("code")).toEqual(["fieldpane", "Fieldpane-old", "my-fieldpane"]);
-    expect(names("fieldpanec")).toEqual(["fieldpane", "Fieldpane-old", "my-fieldpane"]);
-    expect(names("tcd")).toEqual(["fieldpane", "Fieldpane-old", "my-fieldpane"]);
+    expect(names("pane")).toEqual(["fieldpane", "Fieldpane-old", "my-fieldpane"]);
+    expect(names("fieldp")).toEqual(["fieldpane", "Fieldpane-old", "my-fieldpane"]);
+    expect(names("fpn")).toEqual(["fieldpane", "Fieldpane-old", "my-fieldpane"]);
     expect(names("xyz")).toEqual([]);
   });
 

@@ -717,7 +717,7 @@ function codexReplayPreamble(input: {
         id: 1,
         method: "initialize",
         params: {
-          clientInfo: { name: "fieldpane", title: "Fieldpane", version: packageJson.version },
+          clientInfo: { name: "fieldpane", title: "fieldpane", version: packageJson.version },
           capabilities: {
             experimentalApi: true,
             optOutNotificationMethods: ["turn/diff/updated"],

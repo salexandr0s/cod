@@ -145,7 +145,7 @@ describe("Azure DevOps repository keys", () => {
       "https://FieldpaneTools@dev.azure.com/FieldpaneTools/Platform/_git/Fieldpane",
     ]) {
       expect(registry.repositoryKeyFromRemote(remote), remote).toBe(
-        "dev.azure.io/github/salexandr0s/platform/_git/fieldpane",
+        "dev.azure.com/fieldpanetools/platform/_git/fieldpane",
       );
     }
   });
