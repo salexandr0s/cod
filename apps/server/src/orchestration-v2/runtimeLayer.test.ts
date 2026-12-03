@@ -4169,7 +4169,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "GitHub.com", repository: "Pingdotgg/Fieldpanecode" };
+      const key = { host: "GitHub.com", repository: "Example-Team/Fieldpane" };
       for (const number of [1, 2]) {
         yield* orchestrator.dispatch({
           type: "thread.pull-request.link",
@@ -4177,14 +4177,18 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           threadId,
           ...key,
           number,
-          url: `https://github.com/pingdotgg/fieldpane/pull/${number}`,
+          url: `https://github.com/example-team/fieldpane/pull/${number}`,
           source: number === 1 ? "manual" : "stack",
         });
       }
       const linked = yield* orchestrator.getThreadShell(threadId);
       assert.deepEqual(
         linked?.pullRequests?.map(({ host, repository, number }) => ({ host, repository, number })),
-        [1, 2].map((number) => ({ host: "github.com", repository: "pingdotgg/fieldpane", number })),
+        [1, 2].map((number) => ({
+          host: "github.com",
+          repository: "example-team/fieldpane",
+          number,
+        })),
       );
       yield* orchestrator.dispatch({
         type: "thread.pull-request.unlink",
@@ -4213,7 +4217,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         ...key,
         number: 2,
-        url: "https://github.com/pingdotgg/fieldpane/pull/2",
+        url: "https://github.com/example-team/fieldpane/pull/2",
         source: "stack",
       });
       assert.equal(
@@ -4231,7 +4235,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         ...key,
         number: 2,
-        url: "https://github.com/pingdotgg/fieldpane/pull/2",
+        url: "https://github.com/example-team/fieldpane/pull/2",
         source: "manual",
       });
       assert.equal(
@@ -4327,7 +4331,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       const key = {
         tracker: IssueTrackerKind.make("github"),
         host: "GitHub.com",
-        scope: "Pingdotgg/Fieldpanecode",
+        scope: "Example-Team/Fieldpane",
         key: "42",
       };
       yield* orchestrator.dispatch({
@@ -4336,7 +4340,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         ...key,
         projectId,
-        url: "https://github.com/pingdotgg/fieldpane/issues/42",
+        url: "https://github.com/example-team/fieldpane/issues/42",
         displayKey: "#42",
         title: "Issue links",
         source: "manual",
@@ -4348,9 +4352,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         ...key,
         host: "github.com",
-        scope: "pingdotgg/fieldpane",
+        scope: "example-team/fieldpane",
         projectId,
-        url: "https://github.com/pingdotgg/fieldpane/issues/42",
+        url: "https://github.com/example-team/fieldpane/issues/42",
         displayKey: "#42",
         title: "Issue links, renamed",
         source: "agent",
@@ -4368,7 +4372,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         [
           {
             host: "github.com",
-            scope: "Pingdotgg/Fieldpanecode",
+            scope: "Example-Team/Fieldpane",
             key: "42",
             source: "manual",
             title: "Issue links",
