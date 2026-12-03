@@ -72,7 +72,7 @@ test(
         browser.evaluate(() => {
           const row = document.activeElement;
           return {
-            file: row?.getAttribute("data-file"),
+            file: row?.getAttribute("data-file") ?? null,
             visible: !!row && row.getBoundingClientRect().bottom <= window.innerHeight,
           };
         }),
