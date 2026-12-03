@@ -9,8 +9,9 @@ import { useAtomValue } from "@effect/atom-react";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
 import type { StaticScreenProps } from "@react-navigation/native";
-import { Linking, TextInput, View } from "react-native";
-import { AppText } from "../../components/ui/AppText";
+import { Linking, View } from "react-native";
+import { AppText, AppTextInput } from "../../components/ui/AppText";
+import { SymbolView } from "../../components/ui/AppSymbol";
 import { Button } from "../../components/ui/Button";
 import { ScreenScrollView } from "../../components/ui/ScreenScrollView";
 import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
@@ -32,7 +33,7 @@ type Editor = {
   providers: readonly PluginProvider[];
   existing: boolean;
 };
-const fieldClass = "rounded-xl bg-subtle px-3 py-3 text-foreground";
+const rowClass = "flex-row items-center gap-3 border-t border-border-subtle py-3";
 
 export function SettingsPluginsRouteScreen({
   route,
@@ -87,7 +88,9 @@ function PluginLogo({ endpoint }: { endpoint: string }) {
         fill={logo.color ?? (themeAppearance === "dark" ? "#fafafa" : "#171717")}
       />
     </Svg>
-  ) : null;
+  ) : (
+    <SymbolView name="link" size={24} tintColorClassName="accent-foreground-muted" />
+  );
 }
 
 function MachinePlugins({ environmentId }: { environmentId: EnvironmentId }) {
@@ -150,6 +153,10 @@ function MachinePlugins({ environmentId }: { environmentId: EnvironmentId }) {
     setError(null);
     setConfirm(false);
   }
+  function submitSearch() {
+    setCursors([]);
+    setSearch(query.trim());
+  }
   const auth =
     signIn && connections.data?.find((it) => it.id === signIn.id)?.status !== "connected"
       ? signIn
@@ -164,7 +171,7 @@ function MachinePlugins({ environmentId }: { environmentId: EnvironmentId }) {
       </AppText>
     );
   return (
-    <View className="gap-3 px-3 py-3">
+    <View className="gap-3">
       {message && <AppText accessibilityRole="alert">{message}</AppText>}
       {auth ? (
         <>
@@ -179,8 +186,7 @@ function MachinePlugins({ environmentId }: { environmentId: EnvironmentId }) {
           <AppText>
             {gt("If you signed in from another device, paste the final browser URL here.")}
           </AppText>
-          <TextInput
-            className={fieldClass}
+          <AppTextInput
             accessibilityLabel={gt("Callback URL")}
             autoCapitalize="none"
             autoCorrect={false}
@@ -199,8 +205,7 @@ function MachinePlugins({ environmentId }: { environmentId: EnvironmentId }) {
       ) : editor ? (
         <>
           <AppText>{gt("Server URL")}</AppText>
-          <TextInput
-            className={fieldClass}
+          <AppTextInput
             accessibilityLabel={gt("Server URL")}
             autoCapitalize="none"
             autoCorrect={false}
@@ -210,8 +215,7 @@ function MachinePlugins({ environmentId }: { environmentId: EnvironmentId }) {
             onChangeText={(endpoint) => edit({ ...editor, endpoint })}
           />
           <AppText>{gt("Connection name")}</AppText>
-          <TextInput
-            className={fieldClass}
+          <AppTextInput
             accessibilityLabel={gt("Connection name")}
             value={editor.label}
             maxLength={120}
@@ -306,40 +310,40 @@ function MachinePlugins({ environmentId }: { environmentId: EnvironmentId }) {
           </View>
           {directory ? (
             <>
-              <TextInput
-                className={fieldClass}
-                value={query}
-                onChangeText={setQuery}
-                accessibilityLabel={gt("Search plugins")}
-                placeholder={gt("Search plugins")}
-                returnKeyType="search"
-                onSubmitEditing={() => {
-                  setCursors([]);
-                  setSearch(query.trim());
-                }}
-              />
-              <Button
-                label={gt("Search")}
-                onPress={() => {
-                  setCursors([]);
-                  setSearch(query.trim());
-                }}
-              />
+              <View className="flex-row items-center gap-2">
+                <AppTextInput
+                  className="min-w-0 flex-1"
+                  value={query}
+                  onChangeText={setQuery}
+                  accessibilityLabel={gt("Search plugins")}
+                  placeholder={gt("Search plugins")}
+                  returnKeyType="search"
+                  onSubmitEditing={submitSearch}
+                />
+                <Button label={gt("Search")} onPress={submitSearch} />
+              </View>
               {listings.data?.entries.map((item) => (
-                <View key={item.endpoint} className="gap-1 border-t border-divider py-3">
-                  <View className="flex-row items-center gap-3">
-                    <PluginLogo endpoint={item.endpoint} />
-                    <AppText className="font-fieldpane-semibold">{item.name}</AppText>
+                <View key={item.endpoint} className={rowClass}>
+                  <PluginLogo endpoint={item.endpoint} />
+                  <View className="min-w-0 flex-1 gap-1">
+                    <AppText textRole="body" className="font-fieldpane-semibold">
+                      {item.name}
+                    </AppText>
+                    <AppText textRole="footnote" className="text-foreground-muted">
+                      {item.description}
+                    </AppText>
+                    <AppText textRole="caption" className="text-foreground-muted" numberOfLines={1}>
+                      {item.publisher} · {item.endpoint}
+                    </AppText>
                   </View>
-                  <AppText>{item.description}</AppText>
-                  <AppText textRole="footnote">
-                    {item.publisher} · {item.endpoint}
-                  </AppText>
-                  <Button
-                    label={gt("Add")}
-                    size="compact"
-                    onPress={() => openEditor(undefined, item)}
-                  />
+                  <View className="shrink-0">
+                    <Button
+                      label={gt("Add")}
+                      accessibilityLabel={`${gt("Add")} · ${item.name}`}
+                      size="compact"
+                      onPress={() => openEditor(undefined, item)}
+                    />
+                  </View>
                 </View>
               ))}
               {listings.isSuccess && !listings.data?.entries.length && (
@@ -363,22 +367,33 @@ function MachinePlugins({ environmentId }: { environmentId: EnvironmentId }) {
                 <AppText>{gt("Browse the directory to connect your first service.")}</AppText>
               )}
               {connections.data?.map((item) => (
-                <View key={item.id} className="gap-1 border-t border-divider py-3">
-                  <View className="flex-row items-center gap-3">
-                    <PluginLogo endpoint={item.endpoint} />
-                    <AppText className="font-fieldpane-semibold">{item.label}</AppText>
+                <View key={item.id} className={rowClass}>
+                  <PluginLogo endpoint={item.endpoint} />
+                  <View className="min-w-0 flex-1 gap-1">
+                    <AppText textRole="body" className="font-fieldpane-semibold">
+                      {item.label}
+                    </AppText>
+                    <AppText textRole="footnote" className="text-foreground-muted">
+                      {item.account ?? item.serviceName} ·{" "}
+                      {item.status === "connected" ? gt("Connected") : gt("Sign-in required")}
+                    </AppText>
+                    <AppText textRole="caption" className="text-foreground-muted" numberOfLines={1}>
+                      {item.endpoint}
+                    </AppText>
+                    <AppText textRole="caption" className="text-foreground-muted">
+                      {item.providers
+                        .map((p) => (p === "codex" ? "Codex" : "Claude Code"))
+                        .join(" · ")}
+                    </AppText>
                   </View>
-                  <AppText textRole="footnote">
-                    {item.account ?? item.serviceName} ·{" "}
-                    {item.status === "connected" ? gt("Connected") : gt("Sign-in required")}
-                  </AppText>
-                  <AppText textRole="footnote">{item.endpoint}</AppText>
-                  <AppText textRole="footnote">
-                    {item.providers
-                      .map((p) => (p === "codex" ? "Codex" : "Claude Code"))
-                      .join(" · ")}
-                  </AppText>
-                  <Button size="compact" label={gt("Manage")} onPress={() => openEditor(item)} />
+                  <View className="shrink-0">
+                    <Button
+                      size="compact"
+                      label={gt("Manage")}
+                      accessibilityLabel={`${gt("Manage")} · ${item.label}`}
+                      onPress={() => openEditor(item)}
+                    />
+                  </View>
                 </View>
               ))}
             </>
