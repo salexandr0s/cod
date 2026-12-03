@@ -138,11 +138,11 @@ export function AutoSettleSettingsRows(props: {
     disabled || managedSettingReason(displayTargets, keys) !== undefined;
   const afterDays = referenceSettings.sidebarAutoSettleAfterDays;
   const reviewer = referenceSettings.reviewerModelSelection;
-  const sameReviewer = displayTargets.every(
-    ({ settings }) =>
-      settings.reviewerModelSelection?.instanceId === reviewer?.instanceId &&
-      settings.reviewerModelSelection?.model === reviewer?.model,
-  );
+  const sameReviewer = displayTargets.every(({ settings }) => {
+    const selection = settings.reviewerModelSelection;
+    if (!reviewer || !selection) return !reviewer && !selection;
+    return selection.instanceId === reviewer.instanceId && selection.model === reviewer.model;
+  });
   const providers = configs.get(reference.environment.environmentId)?.providers ?? [];
 
   return (
