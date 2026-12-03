@@ -4015,7 +4015,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`branch-pr-link-${index}`),
           threadId,
           host: "GitHub.com",
-          repository: "Pingdotgg/Fieldpanecode",
+          repository: "Pingdotgg/Fieldpane",
           number,
           url: `https://github.com/pingdotgg/fieldpane/pull/${number}`,
           source: "manual",
