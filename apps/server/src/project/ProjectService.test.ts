@@ -58,7 +58,7 @@ const layerMetadata = Layer.merge(
   Layer.succeed(RepositoryIdentityResolver.RepositoryIdentityResolver, {
     resolve: (workspaceRoot) =>
       Effect.succeed({
-        canonicalKey: `github.io/github/salexandr0s/${workspaceRoot.split("/").at(-1)}`,
+        canonicalKey: `github.com/fieldpanetools/${workspaceRoot.split("/").at(-1)}`,
         locator: {
           source: "git-remote" as const,
           remoteName: "origin",
@@ -282,7 +282,7 @@ it.layer(layerTest)("ProjectService", (it) => {
       );
       assert.equal(
         hydratedCreated?.repositoryIdentity?.canonicalKey,
-        "github.io/github/salexandr0s/project",
+        "github.com/fieldpanetools/project",
       );
       assert.equal(hydratedCreated?.faviconPath, "/work/project/favicon.svg");
 

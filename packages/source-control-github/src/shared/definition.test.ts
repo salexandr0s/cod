@@ -26,12 +26,12 @@ describe("GitHub change request URLs", () => {
 
   it("claims only the two-segment pull route", () => {
     for (const url of [
-      "https://github.io/github/salexandr0s/fieldpane/issues/123",
-      "https://github.io/github/salexandr0s/fieldpane/pulls/123",
-      "https://github.io/github/salexandr0s/fieldpane/pull/abc",
-      "https://github.io/github/salexandr0s/fieldpane/pull/0",
+      "https://github.com/fieldpanetools/fieldpane/issues/123",
+      "https://github.com/fieldpanetools/fieldpane/pulls/123",
+      "https://github.com/fieldpanetools/fieldpane/pull/abc",
+      "https://github.com/fieldpanetools/fieldpane/pull/0",
       "https://github.com/group/sub/repo/pull/1",
-      "ftp://github.io/github/salexandr0s/fieldpane/pull/1",
+      "ftp://github.com/fieldpanetools/fieldpane/pull/1",
     ]) {
       expect(parse(url), url).toBeNull();
     }

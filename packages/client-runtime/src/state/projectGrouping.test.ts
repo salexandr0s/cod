@@ -80,11 +80,11 @@ describe("load balancing shared project machines", () => {
   });
 });
 const repositoryIdentity = {
-  canonicalKey: "github.io/github/salexandr0s/fieldpane",
+  canonicalKey: "github.com/fieldpanetools/fieldpane",
   locator: {
     source: "git-remote" as const,
     remoteName: "upstream",
-    remoteUrl: "https://github.io/github/salexandr0s/fieldpane.git",
+    remoteUrl: "https://github.com/fieldpanetools/fieldpane.git",
   },
   provider: SourceControlProviderKind.make("github"),
   owner: "fieldpanetools",
@@ -339,7 +339,7 @@ describe("buildProjectGroups", () => {
 
     const groups = buildProjectGroups({ projects, settings: settings("repository") });
     expect(groups.map((group) => group.key)).toEqual([
-      "github.io/github/salexandr0s/fieldpane",
+      "github.com/fieldpanetools/fieldpane",
       "github.com/julius/fieldpane-fork",
     ]);
     expect(groups[1]?.members.map((member) => member.project.id)).toEqual(["fork", "fork-2"]);
@@ -503,7 +503,7 @@ describe("buildProjectGroups", () => {
   it("uses the freshest winner's repository identity when stale duplicates disagree", () => {
     const staleIdentity = {
       ...repositoryIdentity,
-      canonicalKey: "github.io/github/salexandr0s/old-repository",
+      canonicalKey: "github.com/fieldpanetools/old-repository",
       name: "old-repository",
       displayName: "Old Repository",
     };
@@ -527,7 +527,7 @@ describe("buildProjectGroups", () => {
   it("uses the freshest identity-bearing duplicate when the winner lacks identity", () => {
     const staleIdentity = {
       ...repositoryIdentity,
-      canonicalKey: "github.io/github/salexandr0s/old-repository",
+      canonicalKey: "github.com/fieldpanetools/old-repository",
       name: "old-repository",
       displayName: "Old Repository",
     };

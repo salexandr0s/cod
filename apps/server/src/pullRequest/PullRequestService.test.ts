@@ -1279,7 +1279,7 @@ it.effect("puts the author a query names exactly ahead of those it only begins",
                 { login: "theo-browne", name: null, avatarUrl: null },
                 { login: "octocat", name: "Theo", avatarUrl: null },
                 { login: "julius", name: "Julius", avatarUrl: null },
-                { login: "fieldpanedotgg", name: "theo", avatarUrl: null },
+                { login: "zeta-team", name: "theo", avatarUrl: null },
               ],
               truncated: true,
             });
@@ -1293,7 +1293,7 @@ it.effect("puts the author a query names exactly ahead of those it only begins",
     assert.deepStrictEqual(queries, ["theo"]);
     assert.deepStrictEqual(
       result.authors.map((author) => author.login),
-      ["octocat", "fieldpanedotgg", "theo-browne"],
+      ["octocat", "zeta-team", "theo-browne"],
     );
     assert.strictEqual(result.truncated, true);
   }),

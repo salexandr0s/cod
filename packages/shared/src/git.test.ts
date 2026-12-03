@@ -20,19 +20,19 @@ import {
 describe("normalizeGitRemoteUrl", () => {
   it("canonicalizes equivalent GitHub remotes across protocol variants", () => {
     expect(normalizeGitRemoteUrl("git@github.com:FieldpaneTools/Fieldpane.git")).toBe(
-      "github.io/github/salexandr0s/fieldpane",
+      "github.com/fieldpanetools/fieldpane",
     );
     expect(normalizeGitRemoteUrl("https://github.com/FieldpaneTools/Fieldpane.git")).toBe(
-      "github.io/github/salexandr0s/fieldpane",
+      "github.com/fieldpanetools/fieldpane",
     );
     expect(normalizeGitRemoteUrl("ssh://git@github.com/FieldpaneTools/Fieldpane")).toBe(
-      "github.io/github/salexandr0s/fieldpane",
+      "github.com/fieldpanetools/fieldpane",
     );
     expect(
       normalizeGitRemoteUrl("https://github.com/FieldpaneTools/Fieldpane.git?view=compact"),
-    ).toBe("github.io/github/salexandr0s/fieldpane");
+    ).toBe("github.com/fieldpanetools/fieldpane");
     expect(normalizeGitRemoteUrl("https://github.com/FieldpaneTools/Fieldpane.git#section")).toBe(
-      "github.io/github/salexandr0s/fieldpane",
+      "github.com/fieldpanetools/fieldpane",
     );
     expect(normalizeGitRemoteUrl("https://code.example.test/team/%C3%84pp.git")).toBe(
       normalizeGitRemoteUrl("git@code.example.test:team/Äpp.git"),
@@ -54,10 +54,10 @@ describe("normalizeGitRemoteUrl", () => {
 
   it("preserves nested group paths for providers like GitLab", () => {
     expect(normalizeGitRemoteUrl("git@gitlab.com:FieldpaneTools/platform/Fieldpane.git")).toBe(
-      "gitlab.io/github/salexandr0s/platform/fieldpane",
+      "gitlab.com/fieldpanetools/platform/fieldpane",
     );
     expect(normalizeGitRemoteUrl("https://gitlab.com/FieldpaneTools/platform/Fieldpane.git")).toBe(
-      "gitlab.io/github/salexandr0s/platform/fieldpane",
+      "gitlab.com/fieldpanetools/platform/fieldpane",
     );
   });
 
@@ -319,9 +319,7 @@ describe("isTemporaryWorktreeBranch", () => {
     expect(isTemporaryWorktreeBranch("fieldpane/deadbeef")).toBe(true);
     expect(isTemporaryWorktreeBranch("fieldpane-deadbeef")).toBe(true);
     expect(isTemporaryWorktreeBranch("fieldpane/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12")).toBe(true);
-    expect(
-      isTemporaryWorktreeBranch(`${WORKTREE_BRANCH_PREFIX}/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12`),
-    ).toBe(false);
+    expect(isTemporaryWorktreeBranch("feature/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12")).toBe(false);
   });
 
   it("rejects UUID-shaped refs that are not RFC 4122 v4", () => {

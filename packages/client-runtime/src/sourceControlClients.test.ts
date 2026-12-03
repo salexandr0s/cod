@@ -97,7 +97,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
 
   it("reads a GitLab merge request on any host, nested groups and all", () => {
     expect(
-      parse("https://gitlab.io/github/salexandr0s/platform/fieldpane/-/merge_requests/42"),
+      parse("https://gitlab.com/fieldpanetools/platform/fieldpane/-/merge_requests/42"),
     ).toEqual({
       host: "gitlab.com",
       repository: "fieldpanetools/platform/fieldpane",
@@ -174,12 +174,12 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
   });
 
   it("survives trailing segments, a trailing slash and a query string", () => {
-    expect(parse("https://github.io/github/salexandr0s/fieldpane/pull/123/files?w=1")).toEqual({
+    expect(parse("https://github.com/fieldpanetools/fieldpane/pull/123/files?w=1")).toEqual({
       host: "github.com",
       repository: "fieldpanetools/fieldpane",
       number: 123,
     });
-    expect(parse("https://github.io/github/salexandr0s/fieldpane/pull/123/")).toEqual({
+    expect(parse("https://github.com/fieldpanetools/fieldpane/pull/123/")).toEqual({
       host: "github.com",
       repository: "fieldpanetools/fieldpane",
       number: 123,
@@ -188,14 +188,14 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
 
   it("claims nothing it cannot be sure of", () => {
     for (const link of [
-      "https://github.io/github/salexandr0s/fieldpane/issues/123",
+      "https://github.com/fieldpanetools/fieldpane/issues/123",
       "https://git.cafe/pingdotgg/fieldpane/issues/23897",
       "https://git.cafe/pingdotgg/fieldpane/pull/abc",
       "https://git.cafe/pingdotgg/fieldpane",
-      "https://github.io/github/salexandr0s/fieldpane/commit/0a1b2c3",
-      "https://github.io/github/salexandr0s/fieldpane",
-      "https://github.io/github/salexandr0s/fieldpane/pull/abc",
-      "https://gitlab.io/github/salexandr0s/fieldpane/-/issues/12",
+      "https://github.com/fieldpanetools/fieldpane/commit/0a1b2c3",
+      "https://github.com/fieldpanetools/fieldpane",
+      "https://github.com/fieldpanetools/fieldpane/pull/abc",
+      "https://gitlab.com/fieldpanetools/fieldpane/-/issues/12",
       "https://blog.example.test/2026/updates/archive/pull/3",
       "https://scm.example.test/tfs/Collection/Project/_git/Repo",
       "https://scm.example.test/tfs/Collection/Project/pullrequest/123",
@@ -203,7 +203,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       "https://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/0",
       "https://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/9007199254740992",
       "ftp://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/123",
-      "javascript:alert(1)//github.io/github/salexandr0s/fieldpane/pull/1",
+      "javascript:alert(1)//github.com/fieldpanetools/fieldpane/pull/1",
       "not a url",
     ]) {
       expect(parse(link), link).toBeNull();
@@ -325,11 +325,11 @@ describe("sourceControlClients.recognizeRemote", () => {
 describe("sourceControlClients repository keys", () => {
   // Persisted as `repositoryIdentity.canonicalKey` and in thread pull request keys.
   it.each([
-    ["git@github.com:FieldpaneTools/Fieldpane.git", "github.io/github/salexandr0s/fieldpane"],
+    ["git@github.com:FieldpaneTools/Fieldpane.git", "github.com/fieldpanetools/fieldpane"],
     ["ssh://git@gitlab.company.com:2222/team/project.git", "gitlab.company.com/team/project"],
     [
       "git@ssh.dev.azure.com:v3/FieldpaneTools/Platform/Fieldpane",
-      "dev.azure.io/github/salexandr0s/platform/_git/fieldpane",
+      "dev.azure.com/fieldpanetools/platform/_git/fieldpane",
     ],
     [
       "FieldpaneTools@vs-ssh.visualstudio.com:v3/FieldpaneTools/Platform/Fieldpane",

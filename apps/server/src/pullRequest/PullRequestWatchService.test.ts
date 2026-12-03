@@ -33,7 +33,7 @@ const testCrypto = SecureRandom.make((size) => new Uint8Array(size).fill(7));
 
 function makeProject(
   repositoryIdentity: OrchestrationProjectShell["repositoryIdentity"] = {
-    canonicalKey: "github.io/github/salexandr0s/fieldpane",
+    canonicalKey: "github.com/fieldpanetools/fieldpane",
     locator: {
       source: "git-remote",
       remoteName: "origin",
@@ -89,7 +89,7 @@ function makeLink(
     host: "github.com",
     repository: "fieldpanetools/fieldpane",
     number,
-    url: `https://github.io/github/salexandr0s/fieldpane/pull/${number}`,
+    url: `https://github.com/fieldpanetools/fieldpane/pull/${number}`,
     source: "manual",
     linkedAt: "2026-08-10T00:00:00.000Z",
     snapshot:
@@ -211,7 +211,7 @@ describe("PullRequestWatchService", () => {
       for (const [options, checksPending] of cases) {
         const harness = yield* makeHarness(options);
         const result = yield* harness.setWatching(true, {
-          url: "https://github.io/github/salexandr0s/fieldpane/pull/9",
+          url: "https://github.com/fieldpanetools/fieldpane/pull/9",
         });
         expect(result).toMatchObject({ number: 9, wasWatching: false });
         const commands = yield* Ref.get(harness.commands);
@@ -220,7 +220,7 @@ describe("PullRequestWatchService", () => {
             type: "thread.pull-request.watch",
             number: 9,
             watching: true,
-            link: { url: "https://github.io/github/salexandr0s/fieldpane/pull/9", source: "agent" },
+            link: { url: "https://github.com/fieldpanetools/fieldpane/pull/9", source: "agent" },
           },
         ]);
         const [command] = commands;
@@ -235,7 +235,7 @@ describe("PullRequestWatchService", () => {
     Effect.gen(function* () {
       const harness = yield* makeHarness({ readChecksState: "passing" });
       const result = yield* harness.setWatching(true, {
-        url: "https://github.io/github/salexandr0s/fieldpane/pull/9",
+        url: "https://github.com/fieldpanetools/fieldpane/pull/9",
       });
       expect(result).toMatchObject({ wasWatching: false, checksState: "passing" });
     }),

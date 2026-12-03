@@ -10,14 +10,14 @@ const parse = (url: string) => definition.parseChangeRequestUrl(new URL(url));
 
 describe("GitLab change request URLs", () => {
   it("reads a merge request on any host, nested groups and all", () => {
-    expect(
-      parse("https://gitlab.io/github/salexandr0s/platform/fieldpane/-/merge_requests/42"),
-    ).toEqual({
-      host: "gitlab.com",
-      repository: "fieldpanetools/platform/fieldpane",
-      number: 42,
-      repositoryUrl: "https://gitlab.io/github/salexandr0s/platform/fieldpane",
-    });
+    expect(parse("https://gitlab.com/example-team/platform/fieldpane/-/merge_requests/42")).toEqual(
+      {
+        host: "gitlab.com",
+        repository: "example-team/platform/fieldpane",
+        number: 42,
+        repositoryUrl: "https://gitlab.com/example-team/platform/fieldpane",
+      },
+    );
     expect(parse("https://code.acme.test/team/project/-/merge_requests/9")).toMatchObject({
       host: "code.acme.test",
       repository: "team/project",
@@ -32,7 +32,7 @@ describe("GitLab change request URLs", () => {
   });
 
   it("leaves issues and single-segment paths alone", () => {
-    expect(parse("https://gitlab.io/github/salexandr0s/fieldpane/-/issues/12")).toBeNull();
+    expect(parse("https://gitlab.com/fieldpanetools/fieldpane/-/issues/12")).toBeNull();
     expect(parse("https://gitlab.com/fieldpane/-/merge_requests/12")).toBeNull();
   });
 

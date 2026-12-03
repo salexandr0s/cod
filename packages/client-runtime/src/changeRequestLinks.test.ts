@@ -21,7 +21,7 @@ describe("findProjectForChangeRequest", () => {
   it("matches a nested GitLab group by the whole path below the host", () => {
     const projects = [
       project({
-        canonicalKey: "gitlab.io/github/salexandr0s/platform/fieldpane",
+        canonicalKey: "gitlab.com/fieldpanetools/platform/fieldpane",
         provider: SourceControlProviderKind.make("gitlab"),
         displayName: "fieldpanetools/platform/fieldpane",
         owner: "fieldpanetools",
