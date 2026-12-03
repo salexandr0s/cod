@@ -266,7 +266,7 @@ describe("buildThreadActionItems", () => {
 
     expect(search("new thread in Fieldpane", false)[0]).toEqual([
       "Suggestions",
-      ["New thread in Fieldpane"],
+      ["New thread in fieldpane"],
     ]);
     expect(search("new thread", false).map(([label]) => label)).not.toContain("Suggestions");
     expect(search("fieldpane", true)).toEqual([["Projects", ["fieldpane"]]]);
