@@ -6,6 +6,7 @@ import {
 } from "@fieldpane/shared/pullRequestAnchor";
 import { stripInlineContextReferences } from "~/lib/composerContextReferences";
 import type { Nodes } from "hast";
+import { GITHUB_ALERT_MARKER } from "@fieldpane/shared/markdownGithubAlerts";
 
 import { markdownHtmlComments, markdownTree } from "~/markdown/wordsHast";
 import {
@@ -734,16 +735,29 @@ function markdownExcerpt(body: string): string | null {
   const words: string[] = [];
   const visit = (node: Nodes) => {
     if (node.type === "text") words.push(node.value);
+    if (node.type === "element" && (node.tagName === "br" || node.tagName === "img"))
+      words.push(" ");
     if (node.type === "element" && node.tagName === "pre") return;
+    // Footnote markers and the footnote list are not part of the comment's prose.
+    if (
+      node.type === "element" &&
+      (node.properties.dataFootnotes !== undefined || node.properties.dataFootnoteRef !== undefined)
+    )
+      return;
+    if (node.type === "element" && node.tagName === "blockquote") {
+      const paragraph = node.children.find((child) => child.type === "element");
+      const first = paragraph?.tagName === "p" ? paragraph.children[0] : undefined;
+      if (first?.type === "text") {
+        const marker = GITHUB_ALERT_MARKER.exec(first.value);
+        if (marker && (/[\r\n]$/.test(marker[0]) || paragraph?.children.length === 1)) {
+          first.value = first.value.slice(marker[0].length);
+        }
+      }
+    }
     if ("children" in node) for (const child of node.children) visit(child);
   };
   visit(markdownTree(body, { skipHtml: true }));
-  // GitHub's alert marker (`> [!NOTE]`) parses as text but reads as markup.
-  const text = words
-    .join(" ")
-    .replace(/\[!(?:note|tip|important|warning|caution)\]/giu, "")
-    .replace(/\s+/gu, " ")
-    .trim();
+  const text = words.join("").replace(/\s+/gu, " ").trim();
   if (text === "") return null;
   if (text.length <= LINK_EXCERPT_LENGTH) return text;
   let end = LINK_EXCERPT_LENGTH - 1;
@@ -758,8 +772,8 @@ export function pullRequestLinkSubject(
   url: string,
   activity: Pick<PullRequestActivity, "comments" | "reviewThreads" | "commits">,
 ): PullRequestLinkSubject | null {
-  const oid = pullRequestLinkCommit(url)?.toLowerCase();
-  if (oid !== undefined) {
+  const oid = pullRequestLinkCommit(url);
+  if (oid !== null) {
     const commit = activity.commits.find((candidate) => candidate.oid.toLowerCase() === oid);
     return commit === undefined ? null : { kind: "commit", commit };
   }
@@ -1065,8 +1079,7 @@ export function buildFixFindingsHandoff(input: {
   readonly inThisThread?: boolean;
 }): FixFindingsHandoff {
   const threads = input.reviewThreads.filter(
-    (thread) =>
-      !thread.isResolved && thread.comments.some((comment) => comment.body.trim().length > 0),
+    (thread) => !thread.isResolved && reviewThreadText(thread) !== "",
   );
   const attached = new Set(
     input.reviewThreads.flatMap((thread) => thread.comments.map((comment) => comment.id)),
@@ -1078,7 +1091,7 @@ export function buildFixFindingsHandoff(input: {
         !attached.has(comment.id),
     )
     .flatMap((comment) => {
-      const body = visibleBody(comment.body);
+      const body = readableBody(comment.body);
       if (body === null) return [];
       const where = comment.path === null ? "" : ` on \`${boundedField(comment.path)}\``;
       return [`${boundedField(comment.author?.login ?? "ghost")}${where}: ${boundedField(body)}`];
@@ -1186,7 +1199,7 @@ export function buildFixFindingHandoff(input: {
   }
   if (input.finding.kind === "comment") {
     const comment = input.finding.comment;
-    const body = visibleBody(comment.body) ?? "";
+    const body = readableBody(comment.body) ?? "";
     const where = comment.path === null ? "" : ` on \`${boundedField(comment.path)}\``;
     return {
       prompt: [
@@ -1543,16 +1556,37 @@ const TOOL_NOISE = [
 
 const FAILURE_DETAIL_MAX_LENGTH = 320;
 
+/**
+ * The head a reader was first shown. A background refresh does not move it, so a merge or review
+ * keeps applying to the commits they read until they load the newer ones.
+ */
+export function seenPullRequestHead(
+  seen: { readonly key: string; readonly sha: string | undefined } | null,
+  key: string,
+  settledHead: string | undefined,
+) {
+  return seen !== null && seen.key === key && (seen.sha !== undefined || settledHead === undefined)
+    ? seen
+    : { key, sha: settledHead };
+}
+
+/** A merge lands the head the reader was shown, so it refuses a head that moved since. */
+export function mergeHeadPin(action: PullRequestAction, headSha: string | undefined) {
+  return (action === "merge" || action === "enable-auto-merge") && headSha !== undefined
+    ? { expectedHeadSha: headSha }
+    : {};
+}
+
 export function readableFailure(failure: unknown, hint: string): string {
   const raw =
     failure instanceof Error ? failure.message : typeof failure === "string" ? failure : "";
   const detail = raw.replace(OPERATION_PREFIX, "").trim();
   if (detail.length === 0 || TOOL_NOISE.some((pattern) => pattern.test(detail))) return hint;
-  const bounded =
-    detail.length <= FAILURE_DETAIL_MAX_LENGTH
-      ? detail
-      : `${detail.slice(0, FAILURE_DETAIL_MAX_LENGTH - 1)}…`;
-  return bounded;
+  if (detail.length <= FAILURE_DETAIL_MAX_LENGTH) return detail;
+  let end = FAILURE_DETAIL_MAX_LENGTH - 1;
+  const last = detail.charCodeAt(end - 1);
+  if (last >= 0xd800 && last <= 0xdbff) end -= 1;
+  return `${detail.slice(0, end)}…`;
 }
 
 const isGitCommandError = Schema.is(GitCommandError);
@@ -1605,7 +1639,7 @@ const ACTION_NEEDS_HOST_REFRESH: Record<PullRequestAction, boolean> = {
   "disable-auto-merge": false,
   revert: false,
   "delete-branch": false,
-  "approve-workflows": true,
+  "approve-workflows": false,
 };
 
 export function pullRequestActionNeedsHostRefresh(action: PullRequestAction): boolean {

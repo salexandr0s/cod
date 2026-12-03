@@ -1566,7 +1566,10 @@ const makeNativeOperations = Effect.fn("PreviewManager.makeOperations")(function
         syncMenuShortcuts(window.webContents, input);
       });
     };
-    const findForwardedShortcut = (keys: Parameters<typeof matchesKeybindingShortcut>[0]) =>
+    const matchForwardedShortcut = (
+      keys: Parameters<typeof matchesKeybindingShortcut>[0],
+      allowDottedIFallback: boolean,
+    ) =>
       !(
         hostPlatform !== "darwin" &&
         keys.ctrlKey &&
@@ -1578,8 +1581,13 @@ const makeNativeOperations = Effect.fn("PreviewManager.makeOperations")(function
           keys,
           shortcut,
           hostPlatform === "darwin" ? "MacIntel" : hostPlatform,
+          undefined,
+          allowDottedIFallback,
         ),
       );
+    const findForwardedShortcut = (keys: Parameters<typeof matchesKeybindingShortcut>[0]) =>
+      matchForwardedShortcut(keys, false) ??
+      (keys.key.toLowerCase() === "i\u0307" ? matchForwardedShortcut(keys, true) : undefined);
     const beforeInput = (event: Electron.Event, input: Electron.Input): void => {
       syncMenuShortcuts(wc, input);
       const host = wc.hostWebContents;
@@ -1696,9 +1704,17 @@ const makeNativeOperations = Effect.fn("PreviewManager.makeOperations")(function
             );
             return { action: "deny" };
           }
+          const { postBody } = details;
           runFork(
             attemptPromise({ operation: "openPreviewWindow", tabId, webContentsId: wc.id }, () =>
-              wc.loadURL(details.url),
+              postBody
+                ? wc.loadURL(details.url, {
+                    postData: postBody.data,
+                    extraHeaders: postBody.boundary
+                      ? `content-type: ${postBody.contentType}; boundary=${postBody.boundary}`
+                      : `content-type: ${postBody.contentType}`,
+                  })
+                : wc.loadURL(details.url),
             ).pipe(Effect.ignore),
           );
           return { action: "deny" };
@@ -2579,6 +2595,7 @@ const makeNativeOperations = Effect.fn("PreviewManager.makeOperations")(function
           webContents: wc,
           debugger: control.debugger,
           cookiesCleared: () => runPromise(browserSession.cookiesCleared(wc.session)),
+          annotating: () => Ref.getUnsafe(pickSessionsRef).has(tabId),
         });
         // CDP cannot recover a failure that happened before it attached.
         const { navStatus } = afterAttach;

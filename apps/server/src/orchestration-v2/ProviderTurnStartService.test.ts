@@ -79,6 +79,7 @@ import * as ThreadManagementService from "./ThreadManagementService.ts";
 import * as ThreadTitleRegenerationService from "./ThreadTitleRegenerationService.ts";
 import * as IdAllocator from "@fieldpane/provider-core/server/IdAllocator";
 import { CodexProviderCapabilitiesV2 } from "./Adapters/CodexAdapterV2.ts";
+import * as ProjectionMaintenance from "./ProjectionMaintenance.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ProviderAdapter from "@fieldpane/provider-core/server/ProviderAdapter";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
@@ -1475,6 +1476,7 @@ function layerStartEffectWorker(
         Layer.mock(ThreadTitleRegenerationService.ThreadTitleRegenerationService)({}),
         Layer.mock(ThreadManagementService.ThreadManagementService)({}),
         Layer.mock(ProjectionStore.ProjectionStoreV2)({}),
+        Layer.mock(ProjectionMaintenance.ProjectionMaintenanceV2)({}),
         ServerSettings.layerTest(),
       ),
     ),
@@ -2533,7 +2535,10 @@ effectIt.effect.each([
       ).toEqual(forks ? ["side-chat-parent-turn-1"] : undefined);
       if (forks) {
         expect(harness.forkThread).toHaveBeenCalledWith(
-          expect.objectContaining({ providerTurnId: "side-chat-parent-turn-1" }),
+          expect.objectContaining({
+            providerTurnId: "side-chat-parent-turn-1",
+            message: expect.objectContaining({ text: "What is the main thread doing?" }),
+          }),
         );
       }
       expect(harness.projection().contextTransfers).toMatchObject([

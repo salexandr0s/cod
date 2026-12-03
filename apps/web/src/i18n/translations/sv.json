@@ -780,9 +780,7 @@
   "8360d689ebc7f829": "Pusha och skapa {shortLabel} från standardgrenen?",
   "daa408bb99d21d18": "{kind, select, pr {Den här åtgärden pushar lokala commits och skapar en PR på ”{branch}”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där.} mr {Den här åtgärden pushar lokala commits och skapar en MR på ”{branch}”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där.} generic {Den här åtgärden pushar lokala commits och skapar en ändringsbegäran på ”{branch}”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där.} other {Den här åtgärden pushar lokala commits och skapar {changeRequest} på ”{branch}”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där.}}",
   "8471c4c5a50ffde3": "Det går inte att bläddra bland ärenden för den här värden än.",
-  "2f4a47129f89fe22": "Inte ansluten. Lägg till en personlig API-nyckel för att lista dess ärenden.",
   "024baab60525a419": "Den sparade autentiseringsuppgiften avvisades.",
-  "2613c232516f3c72": "Ansluten som {account} · inga projekt länkade än. Välj ett team för ett projekt för att lista dess ärenden.",
   "77d07bfe2f8ee19d": "{count, plural, one {Ansluten som {account} · {count} projekt länkat} other {Ansluten som {account} · {count} projekt länkade}}",
   "3eb9a01099aaf799": "{count} s",
   "3618302947c280f0": "{count} min",
@@ -5254,7 +5252,7 @@
     " från den här enheten?"
   ],
   "e4881cc289fa945c": "Det här glömmer dess parkoppling, autentiseringsuppgifter och cachade trådar här.",
-  "c9707c13b3b60959": [
+  "768394c7a259a3c3": [
     "Den finns kvar på ditt Fieldpane Connect-konto och behåller sin värdplats. Avregistrera den under",
     " ",
     {
@@ -8012,7 +8010,7 @@
   "e1fcc4b74faaae02": "Ta bort kortkommando…",
   "efa55bbb1d3aa45e": "Granska ändringar",
   "3e02b74615e20d82": "Manuell konfiguration",
-  "e4eda9e133b65fe1": [
+  "b44923538b857f0d": [
     "Stäng av inspelning i Fieldpane för att stoppa den. Ta bort kortkommandot från ",
     {
       "i": 1,
@@ -11679,10 +11677,7 @@
       "v": "v"
     }
   ],
-  "f54364b854a07918": "Inga hubbar konfigurerade.",
   "4cf6a373a7535324": "{name} · Inaktiverad",
-  "1d1e9cda847bd398": "Hubbens hanteringsnyckel tas bort från den här servern. Dess konton försvinner från vyn Gränser; själva hubben påverkas inte. Lägg till den igen med URL och nyckel för att få tillbaka dem.",
-  "c9bee4f93481b77a": "Ta bort hubb",
   "0424112d5a0ecd71": "Auto",
   "3f0e1b77e45d53a9": "Tryck för att växla, håll ned för att prata",
   "45928549c050a1b4": "Håll ned",
@@ -12944,5 +12939,37 @@
   "27d76249d09eb69f": "Granskningsguiden är klar",
   "faa3bb26abb39c93": "Granskningsguiden misslyckades",
   "b7df38b7d8792d78": "Öppna guiden",
-  "9e91e9a77b664e4e": "Kunde inte starta en granskningsguide"
+  "9e91e9a77b664e4e": "Kunde inte starta en granskningsguide",
+  "0c026221dcd2820b": "Lägg till en HTTP-källa för kvoter",
+  "2324770ba91371ac": "Slutpunktens URL",
+  "39f64d971ba424b5": "Inga användningskällor har konfigurerats.",
+  "4032a03ee5301037": "Den sparade anslutningen och dess autentiseringsuppgifter tas bort från den här miljön.",
+  "43a18c0bc37988f4": "Nya commits har pushats. En merge eller granskning gäller fortfarande {sha}.",
+  "65300794c1edb929": "Bearer-token (valfritt)",
+  "c792e744936dbe1b": "Lägg till HTTP-källa",
+  "c930a7ffa49054f0": "Läs in nya commits",
+  "d185c750156b2121": [
+    "Hämta kvoter från en slutpunkt på ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    "."
+  ],
+  "dbd877abdc2c7c81": "HTTP-källa för kvoter",
+  "e4e5b75bba51396c": "Bearer-token (valfritt)",
+  "fd551a92f829316d": "Tills vidare",
+  "12213bee093a9859": "Etikett",
+  "26129e239da0c2a9": "Fieldpane Connect-miljöer kan inte byta namn här.",
+  "7a5b4572ef7aeae7": "Byt namn på miljö",
+  "97b2dbeab0530a77": "Det gick inte att byta namn på miljön",
+  "a7f525695195f5b3": "Byt namn…",
+  "dbb0d030f5ddf24d": "Etiketten sparades inte.",
+  "1e89798e3a9050c6": "Ansluten som {account} · inga projekt länkade än. Länka ett till ett Linear-team för att lista dess ärenden.",
+  "4a12506938295127": "Ange {field} först.",
+  "4a727b074bbbc5b2": "Inte ansluten. Lägg till din personliga API-nyckel för att lista dess ärenden.",
+  "b40c70c4488dcebe": "Inte ansluten. Lägg till din API-token för att lista dess ärenden.",
+  "c3ab6f9e8b29fbf1": "Ansluten som {account} · inga projekt länkade än. Länka ett till ett Jira-projekt för att lista dess ärenden.",
+  "a315f1af55e1949b": "Kommentarerna kunde inte läsas in."
 }

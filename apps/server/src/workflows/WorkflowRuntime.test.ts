@@ -3,7 +3,10 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import * as NodeSqliteClient from "@fieldpane/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
+import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -15,7 +18,7 @@ import * as TestClock from "effect/testing/TestClock";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import WorkflowsMigration from "../persistence/Migrations/110_Workflows.ts";
-import { WorkflowAgents } from "./WorkflowAgents.ts";
+import { type AgentResult, WorkflowAgents } from "./WorkflowAgents.ts";
 import * as WorkflowEngine from "./WorkflowEngine.ts";
 import * as WorkflowRuntime from "./WorkflowRuntime.ts";
 import { engineTag, type WorkflowDefinition } from "./workflow.ts";
@@ -39,6 +42,7 @@ workflow("greet", { version: 1, payload: Schema.Struct({}), returns: Schema.Stri
 const setup = Effect.fn("setup")(function* (
   wrap: (fileSystem: FileSystem.FileSystem) => FileSystem.FileSystem = (fileSystem) => fileSystem,
   engine?: (definitions: ReadonlyArray<WorkflowDefinition>) => Layer.Layer<Workflows.Workflows>,
+  agents?: WorkflowAgents["Service"],
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -54,7 +58,11 @@ const setup = Effect.fn("setup")(function* (
       (definitions: ReadonlyArray<WorkflowDefinition>) =>
         engine?.(definitions) ??
         WorkflowEngine.layer(definitions).pipe(
-          Layer.provide(Layer.mock(WorkflowAgents)({})),
+          Layer.provide(
+            agents === undefined
+              ? Layer.mock(WorkflowAgents)({})
+              : Layer.succeed(WorkflowAgents, agents),
+          ),
           Layer.provide(database),
           Layer.provide(NodeCrypto.layer),
         ),
@@ -387,6 +395,99 @@ import * as Effect from "effect/Effect";
   }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
 );
 
+// Node keeps an imported module by its address, so a helper the file imports must load again too.
+it.live("a file loads again with the current version of the helpers it imports", () =>
+  Effect.gen(function* () {
+    const { at, fileSystem } = yield* setup();
+    const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+    yield* fileSystem.writeFileString(at("_helpers.ts"), 'export const x = "old";\n');
+    yield* fileSystem.writeFileString(
+      at("demo.ts"),
+      'import { x } from "./_helpers.ts";\nT3.workflow("demo", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () => Effect.succeed(x));\n',
+    );
+    const twice = `
+      import * as NodeFS from "node:fs";
+      import * as NodePath from "node:path";
+      import * as NodeServices from "@effect/platform-node/NodeServices";
+      import * as Effect from "effect/Effect";
+      import { loadDefinitions } from ${JSON.stringify(new URL("./WorkflowRuntime.ts", import.meta.url).href)};
+      const file = process.argv.at(-1);
+      const helpers = NodePath.join(NodePath.dirname(file), "_helpers.ts");
+      const program = Effect.gen(function* () {
+        const first = yield* loadDefinitions(file, 1);
+        NodeFS.writeFileSync(helpers, 'export const x = "new";\\nexport const y = "added";\\n');
+        NodeFS.writeFileSync(file, NodeFS.readFileSync(file, "utf8").replace("{ x }", "{ x, y }").replace("version: 1", "version: 2"));
+        const second = yield* loadDefinitions(file, 2).pipe(
+          Effect.map((loaded) => loaded.map((definition) => definition.version)),
+          Effect.catchCause((cause) => Effect.succeed(String(cause))),
+        );
+        return [first.map((definition) => definition.version), second];
+      });
+      console.log(JSON.stringify(await Effect.runPromise(Effect.provide(program, NodeServices.layer))));
+    `;
+    const child = yield* spawner.spawn(
+      ChildProcess.make(process.execPath, ["--input-type=module", "--eval", twice, at("demo.ts")], {
+        cwd: import.meta.dirname,
+      }),
+    );
+    const [stdout, stderr] = yield* Effect.all(
+      [
+        child.stdout.pipe(Stream.decodeText(), Stream.mkString),
+        child.stderr.pipe(Stream.decodeText(), Stream.mkString),
+      ],
+      { concurrency: "unbounded" },
+    );
+    assert.equal(stdout.trim(), "[[1],[2]]", stderr);
+  }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
+);
+
+it.effect("loads a workflow edited on disk after the folder watch recovers", () =>
+  Effect.gen(function* () {
+    const lost = yield* Deferred.make<void>();
+    let attempts = 0;
+    const { fileSystem, at, runtime } = yield* setup(
+      (real) => ({
+        ...real,
+        watch: (directory, options) =>
+          Stream.unwrap(
+            Effect.suspend(() => {
+              if (++attempts > 1)
+                return Effect.succeed(
+                  Stream.never.pipe(Stream.onStart(Effect.sync(() => options?.onReady?.()))),
+                );
+              return Effect.as(
+                Deferred.succeed(lost, undefined),
+                Stream.fail(
+                  PlatformError.systemError({
+                    _tag: "NotFound",
+                    module: "FileSystem",
+                    method: "watch",
+                    pathOrDescriptor: directory,
+                  }),
+                ),
+              );
+            }),
+          ),
+      }),
+      () => Layer.succeed(Workflows.Workflows, Workflows.disabled),
+    );
+    yield* Effect.gen(function* () {
+      const definitions = yield* WorkflowRuntime.WorkflowDefinitions;
+      const workflows = yield* Workflows.Workflows;
+      const before = (yield* definitions.read).revision;
+      yield* Deferred.await(lost);
+      yield* fileSystem.writeFileString(at("greet.ts"), greet("hello"));
+      yield* TestClock.adjust("2 minutes");
+      yield* workflows.watch.pipe(
+        Stream.filter((snapshot) => (snapshot.definition?.revision ?? 0) > before),
+        Stream.runHead,
+      );
+      const loaded = (yield* definitions.read).files.find((file) => file.name === "greet.ts");
+      assert.deepStrictEqual(loaded?.workflows, ["greet@1"]);
+    }).pipe(Effect.provide(runtime), Effect.scoped);
+  }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
+);
+
 it.effect("a change held back by a run goes in once that run ends, with no further edit", () =>
   Effect.gen(function* () {
     // The folder's changes are told by hand, so the test does not hang on a watcher starting.
@@ -422,6 +523,68 @@ it.effect("a change held back by a run goes in once that run ends, with no furth
       Effect.raceFirst(Effect.forever(TestClock.adjust("1 second"))),
     );
   }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
+);
+
+it.effect(
+  "a reload does not wait for an agent that is still at work, and its step ends with the turn",
+  () =>
+    Effect.gen(function* () {
+      const ended = yield* Deferred.make<AgentResult>();
+      const started = yield* Deferred.make<void>();
+      const { fileSystem, at, runtime } = yield* setup(undefined, undefined, {
+        start: (input) =>
+          Effect.as(Deferred.succeed(started, undefined), {
+            threadId: "thread",
+            turnId: input.key,
+          }),
+        result: () => Deferred.await(ended),
+        interrupt: () => Effect.succeed("stopped" as const),
+      });
+      yield* fileSystem.writeFileString(
+        at("helper.ts"),
+        `Fieldpane.workflow("helper", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () =>
+  Effect.map(Fieldpane.agent("work", { brief: "Do it.", project: "p" }), (done) => done.value),
+);
+`,
+      );
+      const ticking = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+        Effect.raceFirst(effect, Effect.forever(TestClock.adjust("1 second")));
+      yield* Effect.gen(function* () {
+        const workflows = yield* Workflows.Workflows;
+        const definitions = yield* WorkflowRuntime.WorkflowDefinitions;
+        const helped = yield* ticking(
+          Effect.gen(function* () {
+            const run = yield* workflows.start("helper", {}, { idempotencyKey: "a" });
+            yield* Deferred.await(started);
+            yield* workflows.waitFor(run.runId, (row) => row.status === "waiting");
+            return run;
+          }),
+        );
+
+        // The test clock stands still during the save, so an engine that waited for the agent's
+        // step to finish would never stop: the step is not given up on, and the turn does not end.
+        // The swap cannot be interrupted, so a stuck save is unblocked by ending the turn.
+        const saving = yield* Effect.forkChild(definitions.save("greet.ts", greet("hello")));
+        const saved = yield* Fiber.await(saving).pipe(
+          Effect.timeoutOption("10 seconds"),
+          TestClock.withLive,
+        );
+        if (Option.isNone(saved)) {
+          yield* Deferred.succeed(ended, { ending: "completed", detail: "", reply: "late" });
+          yield* ticking(Fiber.await(saving));
+          assert.fail("The reload waited for the agent's turn to end.");
+        }
+        assert.isTrue(Exit.isSuccess(saved.value) && saved.value.value.changed);
+        assert.equal((yield* workflows.get(helped.runId)).run.status, "waiting");
+
+        // The turn ends after the reload, and the new engine carries its result into the run.
+        yield* Deferred.succeed(ended, { ending: "completed", detail: "", reply: "all done" });
+        const done = yield* ticking(
+          workflows.waitFor(helped.runId, (run) => run.status === "completed"),
+        );
+        assert.equal(done.result, "all done");
+      }).pipe(Effect.provide(runtime), Effect.scoped);
+    }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
 );
 
 it.effect(

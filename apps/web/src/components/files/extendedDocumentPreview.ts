@@ -6,7 +6,10 @@ import {
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { decodeHTMLAttribute, decodeHTMLStrict as decodeEntities } from "entities";
 import type JSZip from "jszip";
-import { terminalOutputPlainText } from "@fieldpane/shared/terminalOutput";
+import {
+  terminalOutputCollapseRedraws,
+  terminalOutputPlainText,
+} from "@fieldpane/shared/terminalOutput";
 
 import { type OfficeWorkerResult, type NotebookCell } from "./officePreviewProtocol";
 import { PreviewError } from "./previewFailure";
@@ -304,7 +307,8 @@ async function odfHtml(
       "text:alphabetical-index-source",
       "text:bibliography-source",
       "table:covered-table-cell",
-    ].includes(node.name)
+    ].includes(node.name) ||
+    (node.name === "text:section" && node.attrs["text:display"]?.trim() === "none")
   )
     return "";
   const childImageAlt =
@@ -332,7 +336,9 @@ async function odfHtml(
     "table:table-row": "tr",
     "table:table-cell": "td",
   };
-  const tag = tags[node.name];
+  const level = node.name === "text:h" ? Number(node.attrs["text:outline-level"]) : NaN;
+  const tag =
+    Number.isSafeInteger(level) && level >= 1 ? `h${Math.min(level, 6)}` : tags[node.name];
   if (!tag) return children;
   const count =
     tag === "tr"
@@ -372,10 +378,17 @@ export async function openDocument(
   if (kind === "ods") {
     const tables = find(root, "table:table");
     if (!tables.length || tables.length > 100) throw new PreviewError({ code: "ods-sheet-count" });
+    const hidden = new Set<string>();
+    for (const style of find(root, "style:style", "office:body"))
+      if (style.attrs["style:family"] === "table" && style.attrs["style:name"])
+        if (find(style, "style:table-properties")[0]?.attrs["table:display"]?.trim() === "false")
+          hidden.add(style.attrs["style:name"]);
+    const visible = tables.filter((table) => !hidden.has(table.attrs["table:style-name"] ?? ""));
+    if (!visible.length) throw new PreviewError({ code: "ods-sheet-count" });
     let cellBytes = 0;
     return {
       type: "ods",
-      sheets: tables.map((table) => {
+      sheets: visible.map((table) => {
         const rows: string[][] = [];
         let truncated = false;
         let pendingEmptyRows = 0;
@@ -385,13 +398,23 @@ export async function openDocument(
             ["table:table-cell", "table:covered-table-cell"].includes(child.name),
           )) {
             const value =
-              find(cell, "text:p", "office:annotation").map(text).join("\n") ||
-              cell.attrs["office:value"] ||
-              cell.attrs["office:date-value"] ||
-              cell.attrs["office:time-value"] ||
-              cell.attrs["office:boolean-value"] ||
-              cell.attrs["office:string-value"] ||
-              "";
+              cell.name === "table:covered-table-cell"
+                ? ""
+                : cell.children
+                    // Shapes anchored to a cell float over the sheet; their text is not the cell's value.
+                    .filter(
+                      (child) =>
+                        child.name !== "office:annotation" && !child.name.startsWith("draw:"),
+                    )
+                    .flatMap((child) => (child.name === "text:p" ? [child] : find(child, "text:p")))
+                    .map(text)
+                    .join("\n") ||
+                  cell.attrs["office:value"] ||
+                  cell.attrs["office:date-value"] ||
+                  cell.attrs["office:time-value"] ||
+                  cell.attrs["office:boolean-value"] ||
+                  cell.attrs["office:string-value"] ||
+                  "";
             const count = repeat(
               cell.attrs["table:number-columns-repeated"],
               TABLE_PREVIEW_MAX_COLUMNS + 1,
@@ -425,7 +448,7 @@ export async function openDocument(
           name: table.attrs["table:name"] || undefined,
           rows,
           rowCount: rows.length,
-          columns: rows.reduce((columns, row) => Math.max(columns, row.length), 1),
+          columns: rows.length && rows.reduce((columns, row) => Math.max(columns, row.length), 1),
           truncated,
         };
       }),
@@ -460,11 +483,13 @@ export async function openEpub(archive: JSZip): Promise<OfficeWorkerResult> {
     const entry = path ? archive.file(path) : null;
     if (!entry || !path) continue;
     const chapter = parseXml(await entry.async("string"));
+    const headings = [...find(chapter, "title"), ...find(chapter, "h1")].map((node) =>
+      text(node).trim(),
+    );
+    const title = headings.length ? (headings.find(Boolean) ?? "") : text(chapter).trim();
+    const last = title.charCodeAt(119);
     pages.push({
-      title:
-        text(find(chapter, "title")[0] ?? find(chapter, "h1")[0] ?? chapter)
-          .trim()
-          .slice(0, 120) || undefined,
+      title: title.slice(0, last >= 0xd800 && last <= 0xdbff ? 119 : 120) || undefined,
       html: await epubHtml(chapter, archive, path),
     });
   }
@@ -501,9 +526,20 @@ export function openNotebook(bytes: ArrayBuffer): OfficeWorkerResult {
   const notebook = record(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)));
   if (notebook.nbformat !== 4 || !Array.isArray(notebook.cells) || notebook.cells.length > 500)
     throw new PreviewError({ code: "notebook-unsupported" });
-  const language = String(record(record(notebook.metadata).language_info).name ?? "text")
-    .replaceAll(/[^a-z\d+#-]/gi, "")
-    .slice(0, 40);
+  const metadata = record(notebook.metadata);
+  const kernelspec = record(metadata.kernelspec);
+  const explicitLanguage = [record(metadata.language_info).name, kernelspec.language].find(
+    (value): value is string => typeof value === "string" && value !== "",
+  );
+  const language =
+    (
+      explicitLanguage ??
+      (typeof kernelspec.name === "string" && kernelspec.name.toLowerCase() === "python3"
+        ? "python"
+        : "")
+    )
+      .replaceAll(/[^a-z\d+#-]/gi, "")
+      .slice(0, 40) || "text";
   const cells: NotebookCell[] = notebook.cells.map((value) => {
     const cell = record(value);
     const outputs = Array.isArray(cell.outputs) ? cell.outputs : [];
@@ -524,9 +560,16 @@ export function openNotebook(bytes: ArrayBuffer): OfficeWorkerResult {
           }
           const html = notebookText(data["text/html"]);
           if (html.trim() && htmlImagesFit(html)) return { kind: "html" as const, text: html };
-          const text = terminalOutputPlainText(
-            notebookText(output.text ?? data["text/plain"] ?? tracebackLines(output.traceback)),
+          const plain = terminalOutputPlainText(
+            notebookText(
+              output.text ??
+                data["text/plain"] ??
+                data["text/markdown"] ??
+                tracebackLines(output.traceback),
+            ),
           );
+          const text =
+            output.output_type === "stream" ? terminalOutputCollapseRedraws(plain) : plain;
           if (text.trim() || output.output_type !== "error") return { kind: "text" as const, text };
           const summary = [output.ename, output.evalue]
             .filter((part) => typeof part === "string")
@@ -577,6 +620,7 @@ const rtfCodePageLabel = (codePage: number) =>
       950: "big5",
       874: "windows-874",
       10000: "macintosh",
+      54936: "gb18030",
     } as Record<number, string>
   )[codePage] ?? `windows-${codePage}`;
 
@@ -592,6 +636,7 @@ export function openRtf(bytes: ArrayBuffer): OfficeWorkerResult {
     skip: false,
     deleted: false,
     hiddenText: false,
+    inTable: false,
     bold: false,
     italic: false,
     underline: false,
@@ -618,6 +663,8 @@ export function openRtf(bytes: ArrayBuffer): OfficeWorkerResult {
   let run = "";
   let fallback = 0;
   const hidden = () => state.skip || state.deleted || state.hiddenText;
+  // A table cell's lines share its column, so the row stays on one line.
+  const lineBreak = () => (state.inTable ? " " : "<br>");
   const encoded = new Uint8Array(bytes.byteLength);
   let encodedLength = 0;
   const decodeBytes = () => {
@@ -685,7 +732,8 @@ export function openRtf(bytes: ArrayBuffer): OfficeWorkerResult {
         continue;
       }
       if (next === "*") {
-        state.skip = true;
+        // Shape instructions are an optional destination, but a text box keeps its text there.
+        if (!/^\*[\r\n]*\\shpinst(?![a-z])/i.test(source.slice(i, i + 16))) state.skip = true;
         i++;
         continue;
       }
@@ -696,7 +744,7 @@ export function openRtf(bytes: ArrayBuffer): OfficeWorkerResult {
         // A backslash before a line break is \par; TextEdit ends paragraphs this way.
         else if (next === "\n" || next === "\r") {
           if (fallback > 0) fallback--;
-          else if (!hidden()) html += "<br>";
+          else if (!hidden()) html += lineBreak();
         }
         i++;
         continue;
@@ -756,6 +804,9 @@ export function openRtf(bytes: ArrayBuffer): OfficeWorkerResult {
           "pict",
           "object",
           "fldinst",
+          // Shape properties, and the drawing that repeats a shape for older readers.
+          "sp",
+          "shprslt",
           "header",
           "headerl",
           "headerr",
@@ -783,6 +834,8 @@ export function openRtf(bytes: ArrayBuffer): OfficeWorkerResult {
       else if (word === "ulnone") state.underline = false;
       else if (word === "deleted") state.deleted = arg !== 0;
       else if (word === "v") state.hiddenText = arg !== 0;
+      // \intbl is a paragraph property, so it lasts until \pard resets the paragraph.
+      else if (word === "intbl" || word === "pard") state.inTable = word === "intbl";
       else if (word === "plain")
         state = {
           ...state,
@@ -800,16 +853,13 @@ export function openRtf(bytes: ArrayBuffer): OfficeWorkerResult {
         if (arg !== 0x2028) emit(String.fromCharCode(arg < 0 ? arg + 65536 : arg));
         else if (!hidden()) {
           flush();
-          html += "<br>";
+          html += lineBreak();
         }
         fallback = state.uc;
       } else if (!hidden() && word === "page") finishPage();
-      else if (word === "cell") emit("\t", state.skip);
-      else if (
-        (!state.skip && word === "row") ||
-        (!hidden() && (word === "par" || word === "line"))
-      )
-        html += "<br>";
+      else if (word === "cell" || word === "nestcell") emit("\t", state.skip);
+      else if (!state.skip && word === "row") html += "<br>";
+      else if (!hidden() && (word === "par" || word === "line")) html += lineBreak();
       // Writers usually end the paragraph before these breaks; a second break would add a blank line.
       else if (!hidden() && (word === "sect" || word === "column")) {
         if (html && !html.endsWith("<br>")) html += "<br>";

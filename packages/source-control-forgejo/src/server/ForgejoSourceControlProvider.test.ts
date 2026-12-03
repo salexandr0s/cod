@@ -104,6 +104,63 @@ it.effect("reads clone URLs on the given host rather than the checkout's", () =>
   );
 });
 
+it.effect("publishes to the signed-in user's account whatever case its owner is typed in", () => {
+  const requests: string[] = [];
+  const client = HttpClient.make((request) => {
+    requests.push(`${request.method} ${request.url}`);
+    const body = request.url.endsWith("/api/v1/user")
+      ? { login: "Alice" }
+      : {
+          full_name: "Alice/project",
+          clone_url: "https://forgejo.test/Alice/project.git",
+          ssh_url: "git@forgejo.test:Alice/project.git",
+        };
+    return Effect.succeed(HttpClientResponse.fromWeb(request, new Response(encodeJson(body))));
+  });
+  return Effect.gen(function* () {
+    const cli = yield* ForgejoCli.make;
+    const provider = yield* ForgejoSourceControlProvider.make.pipe(
+      Effect.provideService(ForgejoCli.ForgejoCli, cli),
+    );
+    yield* provider.createRepository({
+      cwd: "/repo",
+      repository: "alice/project",
+      visibility: "private",
+    });
+    assert.deepStrictEqual(requests, [
+      "GET https://forgejo.test/api/v1/user",
+      "POST https://forgejo.test/api/v1/user/repos",
+    ]);
+  }).pipe(
+    Effect.provideService(HttpClient.HttpClient, client),
+    Effect.provideService(
+      FileSystem.FileSystem,
+      FileSystem.makeNoop({
+        exists: () => Effect.succeed(true),
+        readFileString: () =>
+          Effect.succeed(
+            encodeJson({
+              hosts: {
+                "forgejo.test": { type: "Application", token: "test-token" },
+              },
+            }),
+          ),
+      }),
+    ),
+    Effect.provide(
+      TestSourceControlHost.layer({
+        process: {
+          run: (input) => {
+            assert.strictEqual(input.command, "fj");
+            assert.deepStrictEqual(input.args, ["--host", "https://forgejo.test", "whoami"]);
+            return Effect.succeed(processOutput(""));
+          },
+        },
+      }),
+    ),
+  );
+});
+
 const requiredChecksPullRequest = {
   number: 7,
   title: "Required checks",
@@ -158,6 +215,8 @@ const requiredChecksLayer = (
           return respond({ full_name: "acme/web", permissions: { push: true, admin: false } });
         case "user":
           return respond({ login: "maria" });
+        case "repos/acme/web/issues/7/timeline":
+          return respond([]);
         default:
           return Effect.die(`Unexpected Forgejo request: ${input.path}`);
       }
@@ -339,6 +398,15 @@ it.effect("follows the Forgejo repository's delete-branch-after-merge setting", 
         `repository setting ${JSON.stringify(setting)}`,
       );
     }
+    const { provider, writes } = forgejoMergeProvider(
+      Effect.succeed(JSON.stringify({ full_name: "reviewer/project" })),
+    );
+    yield* (yield* provider).runAction({ ...forgejoMergeInput, expectedHeadSha: "0a1b2c3d4" });
+    assert.deepStrictEqual(writes[0]?.body, {
+      Do: "squash",
+      delete_branch_after_merge: false,
+      head_commit_id: "0a1b2c3d4",
+    });
   }),
 );
 
@@ -666,6 +734,9 @@ it.effect.each([
                 break;
               case "repos/maria/project/branches/main":
                 response = { name: "main", protected: false };
+                break;
+              case "repos/maria/project/issues/42/timeline":
+                response = [];
                 break;
               default:
                 return Effect.die(`Unexpected Forgejo request: ${input.path}`);
@@ -1951,6 +2022,7 @@ it.effect("prefers fj for HTTP and ported SSH aliases on root servers", () => {
       path: "user",
     });
     assert.strictEqual(upstreamViewer.stdout, '{"login":"maria"}');
+    assert.include(upstreamViewer.stderr, "x-total-count: 12\n");
     assert.strictEqual(requests.at(-1), "http://forgejo.local:3000/api/v1/user");
     const upstreamRepository = yield* cli.resolveRepository({
       cwd: "/upstream-only",
@@ -1987,7 +2059,10 @@ it.effect("prefers fj for HTTP and ported SSH aliases on root servers", () => {
           assert.strictEqual(request.method, "GET");
           assert.strictEqual(request.headers.authorization, "token test-token");
           return Effect.succeed(
-            HttpClientResponse.fromWeb(request, new Response('{"login":"maria"}')),
+            HttpClientResponse.fromWeb(
+              request,
+              new Response('{"login":"maria"}', { headers: { "x-total-count": "12" } }),
+            ),
           );
         }
         assert.strictEqual(request.method, "POST");

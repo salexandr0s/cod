@@ -33,6 +33,7 @@ import {
   type VcsStatusResult,
 } from "@fieldpane/contracts";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 import { persistPullRequestStats } from "./pullRequestStatsPersistence.ts";
 import { persistQuery, type QueryPersistence } from "./queryPersistence.ts";
@@ -42,6 +43,7 @@ import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 
 import {
   type AtomCommand,
+  awaitAtomResult,
   createAtomCommandScheduler,
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,
@@ -51,6 +53,7 @@ import {
   type QueryAnswerHandler,
 } from "./runtime.ts";
 import { createPullRequestRouter } from "./pullRequestRouting.ts";
+import { resendAfterSocketLoss } from "../operations/commands.ts";
 import * as PullRequestDiffLoader from "./pullRequestDiffHttp.ts";
 import type { EnvironmentRegistry } from "../connection/registry.ts";
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";
@@ -1132,7 +1135,14 @@ export function createPullRequestEnvironmentAtoms<R, E>(
             detail: cause instanceof Error ? cause.message : "Could not choose a merge method.",
           }),
       });
-      preparedInput = { ...actionInput, mergeMethod };
+      // Without a head the caller showed, pin to the one this read judged mergeable.
+      preparedInput = {
+        ...actionInput,
+        mergeMethod,
+        ...(actionInput.expectedHeadSha === undefined && detail.headSha !== undefined
+          ? { expectedHeadSha: detail.headSha }
+          : {}),
+      };
     }
     return yield* routedRequest(WS_METHODS.pullRequestsRunAction, {
       ...preparedInput,
@@ -1308,7 +1318,9 @@ export function createPullRequestEnvironmentAtoms<R, E>(
     diffFileContents: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:pull-requests:diff-file-contents",
       tag: WS_METHODS.pullRequestsDiffFileContents,
-      execute: (input) => routedRequest(WS_METHODS.pullRequestsDiffFileContents, input),
+      // A read is safe to resend, and the viewer keeps a failed load, so a line link would stop.
+      execute: (input) =>
+        resendAfterSocketLoss(routedRequest(WS_METHODS.pullRequestsDiffFileContents, input)),
       scheduler: commandScheduler,
       concurrency: {
         mode: "singleFlight",
@@ -1366,21 +1378,34 @@ export function createPullRequestEnvironmentAtoms<R, E>(
         execute: runAction,
         onStart: (_target, registry) => readsInFlight(registry),
         // Loaded readers show the reply, or re-read when the host's reply lacked the pull request.
-        onSuccess: ({ environmentId, input }, registry, reply, readsBeforeSend) =>
-          applyActionReply(
+        onSuccess: Effect.fnUntraced(function* (
+          { environmentId, input },
+          registry,
+          reply,
+          readsBeforeSend: ReadonlySet<object> | undefined,
+        ) {
+          const reference = pullRequestReference(input);
+          yield* applyActionReply(
             registry,
             environmentId,
-            pullRequestReference(input),
+            reference,
             reply,
             readsBeforeSend ?? new Set(),
-          ).pipe(
-            // The re-read a bare reply starts would otherwise show the old state until it answers.
-            Effect.andThen(
-              reply === undefined
-                ? acceptEdit(registry, environmentId, actionEdit(input), true)
-                : Effect.void,
-            ),
-          ),
+          );
+          // The re-read a bare reply starts would otherwise show the old state until it answers.
+          if (reply === undefined)
+            yield* acceptEdit(registry, environmentId, actionEdit(input), true);
+          if (input.action !== "approve-workflows") return;
+          const query = checks({ environmentId, input: reference });
+          if (!registry.getNodes().get(query)?.listeners.size) return;
+          if (
+            Option.getOrUndefined(loadedValue<PullRequestChecks | null>(registry, query)) === null
+          )
+            return;
+          // A pending read may have started before GitHub applied the approval.
+          if (registry.get(query).waiting) registry.refresh(query);
+          yield* awaitAtomResult(registry, query, { refresh: true }).pipe(Effect.ignore);
+        }),
         scheduler: commandScheduler,
         concurrency: serialPerEnvironment,
       }),
@@ -1542,6 +1567,11 @@ export function createPullRequestEnvironmentAtoms<R, E>(
         concurrency: serialPerEnvironment,
         onSuccess: (target, registry) =>
           acceptEdit(registry, target.environmentId, labelEdit(registry, target)),
+        // The host may have applied part of a change it then rejected.
+        onSettled: (target, registry, exit) =>
+          Effect.sync(() => {
+            if (Exit.isFailure(exit)) registry.refresh(labelCandidates(target));
+          }),
       }),
       labelEdit,
     ),

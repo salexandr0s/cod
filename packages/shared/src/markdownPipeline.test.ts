@@ -549,6 +549,37 @@ it("keeps mixed-case local editor file links by lowercasing the scheme before sa
   ]);
 });
 
+it("keeps raw and percent-encoded Windows drive file links through the shared Markdown sanitizer", () => {
+  const processor = unified()
+    .use(remarkParse)
+    .use(CHAT_MARKDOWN_REMARK_PLUGINS)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(CHAT_MARKDOWN_REHYPE_PLUGINS);
+  type Node = { tagName?: string; properties?: { href?: string }; children?: Node[] };
+  const hrefs = (node: Node): Array<string | undefined> => [
+    ...(node.tagName === "a" ? [node.properties?.href] : []),
+    ...(node.children ?? []).flatMap(hrefs),
+  ];
+  const tree = processor.runSync(
+    processor.parse(
+      [
+        "[report.md](<C:%5CUsers%5Ctest%5Creport.md#L7>)",
+        "[lower](c:%5cUsers/test%5creport.md)",
+        "[raw](C:\\Users\\test\\report.md)",
+        "[ref][win]",
+        "",
+        "[win]: <D:%5Cwork%5Creport.md#L12>",
+      ].join("\n"),
+    ),
+  ) as Node;
+  expect(hrefs(tree)).toEqual([
+    "file:///C:/Users/test/report.md#L7",
+    "file:///c:/Users/test/report.md",
+    "file:///C:/Users/test/report.md",
+    "file:///D:/work/report.md#L12",
+  ]);
+});
+
 it("keeps backslashes that CommonMark would read as escapes in prose Windows paths", () => {
   const processor = unified()
     .use(remarkParse)
@@ -597,6 +628,9 @@ it("keeps an image on its own line under a label but leaves inline images inline
     render("**Palette**\n![Palette](/tmp/palette.png)\n**Hero** (dark)\n![Hero](/tmp/hero.png)"),
   ).toBe("Palette<br>\n<img><br>\nHero (dark)<br>\n<img>");
   expect(render("Built [![CI](/ci.svg)](/ci)\nand wrapped")).toBe("Built <img>\nand wrapped");
+  expect(render("**Dialog** (native) ![a](/a.png) ![b](/b.png)")).toBe(
+    "Dialog (native)<br>\n<img> <img>",
+  );
   expect(render("Hard-wrapped\nprose")).toBe("Hard-wrapped\nprose");
 });
 
@@ -855,9 +889,7 @@ it("adds only the typed indentation, and renders what follows it as without it",
   ];
   for (const indent of ["", " ", "   ", "\t", " \t"]) {
     for (const start of starts) {
-      // Without the indentation, an image alone on a CRLF line breaks twice: the image-line break
-      // leaves the CR behind, which breaks again.
-      const joins = start.startsWith("!") ? ["\n", "  \n", "\\\n"] : ["\n", "\r\n", "  \n", "\\\n"];
+      const joins = ["\n", "\r\n", "  \n", "\\\n"];
       const markdowns = [
         ...joins.flatMap((join) => lines.map((line) => line(indent, start, join))),
         // A paragraph's first line takes at most three spaces before it reads as code.

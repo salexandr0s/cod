@@ -4,7 +4,9 @@ import {
   appendTerminalOutput,
   EMPTY_TERMINAL_OUTPUT,
   normalizeTerminalOutput,
+  TERMINAL_OUTPUT_TAIL_CHARS,
   TERMINAL_PALETTES,
+  terminalOutputCollapseRedraws,
   terminalOutputPlainText,
   terminalOutputResumeText,
   terminalOutputSpans,
@@ -18,6 +20,16 @@ function feed(chunks: ReadonlyArray<string>, maxChars?: number): TerminalOutputS
     EMPTY_TERMINAL_OUTPUT,
   );
 }
+
+describe("terminalOutputCollapseRedraws", () => {
+  it.each([
+    ["12345\r进度", "进度5"],
+    ["a界b\rXY", "XY b"],
+    ["e\u0301a\rZ", "Za"],
+  ])("uses terminal columns for a saved redraw: %j", (input, expected) => {
+    expect(terminalOutputCollapseRedraws(input)).toBe(expected);
+  });
+});
 
 describe("appendTerminalOutput", () => {
   it("keeps only the latest frame of a carriage-return progress bar", () => {
@@ -83,6 +95,24 @@ describe("appendTerminalOutput", () => {
     // A newline a quarter of the budget past the cut is too far to start on.
     expect(feed(["abcdefgh\nij\nklmnop"], 8).text).toBe("klmnop");
     expect(feed(["abcdefgh\nijk\nlmnop"], 8).text).toBe("jk\nlmnop");
+  });
+
+  it("keeps the first complete line when output exactly fills the tail", () => {
+    const exactDefault = `ok\n${"x".repeat(TERMINAL_OUTPUT_TAIL_CHARS - 3)}`;
+    expect(normalizeTerminalOutput(`junk\n${exactDefault}`)).toEqual({
+      text: exactDefault,
+      truncated: true,
+    });
+
+    // Cut landing right between a settled part ending in "\n", an empty settledTail, and the window.
+    const seeded = feed([`${"old\n".repeat(70)}`], 20);
+    const nextWindow =
+      seeded.screen.lines.map((line) => line.map((run) => run.text).join("")).join("\n") + "z";
+    const exactWindow = appendTerminalOutput(seeded, "z", nextWindow.length);
+    expect(seeded.screen.settled[0].endsWith("\n")).toBe(true);
+    expect(seeded.screen.settled[1]).toBe("");
+    expect(exactWindow.text).toBe(nextWindow);
+    expect(exactWindow.truncated).toBe(true);
   });
 
   it("keeps Unicode tails bounded without shifting saved cursor columns", () => {
@@ -239,6 +269,18 @@ describe("appendTerminalOutput under adversarial output", () => {
     }
   });
 
+  it("consumes an escape followed by an emoji whole, however it is split", () => {
+    for (const [input, expected] of [
+      ["a\u001b😀b", "ab"],
+      ["a\u001b\ud83dX", "aX"],
+    ] as const) {
+      expect(normalizeTerminalOutput(input).text).toBe(expected);
+      for (let cut = 1; cut < input.length; cut += 1) {
+        expect(feed([input.slice(0, cut), input.slice(cut)]).text).toBe(expected);
+      }
+    }
+  });
+
   it("gives the same result however the output is split into chunks", () => {
     const input =
       "abcdef\rX\u001b[31mred\u001b[0m\nnext line\r\u001b[2Kdone\n" +
@@ -282,6 +324,29 @@ describe("terminalOutputResumeText with a saved cursor or trimmed output", () =>
     expect(viewer.text).toBe("界e\u0301Xef");
   });
 
+  it("restores a cursor saved on a row erased before the resync", () => {
+    for (const [prefix, next, expected] of [
+      ["\n\u001b7\u001b[A\u001b[J", "A\nB\u001b8Z", "A\nZ"],
+      [
+        "hello\n\n  \u001b7\u001b[2A\u001b[6G\u001b[J\u001b[2G",
+        "X\n\n1234\u001b8Z",
+        "hXllo\n\n12Z4",
+      ],
+      ["\u0301\n\u001b7\u001b[A\u001b[2G\u001b[J", "\nB\u001b8Z", "\u0301\nZ"],
+      [
+        `Build started\n${"working\n".repeat(63)}\u001b7\u001b[63A\u001b[J`,
+        `A${"\n".repeat(63)}B\u001b8Z`,
+        `Build started\nA${"\n".repeat(63)}Z`,
+      ],
+    ] as const) {
+      const source = feed([prefix]);
+      const viewer = feed([terminalOutputResumeText(source)]);
+      expect(viewer.text).toBe(source.text);
+      expect(appendTerminalOutput(viewer, next).text).toBe(appendTerminalOutput(source, next).text);
+      expect(appendTerminalOutput(viewer, next).text).toBe(expected);
+    }
+  });
+
   it("stays on the right line when early output was trimmed away", () => {
     const lines = Array.from({ length: 40 }, (_, index) => `line ${index}`).join("\n");
     const source = feed([lines, "\u001b[1A\rLINE"], 120);
@@ -292,13 +357,74 @@ describe("terminalOutputResumeText with a saved cursor or trimmed output", () =>
     );
     expect(viewer.text).toBe(appendTerminalOutput(source, " edited", 120).text);
   });
+
+  it("keeps scrollback when a redraw after a cleared screen moves above the live window", () => {
+    const history = "Build started\n";
+    const source = feed([history + "working\n".repeat(63), "\u001b[2J", "Progress: 10%"]);
+    const redraw = "\u001b[1A\r\u001b[2KProgress: 20%";
+    expect(feed([terminalOutputResumeText(source), redraw]).text).toBe(history + "Progress: 20%");
+  });
+
+  it("recovers scrollback hidden by a full output tail once a redraw shortens it", () => {
+    const history = "Build started\n";
+    const progress = "x".repeat(TERMINAL_OUTPUT_TAIL_CHARS);
+    const source = feed([history + "working\n".repeat(63) + "\u001b[2J" + progress]);
+    const viewer = feed([terminalOutputResumeText(source)]);
+    expect(viewer.text).toBe(progress);
+    const redraw = "\r\u001b[2KProgress: done";
+    expect(appendTerminalOutput(viewer, redraw).text).toBe(history + "Progress: done");
+  });
 });
 
 describe("terminalOutputTail", () => {
+  it("drops a detached emoji skin tone at the start of a command tail", () => {
+    const output = normalizeTerminalOutput("before👍🏽done", 6);
+    expect(terminalOutputPlainText(output.text)).toBe("done");
+  });
+
+  it("drops a detached skin tone from serialized output and keeps its active style", () => {
+    const tail = terminalOutputTail("before👍\u001b[0;31m🏽done\u001b[0m", 10);
+    expect(tail).toEqual({ text: "\u001b[0;31mdone\u001b[0m", truncated: true });
+  });
+
+  it.each([
+    ["tone: 🏽", 2, 2, "🏽"],
+    ["\u001b[31m🖐️\u001b[0m🏽X", 3, 3, "X"],
+    ["✌️🏽X", 4, 4, "X"],
+    ["✌️🏽X", 3, 3, "X"],
+    ["✌\u001b[0;31m️\u001b[0m🏽X", 3, 8, "X"],
+    ["xx\u001b[0;31m🇺\u001b[0m🇸🇫🇷", 6, 6, "🇫🇷"],
+    ["xx🇺🇸🇫🇷", 4, 4, "🇫🇷"],
+  ] as const)("keeps complete glyphs in %j", (text, live, saved, expected) => {
+    expect(terminalOutputPlainText(normalizeTerminalOutput(text, live).text)).toBe(expected);
+    expect(terminalOutputPlainText(terminalOutputTail(text, saved).text)).toBe(expected);
+  });
+
   it("never begins on a lone low surrogate", () => {
     const text = `${"a".repeat(10)}😀${"b".repeat(4)}`;
     const tail = terminalOutputTail(text, 5);
     expect(tail.text).toBe("bbbb");
+  });
+
+  it("never begins a styled tail on a detached combining mark", () => {
+    const red = { color: TERMINAL_PALETTES.dark[1] };
+    const output = normalizeTerminalOutput(`\u001b[31m${"e\u0301".repeat(8)}A`, 16);
+    expect(terminalOutputSpans(output.text, TERMINAL_PALETTES.dark)).toEqual([
+      { text: `${"e\u0301".repeat(5)}A`, style: red },
+    ]);
+
+    const crossStyle = terminalOutputTail("\u001b[0;32me\u001b[0;31m\u0301A\u001b[0m", 13);
+    expect(terminalOutputSpans(crossStyle.text, TERMINAL_PALETTES.dark)).toEqual([
+      { text: "A", style: red },
+    ]);
+  });
+
+  it("keeps the first complete line when the cut falls immediately after a newline", () => {
+    const expected = `abc\n${"x".repeat(30)}`;
+    expect(terminalOutputTail(`junk\n${expected}`, 34)).toEqual({
+      text: expected,
+      truncated: true,
+    });
   });
 });
 

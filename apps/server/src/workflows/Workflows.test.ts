@@ -22,7 +22,18 @@ import * as TestClock from "effect/testing/TestClock";
 import { daily, every, Tick, webhook, WebhookRequest } from "./triggers.ts";
 import { issues, pullRequests } from "./forgeApi.ts";
 import { cancel, runs, signalAll, start } from "./stepServices.ts";
-import { type InRun, invoke, skip, sleep, step, stop, title, wait, workflow } from "./workflow.ts";
+import {
+  type InRun,
+  invoke,
+  skip,
+  sleep,
+  step,
+  stop,
+  text,
+  title,
+  wait,
+  workflow,
+} from "./workflow.ts";
 import { type AgentResult, WorkflowAgentError, WorkflowAgents } from "./WorkflowAgents.ts";
 import WorkflowsMigration from "../persistence/Migrations/110_Workflows.ts";
 import * as WorkflowEngine from "./WorkflowEngine.ts";
@@ -750,6 +761,46 @@ const status =
   (...statuses: ReadonlyArray<WorkflowRunStatus>) =>
   (run: WorkflowRun) =>
     statuses.includes(run.status);
+
+it.effect("a paused run with an infinite retry delay stays readable and resumable", () =>
+  Effect.gen(function* () {
+    const paused = yield* Deferred.make<void>();
+    const store = Layer.effect(
+      WorkflowStore.WorkflowStore,
+      Effect.map(WorkflowStore.make, (real) =>
+        WorkflowStore.WorkflowStore.of({
+          ...real,
+          runPaused: (runId, ...rest) =>
+            Effect.tap(real.runPaused(runId, ...rest), () => Deferred.succeed(paused, undefined)),
+        }),
+      ),
+    );
+    const { boot } = yield* harness(store);
+    const definition = workflow(
+      "pause-infinity",
+      { version: 1, payload: Schema.Struct({}), resumeAfter: ["Infinity"] },
+      () => step("fail", { returns: Schema.Void, ...once }, Effect.fail("synthetic failure")),
+    );
+    yield* boot(
+      Effect.gen(function* () {
+        const workflows = yield* Workflows.Workflows;
+        const { runId } = yield* workflows.start("pause-infinity", {}, { idempotencyKey: "one" });
+        yield* Deferred.await(paused);
+
+        const listed = yield* workflows.list({ status: "paused" });
+        assert.lengthOf(listed, 1);
+        assert.include(listed[0], { runId, status: "paused", resumesAt: null });
+        assert.include((yield* workflows.get(runId)).run, { status: "paused", resumesAt: null });
+        assert.isNull((yield* workflows.waitFor(runId, status("paused"))).resumesAt);
+
+        yield* workflows.resume(runId);
+        const pausedAgain = yield* workflows.waitFor(runId, (run) => run.pauses === 2);
+        assert.equal(pausedAgain.status, "paused");
+      }),
+      [definition],
+    );
+  }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
+);
 
 it.effect(
   "a failing step pauses its run, and resuming runs that step again and nothing before it",
@@ -2068,6 +2119,35 @@ it.effect("a request to a hook starts a run, its retry is the same run, and a ba
   }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
 );
 
+it.effect("a hook starts sixty runs a minute; a retry of one it started still answers", () =>
+  Effect.gen(function* () {
+    const { boot, clock } = yield* harness();
+    yield* boot(
+      Effect.gen(function* () {
+        const workflows = yield* Workflows.Workflows;
+        const [hook] = yield* workflows.hooks;
+        const [hookId, token] = hook!.path.split("/").slice(-2).map(decodeURIComponent);
+        const deliver = (delivery: string) =>
+          workflows.deliver({
+            hookId: hookId!,
+            token: token!,
+            request: { method: "POST", headers: { "x-delivery": delivery }, query: "", body: "hi" },
+          });
+        // Time stands still, so every request falls in the same minute.
+        yield* clock.close;
+        const first = Option.getOrThrow(yield* deliver("d0"));
+        for (let sent = 1; sent < 60; sent++) yield* deliver(`d${sent}`);
+        const refused = yield* deliver("d60").pipe(Effect.flip);
+        assert.equal(refused._tag, "WorkflowHookBusyError");
+        assert.deepStrictEqual(Option.getOrThrow(yield* deliver("d0")), first);
+        yield* TestClock.adjust("1 minute");
+        assert.isTrue(Option.isSome(yield* deliver("d60")));
+        yield* clock.open;
+      }),
+    );
+  }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
+);
+
 it.effect("a step finds runs by their key, wakes everyone at a key, and cancels another run", () =>
   Effect.gen(function* () {
     const { boot } = yield* harness();
@@ -2264,3 +2344,11 @@ it.effect("a workflow can take an agent's failure as an answer and go on", () =>
     );
   }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
 );
+
+it("error text cuts at 2,000 units without leaving half an emoji", () => {
+  assert.equal(text(`${"a".repeat(1_999)}\u{1F680}tail`), "a".repeat(1_999));
+  assert.equal(
+    text(new Error("outer", { cause: `${"a".repeat(1_992)}\u{1F680}tail` })),
+    `outer: ${"a".repeat(1_992)}`,
+  );
+});

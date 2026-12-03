@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { markdownProseDirection, textDirection } from "./textDirection";
+import { hasRightToLeftLetter, markdownProseDirection, textDirection } from "./textDirection";
 
 describe("textDirection", () => {
   it.each([
@@ -41,12 +41,30 @@ describe("textDirection", () => {
       "This long English sentence describes the technology sector in the U.S. هذه جملة عربية. وهذه جملة عربية أخرى.",
       "rtl",
     ],
+    ["Arabic after an unspaced em dash", "English—مرحبا بالعالم", "rtl"],
+    ["a sentence tie after an unspaced em dash", "Done. Hi—זה באמת עובד", "rtl"],
+    ["Hebrew words split by a zero-width space", "A שלום\u200Bעולם", "rtl"],
+    [
+      "sentences split by zero-width spaces",
+      "one\u200Btwo\u200Bthree\u200Bfour\u200Bfive.\u200Bשלום עולם.\u200Bשלום עולם",
+      "rtl",
+    ],
+    ["sentences split by fullwidth question marks", "שלום! This is English？ مرحبا", "rtl"],
+    ["sentences split by fullwidth exclamation marks", "שלום! This is English！ مرحبا", "rtl"],
+    ["sentences split by fullwidth full stops", "שלום! This is English． مرحبا", "rtl"],
+    ["an abbreviation with fullwidth dots", "שלום! Try an Arabic greeting, i．e． مرحبا", "ltr"],
   ])("reads %s", (_, text, direction) => {
     expect(textDirection(text)).toBe(direction);
   });
 
   it("leaves text without letters to its surroundings", () => {
     expect(textDirection("42 — 7 ✓")).toBeUndefined();
+  });
+});
+
+describe("hasRightToLeftLetter", () => {
+  it("does not count a byte order mark as a right-to-left letter", () => {
+    expect(hasRightToLeftLetter("\uFEFFHello")).toBe(false);
   });
 });
 

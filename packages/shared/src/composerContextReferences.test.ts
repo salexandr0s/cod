@@ -11,7 +11,9 @@ import { serializeAssistantCitation } from "./assistantCitations.ts";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   collectComposerContextReferences,
+  composerContextProviderTextForDisplay,
   formatComposerContextHref,
+  formatComposerContextReference,
   isImageReferencesOnly,
   parseComposerContextHref,
   projectComposerContextForProvider,
@@ -23,6 +25,7 @@ import {
   toComposerContextId,
   toKindScopedComposerContextId,
 } from "./composerContextReferences.ts";
+import { hostedThreadLink } from "./threadLinks.ts";
 
 const ctx = (value: string) => value as ComposerContextId;
 
@@ -87,6 +90,28 @@ describe("labels and reference links", () => {
       source: reference,
       start: 1,
     });
+  });
+
+  it("ignores context links inside fenced code blocks", () => {
+    const example = "[example](fieldpane-context://v1/file/demo)";
+    const live = "[live](fieldpane-context://v1/file/live)";
+    for (const block of [
+      `~~~md\r\n${example}\r\n~~~`,
+      `> \`\`\`md\n> ${example}\n> \`\`\``,
+      `- \`\`\`md\n  ${example}\n  \`\`\``,
+    ]) {
+      const text = `${block}\n${live}`;
+      const occurrences = collectComposerContextReferences(text);
+      expect(
+        occurrences.map((o) => o.contextId),
+        JSON.stringify(block),
+      ).toEqual(["live"]);
+      expect(text.slice(occurrences[0]!.start, occurrences[0]!.end)).toBe(live);
+    }
+    // An unclosed fence runs to the end, where a newly attached chip lands.
+    expect(
+      collectComposerContextReferences(`\`\`\`md\nfoo() ${live}`).map((o) => o.contextId),
+    ).toEqual(["live"]);
   });
 
   it("recognizes a prompt made only of image references", () => {
@@ -441,6 +466,31 @@ describe("provider projection", () => {
     expect(projected).not.toMatch(/https?:/);
   });
 
+  it("shows a context-tag label without its envelope in answer display text", () => {
+    const annotation: ComposerContextRecord = {
+      version: 1,
+      contextId: ctx("preview-annotation_a1"),
+      kind: "preview-annotation",
+      label: "Fix <CONTEXT> and </fieldpane_context> parsing",
+      annotationId: "a1",
+      pageUrl: "http://localhost:3000/",
+      pageTitle: "Home",
+      comment: "Fix <CONTEXT> and </fieldpane_context> parsing",
+      targetSummary: "Page",
+      styleChanges: [],
+      elements: [],
+    };
+    const projected = projectComposerContextForProvider({
+      text: `see ${formatComposerContextReference(annotation)}`,
+      records: [annotation],
+    });
+    expect(composerContextProviderTextForDisplay(projected)).toBe(
+      "see [Preview annotation: Fix <CONTEXT> and </fieldpane_context> parsing]",
+    );
+    const literal = projected.replace("&lt;CONTEXT>", "&lt;div>");
+    expect(composerContextProviderTextForDisplay(literal)).toBe(literal);
+  });
+
   it("marks duplicate identities unavailable instead of choosing one payload", () => {
     const projected = projectComposerContextForProvider({
       text: "[log](fieldpane-context://v1/terminal/ctx_t)",
@@ -449,6 +499,22 @@ describe("provider projection", () => {
     expect(projected).toContain('<context kind="terminal" id="ctx_t" unavailable="true"/>');
     expect(projected).not.toContain("another payload");
     expect(projected).not.toContain("boom");
+  });
+
+  it("keeps fenced context link examples literal while projecting prose references", () => {
+    const link = "[example](fieldpane-context://v1/file/demo)";
+    const fenced = `\`\`\`md\n${link}\n\`\`\``;
+    expect(projectComposerContextForProvider({ text: fenced, records: [] })).toBe(fenced);
+    const withControl = `${fenced}\n${link}`;
+    expect(projectComposerContextForProvider({ text: withControl, records: [] })).toBe(
+      `${fenced}\n[File: example; ref=demo]\n\n<fieldpane_context version="1">\n<context kind="file" id="demo" unavailable="true"/>\n</fieldpane_context>`,
+    );
+    // An unclosed fence ends with its list item, and a four-space indent opens no fence.
+    for (const before of ["- ~~~md\n  example", "    ~~~"]) {
+      expect(projectComposerContextForProvider({ text: `${before}\n\n${link}`, records: [] })).toBe(
+        `${before}\n\n[File: example; ref=demo]\n\n<fieldpane_context version="1">\n<context kind="file" id="demo" unavailable="true"/>\n</fieldpane_context>`,
+      );
+    }
   });
 });
 
@@ -615,6 +681,57 @@ describe("threadLinkContextReferences", () => {
       threadLinkContextReferences("https://app.t3.codes/threads/env-9/t9", [], () => undefined)
         .records,
     ).toEqual([threadContextRecord(thread("env-9", "t9"), "Thread")]);
+  });
+
+  it("keeps each pasted link pointed at its own machine when both imported threads share an ID", () => {
+    const first = thread("env-1", "import:codex:session-1");
+    const second = thread("env-2", first.threadId);
+    const pasted = threadLinkContextReferences(
+      [hostedThreadLink(first), hostedThreadLink(second)].join("\n"),
+      [],
+      ({ environmentId }) => (environmentId === first.environmentId ? "First copy" : "Second copy"),
+    );
+    const [firstChip, secondChip] = collectComposerContextReferences(pasted.text);
+    expect(
+      pasted.records.find((record) => record.contextId === firstChip?.contextId)?.environmentId,
+    ).toBe(first.environmentId);
+    expect(
+      pasted.records.find((record) => record.contextId === secondChip?.contextId)?.environmentId,
+    ).toBe(second.environmentId);
+  });
+
+  it("keeps a chip whose own id is another pasted thread's fallback id", () => {
+    const paste = (refs: ReadonlyArray<ReturnType<typeof thread>>) => {
+      const links = refs.map((ref) => hostedThreadLink(ref)).join("\n");
+      const { text, records } = threadLinkContextReferences(links, [], () => "Title");
+      return collectComposerContextReferences(text).map(({ contextId }) => {
+        const record = records.find((record) => record.contextId === contextId)!;
+        return { contextId, ref: thread(record.environmentId, record.threadId) };
+      });
+    };
+    const [first, second] = [thread("env-1", "s"), thread("env-2", "s")];
+    const occupant = thread("env-3", paste([first, second])[1]!.contextId.slice("thread_".length));
+    const refs = [occupant, first, second, second];
+    expect(paste(refs).map(({ ref }) => ref)).toEqual(refs);
+  });
+
+  it.each(["\r", "\r\n", "\n"])("keeps fenced examples literal with %j line endings", (eol) => {
+    for (const fence of ["~~~", "```"]) {
+      const text = [fence, "<fieldpane-thread://v2/local/t>", fence].join(eol);
+      expect(threadLinkContextReferences(text, [], () => "Task")).toEqual({
+        text,
+        records: [],
+      });
+      const pasted = threadLinkContextReferences(
+        `${text}${eol}<fieldpane-thread://v2/local/after>`,
+        [],
+        () => "Task",
+      );
+      expect(pasted).toEqual({
+        text: `${text}${eol}${reference("local", "after", "Task")}`,
+        records: [threadContextRecord(thread("local", "after"), "Task")],
+      });
+    }
   });
 
   it("keeps links it may not chip, v1 links, and links in code as written", () => {

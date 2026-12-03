@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { splitMarkdown } from "./markdownChunks.ts";
+import { LARGE_MARKDOWN_CHUNK_MAX_CHARS, splitMarkdown } from "./markdownChunks.ts";
 
 const splitLargeMarkdown = (text: string, targetChars?: number) =>
   splitMarkdown(text, targetChars).chunks;
@@ -53,6 +53,37 @@ describe("splitMarkdown", () => {
     expect(starts(text)).toEqual(["````", "after"]);
   });
 
+  it("treats nonbreaking spaces as content rather than fence suffixes or blank lines", () => {
+    const fence = ["```md", "x".repeat(4100), "```\u00a0", "# literal", "```"].join("\n");
+    expect(splitLargeMarkdown(fence)).toHaveLength(1);
+
+    const prose = ["*" + "x".repeat(4100), "\u00a0", "more*"].join("\n");
+    expect(splitLargeMarkdown(prose)).toHaveLength(1);
+
+    const htmlBlock = ["<div>", "x".repeat(4100), "\u00a0", "# literal", "</div>"].join("\n");
+    expect(splitLargeMarkdown(htmlBlock)).toHaveLength(1);
+  });
+
+  it("still closes fences and recognizes blank lines with ASCII spaces, tabs, and CRLF", () => {
+    const fence = ["```md", "x".repeat(4100), "``` \t", "# heading"].join("\r\n");
+    expect(splitLargeMarkdown(fence).map((chunk) => chunk.text.split("\r\n")[0])).toEqual([
+      "```md",
+      "# heading",
+    ]);
+
+    const prose = ["a".repeat(4100), " \t", "next paragraph"].join("\r\n");
+    expect(splitLargeMarkdown(prose).map((chunk) => chunk.text.split("\r\n")[0])).toEqual([
+      "a".repeat(4100),
+      "next paragraph",
+    ]);
+
+    const htmlBlock = ["<div>", "x".repeat(4100), " \t", "# heading"].join("\r\n");
+    expect(splitLargeMarkdown(htmlBlock).map((chunk) => chunk.text.split("\r\n")[0])).toEqual([
+      "<div>",
+      "# heading",
+    ]);
+  });
+
   it("keeps HTML blocks and display math open across blank lines", () => {
     const text = [
       "<!--",
@@ -75,6 +106,14 @@ describe("splitMarkdown", () => {
       "<div>",
       "# literal",
       "</div>",
+      "",
+      '<p class="lead">text',
+      "# literal",
+      "</p>",
+      "",
+      '<span class="box">',
+      "# literal",
+      "</span>",
       "",
       "<details>",
       "<summary>Answer</summary>",
@@ -119,10 +158,32 @@ describe("splitMarkdown", () => {
     expect(starts(multiline)).toEqual(["<details", "after"]);
     const unclosed = ["<details>", "", "x".repeat(32 * 1024), "", "after"].join("\n");
     expect(starts(unclosed)).toEqual(["<details>", "after"]);
+    const head = ["<details>", "", "a".repeat(8 * 1024), "", ""].join("\n");
+    const longLine = "x".repeat(LARGE_MARKDOWN_CHUNK_MAX_CHARS - head.length);
+    expect(starts(head + longLine)).toEqual(["<details>"]);
+    expect(starts(`${head}${longLine}x`)).toEqual(["<details>", `${longLine}x`]);
+    expect(starts(`${head}\`\`\`json\n${longLine}\n\`\`\`\n\n</details>`)).toEqual([
+      "<details>",
+      "```json",
+    ]);
   });
 
-  it("treats an autolink line as a paragraph, so a following fence still opens", () => {
-    const text = ["<https://example.com>", "```md", "", "# literal", "```", "", "after"].join("\n");
+  it("treats an autolink or inline HTML line as a paragraph, so a following fence still opens", () => {
+    const text = [
+      "<https://example.com>",
+      "```md",
+      "",
+      "# literal",
+      "```",
+      "",
+      "<b>bold</b> text",
+      "```md",
+      "",
+      "# literal",
+      "```",
+      "",
+      "after",
+    ].join("\n");
     expect(starts(text)).toEqual(["<https://example.com>", "after"]);
   });
 
@@ -139,7 +200,31 @@ describe("splitMarkdown", () => {
     expect(starts(text)).toEqual(["---", "# Heading"]);
   });
 
-  it("collects link definitions outside code so every piece can resolve them", () => {
+  it("cuts after a leading horizontal rule with no frontmatter closer", () => {
+    const md =
+      "---\n\n" +
+      Array.from({ length: 300 }, (_, i) => `## Part ${i}\n${"a".repeat(450)}`).join("\n\n");
+    const { chunks } = splitMarkdown(md);
+    expect(chunks.length).toBeGreaterThan(1);
+    expect(chunks.every((chunk) => chunk.text.length <= LARGE_MARKDOWN_CHUNK_MAX_CHARS)).toBe(true);
+    expect(chunks.map((chunk) => chunk.text).join("\n")).toBe(md);
+  });
+
+  it.each([
+    ["one space", " # References"],
+    ["two spaces", "  ### References"],
+    ["three spaces", "   ###### References"],
+  ])("collects definitions after headings indented by %s without cutting there", (_, heading) => {
+    const intro = "[Release notes][release]\n";
+    const definition = "[release]: /releases";
+    const appendix = ["## Appendix", heading, definition].join("\n");
+    const result = splitMarkdown(`${intro}\n${appendix}`, 1);
+
+    expect(result.definitions).toBe(definition);
+    expect(result.chunks.map((chunk) => chunk.text)).toEqual([intro, appendix]);
+  });
+
+  it.each(["", " "])("collects link definitions outside code with fence indent %j", (indent) => {
     const text = [
       "[![badge][b]][site]",
       "",
@@ -164,9 +249,45 @@ describe("splitMarkdown", () => {
       "",
       "===",
       "[p]: /paragraph-text",
+      "",
+      `${indent}\`\`\`sh`,
+      "npm install",
+      `${indent}\`\`\``,
+      "[fence]: /after-fence",
+      "~~~",
+      "~~~",
+      "Text after a fence",
+      "[q]: /continues-the-paragraph",
+      "",
+      "$$",
+      "x",
+      "$$ trailing",
+      "[math]: /inside-math",
+      "",
+      "<!-->",
+      "```",
+      "-->",
+      "```",
+      "[comment]: /after-a-closed-comment",
+      "```",
+      "[code]: /inside-a-fence-after-a-comment",
+      "```",
+      "",
+      "- ```md",
+      "  ~~~",
+      "  ~~~",
+      "  [list]: /inside-a-list-fence",
+      "  ```",
     ].join("\n");
     expect(splitMarkdown(text).definitions).toBe(
-      "[site]: https://example.com\n[b]: https://example.com/badge.svg 'Badge'\n[h]: /after-heading\n[t]: /after-break",
+      "[site]: https://example.com\n[b]: https://example.com/badge.svg 'Badge'\n[h]: /after-heading\n[t]: /after-break\n[fence]: /after-fence\n[comment]: /after-a-closed-comment",
+    );
+    const frontmatter = ["---", "title: x", "...", "[fm]: /after-frontmatter", "", "# A"];
+    expect(splitMarkdown(frontmatter.join("\n")).definitions).toBe("[fm]: /after-frontmatter");
+    const unclosed = ["---", ...Array<string>(1000).fill("text"), "[u]: /paragraph-text"];
+    expect(splitMarkdown(unclosed.join("\n")).definitions).toBe("");
+    expect(splitMarkdown("---\n[rule]: /after-leading-rule\n\n# A").definitions).toBe(
+      "[rule]: /after-leading-rule",
     );
   });
 });

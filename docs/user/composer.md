@@ -140,7 +140,7 @@ returns to the remembered selection.
 
 Leaving reasoning level or service tier unset uses the provider's own configuration.
 
-## Quote an assistant response
+## Quote an assistant response or a proposed plan
 
 On web and desktop, select text within one assistant response and choose
 **Cite in composer**. You can add a comment about the quote and write instructions
@@ -372,6 +372,8 @@ link to the thread that pastes into a composer as its chip. The chip shows the t
 current title and opens it when selected. Your prompt only carries a reference: the agent reads the thread's
 history on demand, so attaching a long thread costs nothing until the agent looks. Attaching a
 thread does not change it, and the agent cannot send messages to it unless you ask.
+
+Type `@` and part of a project name to attach its folder path, including a project elsewhere on the same machine. The agent’s file permissions still apply.
 
 A thread from a linked machine, picked, pasted or dropped, stays a reference that the agent reads
 on that machine. A pasted link to a thread on any other machine stays a link. Dropping a thread

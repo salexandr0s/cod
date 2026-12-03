@@ -40,6 +40,7 @@
     "@effect/platform-node": "catalog:",
     "@effect/platform-node-shared": "catalog:",
     "@ff-labs/fff-node": "0.11.0",
+    "@fieldpane/issue-tracker-jira": "workspace:*",
     "@fieldpane/issue-tracker-linear": "workspace:*",
     "@fieldpane/provider-acp": "workspace:*",
     "@fieldpane/provider-acp-registry": "workspace:*",

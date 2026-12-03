@@ -170,6 +170,42 @@ describe("evaluatePullRequestWatch", () => {
     );
   });
 
+  it.each([false, true])(
+    "reports CI that passes during registration once (required: %s)",
+    (required) => {
+      const green = detail({ checks: [{ ...check("test", "success"), required }] });
+      for (const awaitingBaseline of ["all", "checks"] as const) {
+        const first = evaluatePullRequestWatch(
+          watch({ awaitingBaseline, checksPending: true }),
+          green,
+          noRemarks,
+        );
+        assert.deepEqual(first.changes, [{ kind: "checks-passed", count: 1, required }]);
+        assert.isFalse(first.next.checksPending);
+        assert.deepEqual(evaluatePullRequestWatch(first.next, green, noRemarks).changes, []);
+      }
+    },
+  );
+
+  it("does not announce an unchanged required gate while optional CI still runs", () => {
+    const pending = detail({
+      checks: [{ ...check("test", "success"), required: true }, check("advisory", "pending")],
+    });
+    const first = evaluatePullRequestWatch(
+      watch({ awaitingBaseline: "all", checksPending: true }),
+      pending,
+      noRemarks,
+    );
+    assert.deepEqual(first.changes, []);
+    const green = {
+      ...pending,
+      checks: pending.checks.map((check) => ({ ...check, status: "success" as const })),
+    };
+    const finished = evaluatePullRequestWatch(first.next, green, noRemarks);
+    assert.deepEqual(finished.changes, [{ kind: "checks-passed", count: 2, required: false }]);
+    assert.deepEqual(evaluatePullRequestWatch(finished.next, green, noRemarks).changes, []);
+  });
+
   it("baselines existing failures and conflicts, then reports new ones", () => {
     const broken = detail({
       checks: [check("lint", "failure"), check("test", "pending")],
@@ -255,7 +291,10 @@ describe("evaluatePullRequestWatch", () => {
         detail({ checks: [check("lint", "success"), check("gated", "failure")] }),
         noRemarks,
       ).changes,
-      [{ kind: "checks-failed", failed: [check("gated", "failure")] }],
+      [
+        { kind: "checks-failed", failed: [check("gated", "failure")] },
+        { kind: "checks-finished", passed: 1, failing: [check("gated", "failure")] },
+      ],
     );
   });
 
@@ -727,6 +766,31 @@ describe("evaluatePullRequestWatch", () => {
     },
   );
 
+  // regression: #46387 a failure first seen after every check finished never said CI was done
+  it.each([true, false])(
+    "says the checks finished when a failure is first seen with nothing running (required: %s)",
+    (required) => {
+      const gated = (name: string, status: PullRequestCheck["status"]) => ({
+        ...check(name, status),
+        required,
+      });
+      const macos = gated("macos", "failure");
+      const running = evaluatePullRequestWatch(
+        watch(),
+        detail({ checks: [gated("macos", "pending"), gated("windows", "pending")] }),
+        noRemarks,
+      );
+      assert.deepEqual(running.changes, []);
+
+      const done = detail({ checks: [macos, gated("windows", "success")] });
+      const finished = evaluatePullRequestWatch(running.next, done, noRemarks);
+      assert.deepEqual(finished.changes, [
+        { kind: "checks-failed", failed: [macos] },
+        { kind: "checks-finished", passed: 1, failing: [macos] },
+      ]);
+    },
+  );
+
   it("says the checks finished only once every check has, a maintainer's approval included", () => {
     const required = (name: string, status: PullRequestCheck["status"]) => ({
       ...check(name, status),
@@ -817,6 +881,7 @@ describe("evaluatePullRequestWatch", () => {
     const pushed = detail({ ...recovered, headSha: "bbbbbbbbbb" });
     assert.deepEqual(evaluatePullRequestWatch(rerun.next, pushed, noRemarks).changes, [
       { kind: "checks-failed", failed: [labels] },
+      { kind: "checks-finished", passed: 1, failing: [labels] },
     ]);
   });
 
@@ -1036,8 +1101,8 @@ Review triggered.
     ],
     [
       "code spans and fences",
-      "Replace `<div>` with ``<span>``:\n~~~html\n<p>Done</p>\n~~~\r\nor\r\n```html\r\n<b>Done</b>\r\n```",
-      "Replace `<div>` with ``<span>``: ~~~html <p>Done</p> ~~~ or ```html <b>Done</b> ```",
+      "Replace `<div>` with ``<span>``:\n~~~html\n<p>Done</p>\n~~~\r\nor\r\n```html\r\n<b>Done</b>\r\n    ```\r\n<div>KEEP</div>\r\n   ```\r\n<i>after</i>",
+      "Replace `<div>` with ``<span>``: ~~~html <p>Done</p> ~~~ or ```html <b>Done</b> ``` <div>KEEP</div> ``` after",
     ],
     [
       "indented code",

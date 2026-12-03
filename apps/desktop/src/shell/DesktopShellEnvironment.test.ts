@@ -652,6 +652,20 @@ describe("DesktopShellEnvironment", () => {
     }),
   );
 
+  it.effect("keeps login-shell PATH entries that contain the capture end marker", () =>
+    Effect.gen(function* () {
+      const env: NodeJS.ProcessEnv = { SHELL: "/bin/zsh", PATH: "/usr/bin" };
+
+      yield* runShellEnvironment({
+        env,
+        platform: "darwin",
+        handler: () => envOutput({ PATH: "/opt/__FIELDPANE_ENV_PATH_END__/bin:/usr/bin" }),
+      });
+
+      assert.equal(env.PATH, "/opt/__FIELDPANE_ENV_PATH_END__/bin:/usr/bin");
+    }),
+  );
+
   it.effect("does not mix login-shell locale categories into an inherited locale", () =>
     Effect.gen(function* () {
       const env: NodeJS.ProcessEnv = {
@@ -1091,6 +1105,24 @@ describe("DesktopShellEnvironment", () => {
       yield* TestClock.adjust("5 seconds");
       yield* Fiber.join(fiber);
       assert.deepEqual([...new Set(commands)], ["pwsh.exe", "powershell.exe"]);
+    }),
+  );
+
+  it.effect("applies a saved Windows user telemetry opt-out missing from the launcher", () =>
+    Effect.gen(function* () {
+      const env: NodeJS.ProcessEnv = { PATH: "C:\\Windows\\System32" };
+
+      yield* runShellEnvironment({
+        env,
+        platform: "win32",
+        handler: (command) =>
+          command._tag === "StandardCommand" &&
+          String(command.args.at(-1)).includes("FIELDPANE_TELEMETRY_ENABLED")
+            ? envOutput({ PATH: "C:\\Windows\\System32", FIELDPANE_TELEMETRY_ENABLED: "false" })
+            : envOutput({ PATH: "C:\\Windows\\System32" }),
+      });
+
+      assert.equal(env.FIELDPANE_TELEMETRY_ENABLED, "false");
     }),
   );
 

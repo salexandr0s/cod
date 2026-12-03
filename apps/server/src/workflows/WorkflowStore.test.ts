@@ -122,6 +122,43 @@ it.effect("a key is taken by the first run started under it, whatever its versio
   ),
 );
 
+it.effect("lists of runs leave out what each run was started with", () =>
+  withStore(
+    Effect.gen(function* () {
+      const store = yield* WorkflowStore.WorkflowStore;
+      const input = { payload: "x".repeat(20_000) };
+      yield* store.runStarted({
+        runId: "r1",
+        workflow: "intake",
+        version: 1,
+        engineTag: "intake@1",
+        idempotencyKey: "k",
+        input,
+      });
+      const listed = [
+        ...(yield* store.runs(undefined)),
+        ...(yield* store.runs("running")),
+        ...(yield* store.runsWhere({ workflow: "intake" })),
+      ];
+      assert.deepStrictEqual(
+        listed.map((row) => [row.run_id, "input_json" in row]),
+        [
+          ["r1", false],
+          ["r1", false],
+          ["r1", false],
+        ],
+      );
+      const one = yield* store.run("r1");
+      assert.deepStrictEqual(
+        one?.input_json === null || one?.input_json === undefined
+          ? undefined
+          : WorkflowStore.jsonValue(one.input_json),
+        input,
+      );
+    }),
+  ),
+);
+
 it.effect("keeps each thing a run touched once, with what the latest touch knew", () =>
   withStore(
     Effect.gen(function* () {
@@ -222,6 +259,101 @@ it.effect("counts what waits on a person, and finds the run's latest agent threa
         threadId: "thread-2",
         environmentId: "env-b",
       });
+    }),
+  ),
+);
+
+it.effect("a long step result is cut without leaving half an emoji", () =>
+  withStore(
+    Effect.gen(function* () {
+      const store = yield* WorkflowStore.WorkflowStore;
+      yield* store.stepStarted("r1", "write", "step");
+      yield* store.stepResult("r1", "write", `${"a".repeat(7_998)}\u{1F680}tail`);
+      const [step] = yield* store.steps("r1");
+      // The cut is of the JSON text, which opens with a quote.
+      assert.equal(WorkflowStore.jsonValue(step?.result_json ?? "null"), `"${"a".repeat(7_998)}…`);
+    }),
+  ),
+);
+
+it.effect("what a long agent step said is cut without leaving half an emoji", () =>
+  withStore(
+    Effect.gen(function* () {
+      const store = yield* WorkflowStore.WorkflowStore;
+      yield* store.stepStarted("r1", "write", "agent");
+      yield* store.stepResult("r1", "write", null, `${"a".repeat(7_999)}\u{1F680}tail`);
+      const [step] = yield* store.steps("r1");
+      assert.equal(step?.said, `${"a".repeat(7_999)}…`);
+    }),
+  ),
+);
+
+it.effect("a long failure detail is cut without leaving half an emoji", () =>
+  withStore(
+    Effect.gen(function* () {
+      const store = yield* WorkflowStore.WorkflowStore;
+      yield* store.runStarted({
+        runId: "r1",
+        workflow: "fail",
+        version: 1,
+        engineTag: "fail@1",
+        idempotencyKey: "k",
+        input: {},
+      });
+      yield* store.stepStarted("r1", "work", "step");
+      const detail = `${"a".repeat(1_999)}\u{1F680}tail`;
+      yield* store.stepEnded("r1", "work", "failed", detail);
+      yield* store.runPaused("r1", detail);
+      const [step] = yield* store.steps("r1");
+      const run = yield* store.run("r1");
+      assert.equal(step?.detail, "a".repeat(1_999));
+      assert.equal(run?.detail, "a".repeat(1_999));
+    }),
+  ),
+);
+
+it.effect("a long run title is cut without leaving half an emoji", () =>
+  withStore(
+    Effect.gen(function* () {
+      const store = yield* WorkflowStore.WorkflowStore;
+      yield* store.runStarted({
+        runId: "r1",
+        workflow: "titled",
+        version: 1,
+        engineTag: "titled@1",
+        idempotencyKey: "k",
+        input: {},
+      });
+      yield* store.runTitle("r1", `${"a".repeat(199)}\u{1F680}tail`);
+      const run = yield* store.run("r1");
+      assert.equal(run?.title, "a".repeat(199));
+    }),
+  ),
+);
+
+it.effect("a long reference title is cut without leaving half an emoji", () =>
+  withStore(
+    Effect.gen(function* () {
+      const store = yield* WorkflowStore.WorkflowStore;
+      const issue = { kind: "issue", address: { scope: "me/app", key: "1" } };
+      const split = { ...issue, key: "split", title: `${"a".repeat(299)}\u{1F680}tail` };
+      yield* store.referenceNoted("r1", "read", split);
+      yield* store.referenceNoted("r1", "read", {
+        ...issue,
+        key: "whole",
+        title: `${"a".repeat(298)}\u{1F680}tail`,
+      });
+      assert.deepStrictEqual(
+        (yield* store.references("r1")).map((reference) => reference.title),
+        ["a".repeat(299), `${"a".repeat(298)}\u{1F680}`],
+      );
+      yield* Effect.scoped(
+        Effect.gen(function* () {
+          const told = yield* PubSub.subscribe(store.changes);
+          yield* store.referenceNoted("r1", "read", split);
+          assert.equal(yield* PubSub.remaining(told), 0);
+        }),
+      );
     }),
   ),
 );
@@ -421,6 +553,51 @@ it.effect("tells the milestone hub of each run and question transition once", ()
           ...news,
         })),
       );
+    }),
+  ),
+);
+
+it.effect("a run waiting on you is listed however many runs started after it", () =>
+  withStore(
+    Effect.gen(function* () {
+      const store = yield* WorkflowStore.WorkflowStore;
+      const start = (runId: string) =>
+        store.runStarted({
+          runId,
+          workflow: "ask",
+          version: 1,
+          engineTag: "ask@1",
+          idempotencyKey: runId,
+          input: {},
+        });
+      yield* start("old");
+      yield* store.runStatus("old", "waiting", "waiting on you");
+      yield* store.waitOpened({
+        runId: "old",
+        name: "approve",
+        workflow: "ask",
+        key: undefined,
+        token: "t",
+        schemaJson: "{}",
+        requestJson: '{"title":"Ship it?"}',
+        watchJson: null,
+        deadline: null,
+      });
+      yield* start("paused");
+      yield* store.runPaused("paused", "gave up", true);
+      for (let index = 0; index < 500; index++) {
+        yield* TestClock.adjust("1 second");
+        yield* start(`new-${index}`);
+        yield* store.runEnded(`new-${index}`, "completed", null, null);
+      }
+      assert.deepStrictEqual(
+        (yield* store.requests).map((wait) => wait.run_id),
+        ["old"],
+      );
+      // Needs you lists the paused runs and open questions it is sent; one it is not sent is lost.
+      const listed = new Set((yield* store.runs(undefined)).map((run) => run.run_id));
+      assert.isTrue(listed.has("old"));
+      assert.isTrue(listed.has("paused"));
     }),
   ),
 );

@@ -780,9 +780,7 @@
   "8360d689ebc7f829": "¿Hacer push y crear {shortLabel} desde la rama predeterminada?",
   "daa408bb99d21d18": "{kind, select, pr {Esta acción hará push de los commits locales y creará una PR en \"{branch}\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción.} mr {Esta acción hará push de los commits locales y creará una MR en \"{branch}\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción.} generic {Esta acción hará push de los commits locales y creará una solicitud de cambios en \"{branch}\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción.} other {Esta acción hará push de los commits locales y creará {changeRequest} en \"{branch}\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción.}}",
   "8471c4c5a50ffde3": "Todavía no se pueden explorar las issues de este host.",
-  "2f4a47129f89fe22": "Sin conexión. Añade una clave de API personal para listar sus issues.",
   "024baab60525a419": "Se rechazó la credencial guardada.",
-  "2613c232516f3c72": "Conectado como {account} · aún no hay proyectos vinculados. Elige un equipo para un proyecto para listar sus issues.",
   "77d07bfe2f8ee19d": "{count, plural, one {Conectado como {account} · {count} proyecto vinculado} other {Conectado como {account} · {count} proyectos vinculados}}",
   "3eb9a01099aaf799": "{count} s",
   "3618302947c280f0": "{count} min",
@@ -5253,7 +5251,7 @@
     " de este dispositivo?"
   ],
   "e4881cc289fa945c": "Esto olvida aquí su emparejamiento, sus credenciales y sus hilos en caché.",
-  "c9707c13b3b60959": [
+  "768394c7a259a3c3": [
     "Sigue en tu cuenta de Fieldpane Connect y conserva su plaza de host. Dalo de baja en",
     " ",
     {
@@ -8006,7 +8004,7 @@
   "e1fcc4b74faaae02": "Quitar atajo…",
   "efa55bbb1d3aa45e": "Revisar cambios",
   "3e02b74615e20d82": "Configuración manual",
-  "e4eda9e133b65fe1": [
+  "b44923538b857f0d": [
     "Desactiva la captura en Fieldpane para detenerla. Quita el atajo de ",
     {
       "i": 1,
@@ -11666,10 +11664,7 @@
       "v": "v"
     }
   ],
-  "f54364b854a07918": "No hay hubs configurados.",
   "4cf6a373a7535324": "{name} · Deshabilitado",
-  "1d1e9cda847bd398": "La clave de gestión del hub se elimina de este servidor. Sus cuentas salen de la vista Límites; el hub en sí no se toca. Vuelve a añadirlo con la URL y la clave para recuperarlas.",
-  "c9bee4f93481b77a": "Quitar hub",
   "0424112d5a0ecd71": "Automático",
   "3f0e1b77e45d53a9": "Toca para alternar, mantén para hablar",
   "45928549c050a1b4": "Mantener",
@@ -12932,5 +12927,37 @@
   "27d76249d09eb69f": "Guía de revisión lista",
   "faa3bb26abb39c93": "Falló la guía de revisión",
   "b7df38b7d8792d78": "Abrir guía",
-  "9e91e9a77b664e4e": "No se pudo iniciar una guía de revisión"
+  "9e91e9a77b664e4e": "No se pudo iniciar una guía de revisión",
+  "0c026221dcd2820b": "Añadir una fuente de cuotas HTTP",
+  "2324770ba91371ac": "URL del punto de conexión",
+  "39f64d971ba424b5": "No hay fuentes de uso configuradas.",
+  "4032a03ee5301037": "La conexión guardada y sus credenciales se eliminan de este entorno.",
+  "43a18c0bc37988f4": "Se enviaron nuevos commits. Una fusión o revisión sigue aplicándose a {sha}.",
+  "65300794c1edb929": "Token de portador (opcional)",
+  "c792e744936dbe1b": "Añadir fuente HTTP",
+  "c930a7ffa49054f0": "Cargar nuevos commits",
+  "d185c750156b2121": [
+    "Consulta las cuotas desde un punto de conexión en ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    "."
+  ],
+  "dbd877abdc2c7c81": "Fuente de cuotas HTTP",
+  "e4e5b75bba51396c": "Token de portador (opcional)",
+  "fd551a92f829316d": "Indefinidamente",
+  "12213bee093a9859": "Etiqueta",
+  "26129e239da0c2a9": "No se puede cambiar el nombre de los entornos de Fieldpane Connect aquí.",
+  "7a5b4572ef7aeae7": "Cambiar nombre del entorno",
+  "97b2dbeab0530a77": "No se pudo cambiar el nombre del entorno",
+  "a7f525695195f5b3": "Cambiar nombre…",
+  "dbb0d030f5ddf24d": "No se guardó la etiqueta.",
+  "1e89798e3a9050c6": "Conectado como {account} · aún no hay proyectos vinculados. Vincula uno a un equipo de Linear para listar sus issues.",
+  "4a12506938295127": "Introduce primero {field}.",
+  "4a727b074bbbc5b2": "Sin conexión. Añade tu clave de API personal para listar sus issues.",
+  "b40c70c4488dcebe": "Sin conexión. Añade tu token de API para listar sus issues.",
+  "c3ab6f9e8b29fbf1": "Conectado como {account} · aún no hay proyectos vinculados. Vincula uno a un proyecto de Jira para listar sus issues.",
+  "a315f1af55e1949b": "No se pudieron cargar los comentarios."
 }

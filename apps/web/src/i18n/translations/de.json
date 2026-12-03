@@ -780,9 +780,7 @@
   "8360d689ebc7f829": "Pushen & {shortLabel} aus dem Standard-Branch erstellen?",
   "daa408bb99d21d18": "{kind, select, pr {Diese Aktion pusht lokale Commits und erstellt einen PR auf „{branch}“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen.} mr {Diese Aktion pusht lokale Commits und erstellt einen MR auf „{branch}“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen.} generic {Diese Aktion pusht lokale Commits und erstellt eine Änderungsanfrage auf „{branch}“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen.} other {Diese Aktion pusht lokale Commits und erstellt {changeRequest} auf „{branch}“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen.}}",
   "8471c4c5a50ffde3": "Issues dieses Hosts können noch nicht angezeigt werden.",
-  "2f4a47129f89fe22": "Nicht verbunden. Füge einen persönlichen API-Schlüssel hinzu, um die Issues aufzulisten.",
   "024baab60525a419": "Die gespeicherten Anmeldedaten wurden abgelehnt.",
-  "2613c232516f3c72": "Verbunden als {account} · noch keine Projekte verknüpft. Wähle für ein Projekt ein Team, um seine Issues aufzulisten.",
   "77d07bfe2f8ee19d": "{count, plural, one {Verbunden als {account} · {count} Projekt verknüpft} other {Verbunden als {account} · {count} Projekte verknüpft}}",
   "3eb9a01099aaf799": "{count} s",
   "3618302947c280f0": "{count} Min.",
@@ -5255,7 +5253,7 @@
     " von diesem Gerät entfernen?"
   ],
   "e4881cc289fa945c": "Dadurch werden Kopplung, Anmeldedaten und zwischengespeicherte Threads hier vergessen.",
-  "c9707c13b3b60959": [
+  "768394c7a259a3c3": [
     "Es bleibt in deinem fieldpane-Connect-Konto und belegt weiter seinen Host-Platz. Melde es unter",
     " ",
     {
@@ -8007,7 +8005,7 @@
   "e1fcc4b74faaae02": "Tastenkürzel entfernen…",
   "efa55bbb1d3aa45e": "Änderungen prüfen",
   "3e02b74615e20d82": "Manuelle Einrichtung",
-  "e4eda9e133b65fe1": [
+  "b44923538b857f0d": [
     "Deaktiviere die Aufnahme in Fieldpane, um sie zu beenden. Entferne das Tastenkürzel aus ",
     {
       "i": 1,
@@ -11672,10 +11670,7 @@
     },
     " wechseln"
   ],
-  "f54364b854a07918": "Keine Hubs konfiguriert.",
   "4cf6a373a7535324": "{name} · Deaktiviert",
-  "1d1e9cda847bd398": "Der Verwaltungsschlüssel des Hubs wird von diesem Server gelöscht. Seine Konten verschwinden aus der Limits-Ansicht; der Hub selbst bleibt unberührt. Füge ihn mit URL und Schlüssel erneut hinzu, um sie zurückzuholen.",
-  "c9bee4f93481b77a": "Hub entfernen",
   "0424112d5a0ecd71": "Automatisch",
   "3f0e1b77e45d53a9": "Tippen zum Umschalten, halten zum Sprechen",
   "45928549c050a1b4": "Halten",
@@ -12937,5 +12932,37 @@
   "27d76249d09eb69f": "Review-Leitfaden bereit",
   "faa3bb26abb39c93": "Review-Leitfaden fehlgeschlagen",
   "b7df38b7d8792d78": "Leitfaden öffnen",
-  "9e91e9a77b664e4e": "Review-Leitfaden konnte nicht gestartet werden"
+  "9e91e9a77b664e4e": "Review-Leitfaden konnte nicht gestartet werden",
+  "0c026221dcd2820b": "HTTP-Kontingentquelle hinzufügen",
+  "2324770ba91371ac": "Endpunkt-URL",
+  "39f64d971ba424b5": "Keine Nutzungsquellen konfiguriert.",
+  "4032a03ee5301037": "Die gespeicherte Verbindung und ihre Zugangsdaten werden aus dieser Umgebung entfernt.",
+  "43a18c0bc37988f4": "Neue Commits wurden gepusht. Ein Merge oder Review gilt weiterhin für {sha}.",
+  "65300794c1edb929": "Bearer-Token (optional)",
+  "c792e744936dbe1b": "HTTP-Quelle hinzufügen",
+  "c930a7ffa49054f0": "Neue Commits laden",
+  "d185c750156b2121": [
+    "Kontingente von einem Endpunkt auf ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " abrufen."
+  ],
+  "dbd877abdc2c7c81": "HTTP-Kontingentquelle",
+  "e4e5b75bba51396c": "Bearer-Token (optional)",
+  "fd551a92f829316d": "Unbegrenzt",
+  "12213bee093a9859": "Bezeichnung",
+  "26129e239da0c2a9": "Fieldpane Connect-Umgebungen können hier nicht umbenannt werden.",
+  "7a5b4572ef7aeae7": "Umgebung umbenennen",
+  "97b2dbeab0530a77": "Umgebung konnte nicht umbenannt werden",
+  "a7f525695195f5b3": "Umbenennen…",
+  "dbb0d030f5ddf24d": "Die Bezeichnung wurde nicht gespeichert.",
+  "1e89798e3a9050c6": "Verbunden als {account} · noch keine Projekte verknüpft. Verknüpfe eines mit einem Linear-Team, um seine Issues aufzulisten.",
+  "4a12506938295127": "Gib zuerst {field} ein.",
+  "4a727b074bbbc5b2": "Nicht verbunden. Füge deinen persönlichen API-Schlüssel hinzu, um die Issues aufzulisten.",
+  "b40c70c4488dcebe": "Nicht verbunden. Füge dein API-Token hinzu, um die Issues aufzulisten.",
+  "c3ab6f9e8b29fbf1": "Verbunden als {account} · noch keine Projekte verknüpft. Verknüpfe eines mit einem Jira-Projekt, um seine Issues aufzulisten.",
+  "a315f1af55e1949b": "Kommentare konnten nicht geladen werden."
 }

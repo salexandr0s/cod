@@ -4,7 +4,7 @@ const CHUNK_TARGET_CHARS = 4 * 1024;
 export const LARGE_MARKDOWN_CHUNK_MAX_CHARS = 128 * 1024;
 // A backtick fence's info string cannot contain a backtick, so "```a``` is inline" is a code span.
 const FENCE_OPEN = /^ {0,3}(`{3,}(?![^`\n]*`)|~{3,})/;
-const ATX_HEADING = /^#{1,6}(?:[ \t]|\r?$)/;
+const ATX_HEADING = /^ {0,3}#{1,6}(?:[ \t]|\r?$)/;
 // A thematic break, or a "---" setext underline; no paragraph stays open after either. A lone
 // "===" is paragraph text unless it underlines one, so it is left out.
 const THEMATIC_BREAK = /^ {0,3}(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})\r?$/;
@@ -14,16 +14,22 @@ const ORDERED_ITEM = /^\d{1,9}[.)](?:[ \t]|\r?$)/;
 // CommonMark HTML blocks of types 1-5 and display math run past blank lines until their closer.
 const SPANNING_BLOCKS: ReadonlyArray<readonly [open: RegExp, close: RegExp]> = [
   [/^ {0,3}<(?:script|pre|style|textarea)(?=[\s>]|$)/i, /<\/(?:script|pre|style|textarea)>/i],
-  [/^ {0,3}<!--/, /-->/],
+  // "<!-->" and "<!--->" close themselves, so the closer is searched from just after "<!".
+  [/^ {0,3}<!(?=--)/, /-->/],
   [/^ {0,3}<\?/, /\?>/],
   [/^ {0,3}<!\[CDATA\[/, /\]\]>/],
   [/^ {0,3}<![A-Za-z]/, />/],
   [/^ {0,3}\$\$/, /\$\$/],
 ];
 
-// A tag name, not an autolink such as <https://example.com>.
-const HTML_BLOCK_START = /^ {0,3}<\/?[A-Za-z][A-Za-z0-9-]*(?=[\s/>]|$)/;
-const closesAtBlankLine = (next: string) => next.trim() === "";
+// CommonMark type-6 block tags start an HTML block even with trailing text or across lines.
+const HTML_BLOCK_TAG =
+  /^ {0,3}<\/?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?=[ \t>]|\/>|\r?$)/i;
+// CommonMark type-7 HTML blocks require a complete standalone open or closing tag on the line.
+const HTML_STANDALONE_TAG =
+  /^ {0,3}(?:<[A-Za-z][A-Za-z0-9-]*(?:[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*(?:[ \t]*=[ \t]*(?:[^ \t\r"'=<>`]+|'[^']*'|"[^"]*"))?)*[ \t]*\/?>|<\/[A-Za-z][A-Za-z0-9-]*[ \t]*>)[ \t]*\r?$/;
+const BLANK_LINE = /^[ \t]*\r?$/;
+const closesAtBlankLine = (next: string) => BLANK_LINE.test(next);
 
 // A <details> or <table> wraps the Markdown between its tags, across the blank lines that end
 // each HTML block, so a cut waits until the ones an HTML block opened are closed.
@@ -56,12 +62,14 @@ function blockCloser(line: string): ((line: string) => boolean) | null {
   const fence = FENCE_OPEN.exec(line)?.[1];
   if (fence) {
     return (next) => {
-      const closer = FENCE_OPEN.exec(next)?.[1];
+      const match = FENCE_OPEN.exec(next);
+      const closer = match?.[1];
       return (
+        match !== null &&
         closer !== undefined &&
         closer[0] === fence[0] &&
         closer.length >= fence.length &&
-        !next.trim().slice(closer.length)
+        BLANK_LINE.test(next.slice(match[0].length))
       );
     };
   }
@@ -71,7 +79,7 @@ function blockCloser(line: string): ((line: string) => boolean) | null {
     return close.test(line.slice(opener.length)) ? null : (next) => close.test(next);
   }
   // Other HTML blocks (CommonMark types 6 and 7) run until a blank line.
-  return HTML_BLOCK_START.test(line) ? closesAtBlankLine : null;
+  return HTML_BLOCK_TAG.test(line) || HTML_STANDALONE_TAG.test(line) ? closesAtBlankLine : null;
 }
 
 export interface MarkdownChunk {
@@ -81,8 +89,11 @@ export interface MarkdownChunk {
 
 const FRONTMATTER_OPEN = /^\uFEFF?---[ \t]*\r?$/;
 const FRONTMATTER_CLOSE = /^(?:---|\.\.\.)[ \t]*\r?$/;
-// An opening rule with no closer is a thematic break, not frontmatter; stop waiting for one.
+// Cap the lookahead for a frontmatter closer; a leading rule with none is a thematic break.
 const FRONTMATTER_MAX_LINES = 1000;
+
+const hasFrontmatterClose = (lines: readonly string[]) =>
+  lines.slice(1, FRONTMATTER_MAX_LINES + 1).some((line) => FRONTMATTER_CLOSE.test(line));
 
 // A one-line link reference definition; footnotes are left alone so each piece does not grow
 // a footnote section.
@@ -112,30 +123,38 @@ export function splitMarkdown(text: string, targetChars = CHUNK_TARGET_CHARS): S
   let afterBlankLine = false;
   let afterDefinition = false;
   let afterHeading = false;
+  let openedFence = false;
   let definitionChars = 0;
   let openWrappers = 0;
+  let heldCut = 0;
   const flush = () => {
     chunks.push({ text: lines.join("\n"), lines: lines.length });
     lines = [];
     chars = 0;
+    heldCut = 0;
   };
-  for (const line of text.split("\n")) {
+  const sourceLines = text.split("\n");
+  for (const line of sourceLines) {
     if (closes !== null) {
       if (closes(line)) closes = null;
-    } else if (first && FRONTMATTER_OPEN.test(line)) {
-      let seen = 0;
-      closes = (next) => FRONTMATTER_CLOSE.test(next) || ++seen >= FRONTMATTER_MAX_LINES;
+    } else if (first && FRONTMATTER_OPEN.test(line) && hasFrontmatterClose(sourceLines)) {
+      closes = (next) => {
+        openedFence = FRONTMATTER_CLOSE.test(next);
+        return openedFence;
+      };
     } else {
       if (chars >= WRAPPED_MAX_CHARS) openWrappers = 0;
-      const cut =
+      const cutPoint =
         chars >= targetChars &&
-        openWrappers === 0 &&
-        (ATX_HEADING.test(line) ||
+        ((line.startsWith("#") && ATX_HEADING.test(line)) ||
           (afterBlankLine && BLOCK_START.test(line) && !ORDERED_ITEM.test(line)));
-      if (cut) flush();
+      if (cutPoint && openWrappers === 0) flush();
+      else if (cutPoint) heldCut = lines.length;
       closes = blockCloser(line);
-      // A definition cannot interrupt a paragraph, so it follows a blank line, a heading or
-      // another definition.
+      // Two or more spaces may put a fence in a list item, which this does not track.
+      openedFence = /^ ?[`~]/.test(line) && FENCE_OPEN.test(line);
+      // A definition cannot interrupt a paragraph, so it follows a blank line, a heading,
+      // a closing code fence or frontmatter, or another definition.
       const definition: boolean =
         (first || afterBlankLine || afterDefinition || afterHeading) && LINK_DEFINITION.test(line);
       afterDefinition = definition;
@@ -149,8 +168,17 @@ export function splitMarkdown(text: string, targetChars = CHUNK_TARGET_CHARS): S
     first = false;
     lines.push(line);
     chars += line.length + 1;
-    afterBlankLine = line.trim() === "";
-    afterHeading = closes === null && (ATX_HEADING.test(line) || THEMATIC_BREAK.test(line));
+    // A piece too large to render goes back to the last cut a wrapper held.
+    if (heldCut > 0 && chars - 1 > LARGE_MARKDOWN_CHUNK_MAX_CHARS) {
+      const rest = lines.splice(heldCut);
+      flush();
+      lines = rest;
+      chars = rest.reduce((sum, kept) => sum + kept.length + 1, 0);
+      openWrappers = 0;
+    }
+    afterBlankLine = BLANK_LINE.test(line);
+    afterHeading =
+      closes === null && (openedFence || ATX_HEADING.test(line) || THEMATIC_BREAK.test(line));
   }
   flush();
   return { chunks, definitions: definitions.join("\n") };

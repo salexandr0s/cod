@@ -12,6 +12,7 @@ import {
   type IssueTrackerAccountId,
   SourceControlProviderKind,
   type IssueCandidates,
+  type IssueCandidatesInput,
   type IssueCommentInput,
   type IssueCommentsPage,
   type IssueCommentsPageInput,
@@ -170,7 +171,9 @@ export class IssueService extends Context.Service<
       input: IssueCommentsPageInput,
     ) => Effect.Effect<IssueCommentsPage, IssueError>;
     readonly templates: (input: IssueScopeRef) => Effect.Effect<IssueTemplateList, IssueError>;
-    readonly candidates: (input: IssueScopeRef) => Effect.Effect<IssueCandidates, IssueError>;
+    readonly candidates: (
+      input: IssueCandidatesInput,
+    ) => Effect.Effect<IssueCandidates, IssueError>;
     readonly create: (input: IssueCreateInput) => Effect.Effect<IssueCreateResult, IssueError>;
     readonly comment: (input: IssueCommentInput) => Effect.Effect<void, IssueError>;
     readonly update: (input: IssueUpdateInput) => Effect.Effect<void, IssueError>;
@@ -380,6 +383,7 @@ const make = Effect.gen(function* () {
     const nextCursors: Record<string, string> = {};
 
     const involvement = input.involvement ?? "all";
+    const sort = input.sort ?? "updated";
     // Only a narrowed listing compares against the signed-in account; `all` never reads it.
     const viewerRequests = new Map<string, Effect.Effect<string, IssueTrackerError>>();
     for (const project of involvement === "all" ? [] : scopes.values()) {
@@ -454,7 +458,7 @@ const make = Effect.gen(function* () {
                 query: input.query,
                 labels: input.labels,
                 assignee: input.assignee,
-                sort: input.sort ?? "updated",
+                sort,
                 cursor,
                 refresh: input.refresh,
               }),
@@ -509,7 +513,17 @@ const make = Effect.gen(function* () {
         detail: "Issues cannot be browsed for this host yet.",
       });
     }
-    entries.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    const sortField = sort === "created" ? "createdAt" : "updatedAt";
+    const parseSortTime = (iso: string) => {
+      const time = Date.parse(iso);
+      return Number.isNaN(time) ? Number.NEGATIVE_INFINITY : time;
+    };
+    entries.sort((a, b) => {
+      const aTime = parseSortTime(a[sortField]);
+      const bTime = parseSortTime(b[sortField]);
+      if (aTime !== bTime) return bTime > aTime ? 1 : -1;
+      return b[sortField].localeCompare(a[sortField]);
+    });
     return {
       viewers: Object.fromEntries(viewers),
       trackers: [...trackers.values()],
@@ -613,6 +627,7 @@ const make = Effect.gen(function* () {
                 cwd: project.project.workspaceRoot,
                 host: project.host,
                 scope: project.scope,
+                ...(input.query?.trim() ? { query: input.query.trim() } : {}),
               })
               .pipe(Effect.mapError(toIssueError("candidates"))),
       ),

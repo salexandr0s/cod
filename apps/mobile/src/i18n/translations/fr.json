@@ -780,9 +780,7 @@
   "8360d689ebc7f829": "Pousser et créer {shortLabel} depuis la branche par défaut ?",
   "daa408bb99d21d18": "{kind, select, pr {Cette action va pousser les commits locaux et créer une PR sur « {branch} ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action.} mr {Cette action va pousser les commits locaux et créer une MR sur « {branch} ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action.} generic {Cette action va pousser les commits locaux et créer une demande de modification sur « {branch} ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action.} other {Cette action va pousser les commits locaux et créer {changeRequest} sur « {branch} ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action.}}",
   "8471c4c5a50ffde3": "Les tickets de cet hôte ne peuvent pas encore être consultés.",
-  "2f4a47129f89fe22": "Non connecté. Ajoutez une clé d’API personnelle pour lister ses tickets.",
   "024baab60525a419": "L’identifiant enregistré a été refusé.",
-  "2613c232516f3c72": "Connecté en tant que {account} · aucun projet associé pour l’instant. Choisissez une équipe pour un projet afin de lister ses tickets.",
   "77d07bfe2f8ee19d": "{count, plural, one {Connecté en tant que {account} · {count} projet associé} other {Connecté en tant que {account} · {count} projets associés}}",
   "3eb9a01099aaf799": "{count} s",
   "3618302947c280f0": "{count} min",
@@ -4682,6 +4680,7 @@
   "e20b3174f3fd3877": "Modifier le message en attente",
   "4fd8927b7afc2a92": "Copier le message",
   "36e4b8d2db087296": "Créer un fork depuis cette réponse",
+  "ae3b63552e352863": "Partager la réponse",
   "9f25f4ea2965cbf9": "Impossible de confirmer la duplication",
   "e57f98ddc8003b13": "Reconnectez-vous et vérifiez la liste des fils avant de réessayer.",
   "3b3c6d42d7b877c7": "Fil dupliqué",
@@ -5666,5 +5665,12 @@
   "ad208e3e32c85029": "Tout masquer",
   "3328503592789bed": "Zen",
   "856812e7e1fc445e": "Appels d’outils dans la discussion",
-  "8d545d54c0a9e950": "Masque les commandes, modifications et recherches lancées par les agents. Masquer les réussis garde les échecs. Zen n’affiche que les réponses finales. Les approbations, questions et erreurs s’affichent toujours."
+  "8d545d54c0a9e950": "Masque les commandes, modifications et recherches lancées par les agents. Masquer les réussis garde les échecs. Zen n’affiche que les réponses finales. Les approbations, questions et erreurs s’affichent toujours.",
+  "fd551a92f829316d": "Indéfiniment",
+  "26129e239da0c2a9": "Les environnements Fieldpane Connect ne peuvent pas être renommés ici.",
+  "1e89798e3a9050c6": "Connecté en tant que {account} · aucun projet associé pour l’instant. Associez-en un à une équipe Linear pour lister ses tickets.",
+  "4a727b074bbbc5b2": "Non connecté. Ajoutez votre clé d’API personnelle pour lister ses tickets.",
+  "b40c70c4488dcebe": "Non connecté. Ajoutez votre jeton d’API pour lister ses tickets.",
+  "c3ab6f9e8b29fbf1": "Connecté en tant que {account} · aucun projet associé pour l’instant. Associez-en un à un projet Jira pour lister ses tickets.",
+  "a315f1af55e1949b": "Impossible de charger les commentaires."
 }

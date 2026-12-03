@@ -780,9 +780,7 @@
   "8360d689ebc7f829": "Push & create {shortLabel} from default branch?",
   "daa408bb99d21d18": "{kind, select, pr {This action will push local commits and create a PR on \"{branch}\". You can continue on this branch or create a feature branch and run the same action there.} mr {This action will push local commits and create an MR on \"{branch}\". You can continue on this branch or create a feature branch and run the same action there.} generic {This action will push local commits and create a change request on \"{branch}\". You can continue on this branch or create a feature branch and run the same action there.} other {This action will push local commits and create {changeRequest} on \"{branch}\". You can continue on this branch or create a feature branch and run the same action there.}}",
   "8471c4c5a50ffde3": "Issues cannot be browsed for this host yet.",
-  "2f4a47129f89fe22": "Not connected. Add a personal api key to list its issues.",
   "024baab60525a419": "The saved credential was rejected.",
-  "2613c232516f3c72": "Connected as {account} · no projects linked yet. Pick a team for a project to list its issues.",
   "77d07bfe2f8ee19d": "{count, plural, one {Connected as {account} · {count} project linked} other {Connected as {account} · {count} projects linked}}",
   "3eb9a01099aaf799": "{count}s",
   "3618302947c280f0": "{count}m",
@@ -4690,6 +4688,7 @@
   "e20b3174f3fd3877": "Edit pending message",
   "4fd8927b7afc2a92": "Copy message",
   "36e4b8d2db087296": "Fork from this response",
+  "ae3b63552e352863": "Share response",
   "9f25f4ea2965cbf9": "Could not confirm fork",
   "e57f98ddc8003b13": "Reconnect and check the thread list before trying again.",
   "3b3c6d42d7b877c7": "Fork created",
@@ -5674,5 +5673,12 @@
   "ad208e3e32c85029": "Hide all",
   "3328503592789bed": "Zen",
   "856812e7e1fc445e": "Tool calls in chat",
-  "8d545d54c0a9e950": "Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show."
+  "8d545d54c0a9e950": "Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.",
+  "fd551a92f829316d": "Indefinitely",
+  "26129e239da0c2a9": "Fieldpane Connect environments cannot be renamed here.",
+  "1e89798e3a9050c6": "Connected as {account} · no projects linked yet. Link one to a Linear team to list its issues.",
+  "4a727b074bbbc5b2": "Not connected. Add your personal API key to list its issues.",
+  "b40c70c4488dcebe": "Not connected. Add your API token to list its issues.",
+  "c3ab6f9e8b29fbf1": "Connected as {account} · no projects linked yet. Link one to a Jira project to list its issues.",
+  "a315f1af55e1949b": "Comments could not be loaded."
 }
