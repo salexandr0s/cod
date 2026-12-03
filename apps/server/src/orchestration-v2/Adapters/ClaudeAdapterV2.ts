@@ -2877,6 +2877,17 @@ export function claudeMcpQueryOverrides(input: {
   return {
     allowedTools: Array.from(new Set([...(input.allowedTools ?? []), ...mcpAllowedTools])),
     mcpServers: {
+      ...Object.fromEntries(
+        (session.hostedPluginServices ?? []).map((name) => [
+          name,
+          {
+            type: "http" as const,
+            url: `${session.endpoint}/plugins/${name}`,
+            headers: { Authorization: session.authorizationHeader },
+            timeout: CLAUDE_FIELDPANE_MCP_TOOL_TIMEOUT_MS,
+          },
+        ]),
+      ),
       fieldpane: {
         type: "http",
         url: session.endpoint,

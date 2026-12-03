@@ -56,6 +56,7 @@ import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.
 import * as ProjectService from "../project/ProjectService.ts";
 import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProviderSessions";
 import * as ServerSettings from "../serverSettings.ts";
+import * as HostedPlugins from "../plugins/HostedPlugins.ts";
 import * as McpSessionRegistry from "../mcp/McpSessionRegistry.ts";
 import * as EffectOutbox from "./EffectOutbox.ts";
 import * as EventSink from "./EventSink.ts";
@@ -475,6 +476,7 @@ export const layerWithOptions = (
     Effect.gen(function* () {
       const registry = yield* ProviderAdapterRegistry.ProviderAdapterRegistryV2;
       const fileSystem = yield* FileSystem.FileSystem;
+      const plugins = yield* Effect.serviceOption(HostedPlugins.HostedPlugins);
       const mcpSessionRegistry = yield* McpSessionRegistry.McpSessionRegistry;
       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
       /** Unreadable settings must preserve explicit browser-access opt-outs. */
@@ -648,6 +650,16 @@ export const layerWithOptions = (
                   Effect.map((thread) => thread.lineage.relationshipToParent === "subagent"),
                   Effect.orElseSucceed(() => false),
                 );
+                const pluginServices = yield* Effect.gen(function* () {
+                  if (Option.isNone(plugins)) return [];
+                  const adapters = yield* registry.get(providerInstanceId).pipe(Effect.option);
+                  if (Option.isNone(adapters)) return [];
+                  const driver = adapters.value.driver;
+                  if (driver !== "codex" && driver !== "claudeAgent") return [];
+                  return yield* plugins.value
+                    .services(threadId, driver === "codex" ? "codex" : "claudeAgent")
+                    .pipe(Effect.orElseSucceed(() => []));
+                });
                 const existing = yield* mcpSessions.read(threadId);
                 if (existing !== undefined) {
                   // Reserve before async validation so release cannot revoke between validation and reservation.
@@ -675,6 +687,9 @@ export const layerWithOptions = (
                     // A credential issued while the lineage read failed is replaced once it works.
                     (resolved.thread.subagent === true) === subagent
                   ) {
+                    if ((existing.hostedPluginServices ?? []).join() !== pluginServices.join()) {
+                      yield* mcpSessions.set({ ...existing, hostedPluginServices: pluginServices });
+                    }
                     return { mcpCredentialId: existing.providerSessionId, issued: false };
                   }
                   dropMcpCredentialReservation(threadId, existing.providerSessionId);
@@ -688,6 +703,7 @@ export const layerWithOptions = (
                   subagent,
                 });
                 yield* mcpSessions.set({
+                  ...(pluginServices.length ? { hostedPluginServices: pluginServices } : {}),
                   ...credential.config,
                   hasPendingWake: projectionStore
                     .getThreadRecords(threadId, ["runs", "subagents"])

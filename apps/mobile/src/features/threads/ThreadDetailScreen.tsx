@@ -1,5 +1,6 @@
 import { petActivity } from "@fieldpane/client-runtime/pets";
 import { PetDock } from "../pets/PetDock";
+import { PluginAccountChoices } from "./PluginAccountChoices";
 import { ChildThreadApprovals } from "./ChildThreadApprovals";
 import { errorDisplayMessage } from "@fieldpane/client-runtime/errors";
 import { useOpenThreadInspector } from "./thread-inspector-navigation";
@@ -1750,6 +1751,10 @@ function ThreadDetailBody(
                       key={props.selectedThread.latestRun?.runId}
                       thread={props.selectedThread}
                       environmentId={props.environmentId}
+                    />
+                    <PluginAccountChoices
+                      environmentId={props.environmentId}
+                      threadId={props.selectedThread.id}
                     />
                     <ChildThreadApprovals
                       threadRef={props.selectedThreadDetailRef}

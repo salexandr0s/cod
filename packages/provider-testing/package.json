@@ -7,6 +7,10 @@
       "types": "./src/fakeCli.ts",
       "import": "./src/fakeCli.ts"
     },
+    "./hostedPluginFixture": {
+      "types": "./src/hostedPluginFixture.ts",
+      "import": "./src/hostedPluginFixture.ts"
+    },
     "./replayGate": {
       "types": "./src/replayGate.ts",
       "import": "./src/replayGate.ts"

@@ -275,6 +275,7 @@ function useSettingsIndexSections(connections: readonly SettingsListRow[]): Sett
       rows: [
         serverPage("SettingsProviderAccounts", "person.crop.circle", gt("Providers")),
         serverPage("SettingsThreads", "text.bubble", gt("Threads")),
+        page("SettingsPlugins", "square.grid.2x2", gt("Plugins")),
         page("SettingsScheduledTasks", "clock", gt("Scheduled tasks")),
       ],
     },

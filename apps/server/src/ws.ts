@@ -187,6 +187,7 @@ import * as OrchestrationEventStore from "./persistence/OrchestrationEventStore.
 import { userFacingDispatchErrorMessage } from "./orchestration-v2/UserFacingErrors.ts";
 import * as ProviderRegistry from "./provider/ProviderRegistry.ts";
 import * as SecretCheck from "./secrets/SecretCheck.ts";
+import * as HostedPlugins from "./plugins/HostedPlugins.ts";
 import * as SkillCatalog from "./provider/SkillCatalog.ts";
 import * as AcpRegistrySessions from "./provider/AcpRegistrySessions.ts";
 import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.ts";
@@ -1577,6 +1578,8 @@ export const layerWsRpc = (
       const acpRegistryCatalog = yield* AcpRegistrySupport.AcpRegistryCatalog;
       const acpRegistryRuntimeCoordinator =
         yield* AcpRegistryRuntimeCoordinator.AcpRegistryRuntimeCoordinator;
+      const plugins = yield* HostedPlugins.HostedPlugins;
+
       const skillCatalog = yield* SkillCatalog.SkillCatalog;
       const acpRegistrySessions = yield* AcpRegistrySessions.AcpRegistrySessions;
       const providerMaintenanceRunner = yield* ProviderMaintenanceRunner.ProviderMaintenanceRunner;
@@ -2449,6 +2452,11 @@ export const layerWsRpc = (
             workspaceSnapshotsOnDemand: false,
             deferNetworkDiscovery: false,
           }),
+        [WS_METHODS.pluginsSearch]: (input) => plugins.search(input),
+        [WS_METHODS.pluginsChange]: (input) => plugins.change(input),
+        [WS_METHODS.pluginsWatch]: () => plugins.watch,
+        [WS_METHODS.pluginsWatchChoices]: (input) => plugins.watchChoices(input.threadId),
+        [WS_METHODS.pluginsChoose]: (input) => plugins.choose(input),
         [WS_METHODS.skillCatalogSearch]: (input) => skillCatalog.search(input),
         [WS_METHODS.skillCatalogPreview]: (input) => skillCatalog.preview(input),
         [WS_METHODS.skillCatalogInstalled]: (input) => skillCatalog.installed(input),
@@ -3751,6 +3759,8 @@ export const WS_RPC_SERVER_OPTIONS = {
 export const layer = Layer.unwrap(
   Effect.gen(function* () {
     const serverBrowser = yield* ServerBrowser.ServerBrowser;
+    const plugins = yield* HostedPlugins.HostedPlugins;
+
     const skillCatalog = yield* SkillCatalog.SkillCatalog;
     const serverSelfUpdate = yield* ServerSelfUpdate.ServerSelfUpdate;
     const providerMaintenanceRunner = yield* ProviderMaintenanceRunner.ProviderMaintenanceRunner;
@@ -3843,6 +3853,7 @@ export const layer = Layer.unwrap(
               Layer.provideMerge(RpcSerialization.layerJson),
               // Handler-context reporters see only request defects, not server-wide defects.
               Layer.provide(DefectReporter.layer),
+              Layer.provide(Layer.succeed(HostedPlugins.HostedPlugins, plugins)),
               Layer.provide(Layer.succeed(SkillCatalog.SkillCatalog, skillCatalog)),
               Layer.provide(AcpRegistrySessions.layer),
               Layer.provide(Layer.succeed(SqlClient.SqlClient, sql)),

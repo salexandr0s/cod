@@ -7,6 +7,7 @@ import {
   ChartNoAxesColumnIcon,
   FolderClosedIcon,
   HouseIcon,
+  PlugIcon,
   WorkflowIcon,
 } from "lucide-react";
 import type { ComponentProps } from "react";
@@ -54,6 +55,7 @@ function SidebarTools() {
     },
     { to: "/usage", label: gt("Usage"), icon: ChartNoAxesColumnIcon, show: true },
     { to: "/ai-config", label: gt("AI configuration"), icon: BookOpenIcon, show: true },
+    { to: "/plugins", label: gt("Plugins"), icon: PlugIcon, show: true },
     { to: "/workflows", label: gt("Workflows"), icon: WorkflowIcon, show: workflowsEnabled },
     {
       to: "/pull-requests",

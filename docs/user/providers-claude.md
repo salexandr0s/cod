@@ -120,6 +120,8 @@ row in the thread; open it to see every step.
 
 ## Sign in to an MCP server
 
+For a hosted service you want to share with Codex, use **Settings → Plugins**. [Connect a plugin](./plugins.md)
+
 When an MCP server you added to Claude needs you to sign in, the thread shows a notice with
 **Sign in**, once per session; on mobile, tap the notice. Approve access on the page it opens. Your
 browser then goes to a page that may not load, especially when Claude runs on another machine:

@@ -79,6 +79,17 @@ const SETTINGS_SEARCH_TERMS = {
     msg("microphone order", { $context: "settings search keyword" }),
     msg("bluetooth", { $context: "settings search keyword" }),
   ],
+  SettingsPlugins: [
+    "MCP",
+    "Cloudflare",
+    "Upstash",
+    "Supabase",
+    "Resend",
+    "Vercel",
+    "Notion",
+    "Codex",
+    "Claude Code",
+  ],
   SettingsScheduledTasks: [
     msg("automations", { $context: "settings search keyword" }),
     msg("schedule", { $context: "settings search keyword" }),

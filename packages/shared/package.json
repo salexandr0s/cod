@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./pluginBrand": {
+      "types": "./src/pluginBrand.ts",
+      "import": "./src/pluginBrand.ts"
+    },
     "./fieldpaneMark": {
       "types": "./src/fieldpaneMark.ts",
       "import": "./src/fieldpaneMark.ts"

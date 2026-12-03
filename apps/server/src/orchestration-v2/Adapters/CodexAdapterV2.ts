@@ -1680,6 +1680,12 @@ function codexThreadRuntimeParams(input: {
     ...(input.runtimePolicy?.cwd == null ? {} : { cwd: input.runtimePolicy.cwd }),
     ...(input.modelSelection === undefined ? {} : { model: input.modelSelection.model }),
     config: {
+      ...Object.fromEntries(
+        (mcpSession?.hostedPluginServices ?? []).map((name) => [
+          `mcp_servers.${name}`,
+          { ...fieldpaneServer, url: `${mcpSession?.endpoint}/plugins/${name}` },
+        ]),
+      ),
       ...CODEX_THREAD_CONFIG,
       // One app-server serves many threads, so the id goes in per-thread shell config, not its env.
       ...(input.threadId === null

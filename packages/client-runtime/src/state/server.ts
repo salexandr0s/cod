@@ -1712,6 +1712,29 @@ export function createServerEnvironmentAtoms<R, E>(
       refreshIntervalMs: 5_000,
       idleTtlMs: 0,
     }),
+    pluginsSearch: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:plugins:search",
+      tag: WS_METHODS.pluginsSearch,
+      staleTimeMs: 60_000,
+    }),
+    pluginsWatch: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
+      label: "environment-data:plugins:connections",
+      tag: WS_METHODS.pluginsWatch,
+      idleTtlMs: 0,
+    }),
+    pluginsWatchChoices: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
+      label: "environment-data:plugins:account-choices",
+      tag: WS_METHODS.pluginsWatchChoices,
+      idleTtlMs: 0,
+    }),
+    pluginsChange: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:plugins:change",
+      tag: WS_METHODS.pluginsChange,
+    }),
+    pluginsChoose: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:plugins:choose",
+      tag: WS_METHODS.pluginsChoose,
+    }),
     skillCatalogSearch: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:skill-catalog:search",
       tag: WS_METHODS.skillCatalogSearch,

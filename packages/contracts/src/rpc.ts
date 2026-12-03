@@ -41,12 +41,13 @@ import {
   ChatGptHandoffInput,
   ChatGptHandoffState,
 } from "./providerSetup.ts";
+import * as Plugins from "./plugins.ts";
 import * as SkillCatalog from "./skillCatalog.ts";
 import * as Schema from "effect/Schema";
 import * as Rpc from "effect/rpc/Rpc";
 import * as RpcGroup from "effect/rpc/RpcGroup";
 import * as RpcMiddleware from "effect/rpc/RpcMiddleware";
-import { IsoDateTime, NonNegativeInt, TrimmedNonEmptyString } from "./baseSchemas.ts";
+import { IsoDateTime, NonNegativeInt, ThreadId, TrimmedNonEmptyString } from "./baseSchemas.ts";
 import { SecretSourceCheckResult } from "./settingsSecretValue.ts";
 import { SecretReference } from "./secretReference.ts";
 import {
@@ -612,6 +613,11 @@ export const WS_METHODS = {
   serverUpdateSettings: "server.updateSettings",
   serverDiscoverSourceControl: "server.discoverSourceControl",
   serverCheckSecretSource: "server.checkSecretSource",
+  pluginsSearch: "plugins.search",
+  pluginsWatch: "plugins.watch",
+  pluginsChange: "plugins.change",
+  pluginsWatchChoices: "plugins.watchChoices",
+  pluginsChoose: "plugins.choose",
   skillCatalogSearch: "skillCatalog.search",
   skillCatalogPreview: "skillCatalog.preview",
   skillCatalogInstalled: "skillCatalog.installed",
@@ -1048,6 +1054,38 @@ const WsServerCheckSecretSourceRpc = Rpc.make(WS_METHODS.serverCheckSecretSource
   payload: Schema.Struct({ source: SecretReference }),
   success: SecretSourceCheckResult,
   error: EnvironmentAuthorizationError,
+});
+
+const pluginsSearchRpc = Rpc.make(WS_METHODS.pluginsSearch, {
+  payload: Plugins.PluginSearch,
+  success: Plugins.PluginSearchResult,
+  error: Schema.Union([Plugins.PluginError, EnvironmentAuthorizationError]),
+});
+
+const pluginsWatchRpc = Rpc.make(WS_METHODS.pluginsWatch, {
+  payload: Schema.Struct({}),
+  success: Schema.Array(Plugins.PluginConnection),
+  error: Schema.Union([Plugins.PluginError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+
+const pluginsChangeRpc = Rpc.make(WS_METHODS.pluginsChange, {
+  payload: Plugins.PluginChange,
+  success: Plugins.PluginChangeResult,
+  error: Schema.Union([Plugins.PluginError, EnvironmentAuthorizationError]),
+});
+
+const pluginsWatchChoicesRpc = Rpc.make(WS_METHODS.pluginsWatchChoices, {
+  payload: Schema.Struct({ threadId: ThreadId }),
+  success: Schema.Array(Plugins.PluginPrompt),
+  error: Schema.Union([Plugins.PluginError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+
+const pluginsChooseRpc = Rpc.make(WS_METHODS.pluginsChoose, {
+  payload: Plugins.PluginChoose,
+  success: Schema.Void,
+  error: Schema.Union([Plugins.PluginError, EnvironmentAuthorizationError]),
 });
 
 const WsSkillCatalogSearchRpc = Rpc.make(WS_METHODS.skillCatalogSearch, {
@@ -2555,6 +2593,11 @@ export const WsRpcGroup = RpcGroup.make(
   WsPeerLinksPairLinkRpc,
   WsServerDiscoverSourceControlRpc,
   WsServerCheckSecretSourceRpc,
+  pluginsSearchRpc,
+  pluginsWatchRpc,
+  pluginsChangeRpc,
+  pluginsWatchChoicesRpc,
+  pluginsChooseRpc,
   WsSkillCatalogSearchRpc,
   WsSkillCatalogPreviewRpc,
   WsSkillCatalogInstalledRpc,

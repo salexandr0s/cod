@@ -338,6 +338,13 @@ export function CommandPalette(props: {
         run: () => openSettings(navigation, "SettingsEnvironments"),
       },
       {
+        key: "plugins",
+        kind: "action",
+        title: gt("Plugins"),
+        searchTerms: ["MCP", "Cloudflare", "Upstash", "Supabase", "Resend", "Vercel", "Notion"],
+        run: () => openSettings(navigation, "SettingsPlugins"),
+      },
+      {
         key: "scheduledTasks",
         kind: "action",
         title: gt("Scheduled tasks"),

@@ -78,6 +78,8 @@ import * as McpProviderSessions from "@fieldpane/provider-core/server/McpProvide
 import * as OpenCodeRuntime from "@fieldpane/provider-opencode/server/OpenCodeRuntime";
 import * as OpenCodeServerLedger from "@fieldpane/provider-opencode/server/OpenCodeServerLedger";
 import * as ProviderHostLive from "./provider/ProviderHostLive.ts";
+import * as HostedPlugins from "./plugins/HostedPlugins.ts";
+import * as PluginHttp from "./plugins/pluginHttp.ts";
 import * as SkillCatalog from "./provider/SkillCatalog.ts";
 import * as ProviderMaintenanceRunner from "./provider/providerMaintenanceRunner.ts";
 import * as DocumentText from "./provider/DocumentText.ts";
@@ -784,7 +786,12 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
   Layer.provideMerge(layerTaskFolders),
   Layer.provideMerge(RuntimeLayer.layerEventInfrastructure),
   Layer.provideMerge(Layer.merge(ProjectStore.layer, ThreadSearch.layer)),
-  Layer.provideMerge(SecretCheck.layer),
+  Layer.provideMerge(
+    Layer.merge(
+      HostedPlugins.layer.pipe(Layer.provide(ServerSecretStore.layer)),
+      SecretCheck.layer,
+    ),
+  ),
   Layer.provideMerge(SecretResolver.layer),
   // Above the settings it writes when a theme is applied.
   Layer.provideMerge(EnvironmentTheme.layer),
@@ -916,6 +923,7 @@ const layerMakeRoutes = Layer.mergeAll(
     Ws.layer,
     speechStreamRouteLayer,
   ),
+  PluginHttp.layer.pipe(HttpRouter.provideRequest(ProjectionStoreV2.layer)),
   McpHttpServer.layer.pipe(
     Layer.provide(ProviderAdapterRegistry.layerFromProviderInstanceRegistry),
     Layer.provide(McpOAuth.layerMcpClientAuthenticator),

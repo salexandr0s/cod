@@ -253,6 +253,7 @@ export const make = Effect.gen(function* () {
       threadAutoSettlementScope: true,
       threadRestartContinuation: true,
       projectSettingsOverrides: true,
+      hostedPlugins: true,
       skillCatalog: true,
       projectProviderInstanceOverrides: true,
       threadSnooze: true,

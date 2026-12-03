@@ -3,6 +3,7 @@ import { petActivity } from "@fieldpane/client-runtime/pets";
 import { m } from "../i18n/messages";
 import { thrownErrorMessage } from "@fieldpane/client-runtime/errors";
 import { useGT, useMessages } from "gt-react";
+import { PluginAccountChoices } from "./chat/PluginAccountChoices";
 import { ChildThreadApprovals } from "./chat/ChildThreadApprovals";
 import { workspaceAreaProps } from "../lib/workspaceFocus";
 import { sourceControlClients } from "@fieldpane/client-runtime/source-control-clients";
@@ -3802,6 +3803,10 @@ export default function ChatView(props: ChatViewProps) {
                         })}
                       />
                     )}
+                    <PluginAccountChoices
+                      environmentId={environmentId}
+                      threadId={activeThread.id}
+                    />
                     <ChildThreadApprovals threadRef={activeThreadRef} />
                     <div className="relative">
                       <ComposerSurface.Shell contextRow={showComposerContextStrip}>
